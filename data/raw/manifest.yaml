@@ -1,0 +1,7 @@
+# Data raw manifest
+# Every raw file must have an entry here before it can be used in estimation.
+# Fields: source_url, fetch_date (ISO 8601), sha256, intended_use, license_note
+# sha256 and fetch_date are filled in by the acquisition script (code/01_acquire/acquire_all.py).
+# Entries with sha256: PENDING have not yet been downloaded.
+
+files: []

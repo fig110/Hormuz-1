@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.ipynb_checkpoints/
+*.log
+data/interim/
+data/processed/
+!data/raw/manifest.yaml
+results/exploratory/scratch/
+.DS_Store
