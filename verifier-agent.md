@@ -30,6 +30,10 @@ Grep the diff (or full file set on promotion) for:
 - `docs/pap_decisions.md`
 - `verifier-agent.md`
 - `CLAUDE.md`
+- `.claude/agents/` (agent system prompts that name prohibited series to avoid them)
+- `.claude/commands/` (gate slash commands)
+- `data/raw/acquisition_log.md` (logs what NOT to acquire)
+- `code/01_acquire/event_dates.yaml` (notes correct durations as corrections of hallucinations)
 
 Any hit outside the exclusion list → BLOCK with the matching line and CLAUDE.md §3 reference.
 

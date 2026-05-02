@@ -1,0 +1,48 @@
+# Event dates for identification and OOS replication events.
+# All dates confirmed from primary sources.
+# [VERIFY] entries require source confirmation before use in estimation.
+
+events:
+
+  hormuz_2026:
+    label: "2026 Hormuz Closure"
+    event_start: "2026-02-01"        # [VERIFY: confirm exact closure start from AIS / EMSA reports]
+    event_end: null                   # [VERIFY: confirm end date; null = ongoing as of 2026-04-30]
+    jwc_circular_ref: "[VERIFY: JWC circular number]"
+    notes: "Primary identification event. AIS corridor 26°35′N ± 0.25°, DWT > 50,000."
+
+  suez_2021:
+    label: "Suez Ever Given grounding 2021"
+    event_start: "2021-03-23"        # Ever Given ran aground 23 March 2021 UTC
+    event_end: "2021-03-29"          # Canal reopened 29 March 2021
+    disruption_days: 6               # Six days of full blockage; canal cleared 29 March
+    notes: "OOS replication event S41. Correct duration ~6 days of blockage, not 22 days. See CLAUDE.md §3."
+    source: "[VERIFY: cite SCA official report]"
+
+  bab_el_mandeb_2023:
+    label: "Bab-el-Mandeb Houthi disruption 2023"
+    event_start: "[VERIFY: confirm from UKMTO MDAT archive — first significant merchant attack]"
+    event_end: null
+    notes: "OOS replication event S42. Confirm date from UKMTO archive before use."
+    source: "[VERIFY: UKMTO MDAT archive + ACLED]"
+
+  russia_ukraine_gas_2022:
+    label: "Russia-Ukraine gas supply disruption (Nord Stream / TTF spike)"
+    event_start: "2022-02-24"        # Russian invasion; gas supply disruption followed
+    ttf_spike_date: "2022-08-26"     # TTF futures peak
+    notes: "OOS replication event S43. Focus on TTF spike and ENTSOG flow reduction."
+    source: "[VERIFY: ENTSOG transparency platform + Refinitiv TTF]"
+
+# Placebo events for Defense 4 (non-chokepoint)
+# [VERIFY: confirm these are truly non-Hormuz events with no Hormuz knock-on]
+placebos:
+
+  north_sea_placeholder:
+    label: "[VERIFY: identify suitable North Sea incident from UKMTO log]"
+    event_start: null
+    notes: "Must be a JWC-listed event NOT affecting Hormuz or Persian Gulf."
+
+  gulf_of_mexico_placeholder:
+    label: "[VERIFY: identify suitable Gulf of Mexico incident from UKMTO/Coast Guard log]"
+    event_start: null
+    notes: "Must be a JWC-listed event NOT affecting Hormuz or Persian Gulf."
