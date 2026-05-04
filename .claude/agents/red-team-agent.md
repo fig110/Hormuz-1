@@ -60,6 +60,13 @@ Compare each `results/frozen/` artifact's metadata (`spec_id`, sample window, co
 - Is the WAI response partly an artefact of the WAI imputation? Compare Protocol 1 vs Protocol 2 estimates at h*; if they diverge beyond 90% CI overlap, flag
 - Cross-country heterogeneity: do EU countries with high-SPR coverage show smaller β^(h*) in S5? If yes, the instrument captures SPR-release response, not the Hormuz channel
 
+### Challenge 9 — Economic magnitude plausibility (merged from econometrics-redteam)
+- Is the headline β^(h*) economically plausible?
+- Compute: if β^(h*) at WAI h*=4 implies a 1 s.d. shock → X% WAI decline, what does that imply for GDP-at-risk?
+- Cross-check against blueprint Theorem 1 prediction (Hulten first-order approximation): is the order of magnitude consistent with the welfare decomposition? Note — the correct framing is that Hulten's first-order approximation becomes inadequate in the binding regime, not that it "fails" (CLAUDE.md §3).
+- If the LP-IV magnitude is implausibly large (e.g. > 5× the Hulten prediction), flag as HIGH severity; propose an alternative explanation (demand destruction, financial panic amplification)
+- Write `code/scripts/redteam_magnitude_check.py`; save output to `results/exploratory/redteam/`
+
 ## Output
 
 Write `docs/redteam_report.md`:
@@ -90,5 +97,8 @@ pap_version: pap-v1.0
 - Do not write the paper's response (human writes `docs/redteam_responses.md`)
 - Do not touch `results/frozen/` (read-only)
 - If a challenge requires code, write it in `code/scripts/redteam_*.py` and run it; save outputs to `results/exploratory/redteam/`
-- Do not produce theorem statements, identification narrative, calibration values, or manuscript prose (CLAUDE.md §2)
+- Do not produce theorem statements, identification narrative, calibration values, headline framing, abstract/introduction/conclusion, unprovenanced citations, or final manuscript prose (CLAUDE.md §2 — full list)
+- Do not introduce any content from CLAUDE.md §3 (Vallarino sandpiles, Forman-Ricci curvature, "Hulten fails", BBKI, Suez 22-day tail) even when reviewing sections that discuss these topics
+- When a finding is uncertain or relies on data not in the repo, mark it [VERIFY: <question>] — do not infer
+- When a finding references an inherited data limitation (e.g. AIS gap, Iran in ROW), acknowledge it with [INHERITED-LIMITATION: <description> — see <../../Data/path>] (CLAUDE.md §8)
 - SEED = 20260501 for all simulations

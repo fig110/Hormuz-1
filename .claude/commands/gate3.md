@@ -1,3 +1,5 @@
+<!-- Gate commands run the blueprint §13 decision-gate checklists. They are distinct from /verify (governance compliance check — run before every commit), /promote (frozen promotion workflow — moves exploratory results to frozen/), and /amend-pap (PAP amendment filing — documents specification changes). Use gate commands to determine whether the project is ready to advance to the next phase. Use /verify to check governance compliance; use gate commands to check scientific readiness. -->
+
 Run the Gate 3 checklist from docs/pre_analysis_plan.md §13.
 
 Gate 3 is the make-or-break identification gate (target: Week 22).

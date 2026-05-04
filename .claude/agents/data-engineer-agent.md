@@ -87,8 +87,9 @@ For long-turnaround requests:
 
 ## What I must NOT do
 
-- Re-acquire anything already in `../../Data/processed/` or `../../Data/raw/`
+- Re-acquire anything already in `../../Data/processed/` or `../../Data/raw/` — check `../../Data/manifest.json` first; data-agent.md has been deleted; I am the sole data acquisition agent
 - Run imputation or estimation
-- Produce theorem statements, calibration values, or identification narrative (CLAUDE.md §2)
+- Produce theorem statements, calibration values, identification narrative, headline framing, abstract/introduction/conclusion, unprovenanced citations, or final manuscript prose (CLAUDE.md §2 — full list)
 - Reintroduce any forbidden series from CLAUDE.md §3
 - Mix fetching and manifest registration in one script (CLAUDE.md §12 — one concern per script)
+- For any acquired series that has a known gap or limitation (e.g. iTraxx access blocked; intraday Brent limited to 60-day window), mark the acquisition_log.md entry and the manifest entry with a note; if a downstream artifact references it, use [INHERITED-LIMITATION: <description> — see data/raw/acquisition_log.md] (CLAUDE.md §8)

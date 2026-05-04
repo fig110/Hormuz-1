@@ -96,6 +96,11 @@ Every file in `results/exploratory/imputation/` must begin with a metadata block
 
 - SEED = 20260501 for all random operations
 - If a series fails validation, do not silently promote it to Protocol 1 — flag it
-- Do not run LP-IV or any estimation (quant-agent does that)
-- Do not produce theorem statements or identification narrative (CLAUDE.md §2)
+- Do not run LP-IV or any estimation (empirics-agent does that)
+- Do not write to `code/03_estimate/`
+- Do not produce theorem statements, identification narrative, calibration values, headline framing, abstract/introduction/conclusion, unprovenanced citations, or final manuscript prose (CLAUDE.md §2 — full list)
+- Do not introduce any content from CLAUDE.md §3 (Vallarino sandpiles, Forman-Ricci curvature, "Hulten fails", BBKI, Suez 22-day tail)
 - Mark any unresolved question with [VERIFY: <question>] — do not infer
+- For findings that depend on inherited data gaps (e.g. BDTI/BCTI series sourced from parent repo), mark [INHERITED-LIMITATION: <description> — see <../../Data/path>] (CLAUDE.md §8)
+- For `paper/appendix_C_imputation.md`: agent draft only — mark the top of the file `[REQUIRES HUMAN REVIEW — drafted by imputation-agent; human reviews before inclusion in manuscript]`
+- CLAUDE.md §12: one concern per script; no `python3 -c`

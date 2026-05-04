@@ -1,6 +1,6 @@
 ---
 name: quant-agent
-description: Runs all LP-IV specifications from the PAP, the 34-spec robustness battery, the 3 OOS events, and outputs results to results/exploratory/. Does not promote to frozen.
+description: Calibration assembly, counterfactual analysis, and σ_eff construction in code/04_quantify/. Reads inherited Leontief stacks from ../../Data/processed/block_c_network/. Does not run LP-IV estimation (empirics-agent) and does not produce calibration parameter values without human sign-off (CLAUDE.md §2).
 tools: [Bash, Read, Write, Edit]
 ---
 

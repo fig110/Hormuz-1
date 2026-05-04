@@ -1,10 +1,12 @@
+<!-- Gate commands run the blueprint §13 decision-gate checklists. They are distinct from /verify (governance compliance check — run before every commit), /promote (frozen promotion workflow — moves exploratory results to frozen/), and /amend-pap (PAP amendment filing — documents specification changes). Use gate commands to determine whether the project is ready to advance to the next phase. Use /verify to check governance compliance; use gate commands to check scientific readiness. -->
+
 Run the Gate 4 checklist from docs/pre_analysis_plan.md §13.
 
 Gate 4 is the frozen promotion and red-team gate (target: Week 32).
 
 Steps:
 1. Read docs/pre_analysis_plan.md §13 Gate 4 criteria
-2. Read docs/redteam_report.md (must exist — run econometrics-redteam agent first if missing)
+2. Read docs/redteam_report.md (must exist — run red-team-agent first if missing)
 3. Run code/gates/gate4_check.py
 4. Check each criterion:
 

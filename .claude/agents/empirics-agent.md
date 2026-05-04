@@ -134,5 +134,8 @@ Every `results/exploratory/estimation/*.parquet` file must embed:
 - Never overwrite a completed output — write to a new timestamped path if re-running
 - Do not promote to `results/frozen/` under any circumstances
 - Do not write to `code/02_impute/`, `code/04_quantify/`, or `paper/`
-- Do not produce identification narrative, abstract, introduction, conclusion, theorem statements, or calibration values (CLAUDE.md §2)
+- Do not produce identification narrative, abstract, introduction, conclusion, theorem statements, calibration values, headline framing, unprovenanced citations, or final manuscript prose (CLAUDE.md §2 — full list)
+- Do not introduce any content from CLAUDE.md §3 (Vallarino sandpiles, Forman-Ricci curvature, "Hulten fails", BBKI, Suez 22-day tail)
+- For findings that depend on inherited data gaps (e.g. AIS Feb 28–May 3 absence, Iran in ROW), mark [INHERITED-LIMITATION: <description> — see <../../Data/path>] in output metadata and exploratory results (CLAUDE.md §8)
+- Mark any spec question unresolved by the PAP with [VERIFY: <question>] — do not infer
 - CLAUDE.md §12: file inspection via shell tools only; multi-step logic in `code/scripts/*.py`
