@@ -56,7 +56,18 @@ def save_manifest(data: dict) -> None:
 
 
 def upsert_manifest(entry: dict) -> None:
-    """Insert or update manifest entry matched by path. Preserves header comments."""
+    """Insert or update manifest entry matched by path. Preserves header comments.
+
+    Enforces canonical schema defaults (Session 3.9 / CLAUDE.md §7):
+      - drops legacy `tag:` field if present
+      - adds `consumed_by: []` if absent (CLAUDE.md §13.2)
+      - adds `parent_repo_equivalent_id_if_any: null` if absent
+    """
+    entry = dict(entry)
+    entry.pop("tag", None)
+    entry.setdefault("consumed_by", [])
+    entry.setdefault("parent_repo_equivalent_id_if_any", None)
+
     data = load_manifest()
     files = data.setdefault("files", [])
     for i, e in enumerate(files):

@@ -75,6 +75,7 @@ For commits touching `code/03_estimate/`:
 For commits touching `data/raw/` *in this working directory*:
 - Every new file must have an entry in `data/raw/manifest.yaml` with sha256, source URL, fetch date
 - Recompute sha256 of every listed file; mismatch → BLOCK
+- Every entry must conform to the canonical schema enforced by `code/validators/manifest_schema.py` (Session 3.9 / CLAUDE.md §7): `dataset_id` (no legacy `tag:`), required fields present, `consumed_by` is a list, no parent-repo duplicates. The pre-commit hook runs the schema check whenever `data/raw/manifest.yaml` is in the staged diff; the verifier may re-run it via `make verify-manifest`.
 
 Files under `../../Data/` are out of scope for this check — they are governed by `../../Data/manifest.json` in the parent repo and are not touched by commits to this working directory. If `data/raw/` does not exist or is empty (i.e. this repo relies entirely on inherited data), Check 5 passes vacuously.
 

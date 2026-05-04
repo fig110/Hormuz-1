@@ -15,125 +15,17 @@
 # Only files fetched by THIS repo appear here.
 
 files:
-- path: data/raw/F/wid_world.csv
-  tag: wid_world
-  source_url: https://wid.world/data/
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Distributional welfare appendix (Block F)
-  license_note: WID.world open data; CC BY 4.0
-- path: data/raw/A/ais_hormuz.csv
-  tag: ais_hormuz
-  source_url: '[VERIFY: EMSA or MarineCadastre URL]'
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Primary treatment X_t (AIS transits Hormuz corridor)
-  license_note: '[VERIFY: institutional agreement required]'
-- path: data/raw/A/jwc_circulars.csv
-  tag: jwc_circulars
-  source_url: '[VERIFY: JWC/JWLA website URL]'
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: JWC_binary_t instrument (listing changes Hormuz/PG)
-  license_note: '[VERIFY: JWC terms of use]'
-- path: data/raw/B/bundesbank_wai.csv
-  tag: bundesbank_wai
-  source_url: https://www.bundesbank.de/en/statistics/sets-of-indicators/foreign-trade-indicators
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Primary weekly outcome y_t (Bundesbank trade activity index)
-  license_note: Deutsche Bundesbank open data; terms apply
-- path: data/raw/B/eurocoin.csv
-  tag: eurocoin
-  source_url: '[VERIFY: CEPR Eurocoin URL]'
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Appendix monthly activity proxy
-  license_note: '[VERIFY: CEPR terms]'
-- path: data/raw/C/oecd_icio_2025.zip
-  tag: oecd_icio
-  source_url: https://www.oecd.org/sti/ind/inter-country-input-output-tables.htm
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: OECD ICIO 2025 (76×45); Leontief inversion, chokepoint centrality
-  license_note: OECD open data; CC BY 4.0
-- path: data/raw/C/adb_mrio_2024.zip
-  tag: adb_mrio
-  source_url: https://mrio.adbmrio.org/
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: ADB MRIO 2024; cross-check Ω matrix
-  license_note: '[VERIFY: ADB terms]'
-- path: data/raw/D/atalay_2017_replication.zip
-  tag: atalay_replication
-  source_url: https://www.aeaweb.org/articles?id=10.1257/mac.20150175
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Atalay (2017) σ_eff primary source; AEJ replication package
-  license_note: AEA replication data; CC BY 4.0
-- path: data/raw/E/eia_spr.csv
-  tag: eia_spr
-  source_url: https://www.eia.gov/petroleum/supply/weekly/
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: US SPR levels; weekly; OOS event control
-  license_note: EIA public data; open license
-- path: data/raw/F/eu_silc.csv
-  tag: eu_silc_request
-  source_url: https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: EU-SILC microdata (access request submitted)
-  license_note: Eurostat microdata; formal access required
-- path: data/raw/G/suez2021_ais.csv
-  tag: suez2021_ais
-  source_url: https://marinecadastre.gov/ais/
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Suez 2021 AIS corridor data; OOS replication S41
-  license_note: MarineCadastre public AIS; open government data
-- path: data/raw/G/bab_el_mandeb_ukmto.csv
-  tag: bab_el_mandeb
-  source_url: https://www.ukmto.org/
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Bab-el-Mandeb UKMTO incidents; OOS replication S42
-  license_note: '[VERIFY: UKMTO data access]'
-- path: data/raw/A/move_index.csv
-  source_url: https://finance.yahoo.com (via yfinance ^MOVE ticker, interval=1d, start=2019-01-01)
-  fetch_date: '2026-05-04T21:40:56Z'
-  sha256: c487d52ecc819eb1ca40b0ee6b97a2a8682a6f7b2c43cdc52cfd6083b741b067
-  intended_use: Daily MOVE Index (Treasury implied volatility); control variable W_t
-    (PAP §3.5); risk-premium proxy in Defense 2 (PAP §7.2)
-  license_note: Yahoo Finance data; personal and educational/research use only; not
-    for redistribution
-  dataset_id: move_index
-  parent_repo_equivalent_id_if_any: null
-- path: data/raw/B/stoxx600.csv
-  tag: stoxx600
-  source_url: https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX?interval=1d&range=7y
-  fetch_date: '2026-05-02'
-  sha256: ba5dc8ef880b13fc3307fa38188a8c981da1ac9a0e62057a071ecf5eae46d424
-  intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index)
-  license_note: Yahoo Finance; educational/research use
-- path: data/raw/B/eurostat_ipi.csv
-  tag: eurostat_ipi
-  source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=en&geo=EA20&unit=I21&nace_r2=C&s_adj=SCA&sinceTimePeriod=2018-01
-  fetch_date: '2026-05-02'
-  sha256: 6825ff758e78b456dc9f9340430aaa127ea40ef41cfc7f8a782e9c6b9576d9aa
-  intended_use: Monthly outcome y_t (Euro area EA20 manufacturing IPI, SCA, index
-    2021=100)
-  license_note: Eurostat open data; CC BY 4.0
-- dataset_id: stoxx600_daily
-  path: data/raw/B/stoxx600_daily.csv
-  source_url: https://finance.yahoo.com (via yfinance ^STOXX ticker)
-  fetch_date: '2026-05-04T18:31:20Z'
-  sha256: b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4
-  intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index); LP-IV specification
-    S3 (PAP §3.3, horizon grid h=0..40 days)
+- dataset_id: brent_intraday_5m
+  path: data/raw/A/brent_intraday_5m.csv
+  source_url: https://finance.yahoo.com (via yfinance BZ=F ticker, interval=5m, period=60d)
+  fetch_date: '2026-05-04T21:13:20Z'
+  sha256: 871f6652ceb4beca1eea43b0e6a81761ec3eccb8f6ec082dd26cdc5b453268a2
+  intended_use: Intraday Brent 5-min bars for Defense 3 (intraday window exclusion-restriction
+    test); PAP §6 Defense 3; rolling 60-day window — re-fetch required to extend coverage
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
+  consumed_by: []
 - dataset_id: ecb_ces
   path: data/raw/F/ecb_ces.csv
   source_url: https://data-api.ecb.europa.eu/service/data/CES (ECB SDW REST API)
@@ -145,13 +37,26 @@ files:
   license_note: ECB open data; ECB Terms of Use; free for research and educational
     purposes
   parent_repo_equivalent_id_if_any: null
-- dataset_id: brent_intraday_5m
-  path: data/raw/A/brent_intraday_5m.csv
-  source_url: https://finance.yahoo.com (via yfinance BZ=F ticker, interval=5m, period=60d)
-  fetch_date: '2026-05-04T21:13:20Z'
-  sha256: 871f6652ceb4beca1eea43b0e6a81761ec3eccb8f6ec082dd26cdc5b453268a2
-  intended_use: Intraday Brent 5-min bars for Defense 3 (intraday window exclusion-restriction
-    test); PAP §6 Defense 3; rolling 60-day window — re-fetch required to extend coverage
+  consumed_by: []
+- dataset_id: move_index
+  path: data/raw/A/move_index.csv
+  source_url: https://finance.yahoo.com (via yfinance ^MOVE ticker, interval=1d, start=2019-01-01)
+  fetch_date: '2026-05-04T22:51:31Z'
+  sha256: c487d52ecc819eb1ca40b0ee6b97a2a8682a6f7b2c43cdc52cfd6083b741b067
+  intended_use: Daily MOVE Index (Treasury implied volatility); control variable W_t
+    (PAP §3.5); risk-premium proxy in Defense 2 (PAP §7.2)
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: stoxx600_daily
+  path: data/raw/B/stoxx600_daily.csv
+  source_url: https://finance.yahoo.com (via yfinance ^STOXX ticker)
+  fetch_date: '2026-05-04T18:31:20Z'
+  sha256: b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4
+  intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index); LP-IV specification
+    S3 (PAP §3.3, horizon grid h=0..40 days)
+  license_note: Yahoo Finance data; personal and educational/research use only; not
+    for redistribution
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []

@@ -13,6 +13,7 @@
 #   make quantify         # calibration + counterfactuals (Phase 6)
 #   make figures          # figure/table generation from frozen results
 #   make verify           # run verifier on full working tree
+#   make verify-manifest  # validate data/raw/manifest.yaml shape (Session 3.9)
 #   make lineage          # rebuild docs/lineage/graph.json (CLAUDE.md §13)
 #   make verify-lineage   # check every paper claim resolves to a primary source
 #   make clean            # delete results/exploratory/ only (preserves results/frozen/)
@@ -20,7 +21,7 @@
 PYTHON := python3
 SEED   := 20260501
 
-.PHONY: all impute estimate quantify figures verify lineage verify-lineage clean check-parent
+.PHONY: all impute estimate quantify figures verify verify-manifest lineage verify-lineage clean check-parent
 
 # ── Default target ─────────────────────────────────────────────────────────────
 all: check-parent impute estimate quantify figures
@@ -74,6 +75,11 @@ lineage:
 verify-lineage:
 	@echo "Verifying every paper claim resolves to a primary source..."
 	$(PYTHON) code/utils/lineage.py verify
+
+# ── Manifest schema (Session 3.9 / CLAUDE.md §7) ───────────────────────────────
+verify-manifest:
+	@echo "Validating data/raw/manifest.yaml against canonical schema..."
+	$(PYTHON) code/validators/manifest_schema.py
 
 # ── Clean ──────────────────────────────────────────────────────────────────────
 # Deletes results/exploratory/ but NEVER results/frozen/
