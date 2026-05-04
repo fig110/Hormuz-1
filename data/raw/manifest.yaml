@@ -142,3 +142,13 @@ files:
   license_note: ECB open data; ECB Terms of Use; free for research and educational
     purposes
   parent_repo_equivalent_id_if_any: null
+- dataset_id: brent_intraday_5m
+  path: data/raw/A/brent_intraday_5m.csv
+  source_url: https://finance.yahoo.com (via yfinance BZ=F ticker, interval=5m, period=60d)
+  fetch_date: '2026-05-04T19:58:08Z'
+  sha256: 722cf76332f8b9f1563157a25b1114a1f3e74fb0033f7ee68d538bf393e8d2ca
+  intended_use: Intraday Brent 5-min bars for Defense 3 (intraday window exclusion-restriction
+    test); PAP §6 Defense 3; rolling 60-day window — re-fetch required to extend coverage
+  license_note: Yahoo Finance data; personal and educational/research use only; not
+    for redistribution
+  parent_repo_equivalent_id_if_any: null
