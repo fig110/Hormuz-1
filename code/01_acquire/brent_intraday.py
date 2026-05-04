@@ -1,4 +1,11 @@
 """
+DEPRECATED — DO NOT USE.
+
+This script contains a silent CL=F (WTI) fallback that produced a mislabeled file
+in Session 3. Replaced by code/01_acquire/fetch_brent_intraday.py (hardened, no fallback).
+Running this script will exit 1 immediately.
+
+Original docstring preserved below for history:
 Fetcher: Intraday Brent crude 5-minute bars via yfinance.
 
 Ticker: BZ=F (Brent crude futures, ICE)
@@ -19,10 +26,15 @@ is within the 60-day window, then freezing the file once the period has passed.
 NOTE: yfinance 60-day limit is a collection constraint of this repo, not an inherited
 parent-repo gap. Documented in data/raw/acquisition_summary.md and docs/acquisition_failures.md.
 
-Run: python3 code/01_acquire/brent_intraday.py
+Run: python3 code/01_acquire/fetch_brent_intraday.py  (NOT this file)
 """
-from pathlib import Path
 import sys
+print("ERROR: brent_intraday.py is deprecated. Use fetch_brent_intraday.py instead.")
+print("       This script had a silent CL=F fallback that produced mislabeled data.")
+sys.exit(1)
+
+# --- original code preserved below, never reached ---
+from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "data" / "raw" / "A" / "brent_intraday_5m.csv"
