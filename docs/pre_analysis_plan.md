@@ -12,6 +12,15 @@ that diverge from this file without a matching entry in `docs/pap_amendments.md`
 
 **Global RNG seed:** `SEED = 20260501` (CLAUDE.md §9).
 
+**Lineage clarification (added Session 3.8, 2026-05-05).** All estimation outputs and
+figures will carry lineage metadata per CLAUDE.md §13: every artifact under
+`results/frozen/` and every paper claim sidecar will resolve, in ≤6 hops, to a primary
+source URL with fetch date recorded in `data/raw/manifest.yaml` or
+`../../Data/manifest.json`. The replication package will include a complete lineage
+graph traceable from any paper claim to a primary source. This is a metadata/process
+requirement, not an estimation-specification change; it does not alter any spec in §§1–11
+of this PAP.
+
 ---
 
 ## 1. Primary estimands

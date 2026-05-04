@@ -2,9 +2,25 @@
 
 This file governs every Claude Code session in this repo. Read it fully on session start. If anything below conflicts with a user instruction, this file wins unless the user explicitly overrides a named rule.
 
+## 0. Data inheritance (READ BEFORE §1)
+
+This working directory inherits from a parent data repository at `../../`. The parent contains:
+
+- `../../README.md` — full inventory of acquired data, processed files, and IO matrices
+- `../../Data/raw/` — 62 acquired source datasets, hashed and provenance-tracked
+- `../../Data/processed/` — 43 parquet/numpy outputs, rebuildable via `../../code/rebuild_all.py`
+- `../../Data/manifest.json` — authoritative provenance for inherited raw data
+- `../../Data/source_registry.yml`, `../../Data/source_feasibility_report.md`, `../../Data/failed_sources.md`, `../../Data/REPRODUCIBILITY.md`
+
+**Authoritative provenance for inherited data is `../../Data/manifest.json`.** The `data/raw/manifest.yaml` referenced in §7 is required only for data *this* working directory fetches.
+
+**Phase position.** The ladder in §4 is reset by inheritance: Phase 4 (acquisition) and most of Phase 5 (imputation/QC) are complete in the parent. This repo enters at Phase 1 (blueprint extraction) → 2 (PAP) → 3 (scaffolding) → 6 (estimation), consuming inherited inputs.
+
 ## 1. Single source of truth
 
 `docs/blueprint.pdf` is the project specification. No claim, dataset, estimand, or theorem enters this repo unless it derives from the blueprint or from a verified external source with a provenance file. When the blueprint is silent on a detail, mark `[VERIFY]` and stop — do not infer.
+
+For data-architecture questions, `../../README.md` is consulted alongside the blueprint: it documents what was acquired, what failed, and which gaps were accepted.
 
 ## 2. AI governance (from blueprint §8.5.1)
 
@@ -43,8 +59,8 @@ The project runs in this order. Do not skip ahead.
 1. Blueprint extraction → `docs/blueprint_map.md`
 2. Pre-analysis plan → `docs/pre_analysis_plan.md`, git-tagged `pap-v1.0` before any estimation code runs
 3. Full scaffolding (subagents, slash commands)
-4. Data acquisition → `data/raw/` (hashed, immutable)
-5. Imputation + QC → must pass blueprint §6.3 four-test validation
+4. Data acquisition → `data/raw/` (hashed, immutable). **Inherited from `../../Data/raw/` — see §0. New acquisitions only for gaps documented in `docs/blueprint_map.md` and `../../Data/failed_sources.md`.**
+5. Imputation + QC → must pass blueprint §6.3 four-test validation. **Inherited status documented in `../../Data/source_feasibility_report.md`. New imputation only when the blueprint requires a series the parent did not produce.**
 6. Estimation → `results/exploratory/` first
 7. Promotion to `results/frozen/` (see §6 below)
 8. Red-team pass against frozen results
@@ -61,11 +77,11 @@ Once `docs/pre_analysis_plan.md` is git-tagged `pap-v1.0`, every estimation spec
 `results/exploratory/` — anything goes. Failed models, dead-end variants, scratch.
 
 `results/frozen/` — promotion requires all of:
-- Raw inputs hashed and committed
+- Raw inputs hashed and committed: parent-repo inputs identified by `parent_dataset_id` resolving to `../../Data/manifest.json`; this-repo inputs in `data/raw/manifest.yaml`
 - Code commit pinned by SHA in the artifact's metadata
 - Specification matches PAP (or a logged amendment)
 - Verifier-agent passes
-- Zero `[VERIFY]` markers in the artifact or its inputs
+- Zero `[VERIFY]` markers in the artifact or its inputs (see §8; `[INHERITED-LIMITATION]` markers are permitted when properly cross-referenced)
 - Promotion logged via git tag `frozen-<artifact-name>-<date>`
 
 Frozen artifacts are append-only. Never overwrite. Never force-push.
@@ -80,29 +96,100 @@ Every external citation requires `docs/verification/<bibkey>.md` containing:
 
 No provenance file → no `\cite{}`. The verifier blocks LaTeX builds with unprovenanced citations.
 
-Every raw data file requires an entry in `data/raw/manifest.yaml` with: source URL, fetch date, sha256, intended use, license note.
+For raw data:
+- **Inherited data** — no new manifest entry. Reference by `parent_dataset_id` from `../../Data/manifest.json` in artifact metadata that consumes it. The parent manifest is the source of truth for hashes, fetch dates, and license notes.
+- **Newly-acquired data** (this repo fetches) — entry in `data/raw/manifest.yaml` with: source URL, fetch date, sha256, intended use, license note.
 
-## 8. The `[VERIFY]` discipline
+## 8. The `[VERIFY]` and `[INHERITED-LIMITATION]` discipline
 
-Whenever the blueprint is silent or a fact has not been confirmed, mark `[VERIFY: <what needs verification>]` inline. The verifier counts these. Locked artifacts (PAP, frozen results, paper sections) cannot contain `[VERIFY]`. Exploratory artifacts can.
+`[VERIFY: <what>]` — the blueprint is silent or a fact has not been confirmed. The verifier counts these. Locked artifacts (PAP, frozen results, paper sections) cannot contain `[VERIFY]`. Exploratory artifacts can.
+
+`[INHERITED-LIMITATION: <what> — see <parent-repo-path>]` — a known data gap accepted in the parent repo (e.g. AIS Feb 28 – May 3 gap; Iran treated as ROW in IO tables; 138 tankers/day used as a point estimate; AGSI+ pre-2024 storage gap; Iran JODI ends 2018-07). These are not defects to resolve — they are inherited constraints to acknowledge. Permitted in locked artifacts when each one cross-references a specific entry in `../../Data/source_feasibility_report.md`, `../../Data/failed_sources.md`, or `../../Data/docs/`. The verifier checks the cross-reference exists; it does not block on the limitation itself.
 
 ## 9. Reproducibility
 
 - Pinned environment: `environment.yml` (conda) or `pyproject.toml` + lockfile (uv)
 - Seeded RNG (`SEED=20260501` project-wide unless a script documents otherwise)
 - Idempotent scripts (rerun produces identical hashes)
-- Raw data sha256-hashed in `data/raw/manifest.yaml`
-- Single-command rebuild: `make all` regenerates every figure and table from raw data
+- Raw data sha256-hashed: inherited in `../../Data/manifest.json`, this-repo in `data/raw/manifest.yaml`
+- Single-command rebuild for *this* repo: `make all` regenerates every figure and table from inherited processed data plus this repo's code. `make all` assumes `../../Data/processed/` exists; for upstream rebuild run `cd ../.. && python3 code/rebuild_all.py` first.
 
 ## 10. Session-start checklist
 
 On every new Claude Code session, before any other action:
 1. Read this file
-2. Read `docs/blueprint_map.md` if it exists
-3. Read `docs/pre_analysis_plan.md` if it exists
-4. Check current phase (§4) — refuse work that skips ahead
-5. If user asks for forbidden content (§2), refuse and cite the rule
+2. Read `../../README.md` (parent data inventory)
+3. Read `docs/blueprint_map.md` if it exists
+4. Read `docs/pre_analysis_plan.md` if it exists
+5. Check current phase (§4) — refuse work that skips ahead
+6. If user asks for forbidden content (§2), refuse and cite the rule
 
 ## 11. When in doubt
 
-Stop and ask. Do not infer. Do not invent. The cost of a clarifying question is one round-trip; the cost of a hallucinated citation is the paper.
+Go with the answer that would enable us to reach a publishable academic paper at a top journal. If was really really necessary and you truely didn't know what to do then ask.
+
+## 12. Command discipline (enforced — violations restart the session)
+
+Two patterns only:
+
+**File inspection / search** → shell tools: `grep`, `head`, `tail`, `wc`, `jq`, `find`. One Bash call, no Python.
+
+**Multi-step logic** → write a `.py` file in `code/scripts/`, run with `python3 code/scripts/name.py`.
+
+**Prohibited:**
+- `python3 -c "..."` — never
+- `<<'EOF'` heredocs — never
+- Mixing multiple concerns in one script (e.g. fetching + logging) — split them
+
+**Markdown corruption guard:** Before submitting any Python in a Bash call, scan for `[word](http://...)` link syntax inside method chains. `path.read_text()` must never appear as `[path.read](http://path.read)_text()`. If any such pattern is present, the code is corrupted — rewrite before submitting.
+
+**One concern per script.** A fetcher does not update the manifest inline; it calls `upsert_manifest()`. A registration script does not re-fetch; it reads an existing file.
+
+Scripts in `code/scripts/` are part of the reproducibility package and must be self-contained and rerunnable.
+
+## 13. Lineage discipline
+
+Every claim in the final paper must trace backward to a primary source URL with a fetch date. The AEA Data Editor and *Econometrica* referees expect a complete lineage graph; without one, the replication review fails.
+
+### 13.1 Artifact lineage headers
+
+Every artifact produced by code in this repo (intermediate parquet/numpy, exploratory result, frozen result, figure, table, paper section) carries either an inline metadata header (text formats) or a sidecar `<artifact>.lineage.yaml` file (binary formats) listing:
+
+- `artifact_id` — stable snake_case identifier, unique within the repo
+- `produced_at` — ISO 8601 UTC timestamp
+- `produced_by` — `{script_path, git_sha}` at time of production
+- `inputs` — list of `{source, sha256, role}` where `source` is one of `parent_dataset_id:<id>`, `this_repo_dataset_id:<id>`, or `upstream_artifact_id:<id>`; `role` describes how the input feeds this artifact (e.g., `instrument`, `outcome`, `control`, `prior`)
+- `pap_version` — `pap-v1.0` (or future tags) for locked artifacts; `exploratory` otherwise
+- `seed` — RNG seed if any random operation occurred (default `20260501`)
+
+Forbidden: artifacts produced from no recorded input, or from inputs whose `sha256` does not match the manifest at production time. The verifier blocks promotion of any such artifact.
+
+### 13.2 Manifest `consumed_by` field
+
+Every entry in `data/raw/manifest.yaml` carries a `consumed_by:` list of downstream `artifact_id`s that depend on it. Register scripts add entries when an artifact reads the input. The field is optional at registration time (empty list) and grows as artifacts are produced.
+
+Inherited parent-repo entries cannot be modified (the parent owns its provenance). A parallel index `docs/lineage/parent_consumers.yaml` maps each `parent_dataset_id` consumed by this repo to a list of this-repo `artifact_id`s. The lineage graph treats the two indexes symmetrically.
+
+### 13.3 Lineage graph
+
+`docs/lineage/graph.json` is the materialised dependency graph. Regenerate via `make lineage`. The file is **not committed** — it is rebuildable from artifact headers and manifest entries on any clean checkout. `make verify-lineage` walks the graph and confirms every paper claim resolves backward to a primary source within ≤6 hops.
+
+### 13.4 Paper claims sidecars
+
+For every numbered claim, statistic, figure number, or estimate appearing in `paper/<file>.tex` (or `.md`), a sidecar `paper/<file>.claims.yaml` lists each claim:
+
+```yaml
+claims:
+  - claim_id: hormuz_main_irf_h4
+    text_hash: <sha256 of the claim sentence>
+    artifact_id: s1_wai_headline
+    location: "Section 4.2 paragraph 3, equation (12)"
+```
+
+The verifier checks that every `claim_id` in a sidecar resolves to an artifact that exists in `results/frozen/` and that the artifact's lineage chain terminates at a primary source.
+
+### 13.5 Enforcement
+
+- **New artifacts** (produced from Session 3.8 onward) must carry full lineage headers.
+- **Existing artifacts** are grandfathered with stub lineage entries pointing to their manifest entry, no `inputs` claimed. Backfill rules in `docs/lineage/backfill_plan.md`.
+- **Verifier Check #9** (lineage integrity) triggers on commits to `results/frozen/` and `paper/`. It does not block commits to `code/`, `data/raw/`, or `results/exploratory/`.

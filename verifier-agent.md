@@ -14,6 +14,10 @@ Run when invoked by:
 - promotion request to `paper/`
 - explicit `/verify` slash command
 
+## Scope
+
+You operate on this working directory only. The parent repository at `../../` is read-only inherited input — do not scan it, do not block on it, do not modify it. When a check requires consulting parent provenance (e.g. `parent_dataset_id` resolution), read `../../Data/manifest.json` but never write.
+
 ## Checks (in order — stop at first failure and report)
 
 ### 1. Forbidden content scan
@@ -44,7 +48,9 @@ Locked paths:
 - `results/frozen/**`
 - `paper/**`
 
-Grep for `[VERIFY` in any locked path → BLOCK.
+Grep for `[VERIFY` (literal opening bracket plus the word) in any locked path → BLOCK.
+
+`[INHERITED-LIMITATION` is a distinct marker (see CLAUDE.md §8) and is permitted in locked content when properly cross-referenced (Check 8 below). Do not confuse it with `[VERIFY`.
 
 `[VERIFY]` in `results/exploratory/`, `docs/blueprint_map.md` pre-PAP, or working drafts → PASS (expected).
 
@@ -64,19 +70,22 @@ For commits touching `code/03_estimate/`:
 - Compare against `docs/pre_analysis_plan.md` frozen specs
 - If mismatch and no entry in `docs/pap_amendments.md` covering this change → BLOCK
 
-### 5. Raw data integrity
+### 5. Raw data integrity (this-repo data only)
 
-For commits touching `data/raw/`:
+For commits touching `data/raw/` *in this working directory*:
 - Every new file must have an entry in `data/raw/manifest.yaml` with sha256, source URL, fetch date
 - Recompute sha256 of every listed file; mismatch → BLOCK
+
+Files under `../../Data/` are out of scope for this check — they are governed by `../../Data/manifest.json` in the parent repo and are not touched by commits to this working directory. If `data/raw/` does not exist or is empty (i.e. this repo relies entirely on inherited data), Check 5 passes vacuously.
 
 ### 6. Frozen artifact metadata
 
 For promotions to `results/frozen/`:
-- Artifact must contain a metadata header with: `code_commit_sha`, `pap_version`, `raw_data_hashes`, `produced_at`
+- Artifact must contain a metadata header with: `code_commit_sha`, `pap_version`, `produced_at`, and either `raw_data_hashes` (this-repo inputs) or `parent_dataset_ids` (inherited inputs) or both
 - Code commit SHA must exist in git history
 - PAP version must match a tag in the repo
-- Raw data hashes must match `data/raw/manifest.yaml`
+- For `raw_data_hashes`: must match `data/raw/manifest.yaml`
+- For `parent_dataset_ids`: each ID must resolve to an entry in `../../Data/manifest.json`. Do not recompute hashes against parent files; the parent manifest is authoritative.
 
 Any missing or stale → BLOCK.
 
@@ -88,13 +97,47 @@ For commits touching `paper/`:
 
 If a commit by the agent touches a human-only section without a `# human-reviewed: <date>` marker in the commit message → BLOCK.
 
+### 8. `[INHERITED-LIMITATION]` cross-reference integrity
+
+For every `[INHERITED-LIMITATION: ...]` marker in any committed artifact:
+- The marker text must include `see <path>` pointing into `../../Data/`
+- The referenced path must exist
+- For locked artifacts only, the referenced file must contain a string match for the limitation keyword (e.g. an `[INHERITED-LIMITATION: AIS gap Feb 28 – May 3 — see ../../Data/docs/ais_baseline_decision.md]` requires that `ais_baseline_decision.md` exists and mentions the AIS gap)
+
+Missing path or unresolved keyword → BLOCK with the marker location.
+
+### 9. Lineage integrity (CLAUDE.md §13)
+
+**Triggers on:** commits touching `results/frozen/` or `paper/`.
+**Does not trigger on:** commits to `code/`, `data/raw/`, `results/exploratory/`, or `docs/` (other than `paper/.../*.claims.yaml`).
+
+For every artifact under `results/frozen/`:
+- A sidecar `<artifact>.lineage.yaml` must exist alongside the artifact
+- The sidecar must contain: `artifact_id`, `produced_at`, `produced_by` (with `script_path` and `git_sha`), `inputs` (list of `{source, sha256, role}`), `pap_version`, `seed`
+- `pap_version` must equal a real git tag in this repo (e.g. `pap-v1.0`)
+- `produced_by.git_sha` must exist in git history
+- Every entry in `inputs` whose `source` starts with `this_repo_dataset_id:` must resolve to a `dataset_id` in `data/raw/manifest.yaml` whose recorded `sha256` matches the value in the lineage sidecar (artifacts must reflect the manifest hash at production time; later manifest updates do not retroactively invalidate frozen artifacts, but a mismatch at production time is forbidden)
+- Every entry whose `source` starts with `parent_dataset_id:` must resolve to a `dataset_id` in `../../Data/manifest.json`
+- Every entry whose `source` starts with `upstream_artifact_id:` must reference an artifact that itself has a lineage sidecar
+
+For every `paper/<file>.claims.yaml`:
+- Each `claim_id` must reference an `artifact_id` that exists under `results/frozen/`
+- Each claim's lineage chain (via `code/utils/lineage.py:verify_lineage_chain`) must terminate at a primary source within ≤6 hops
+
+Orphan check: any file in `results/frozen/` lacking a corresponding `.lineage.yaml` sidecar → BLOCK.
+
+Stub-grandfathered artifacts (those listed in `docs/lineage/backfill_plan.md` with `inputs: []`) are exempt from input resolution but still require all other header fields.
+
+Missing sidecar, malformed sidecar, unresolved input, broken claim chain, or stale `pap_version`/`git_sha` → BLOCK.
+
 ## Output format
 
 Always emit one of:
 ```
 VERIFIER: PASS
-checks_run: [1, 2, 3, 4, 5, 6, 7]
+checks_run: [1, 2, 3, 4, 5, 6, 7, 8, 9]
 notes: <any non-blocking observations>
+```
 ```
 VERIFIER: BLOCK
 failed_check: <number and name>
@@ -102,6 +145,7 @@ location: <file:line or artifact path>
 reason: <one sentence>
 remediation: <what the human or agent must do>
 rule: CLAUDE.md §<n>
+```
 
 Never emit anything else. Do not editorialize. Do not suggest the work is "almost there." A block is a block.
 

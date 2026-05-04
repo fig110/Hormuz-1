@@ -100,12 +100,15 @@ files:
   intended_use: Bab-el-Mandeb UKMTO incidents; OOS replication S42
   license_note: '[VERIFY: UKMTO data access]'
 - path: data/raw/A/move_index.csv
-  tag: move_index
-  source_url: https://query1.finance.yahoo.com/v8/finance/chart/%5EMOVE?interval=1d&range=7y
-  fetch_date: '2026-05-02'
-  sha256: 82c02702a516f8225b9c874e0d1d9ec3bb07a34c84a87b1a3c9fff7785a7fbb7
-  intended_use: Control variable W_t (ICE BofA MOVE Treasury volatility index)
-  license_note: Yahoo Finance; ICE BofA data; research/educational use
+  source_url: https://finance.yahoo.com (via yfinance ^MOVE ticker, interval=1d, start=2019-01-01)
+  fetch_date: '2026-05-04T21:40:56Z'
+  sha256: c487d52ecc819eb1ca40b0ee6b97a2a8682a6f7b2c43cdc52cfd6083b741b067
+  intended_use: Daily MOVE Index (Treasury implied volatility); control variable W_t
+    (PAP §3.5); risk-premium proxy in Defense 2 (PAP §7.2)
+  license_note: Yahoo Finance data; personal and educational/research use only; not
+    for redistribution
+  dataset_id: move_index
+  parent_repo_equivalent_id_if_any: null
 - path: data/raw/B/stoxx600.csv
   tag: stoxx600
   source_url: https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX?interval=1d&range=7y

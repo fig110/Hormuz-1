@@ -9,3 +9,5 @@ data/processed/
 !data/raw/manifest.yaml
 results/exploratory/scratch/
 .DS_Store
+# Lineage graph is regenerable from artifact headers + manifest (CLAUDE.md §13.3)
+docs/lineage/graph.json

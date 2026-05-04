@@ -7,18 +7,20 @@
 # For upstream rebuild run:  cd ../.. && python3 code/rebuild_all.py
 #
 # Usage:
-#   make all       # full rebuild (impute → estimate → figures)
-#   make impute    # imputation pipelines only (Phase 5)
-#   make estimate  # LP-IV estimation only (Phase 6)
-#   make quantify  # calibration + counterfactuals (Phase 6)
-#   make figures   # figure/table generation from frozen results
-#   make verify    # run verifier on full working tree
-#   make clean     # delete results/exploratory/ only (preserves results/frozen/)
+#   make all              # full rebuild (impute → estimate → figures)
+#   make impute           # imputation pipelines only (Phase 5)
+#   make estimate         # LP-IV estimation only (Phase 6)
+#   make quantify         # calibration + counterfactuals (Phase 6)
+#   make figures          # figure/table generation from frozen results
+#   make verify           # run verifier on full working tree
+#   make lineage          # rebuild docs/lineage/graph.json (CLAUDE.md §13)
+#   make verify-lineage   # check every paper claim resolves to a primary source
+#   make clean            # delete results/exploratory/ only (preserves results/frozen/)
 
 PYTHON := python3
 SEED   := 20260501
 
-.PHONY: all impute estimate quantify figures verify clean check-parent
+.PHONY: all impute estimate quantify figures verify lineage verify-lineage clean check-parent
 
 # ── Default target ─────────────────────────────────────────────────────────────
 all: check-parent impute estimate quantify figures
@@ -63,6 +65,15 @@ verify:
 	@echo "Running verifier on full working tree..."
 	@bash .git/hooks/pre-commit
 	@echo "Note: full checks 3-8 require /verify slash command or verifier-agent invocation."
+
+# ── Lineage (CLAUDE.md §13) ────────────────────────────────────────────────────
+lineage:
+	@echo "Rebuilding lineage graph..."
+	$(PYTHON) code/utils/lineage.py graph
+
+verify-lineage:
+	@echo "Verifying every paper claim resolves to a primary source..."
+	$(PYTHON) code/utils/lineage.py verify
 
 # ── Clean ──────────────────────────────────────────────────────────────────────
 # Deletes results/exploratory/ but NEVER results/frozen/
