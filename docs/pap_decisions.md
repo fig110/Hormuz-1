@@ -514,3 +514,110 @@ elasticities; it reports trade shares.
 
 **Reversal cost:** Low — updating the elasticity vintage requires updating a lookup CSV
 and re-running cross-sectional estimation.
+
+---
+
+## Resolutions appended after premature tag (PI decisions)
+**Date:** 2026-05-04. The following four items (C2, C3, C6, C7 from `docs/open_questions.md`) were
+unresolved when `pap-v1.0` was prematurely tagged. Tag deleted; markers removed from PAP after
+these decisions were recorded.
+
+---
+
+### C2 — Global financial-cycle proxy series
+
+**Decision:** Primary series = Miranda-Agrippino & Rey (2020) GFCy index. Available from
+Rey's LSE website as a quarterly index of global risky-asset prices, extended through 2024.
+At quarterly observations, interpolate to weekly/monthly using cubic spline for baseline
+control inclusion; carry interpolation method as a robustness variant (Family B).
+
+BIS dollar-credit aggregate (quarterly, from BIS statistics) enters as a sensitivity check
+in Family B alongside the augmented W specification. Broad dollar index DXY (FRED DTWEXBGS,
+daily) enters only in the Family B robustness battery as a financial-cycle proxy alternative;
+it does not appear in baseline W.
+
+**Rationale:** Miranda-Agrippino & Rey (2020) is the standard instrument for the global
+financial cycle in the macro-finance IV literature; it is orthogonal to country-level oil
+exposure by construction. BIS dollar-credit captures the same cycle through a different
+channel (global bank leverage) and provides a meaningful sensitivity. DXY is the simplest
+proxy but conflates oil-demand effects with financial-cycle effects; restricting it to
+robustness prevents contamination of the baseline exclusion restriction.
+
+**Reversal cost:** Low — changing the GFCy series requires a data re-pull and
+re-estimation; all downstream code is parameterised on the series name.
+
+---
+
+### C3 — Calibrated transit-collapse threshold τ_R for Prediction 3 regime classification
+
+**Decision:** Primary threshold τ_R = 1.0 (one log-point of X_t), corresponding to a ≈63%
+drop in AIS transit volume relative to the 90-day trailing baseline. This threshold is
+structural: it requires a disruption at least one log-point in magnitude, ruling out
+noise-driven regime activations.
+
+Two sensitivity checks are pre-committed:
+(i)  τ_R = 0: any baseline-relative collapse activates the binding regime (descriptive
+     lower bound; equivalent to Family G robustness specification).
+(ii) Data-driven kink: threshold estimated jointly with the σ_eff calibration at week 16
+     using a grid search over τ_R ∈ {0.25, 0.50, 0.75, 1.00, 1.25, 1.50} to maximise
+     discriminative power on the calibration sample (pre-2026 episodes). This variant is
+     reported in the calibration appendix; it does not replace the primary τ_R = 1.0.
+
+Headline Prediction 3 tables carry τ_R = 1.0. The §7.3 (week 16) calibration document will
+ratify or trigger a PAP amendment if the data-driven kink differs substantially from 1.0.
+
+**Rationale:** τ_R = 1.0 log-points is the conventional "large-disruption" threshold in
+the maritime disruption literature (analogous to the one-standard-deviation shock convention
+in IRF analysis). It provides a clean structural interpretation: the binding regime is
+engaged when daily transits have fallen by more than half their pre-disruption mean.
+
+**Reversal cost:** Medium — changing τ_R requires re-classifying R_t, re-running §6 LP-IV
+by regime, and re-generating Prediction 3 tables. If week-16 calibration recommends a
+different value, file a PAP amendment before re-running.
+
+---
+
+### C6 — BCTI training window
+
+**Decision:** Default training window = 2018-01-01 to 2023-12-31, mirroring the BDTI
+window specified in blueprint §6.2.1. If BCTI archived data begins after 2018-01-01
+(due to data-vendor availability), the window is adjusted to start at the first archived
+BCTI observation; this adjustment is logged in `code/05_impute/bcti_imputation.py` and
+does not require a PAP amendment.
+
+Ratification gate: at week 8 of the estimation phase, the data agent confirms the actual
+first available BCTI date and logs the confirmed window in
+`results/exploratory/imputation/bcti_window_confirmed.txt`. If the confirmed window
+deviates materially (> 6 months) from 2018-01-01, a PAP amendment is filed before running
+§9 validation.
+
+**Rationale:** Blueprint §6.2.1 is explicit only for BDTI; it is silent on BCTI because
+BCTI may have different archiving depth. Mirroring BDTI is the natural default; the
+ratification gate ensures any deviation is documented rather than silently absorbed.
+
+**Reversal cost:** Low — window adjustment changes only the training data slice; the
+state-space model structure and §9 validation criteria are unchanged.
+
+---
+
+### C7 — Eurostat EU-SILC subjective energy-poverty module vintage
+
+**Decision:** Conditionally deferred per blueprint §5.2.6. Resolution proceeds as follows:
+- If Eurostat grants EU-SILC microdata access before week 32 (estimation phase):
+  use the 2019 ad-hoc module "Income and living conditions" (variable HS140 — ability to
+  keep home adequately warm) plus the 2020 module if available; document exact variables
+  in `docs/verification/eusilc_module_vintage.md` at download time.
+- If access is not granted by week 32: file a PAP amendment deferring §1.9 (distributional
+  analysis) to the revision stage, and use OECD IDD Gini (`master_block_f_oecd_idd.parquet`)
+  as the welfare proxy in the headline welfare table.
+
+The OECD IDD fallback is already acquired and validated (see `../../Data/source_feasibility_report.md`,
+Block F). Gate 4 (§11.4) records the outcome of the EU-SILC access attempt.
+
+**Rationale:** EU-SILC microdata requires a formal Eurostat application; the outcome is
+uncertain at PAP-freeze time. Blueprint §5.2.6 explicitly anticipates this contingency
+and permits deferral to revision. The OECD IDD fallback provides adequate coverage of the
+welfare heterogeneity question for a first-submission draft.
+
+**Reversal cost:** Low for the deferral path; Medium if EU-SILC access arrives late and
+the welfare section must be restructured.
