@@ -15,34 +15,6 @@
 # Only files fetched by THIS repo appear here.
 
 files:
-- path: data/raw/A/ovx_index.csv
-  tag: ovx_index
-  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=OVXCLS&vintage_date=2026-04-30&cosd=2019-01-01
-  fetch_date: '2026-05-02'
-  sha256: c6adf08b77a345e1b6a51e00ed945999ecef6eda691627f0b67a74c575f89302
-  intended_use: Control variable W_t (CBOE oil volatility index)
-  license_note: FRED public data; St. Louis Fed terms of use (research/educational)
-- path: data/raw/A/brent_daily.csv
-  tag: brent_daily
-  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01
-  fetch_date: '2026-05-02'
-  sha256: a2c938eedec8da00a488e75d67bfe4cd7de57fcd2d7db08fee0012cfa6c9c7c0
-  intended_use: Intraday Brent substitute; control variable
-  license_note: EIA/FRED public data; open license
-- path: data/raw/A/vix_index.csv
-  tag: vix_index
-  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&vintage_date=2026-04-30&cosd=2019-01-01
-  fetch_date: '2026-05-02'
-  sha256: 2c8a533e23962130c690e871da64a6982be00b302e3426b12348d0abcf6b27c8
-  intended_use: Control variable W_t (S&P 500 implied volatility)
-  license_note: FRED public data; St. Louis Fed terms of use (research/educational)
-- path: data/raw/B/hicp_ea_cp00.csv
-  tag: hicp_flash
-  source_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_manr/
-  fetch_date: '2026-05-02'
-  sha256: bb911488b4ba10926189e5573bda81a859c5d515b2b766a51c2d9b81aacc6816
-  intended_use: MIDAS inflation anchor (Euro area all-items HICP, monthly YoY)
-  license_note: Eurostat open data; CC BY 4.0
 - path: data/raw/F/wid_world.csv
   tag: wid_world
   source_url: https://wid.world/data/
@@ -71,13 +43,6 @@ files:
   sha256: PENDING
   intended_use: Primary weekly outcome y_t (Bundesbank trade activity index)
   license_note: Deutsche Bundesbank open data; terms apply
-- path: data/raw/B/itraxx_crossover.csv
-  tag: itraxx_crossover
-  source_url: '[VERIFY: Markit iTraxx portal after registration]'
-  fetch_date: PENDING
-  sha256: PENDING
-  intended_use: Control variable W_t (credit risk, replaces sovereign CDS)
-  license_note: Markit; research registration required
 - path: data/raw/B/eurocoin.csv
   tag: eurocoin
   source_url: '[VERIFY: CEPR Eurocoin URL]'
@@ -168,11 +133,14 @@ files:
   parent_repo_equivalent_id_if_any: null
 - dataset_id: brent_intraday_5m
   path: data/raw/A/brent_intraday_5m.csv
-  source_url: https://finance.yahoo.com (via yfinance BZ=F ticker, interval=5m, period=60d)
+  source_url: 'https://finance.yahoo.com (via yfinance CL=F ticker, interval=5m, period=60d)
+    — NOTE: BZ=F (Brent) returned empty; CL=F (WTI) used as proxy. PI decision required
+    on CL=F acceptability for §6.2.3 war-risk premium imputation.'
   fetch_date: '2026-05-04T18:31:20Z'
   sha256: 7e89771cda0ec1c6c8198528b4f9751e10e7778b2068635eb0ff9144673b72a9
-  intended_use: Intraday Brent 5-min bars for Defense 3 (intraday window exclusion-restriction
-    test); PAP §6 Defense 3; rolling 60-day window — re-fetch required to extend coverage
+  intended_use: Intraday WTI crude 5-min bars (CL=F proxy for Brent BZ=F); Defense
+    3 intraday window exclusion-restriction test (PAP §6 Defense 3). PROXY — PI must
+    confirm WTI acceptable before frozen promotion.
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
