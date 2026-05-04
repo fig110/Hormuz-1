@@ -201,3 +201,49 @@ must hold before any Method (a)/(b)/(c) output enters
 These are operational gates, not new PAP specifications. They live in the
 imputation and empirics agents' system prompts (to be added in Session 4
 when those agents start producing).
+
+### 1.7 Clarifications appended 2026-05-05 (post-PI-review)
+
+These two paragraphs clarify §1.2 method (a) and §1.4 cross-method
+aggregation respectively. They are appended to Amendment 1 rather than
+filed as a separate amendment because the original amendment has not yet
+been acted on (no estimation code exists, no `code/03_estimate/` files,
+no exploratory or frozen estimates).
+
+**Clarification to §1.2 method (a) — country-specific X is not constructible
+under current data sources; Method (a) reduces to country-FE LP for
+cross-country tests.** Country-specific daily X cannot be constructed from
+current data sources because UN Comtrade is monthly and AIS port-call data
+is a parent-repo gap (parent forward-streamer covers Hormuz transits but not
+country-attributed port calls at daily frequency). Method (a) therefore
+reduces to a country-fixed-effects LP for cross-country (Prediction 2)
+tests, with country-specific exposure entering only as the time-invariant
+multiplier `ε_c`. Method (a) primarily contributes time-aggregation power
+for **Prediction 1 (sectoral heterogeneity within country)**, where
+sector-level energy intensity (`EI_i` from Eurostat `nrg_ind_ei`) provides
+genuine cross-sectional variation independently of country-level exposure.
+For **Prediction 2 (cross-country panel)**, Methods (b) Bayesian LP and
+(c) synthetic control + matrix completion carry the primary inferential
+weight; Method (a) is reported as a sensitivity check showing that the
+sign and magnitude obtained under the country-FE reduction are not
+inconsistent with (b) and (c).
+
+**Clarification to §1.4 — cross-method agreement is the headline gate, not
+a robustness statement.** The headline inferential gate for Predictions 1
+and 2 is **cross-method agreement: at least 2 of 3 methods on sign, with
+point-estimate magnitudes within a factor of 2 of each other above the
+one-standard-deviation-of-dependent-variable floor**. Within-method
+Romano–Wolf step-down resampling is reported alongside but is not the
+primary gate. This aligns the gate definition with the amendment's stated
+inferential logic — that no single method's point estimate is the claim,
+because under sparse-window monthly data each individual method's
+within-method significance reflects assumption strength as much as
+underlying signal.
+
+This clarification corrects the treatment in Session 3.95 reply (e2),
+which placed cross-method aggregation in robustness while keeping
+within-method Romano–Wolf as the primary gate. Session 3.95(e2) is
+hereby superseded; the gate logic in PAP §11.3 G3.2 / G3.3 is whatever
+this clarification specifies, namely the 2-of-3 cross-method headline
+rule. PAP §11.3 already carries the cross-reference pointer to this
+amendment (added Session 3.95).

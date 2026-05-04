@@ -193,3 +193,14 @@ The verifier checks that every `claim_id` in a sidecar resolves to an artifact t
 - **New artifacts** (produced from Session 3.8 onward) must carry full lineage headers.
 - **Existing artifacts** are grandfathered with stub lineage entries pointing to their manifest entry, no `inputs` claimed. Backfill rules in `docs/lineage/backfill_plan.md`.
 - **Verifier Check #9** (lineage integrity) triggers on commits to `results/frozen/` and `paper/`. It does not block commits to `code/`, `data/raw/`, or `results/exploratory/`.
+
+## 14. Commit hygiene
+
+Each commit must be scope-clean. The agent must not bundle uncommitted prior-session edits with new work. If unrelated uncommitted changes are detected at commit time, surface them and either commit them separately first (with their own scope-accurate message) or stash them. Do not let unrelated edits ride along on a scope-named commit.
+
+Operationally:
+- Run `git status` before every commit. If any modified or staged files fall outside the current session's stated scope, stop and decide.
+- Untracked files do not bundle automatically and pose no ride-along risk on a `git add <specific paths>` commit. Surface them in the session reply, do not act on them without explicit instruction.
+- If a separate-commit-first path is taken, the prior-scope commit must carry its own message describing what it actually contains (not the current session's name). The current session's commit then lands clean.
+
+This rule was added in Session 3.96 after the agent repeatedly bundled un-committed prior-session edits with scope-named commits in Sessions 3.8 and 3.95. The pre-commit hook does not enforce this; it is an agent-discipline rule that the verifier-agent may inspect on `/verify` invocation by reading the staged diff and flagging out-of-scope file paths against the commit message.
