@@ -1,0 +1,50 @@
+"""
+Fetcher: Intraday Brent crude 5-minute bars via yfinance.
+
+Ticker: BZ=F (Brent crude futures, ICE)
+Interval: 5m
+Period: 60d (yfinance hard limit for intraday history)
+Source: Yahoo Finance via yfinance library
+License: Yahoo Finance data; personal/research use only
+
+Output: data/raw/A/brent_intraday_5m.csv
+
+Idempotency: running on the same calendar day produces the same file (60-day
+window is anchored to today's date; re-running intra-day may add a few rows).
+Re-fetch required periodically to extend coverage for the event window.
+
+NOTE: yfinance limits intraday history to approximately 60 days. The Hormuz
+event window (Feb–May 2026) requires forward-looking re-fetches as that period
+is within the 60-day window, then freezing the file once the period has passed.
+[INHERITED-LIMITATION: intraday Brent coverage limited to rolling 60-day window
+— see data/raw/acquisition_log.md]
+
+Run: python3 code/01_acquire/brent_intraday.py
+"""
+from pathlib import Path
+import sys
+
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "data" / "raw" / "A" / "brent_intraday_5m.csv"
+
+try:
+    import yfinance as yf
+except ImportError:
+    print("ERROR: yfinance not installed. Run: pip install yfinance")
+    sys.exit(1)
+
+OUT.parent.mkdir(parents=True, exist_ok=True)
+
+print("Fetching BZ=F (Brent) 5-minute bars from Yahoo Finance via yfinance...")
+df = yf.download("BZ=F", interval="5m", period="60d", auto_adjust=True, progress=False)
+if df is None or len(df) == 0:
+    print("WARNING: BZ=F returned empty; trying CL=F (WTI proxy)...")
+    df = yf.download("CL=F", interval="5m", period="60d", auto_adjust=True, progress=False)
+    if df is None or len(df) == 0:
+        print("ERROR: both BZ=F and CL=F returned empty DataFrame")
+        sys.exit(2)
+    print("  Using CL=F (WTI) as proxy for Brent intraday")
+
+df.to_csv(OUT)
+print(f"Saved {len(df)} rows ({df.index[0]} to {df.index[-1]}) to {OUT.relative_to(REPO)}")
+print("Run code/scripts/register_brent_intraday.py next.")
