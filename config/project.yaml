@@ -1,0 +1,41 @@
+# Project-level configuration — Binding Bottlenecks
+# All scripts read this file at import time via config/load.py.
+# Do not add calibration parameter values here (CLAUDE.md §2 forbids it).
+
+seed: 20260501
+
+pap_version: "pap-v1.0"
+
+# Paths relative to repo root
+paths:
+  parent_data: "../../Data/processed"
+  parent_manifest: "../../Data/manifest.json"
+  raw_data: "data/raw"
+  raw_manifest: "data/raw/manifest.yaml"
+  results_exploratory: "results/exploratory"
+  results_frozen: "results/frozen"
+  paper: "paper"
+  docs_verification: "docs/verification"
+
+# Sample period
+sample:
+  start: "2019-01-01"
+  end: "2026-04-30"
+  covid_start: "2020-03-15"
+  covid_end: "2020-06-30"
+
+# LP-IV horizon grids (h values in native frequency)
+horizons:
+  daily_stoxx: [0, 1, 2, 3, 4, 5, 10, 15, 20, 28, 40]  # h* = 28
+  weekly_wai:  [0, 1, 2, 3, 4, 6, 8, 12]               # h* = 4
+  monthly_ipi: [0, 1, 2, 3, 4, 6]                       # h* = 1
+
+# Weak-IV thresholds (Montiel Olea–Pflueger 2013)
+iv_thresholds:
+  tau_10pct: 23.109
+  tau_5pct: 37.418
+
+# Prediction 3 regime threshold (pap_decisions.md C3)
+prediction3:
+  tau_r_primary: 1.0      # one log-point; ~63% transit drop
+  tau_r_sensitivities: [0.0, "data_driven"]

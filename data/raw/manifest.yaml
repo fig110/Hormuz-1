@@ -1,7 +1,158 @@
-# Data raw manifest
-# Every raw file must have an entry here before it can be used in estimation.
-# Fields: source_url, fetch_date (ISO 8601), sha256, intended_use, license_note
-# sha256 and fetch_date are filled in by the acquisition script (code/01_acquire/acquire_all.py).
-# Entries with sha256: PENDING have not yet been downloaded.
+# data/raw/manifest.yaml — provenance registry for data this repo fetches
+#
+# Schema per entry:
+#   dataset_id:                    short snake_case identifier (replaces legacy "tag" field)
+#   path:                          relative path from repo root
+#   source_url:                    direct URL used for download
+#   fetch_date:                    ISO 8601 datetime of download
+#   sha256:                        hex digest of file on disk; recompute with sha256sum
+#   intended_use:                  one-sentence description of how this file feeds the analysis
+#   license_note:                  terms of use / redistribution restrictions
+#   parent_repo_equivalent_id_if_any: dataset_id in ../../Data/manifest.json if an equivalent
+#                                     inherited dataset exists (null otherwise)
+#
+# Authoritative provenance for INHERITED data is ../../Data/manifest.json.
+# Only files fetched by THIS repo appear here.
 
-files: []
+files:
+- path: data/raw/A/ovx_index.csv
+  tag: ovx_index
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=OVXCLS&vintage_date=2026-04-30&cosd=2019-01-01
+  fetch_date: '2026-05-02'
+  sha256: c6adf08b77a345e1b6a51e00ed945999ecef6eda691627f0b67a74c575f89302
+  intended_use: Control variable W_t (CBOE oil volatility index)
+  license_note: FRED public data; St. Louis Fed terms of use (research/educational)
+- path: data/raw/A/brent_daily.csv
+  tag: brent_daily
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01
+  fetch_date: '2026-05-02'
+  sha256: a2c938eedec8da00a488e75d67bfe4cd7de57fcd2d7db08fee0012cfa6c9c7c0
+  intended_use: Intraday Brent substitute; control variable
+  license_note: EIA/FRED public data; open license
+- path: data/raw/A/vix_index.csv
+  tag: vix_index
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&vintage_date=2026-04-30&cosd=2019-01-01
+  fetch_date: '2026-05-02'
+  sha256: 2c8a533e23962130c690e871da64a6982be00b302e3426b12348d0abcf6b27c8
+  intended_use: Control variable W_t (S&P 500 implied volatility)
+  license_note: FRED public data; St. Louis Fed terms of use (research/educational)
+- path: data/raw/B/hicp_ea_cp00.csv
+  tag: hicp_flash
+  source_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_manr/
+  fetch_date: '2026-05-02'
+  sha256: bb911488b4ba10926189e5573bda81a859c5d515b2b766a51c2d9b81aacc6816
+  intended_use: MIDAS inflation anchor (Euro area all-items HICP, monthly YoY)
+  license_note: Eurostat open data; CC BY 4.0
+- path: data/raw/F/wid_world.csv
+  tag: wid_world
+  source_url: https://wid.world/data/
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Distributional welfare appendix (Block F)
+  license_note: WID.world open data; CC BY 4.0
+- path: data/raw/A/ais_hormuz.csv
+  tag: ais_hormuz
+  source_url: '[VERIFY: EMSA or MarineCadastre URL]'
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Primary treatment X_t (AIS transits Hormuz corridor)
+  license_note: '[VERIFY: institutional agreement required]'
+- path: data/raw/A/jwc_circulars.csv
+  tag: jwc_circulars
+  source_url: '[VERIFY: JWC/JWLA website URL]'
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: JWC_binary_t instrument (listing changes Hormuz/PG)
+  license_note: '[VERIFY: JWC terms of use]'
+- path: data/raw/B/bundesbank_wai.csv
+  tag: bundesbank_wai
+  source_url: https://www.bundesbank.de/en/statistics/sets-of-indicators/foreign-trade-indicators
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Primary weekly outcome y_t (Bundesbank trade activity index)
+  license_note: Deutsche Bundesbank open data; terms apply
+- path: data/raw/B/itraxx_crossover.csv
+  tag: itraxx_crossover
+  source_url: '[VERIFY: Markit iTraxx portal after registration]'
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Control variable W_t (credit risk, replaces sovereign CDS)
+  license_note: Markit; research registration required
+- path: data/raw/B/eurocoin.csv
+  tag: eurocoin
+  source_url: '[VERIFY: CEPR Eurocoin URL]'
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Appendix monthly activity proxy
+  license_note: '[VERIFY: CEPR terms]'
+- path: data/raw/C/oecd_icio_2025.zip
+  tag: oecd_icio
+  source_url: https://www.oecd.org/sti/ind/inter-country-input-output-tables.htm
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: "OECD ICIO 2025 (76\xD745); Leontief inversion, chokepoint centrality"
+  license_note: OECD open data; CC BY 4.0
+- path: data/raw/C/adb_mrio_2024.zip
+  tag: adb_mrio
+  source_url: https://mrio.adbmrio.org/
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: "ADB MRIO 2024; cross-check \u03A9 matrix"
+  license_note: '[VERIFY: ADB terms]'
+- path: data/raw/D/atalay_2017_replication.zip
+  tag: atalay_replication
+  source_url: https://www.aeaweb.org/articles?id=10.1257/mac.20150175
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: "Atalay (2017) \u03C3_eff primary source; AEJ replication package"
+  license_note: AEA replication data; CC BY 4.0
+- path: data/raw/E/eia_spr.csv
+  tag: eia_spr
+  source_url: https://www.eia.gov/petroleum/supply/weekly/
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: US SPR levels; weekly; OOS event control
+  license_note: EIA public data; open license
+- path: data/raw/F/eu_silc.csv
+  tag: eu_silc_request
+  source_url: https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: EU-SILC microdata (access request submitted)
+  license_note: Eurostat microdata; formal access required
+- path: data/raw/G/suez2021_ais.csv
+  tag: suez2021_ais
+  source_url: https://marinecadastre.gov/ais/
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Suez 2021 AIS corridor data; OOS replication S41
+  license_note: MarineCadastre public AIS; open government data
+- path: data/raw/G/bab_el_mandeb_ukmto.csv
+  tag: bab_el_mandeb
+  source_url: https://www.ukmto.org/
+  fetch_date: PENDING
+  sha256: PENDING
+  intended_use: Bab-el-Mandeb UKMTO incidents; OOS replication S42
+  license_note: '[VERIFY: UKMTO data access]'
+- path: data/raw/A/move_index.csv
+  tag: move_index
+  source_url: https://query1.finance.yahoo.com/v8/finance/chart/%5EMOVE?interval=1d&range=7y
+  fetch_date: '2026-05-02'
+  sha256: 82c02702a516f8225b9c874e0d1d9ec3bb07a34c84a87b1a3c9fff7785a7fbb7
+  intended_use: Control variable W_t (ICE BofA MOVE Treasury volatility index)
+  license_note: Yahoo Finance; ICE BofA data; research/educational use
+- path: data/raw/B/stoxx600.csv
+  tag: stoxx600
+  source_url: https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX?interval=1d&range=7y
+  fetch_date: '2026-05-02'
+  sha256: ba5dc8ef880b13fc3307fa38188a8c981da1ac9a0e62057a071ecf5eae46d424
+  intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index)
+  license_note: Yahoo Finance; educational/research use
+- path: data/raw/B/eurostat_ipi.csv
+  tag: eurostat_ipi
+  source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=en&geo=EA20&unit=I21&nace_r2=C&s_adj=SCA&sinceTimePeriod=2018-01
+  fetch_date: '2026-05-02'
+  sha256: 6825ff758e78b456dc9f9340430aaa127ea40ef41cfc7f8a782e9c6b9576d9aa
+  intended_use: Monthly outcome y_t (Euro area EA20 manufacturing IPI, SCA, index
+    2021=100)
+  license_note: Eurostat open data; CC BY 4.0

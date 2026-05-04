@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "binding-bottlenecks"
+version = "0.1.0"
+description = "LP-IV study of the Feb 2026 Strait of Hormuz closure — estimation and analysis code"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+    "pandas==3.0.2",
+    "pyarrow==24.0.0",
+    "statsmodels==0.14.6",
+    "linearmodels==7.0",
+    "pyfixest==0.50.1",
+    "pykalman==0.11.2",
+    "matplotlib==3.10.9",
+    "seaborn==0.13.2",
+    "PyYAML==6.0.2",
+    "pandera==0.31.1",
+    "jupyterlab==4.5.7",
+]
+
+# To generate a lockfile once uv is installed:
+#   uv lock
+# To install from lockfile:
+#   uv sync
+# To install without lockfile (pip):
+#   pip install -e .
+
+[tool.hatch.build.targets.wheel]
+packages = ["code"]
+
+[tool.uv]
+# Project-wide seed is in config/project.yaml, not here.
+# dev-dependencies are packages used only in development/notebooks.
+dev-dependencies = [
+    "ipykernel>=6.0",
+    "black>=24.0",
+    "ruff>=0.4",
+]
