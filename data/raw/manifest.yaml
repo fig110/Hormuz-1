@@ -90,21 +90,21 @@ files:
   source_url: https://www.oecd.org/sti/ind/inter-country-input-output-tables.htm
   fetch_date: PENDING
   sha256: PENDING
-  intended_use: "OECD ICIO 2025 (76\xD745); Leontief inversion, chokepoint centrality"
+  intended_use: OECD ICIO 2025 (76×45); Leontief inversion, chokepoint centrality
   license_note: OECD open data; CC BY 4.0
 - path: data/raw/C/adb_mrio_2024.zip
   tag: adb_mrio
   source_url: https://mrio.adbmrio.org/
   fetch_date: PENDING
   sha256: PENDING
-  intended_use: "ADB MRIO 2024; cross-check \u03A9 matrix"
+  intended_use: ADB MRIO 2024; cross-check Ω matrix
   license_note: '[VERIFY: ADB terms]'
 - path: data/raw/D/atalay_2017_replication.zip
   tag: atalay_replication
   source_url: https://www.aeaweb.org/articles?id=10.1257/mac.20150175
   fetch_date: PENDING
   sha256: PENDING
-  intended_use: "Atalay (2017) \u03C3_eff primary source; AEJ replication package"
+  intended_use: Atalay (2017) σ_eff primary source; AEJ replication package
   license_note: AEA replication data; CC BY 4.0
 - path: data/raw/E/eia_spr.csv
   tag: eia_spr
@@ -156,3 +156,34 @@ files:
   intended_use: Monthly outcome y_t (Euro area EA20 manufacturing IPI, SCA, index
     2021=100)
   license_note: Eurostat open data; CC BY 4.0
+- dataset_id: stoxx600_daily
+  path: data/raw/B/stoxx600_daily.csv
+  source_url: https://finance.yahoo.com (via yfinance ^STOXX ticker)
+  fetch_date: '2026-05-04T18:31:20Z'
+  sha256: b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4
+  intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index); LP-IV specification
+    S3 (PAP §3.3, horizon grid h=0..40 days)
+  license_note: Yahoo Finance data; personal and educational/research use only; not
+    for redistribution
+  parent_repo_equivalent_id_if_any: null
+- dataset_id: brent_intraday_5m
+  path: data/raw/A/brent_intraday_5m.csv
+  source_url: https://finance.yahoo.com (via yfinance BZ=F ticker, interval=5m, period=60d)
+  fetch_date: '2026-05-04T18:31:20Z'
+  sha256: 7e89771cda0ec1c6c8198528b4f9751e10e7778b2068635eb0ff9144673b72a9
+  intended_use: Intraday Brent 5-min bars for Defense 3 (intraday window exclusion-restriction
+    test); PAP §6 Defense 3; rolling 60-day window — re-fetch required to extend coverage
+  license_note: Yahoo Finance data; personal and educational/research use only; not
+    for redistribution
+  parent_repo_equivalent_id_if_any: null
+- dataset_id: ecb_ces
+  path: data/raw/F/ecb_ces.csv
+  source_url: https://data-api.ecb.europa.eu/service/data/CES (ECB SDW REST API)
+  fetch_date: '2026-05-04T18:41:26Z'
+  sha256: 932abe0d05f9ee1b5f4f981472ab9f519c89b26a6e74198bf71ac1916748044b
+  intended_use: ECB Consumer Expectations Survey published aggregates (monthly, euro
+    area); 1-year-ahead inflation expectations and major-purchase intentions; Block
+    F welfare/expectation controls (PAP §5)
+  license_note: ECB open data; ECB Terms of Use; free for research and educational
+    purposes
+  parent_repo_equivalent_id_if_any: null
