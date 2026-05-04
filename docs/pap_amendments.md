@@ -1,0 +1,203 @@
+# PAP Amendments
+
+This file records every post-tag deviation from `docs/pre_analysis_plan.md`
+(`pap-v1.0`, 2026-05-04). Each entry must include timestamp, rationale, and
+what was learned that justified the change (CLAUDE.md §5).
+
+The PAP itself remains the locked baseline; amendments carry the deltas. The
+verifier blocks commits to `code/03_estimate/` whose specs do not match the
+PAP or a covering amendment entry below.
+
+No amendment may alter a specification *after* the first result using it has
+been promoted to `results/frozen/`. Such changes require a new PAP version
+tag (PAP §15).
+
+---
+
+## Amendment 1 — 2026-05-05T00:00:00Z
+
+**PAP sections affected:** §1.2, §1.3, §4 (Prediction 1 cross-sectional
+heterogeneity), §5 (Prediction 2 cross-country panel), §8 (out-of-sample
+replications), §11.3 (Gate 3), §11.5 (Gate 5).
+
+**Decision maker:** PI (Ali, 2026-05-05).
+
+**Pre-amendment results:** None. No estimation code has been committed to
+`code/03_estimate/`; no exploratory or frozen estimates exist that depend on
+the amended specifications.
+
+### 1.1 Daily LP-IV (headline) — UNCHANGED
+
+The headline daily LP-IV specification per pap-v1.0 §3 is unchanged. Daily
+outcomes (Brent, OVX, VIX, STOXX 600) at horizons h ∈ {0, 1, 2, 5, 10}
+trading days. Inherited daily Brent from parent + newly-acquired BZ=F
+intraday for Defense 3 high-frequency window. The post-event window is
+sufficient at ~50 trading days against the pre-event control sample.
+
+This block is recorded explicitly because it bounds the scope of the
+amendment: the daily headline is not affected.
+
+### 1.2 Monthly Predictions 1 and 2 — sparse-window methods stack
+
+**Original specifications (verbatim, PAP §4 and §5):**
+
+> §4.1 First step — sector-specific LP-IV. For each NACE Rev.2 Section i, estimate by 2SLS with the energy-intensity-interacted instrument … Outcome y_{i,t}: Eurostat IPI sts_inpr_m at NACE Rev.2 Section level, monthly. Transform: 100 × (log IPI_{i,t+h*} − log IPI_{i,t−1}). h* = 1 month.
+>
+> §4.2 Second step — cross-sectional OLS … β̂_i^(h*) = δ₀ + δ₁ · σ_{eff,i} + δ₂ · λ_i + ε_i.
+>
+> §5.3 Panel LP-IV equation. y_{c,t+h} − y_{c,t−1} = α_c + α_t^(h) + β^(h) X_{c,t} + φ^(h) (H_c × X_{c,t}) + Σ γ_k W_{c,t−k} + u_{c,t+h}.
+
+**Amended specification.** The monthly LP-IV specifications above are
+**augmented** (not replaced) by three complementary estimators because the
+post-event monthly window will contain only 1–3 observations at first
+analysis pass, growing to ~6 observations by Decision Gate 3 (week 22) and
+~10 observations by submission (week 48). Each of the three methods is
+implemented and reported; agreement across methods is the inferential claim
+rather than any single method's point estimate.
+
+**(a) MIDAS reverse-direction.**
+Monthly outcome y_{c,t} regressed on daily-aggregated chokepoint pressure
+X_{c,d} via beta-polynomial weighting, identifying the slope of the
+daily-aggregated impulse response without requiring long-horizon monthly
+IRFs.
+
+- Implementation: `midasr` (R) or `midas-pro` (Python).
+- Reports per country / sector: slope estimate, weighting-function shape
+  diagnostic, hold-out forecast RMSE.
+- Identifying assumption: the daily-frequency data are informative about
+  the latent monthly response, so the post-event monthly window's small
+  observation count is offset by the dense daily coverage.
+
+**(b) Bayesian LP with informative priors.**
+Pre-event sample (≥36 monthly observations per country) sets priors on lag
+coefficients (Minnesota-style shrinkage, hyperparameters from pre-event
+MLE). Posterior IRFs identified from the short post-event window with
+regularisation preventing overfitting.
+
+- Implementation: `bvars-py` or `stan` via `cmdstanpy`.
+- Reports: posterior mean IRFs with 68 % and 90 % credible intervals;
+  prior sensitivity check at three hyperparameter settings (loose / Minnesota
+  baseline / tight).
+- Identifying assumption: pre-event covariance structure carries forward to
+  the binding regime at sufficiently low magnitude that informative priors
+  do not bias the posterior.
+
+**(c) Synthetic control + matrix completion.**
+Per-country synthetic counterfactual constructed from pre-event country-level
+dynamics and cross-sectional comparators (non-Hormuz-exposed economies).
+Post-event gap between observed and synthetic = treatment effect.
+
+- Implementation: `SyntheticControlMethods` (Python) or augmented synthetic
+  control (Ben-Michael, Feller, Rothstein 2021 *JASA*).
+- Reports: per-country gap series, cross-country panel of gaps for
+  Prediction 2 HHI interaction, placebo distribution from non-treated
+  comparators.
+- Identifying assumption: a convex combination of comparator countries
+  reproduces pre-event dynamics of each treated country well enough that
+  the post-event gap is attributable to the chokepoint shock.
+
+**Reporting rule.** All three methods are reported jointly in the headline
+monthly tables (Tables 2 and 3 of the manuscript). The text states
+agreement / disagreement explicitly.
+
+### 1.3 Out-of-sample replications elevated to co-headline
+
+**Original specification (PAP §8).** Suez 2021 (Ever Given), Bab-el-Mandeb
+2024 (Houthi), and Russia-Ukraine 2022 gas were classified as robustness /
+out-of-sample replications, with sign-only pass criteria reported alongside
+the Hormuz headline.
+
+**Amended specification.** These three events have full post-event monthly
+windows in the parent data and serve as the **primary cross-event consistency
+check** for the chokepoint multiplier estimated on the Hormuz daily window.
+They are **elevated from §8 robustness to §4 co-headline** for the purpose
+of establishing the magnitude of the chokepoint multiplier under conditions
+where the monthly window is not sparse.
+
+The blueprint §3.5 prediction structure and the §4.4 / §6 (PAP) defense
+battery are preserved; only the inferential weight of these events
+increases. The pass criteria in PAP §8 (same-sign at h = h*, p ≤ 0.10
+one-sided) are retained as the binary check; numerical agreement of the
+chokepoint-multiplier magnitudes across all four events (Hormuz + 3 OOS) is
+added as a co-headline reporting requirement.
+
+### 1.4 Decision-gate adjustments
+
+**Gate 3 — week 22.** Originally required Prediction 1 δ₁ < 0 with
+Romano–Wolf-adjusted p ≤ 0.05 one-sided (PAP §11.3 G3.2). **Amended:**
+Prediction 1 is evaluated jointly across the three methods (a)+(b)+(c). The
+gate passes if **at least 2 of 3 methods produce δ₁ < 0 with consistent
+magnitude (point-estimate ratio between any two passing methods within a
+factor of 2)**. Single-method failure does not block the gate.
+
+The same 2-of-3 rule applies to G3.3 (Prediction 2: φ^(h*) < 0).
+
+The Romano–Wolf family-wise correction is applied within each method
+separately; the cross-method aggregation is reported but not subject to
+multiple-testing correction (it is a robustness statement, not an
+independent test).
+
+**Gate 4 — week 32.** No change.
+
+**Gate 5 — week 44.** The pre-submission referee pass must include an
+explicit comparison of the three monthly methods, including:
+- side-by-side IRF figure or table per Prediction;
+- a brief discussion of method disagreement (where present);
+- the OOS-replication consistency check from §1.3 above.
+
+### 1.5 Rationale ("what was learned")
+
+At the close of Phase 3 (Session 3.9, 2026-05-05), the post-event window
+contains ~50 trading days for daily outcomes but only 1–3 monthly
+observations for the IPI panel. By Decision Gate 3 (week 22) the monthly
+window will reach ~6 observations; by submission (week 48) ~10. Standard
+monthly LP-IV at h ∈ {3, 6} is undefined or has a single-observation
+denominator at the time of headline analysis.
+
+Two response paths existed:
+
+1. **Defer monthly analysis to revision** (blueprint §1.4 explicit
+   fallback). Costs: the cross-sectional δ₁ test (Prediction 1) and the
+   cross-country φ test (Prediction 2) are removed from the first
+   submission, weakening the empirical contribution.
+2. **Adopt few-shot techniques** (this amendment). Costs: methodological
+   complexity; reviewers may push back on Bayesian or synthetic-control
+   choices; three estimators must be implemented and validated.
+
+Path 2 is adopted because:
+
+- (i) The daily headline LP-IV specification is sufficient on its own
+  regardless of monthly window length; the chokepoint multiplier is
+  estimated on the daily window and validated by the structural calibration
+  (PAP §1.5).
+- (ii) The three monthly methods together produce identified estimates
+  from sparse data with appropriate uncertainty quantification (posterior
+  CIs from (b); placebo distributions from (c); MIDAS-weighted slopes from
+  (a)).
+- (iii) The out-of-sample events (Suez 2021, BAM 2024, RU 2022 gas) provide
+  full monthly post-event windows that the few-shot methods can be
+  validated against — agreement of the methods on the OOS events is the
+  empirical test that they are well-specified for the Hormuz application.
+- (iv) The blueprint §9.3 quant headline number does not depend on monthly
+  few-shot results, so headline credibility is preserved even if monthly
+  estimates land conservatively.
+
+### 1.6 Implementation checkpoints
+
+When the imputation-agent and empirics-agent reach Phase 5/6, the following
+must hold before any Method (a)/(b)/(c) output enters
+`results/exploratory/`:
+
+- The agent has run a synthetic check on simulated data with a known
+  treatment effect, and confirmed each method recovers the truth within the
+  reported CI 90 % of the time.
+- For Method (b), the prior sensitivity check has been completed at three
+  hyperparameter settings; if the headline estimate changes by more than a
+  factor of 2 across settings, the method is downgraded to robustness only.
+- For Method (c), the placebo distribution has been computed; if the
+  treated-unit gap is inside the placebo distribution's central 90 %, the
+  method does not contribute to the joint Prediction 1/2 evidence.
+
+These are operational gates, not new PAP specifications. They live in the
+imputation and empirics agents' system prompts (to be added in Session 4
+when those agents start producing).

@@ -1,372 +1,182 @@
 # Blueprint Map — Binding Bottlenecks
 
-Extraction from `docs/blueprint.pdf` (April 2026). Every claim cites the section it comes from.
-No inference. No expansion. Gaps marked `[VERIFY]`.
+Gap-mapping artifact. One row per numbered subsection of `docs/blueprint.pdf` that demands data, code, or a deliverable. Status values:
+
+- **SATISFIED** — parent file under `../../Data/processed/` already covers it (path cited).
+- **INHERITED-LIMITATION** — accepted gap from the parent repo, with `see ../../Data/<path>` cross-reference.
+- **GAP** — genuine open item this repo must produce.
+- **VERIFY** — blueprint silent or ambiguous; needs human decision before PAP-v1.0 freeze.
+
+Inherited inventory authority: `../../Data/manifest.json` (raw), `../../README.md` (processed), `../../Data/source_feasibility_report.md` and `../../Data/failed_sources.md` (gap classifications).
 
 ---
 
-## 1. Datasets
+## §3 Theoretical foundation
 
-Seven blocks from blueprint §5.2.
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §3.1 | Setup: nested CES–Leontief production + KKT regime characterization (slack vs. binding) | GAP | Team 1 deliverable; week-4 setup writeup. |
+| §3.2 | Theorem 1 — regime-dependent welfare decomposition with σ_eff sufficient statistic | GAP | Team 1, week-8 with full proof; sent to one external theorist for early read. |
+| §3.3 | Theorem 2 — chokepoint centrality C^cp = (I − βΩΘ)^(−1)·1, with Katz–Bonacich nesting | GAP | Team 1, week-10. Requires Ω from §5.2.3 (SATISFIED) and Θ from §5.2.4 binding-intensity construction (GAP). |
+| §3.4 | Theorem 3 — non-monotonicity of fragility in network density | GAP | Team 1, week-12. Spectral comparative-statics proof. |
+| §3.5 P1 | Sectoral-heterogeneity prediction (δ₁ < 0 on σ_eff) — empirical mapping | GAP | Tested in §4.2 cross-section; sector-level σ_eff series required (see §5.2.4). |
+| §3.5 P2 | Cross-country diversity prediction (φ^(h) < 0 on H_c interaction) | GAP | Tested in §4.3 panel; H_c series partially SATISFIED via `master_block_e_comtrade_hhi.parquet` (16 EU reporters, 2018–2023). |
+| §3.5 P1 + P2 monthly tests | Sparse-window methods stack: (a) MIDAS reverse-direction, (b) Bayesian LP with Minnesota priors, (c) synthetic control + matrix completion. Joint reporting; 2-of-3 agreement at Gate 3. | GAP | Augmented per `docs/pap_amendments.md` Amendment 1 (2026-05-05). Daily LP-IV headline unchanged; OOS replications (Suez 2021, BAM 2024, RU-UA 2022) elevated to co-headline as cross-event consistency check. |
+| §3.5 P3 | Regime-classification prediction (binding vs. slack IRF distinguishable) | VERIFY | Blueprint specifies "calibrated threshold" for transit-volume regime classification but does not give the threshold value. |
 
-### Block A — High-frequency identification (blueprint §5.2.1)
+## §4 Identification strategy
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| AIS vessel transits | EMSA SafeSeaNet (academic access); UN Global Platform; AISHub; MarineCadastre.gov; Global Fishing Watch | Daily corridor-gate count (e.g., 26°35′N for Hormuz); DWT > 50,000 filter | Chokepoint-pressure index X_t; transit-collapse intensity component of instrument Z_t | No — triangulate three free sources; Kalman smoothing for satellite-coverage gaps (Cervera et al. 2011; Iphar et al. 2020) |
-| JWC Listed Areas | lmalloyds.com Circulars (PDF, public); event panel JWLA-029 through JWLA-040 covering 2024–2026 | Event-driven (listing changes) | Binary instrument Z_t (1 if Hormuz/Persian Gulf listing changed in prior 7 days, 0 otherwise) | No |
-| JWC AP rate (war-risk premia) | Reuters / Lloyd's List news scraping (legal with citation); training on weekly published Lloyd's List quotes | Bespoke broker quotes → target daily | Control variable; Defense 3 intra-day window argument | Yes — regression model (see §6) |
-| UKMTO incident logs | ukmto.org public archive | Daily/weekly summaries (not hourly — prior AI blueprint claim corrected) | Placebo construction; event timeline | No |
-| MOVE index | FRED / TYVIX / CBOE direct | Daily | Control W_{t−k} | No |
-| OVX index | cboe.com direct | Daily | Control W_{t−k}; imputation covariate | No |
-| Brent intraday | Yahoo Finance API (yfinance); FRED daily; Alpha Vantage 5-minute (free tier) | 5-minute within 60-day rolling window | Intra-day event study; imputation covariate | No — 5-minute Yahoo bars substitute for tick data |
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §4.1 | Hormuz 2026 calendar in calendar precision (28 Feb → 22 Apr) | SATISFIED | UKMTO event panel `../../Data/processed/block_g_replication/ukmto_events_2026.parquet` (43 incidents, 2026-02-28 → 2026-05-02); cross-referenced to Wikipedia/Reuters/EIA/IEA per blueprint §12.2. |
+| §4.1 | JWLA-033 amendment timestamp (3 Mar 2026; Bahrain, Djibouti, Kuwait, Oman, Qatar) | INHERITED-LIMITATION | LMA bulk download blocked (SSO + 2026-05-19 archive deadline) — see `../../Data/failed_sources.md` `jwc_lma_bulletins` and `../../Data/source_feasibility_report.md` §"JWLA circulars (LMA) — academic outreach in progress". JWLA-033 PDF URL recorded in blueprint §12.2; one-shot manual fetch is feasible. |
+| §4.1 | SPR/IEA release dates (11 Mar 2026; 172 mb US, 400 mb total) | SATISFIED | EIA SPR weekly in `master_block_a_weekly.parquet`; press citation via blueprint §12.2 verification entries. |
+| §4.2 | LP-IV outcome series y_{t+h} for headline | VERIFY | Blueprint references WAI, IPI, STOXX 600 but does not enumerate the full headline outcome list (e.g., is HICP an outcome or an imputation target only? Is Brent an outcome or shock proxy?). |
+| §4.2 | Endogenous regressor X_t (chokepoint-pressure / transit-collapse index) | GAP | Construction-from-AIS series this repo must build; AIS Feb 28 – May 3 historical-pull is INHERITED-LIMITATION (parent uses binary closure indicator + 138 tankers/day pre-closure point estimate — see `../../README.md` "Known gaps" rows 4 and 6, and `../../Data/docs/ais_baseline_decision.md`). |
+| §4.2 | Instrument Z_t = JWC-amendment binary × AIS transit-collapse intensity | GAP | Binary component depends on JWLA acquisition (above); intensity component depends on AIS X_t. |
+| §4.2 | Predetermined controls W_{t−k}: MOVE, OVX, sovereign CDS, global financial-cycle proxy | GAP (partial) | OVX SATISFIED (`master_block_a_daily.parquet`); MOVE INHERITED-LIMITATION (proprietary, not on FRED — see `../../Data/failed_sources.md` `fred_move`); sovereign CDS GAP (iTraxx Crossover and similar not yet in parent processed); global financial-cycle proxy VERIFY (blueprint does not name the specific series). |
+| §4.2 | LP-IV estimation code with AIC-selected lag length P and Montiel Olea–Plagborg-Møller (2021) lag-augmented inference | GAP | Team 2 deliverable, week-14 baseline. |
+| §4.3 | Weak-IV diagnostics: MOP (2013) effective F at τ = 10% (CV = 23.109) and τ = 5% (CV = 37.418); Anderson–Rubin CIs when below threshold | GAP | Estimation-code requirement; reported under §13.3 gate. |
+| §4.4 D1 | Defense 1 — granular cross-sectional (energy intensity_i × Z_t) sector regression | GAP | Requires sector-level energy intensity series — partially SATISFIED via Eurostat `nrg_ind_ei` (in parent raw) + ICIO sector HHI in `../../Data/processed/block_d_sectoral/icio_hhi_2022.parquet`; sector mapping to LP-IV outcomes is GAP. |
+| §4.4 D2 | Defense 2 — partial out MOVE/OVX/VIX/sovereign CDS | GAP (partial) | OVX, VIX SATISFIED; MOVE and sovereign CDS as in §4.2 row above. |
+| §4.4 D3 | Defense 3 — tight intra-day BDTI/BCTI window argument | GAP | Requires daily BDTI/BCTI imputed series (see §6.2.1) — neither raw nor imputed in parent. |
+| §4.4 D4 | Defense 4 — placebo on non-chokepoint maritime incidents (North Sea, Gulf of Mexico) | GAP | Pseudo-incident panel construction; ACLED maritime registration BLOCKED in parent (see `../../Data/failed_sources.md` `acled_maritime`); North Sea / GoM grounding events likely buildable from UKMTO archive + news scraping. |
+| §4.4 D5 | Defense 5 — Conley–Hansen–Rossi (2012) plausible-exogeneity sensitivity bounds | GAP | Estimation-code requirement; week-18 deliverable. |
 
-### Block B — Macro outcomes (blueprint §5.2.2)
+## §5 Zero-budget data architecture
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| Bundesbank WAI (Weekly Activity Index) | api.statistiken.bundesbank.de, public. Note: the "BBKI / 30 June 2026 SDMX migration" claim in prior AI blueprint was hallucinated; ignore. | Weekly | Macro outcome y_{t+h}; nowcast for IPI | No |
-| Eurostat IPI (sts_inpr_m) | Eurostat public API | Monthly (~45-day publication lag) | Macro outcome y_{t+h} | No (nowcast with WAI) |
-| Eurocoin | CEPR / Banca d'Italia, public monthly | Monthly | Macro outcome y_{t+h} | No |
-| HICP flash estimates | Eurostat | Monthly (3–5 day lag) | Anchor for high-frequency inflation imputation | No |
-| ECB Inflation Tracker | Public, weekly Euro Area | Weekly | MIDAS imputation covariate | No |
-| STOXX 600 | Yahoo Finance (^STOXX) | Daily | Macro outcome; control | No |
-| iTraxx Crossover | Markit/IHS public series (free with registration) | Daily | Control W_{t−k} | No |
+### §5.2.1 Block A — High-frequency identification (AIS, JWC, incidents, volatility)
 
-### Block C — Production network primitives (blueprint §5.2.3)
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.1 | AIS vessel transits (corridor-gate count at 26°35′N for Hormuz; DWT > 50,000) | INHERITED-LIMITATION | Parent runs forward AIS streamer (heartbeat in `../../Data/streams/heartbeat.json`); historical Feb 28 – May 3 gap accepted — see `../../Data/docs/ais_baseline_decision.md` and `../../README.md` "Known gaps" row 4. Pre-closure point estimate 138 tankers/day (IEA OMR Apr 2026) — see `../../README.md` row 6. Triangulation against EMSA / UN Global Platform / AISHub / MarineCadastre per blueprint not yet realized in parent. |
+| §5.2.1 | JWC Listed Areas — JWLA-029 through JWLA-040 covering 2024–2026 | INHERITED-LIMITATION | LMA SSO blocks bulk pull — see §4.1 row above. JWLA-033 single-PDF fetch is feasible from blueprint §12.2 URL. |
+| §5.2.1 | JWC AP rate (war-risk premia) trained on Lloyd's List/Reuters quotes | GAP | Imputation target — see §6.2.3. No raw broker-quote archive in parent. |
+| §5.2.1 | UKMTO incident logs (daily/weekly summaries) | SATISFIED | `../../Data/processed/block_g_replication/ukmto_events_2026.parquet`. Site has Sitecore JSS — bulk parsing for non-2026 incidents is INHERITED-LIMITATION (`../../Data/failed_sources.md` `ukmto_archive`). |
+| §5.2.1 | MOVE index | INHERITED-LIMITATION | Not on FRED; ICE BofA proprietary — see `../../Data/failed_sources.md` `fred_move`. Substitute with VIX (SATISFIED) in headline; flag MOVE-specific specifications as deferred. |
+| §5.2.1 | OVX index | SATISFIED | `../../Data/processed/master_block_a_daily.parquet` (FRED OVXCLS). |
+| §5.2.1 | Brent intraday (5-minute via yfinance / Alpha Vantage) | GAP | Only required for hourly event study (§6.1 footnote); 60-day rolling window must be scraped early. Daily Brent SATISFIED in `master_block_a_daily.parquet`. |
 
-Already entirely public. No changes from earlier blueprint (blueprint §5.2.3).
+### §5.2.2 Block B — Macro outcomes
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| OECD ICIO 2025 | oecd.org public download (1995–2020 coverage) | Annual | Input-output matrix Ω; chokepoint centrality C^cp | No |
-| ADB MRIO 2024 | adb.org public download | Annual | Cross-check on Ω | No |
-| OECD FIGARO | oecd.org | Annual | EU-focused sectoral detail | No |
-| OECD TiVA 2025 | oecd.org | Annual | Supplementary network primitives | No |
-| Eurostat sts_inpr_m | Already in Block B | Monthly | Sectoral production index | No |
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.2 | Bundesbank WAI (Weekly Activity Index) | INHERITED-LIMITATION | Enodia bot-challenge blocks programmatic pull — see `../../Data/failed_sources.md` `bundesbank_wai_sdmx`. Browser-authenticated manual download possible. Confirms blueprint §1.3 #4 / §3 forbidden-content cleanup (BBKI/SDMX-migration claim is hallucinated; the actual product is WAI). |
+| §5.2.2 | Eurostat IPI (sts_inpr_m) | SATISFIED | `../../Data/processed/master_block_b_ipi_panel.parquet` (12 EU geos × 9 NACE sectors, 2018-01 → 2026-03). |
+| §5.2.2 | Eurocoin (CEPR / Banca d'Italia) | GAP | Not in parent processed inventory; public monthly fetch needed. |
+| §5.2.2 | HICP flash estimates (Eurostat) | SATISFIED | `master_block_b_hicp_panel.parquet` (12 EU geos × 7 COICOP, 2018–2025). |
+| §5.2.2 | ECB Inflation Tracker (weekly Euro Area) | INHERITED-LIMITATION | `../../Data/failed_sources.md` `ecb_inflation_tracker_page` (no response after 3 retries). MIDAS imputation covariate (§6.2.2); fallback to monthly HICP only is acceptable but reduces fit. |
+| §5.2.2 | STOXX 600 | GAP | Yahoo Finance `^STOXX` fetch; not in parent processed. |
+| §5.2.2 | iTraxx Crossover | GAP | Markit/IHS public series (free with registration); not in parent processed. |
 
-### Block D — Sectoral heterogeneity for theory tests (blueprint §5.2.4)
+### §5.2.3 Block C — Production network primitives
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| Energy intensity by sector | Eurostat nrg_ind_ei, public API | Annual | σ_eff proxy by sector; cross-sectional test of Prediction 1 | No |
-| Substitution elasticities σ | Atalay (2017 AEJ Macro) replication files; Hassler–Krusell–Olovsson (2021 JPE) calibration; meta-analytic priors | [VERIFY: exact vintage/frequency of each source] | σ_eff construction | No |
-| Engineering substitutability proxy | Computed from input HHI in OECD ICIO (free, derivative) | Annual | Alternative σ_eff proxy | No |
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.3 | OECD ICIO 2025 (Ω matrix; spectral radius; Domar weights) | SATISFIED | `../../Data/processed/block_c_network/icio_2022_{Z,A,L,x,domar,meta}` (4050×4050; ρ(A)=0.5964; Domar sum=1.0000). 2020 vintage also present. |
+| §5.2.3 | ADB MRIO 2024 cross-check on Ω | SATISFIED | `../../Data/processed/block_c_network/adb2024_{Z,A,L,x,domar,domar_xval,meta}` (2625×2625; Pearson r=0.9997 vs. ICIO 2022 Domar — see `../../README.md` Block C). |
+| §5.2.3 | Iraq/Iran inclusion in MRIO | INHERITED-LIMITATION | Both aggregated to RoW in ICIO and ADB — see `../../Data/source_feasibility_report.md` §"Iraq (IRQ) and Iran (IRN) absent from MRIO tables". Workaround: JODI per-country (Iran ends 2018-07 — see `../../README.md` Block E). |
+| §5.2.3 | OECD FIGARO | GAP | Not in parent; only required if EU-focused finer sectoral detail needed beyond ICIO. |
+| §5.2.3 | OECD TiVA 2025 | GAP | Not in parent; supplementary to ICIO. |
 
-### Block E — Cross-country validation (blueprint §5.2.5)
+### §5.2.4 Block D — Sectoral heterogeneity for theory tests
 
-All free.
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.4 | Energy intensity by sector (Eurostat nrg_ind_ei) | SATISFIED | Underlies `master_block_d_energy_annual.parquet`; raw nrg_ind_ei in parent raw. |
+| §5.2.4 | Substitution elasticities σ (Atalay 2017 AEJ Macro replication; Hassler–Krusell–Olovsson 2021 JPE; meta-analytic priors) | GAP | Atalay replication files and HKO calibration values not in parent processed. Vintage / variable mapping is VERIFY. |
+| §5.2.4 | σ_eff construction | GAP | Theoretical aggregation (Team 1) + numerical mapping (Team 3); week-16 calibration document. |
+| §5.2.4 | Engineering substitutability proxy from input HHI | SATISFIED | `../../Data/processed/block_d_sectoral/icio_hhi_2022.parquet` (4050 sector-level HHI + Hormuz exposure). |
+| §5.2.4 | Binding-intensity diagonal Θ_ii ∈ [0,1] for chokepoint-centrality C^cp | GAP | Construction rule not in parent — must derive from physical capacity / observed transit utilization. |
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| SPR levels (US) | EIA, real-time public | [VERIFY: daily or weekly?] | Counterfactual 1 (SPR/IEA release modeled as Ē expansion) | No |
-| Strategic stocks (other OECD) | IEA Oil Stocks data tools, public | [VERIFY: monthly?] | Cross-country Ē variation | No |
-| Non-OECD strategic stocks | JODI Oil Database, public (caveats on Chinese/ME transparency) | [VERIFY: monthly?] | Cross-country Ē variation | No |
-| Refinery configurations | Eni World Energy Review 24th edition, October 2025, free PDF | One-time cross-section | Cross-country energy-import basket | No |
-| Energy import basket diversity | UN Comtrade, free API (compute origin Herfindahl from HS-6 codes) | Annual | H_c (Herfindahl-complement) for Prediction 2 test | No |
+### §5.2.5 Block E — Cross-country validation
 
-### Block F — Welfare analysis (blueprint §5.2.6)
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.5 | SPR levels (US) | SATISFIED | `master_block_a_weekly.parquet` (EIA weekly SAS + SAX). |
+| §5.2.5 | SPR/IEA release frequency (daily or weekly?) | VERIFY | Blueprint says "real-time public" but does not specify frequency required for §4.4 D3 / §7.4 wk28 counterfactual. |
+| §5.2.5 | Strategic stocks — other OECD (IEA Oil Stocks data tools) | INHERITED-LIMITATION | IEA pages Cloudflare-blocked — see `../../Data/failed_sources.md` `iea_hormuz_data`. EIA (US) covers main case; OECD-other coverage degraded. |
+| §5.2.5 | Non-OECD strategic stocks (JODI Oil) | SATISFIED | `master_block_e_jodi_monthly.parquet` (107 countries, 2002-01 → 2026-02; Iran ends 2018-07 INHERITED-LIMITATION per `../../README.md` Block E). |
+| §5.2.5 | Refinery configurations (Eni World Energy Review 24th ed.) | GAP | Not in parent processed; one-time PDF cross-section. |
+| §5.2.5 | Energy-import basket H_c (Herfindahl-complement from UN Comtrade HS-6) | SATISFIED (partial) | `master_block_e_comtrade_hhi.parquet` (16 EU reporters, 2018–2023). Coverage outside EU is GAP. |
+| §5.2.5 | Hormuz exporter supply share | SATISFIED | `master_block_e_hormuz_supply.parquet` (World + Hormuz production; mean share 28.3%, 2009-01 → 2026-02). |
 
-LISSY dropped entirely; replaced by free alternatives (blueprint §5.2.6). Welfare analysis is restricted to a focused EV calculation across income deciles in §5 of the paper; if EU-SILC access is delayed the paper ships without distributional analysis and it is added in revision.
+### §5.2.6 Block F — Welfare analysis
 
-| Series | Source (as given in blueprint) | Frequency | Intended use | Imputation needed? |
-|--------|-------------------------------|-----------|--------------|-------------------|
-| Household energy expenditure | Eurostat EU-SILC microdata (free with academic registration; 3–6 month wait) | Annual | EV calculation across income deciles | No |
-| Income/wealth distribution | WID.world (World Inequality Database), free | Annual | Distributional weights | No |
-| Consumer expectations | ECB Consumer Expectations Survey, free monthly | Monthly | Forward-looking welfare | No |
-| Income distribution panel | OECD Income Distribution Database, free | Annual | Distributional analysis | No |
-| Subjective energy poverty | Eurostat EU-SILC ad-hoc modules | [VERIFY: exact frequency/module vintage] | Energy poverty dimension | No |
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.6 | Household energy expenditure (Eurostat EU-SILC microdata) | INHERITED-LIMITATION | Eurostat application required (3–6 month wait) — see `../../README.md` "Known gaps" row 3 and `../../Data/source_feasibility_report.md` Block F. Blueprint allows shipping without distributional analysis and adding in revision. |
+| §5.2.6 | Income/wealth distribution (WID.world) | SATISFIED | `master_block_f_wid_fr.parquet` (France 1800–2024) + `master_block_f_wid_panel.parquet` (10 countries 2010–2024). |
+| §5.2.6 | Consumer expectations (ECB CES) | GAP | Not in parent processed; free monthly fetch. |
+| §5.2.6 | Income distribution panel (OECD IDD) | SATISFIED | `master_block_f_oecd_idd.parquet` (43 countries 2015–2023). |
+| §5.2.6 | Subjective energy poverty (Eurostat EU-SILC ad-hoc modules) | VERIFY | Blueprint does not specify module vintage / frequency. |
 
-### Block G — Placebo and out-of-sample replication events (blueprint §5.2.7)
+### §5.2.7 Block G — Placebo and out-of-sample replication events
 
-| Event | Free data sources (as given in blueprint) | Role |
-|-------|------------------------------------------|------|
-| Suez 2021 (Ever Given) | EMSA archived AIS for Suez approaches; SCA public statements; news archive for timeline. Total disruption ~11 days (not the AI document's claimed 22 days). | Out-of-sample replication |
-| Bab-el-Mandeb 2024 (Houthi) | UKMTO archived warnings; ACLED maritime events; EMSA AIS Red Sea | Out-of-sample replication |
-| Russia–Ukraine 2022 gas | TTF futures public; Eurostat gas flows; ENTSOG transparency platform | Out-of-sample replication |
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §5.2.7 | Suez 2021 (Ever Given) — EMSA AIS, SCA statements, news timeline; 11-day disruption (not 22) | SATISFIED | `../../Data/processed/block_g_replication/event_panel_suez2021.parquet` (Brent + OVX + VIX + blockage flag, 2021-02-01 → 2021-05-31). 11-day correction logged per blueprint §1.3. |
+| §5.2.7 | Bab-el-Mandeb 2024 (Houthi) — UKMTO + ACLED + EMSA Red Sea | SATISFIED | `event_panel_bab2024.parquet` (Brent + OVX + VIX + Houthi phase flags, 216 rows, 2023-09-01 → 2024-06-28). |
+| §5.2.7 | Russia–Ukraine 2022 gas — TTF + Eurostat + ENTSOG | SATISFIED | `entsog_ruua2022_daily.parquet` (7 transit points, full 2022). ENTSOG 20K-record cap is INHERITED-LIMITATION — see `../../Data/source_feasibility_report.md` Q6 answer. |
 
----
+## §6 Imputation framework
 
-## 2. Estimands
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §6.1 | Catalog of series requiring imputation under zero-budget | GAP | Five rows: BDTI, BCTI, JWC AP rate, daily inflation, intraday Brent. None pre-built in parent (parent had no commercial maritime/inflation feeds). |
+| §6.2.1 | State-space (Kalman) imputation for daily BDTI and daily BCTI; UNCTAD weekly + Brent + OVX + AIS transit covariates; pykalman / statsmodels.tsa.statespace / R MARSS | GAP | Headline Defense-3 input; high priority. BCTI training-window VERIFY (blueprint specifies 2018–2023 explicitly only for BDTI). |
+| §6.2.2 | MIDAS daily inflation imputation (Almon/beta polynomial weighting); monthly HICP flash + ECB Inflation Tracker + daily Brent + EUR/USD; midas-pro / R midasr | GAP | ECB Inflation Tracker covariate is INHERITED-LIMITATION (see §5.2.2). |
+| §6.2.3 | War-risk premium imputation: AP_t̂ = α + β₁·1{JWC listed} + β₂·OVX + β₃·regional VIX + β₄·log(days since event) + ε | GAP | Training data is Lloyd's List/Reuters published quotes — manual scraping required (legal with citation). |
+| §6.3 T1 | In-sample R² > 0.85 on 2018–2023 training | GAP | Validation per imputed series. |
+| §6.3 T2 | Out-of-sample 2024 holdout RMSE / σ ratio | GAP | Validation per imputed series. |
+| §6.3 T3 | Sign-preserving ±25% LP-IV holdout | GAP | Requires LP-IV implementation (§4.2) plus periods where true series is available. |
+| §6.3 T4 | Sensitivity to specification (state-space vs. MIDAS vs. simple regression) | GAP | Cross-method comparison. |
+| §6.4 | Three-protocol robustness reporting (with imputation / without imputation / with selectively published broker quotes) | GAP | Headline-spec deliverable; ~200 days of broker-quote observations to be archived. |
 
-### LP-IV impulse-response coefficients β^(h) (blueprint §4.2)
+## §7 Implementation timeline
 
-At each horizon h, the LP-IV estimates:
+| blueprint_ref | what_it_needs | status | notes |
+|---|---|---|---|
+| §7.1 wk1 | Theory writeup begin; EMSA / UN Global Platform / AISHub / MarineCadastre access | INHERITED-LIMITATION (data) / GAP (theory) | Parent runs AIS forward streamer; historical-pull access negotiations not realized — see `../../Data/source_feasibility_report.md` Block A. |
+| §7.1 wk2 | First public-data ingestion (ICIO 2025, ADB MRIO 2024, Eurostat sts_inpr_m, FRED Brent/MOVE/OVX, EIA SPR) | SATISFIED | All present except MOVE (INHERITED-LIMITATION, see §5.2.1). |
+| §7.1 wk3 | AIS transit panel for Hormuz from triangulated free sources; imputation prototyping for BDTI 2018–2023 | GAP | This repo's deliverable. |
+| §7.1 wk4 | **Decision gate 1** | GAP | Checklist in §13.1; tracked via `/gate1` slash command. |
+| §7.2 wk6 | Hourly Hormuz event calendar (Appendix A draft) | GAP (partial) | Daily-grain SATISFIED via UKMTO panel; hourly-grain reconstruction needed. |
+| §7.2 wk8 | Theorem 1 with full proof + imputation methodology document + 2018–2023 validation tests | GAP | Team 1 + Team 4 deliverables. |
+| §7.2 wk10 | Theorem 2 + Katz–Bonacich nesting; imputation production pipeline online | GAP | |
+| §7.2 wk12 | Theorem 3 with spectral comparative-statics proof; **Decision gate 2** | GAP | Checklist in §13.2; `/gate2`. |
+| §7.3 wk14 | Baseline LP-IV with MOP F-stat (τ = 10% and τ = 5%) and AR CIs; first-pass cross-sectional heterogeneity test | GAP | Team 2 headline deliverable. |
+| §7.3 wk16 | Calibration document with Ω, σ_eff, Ē, Θ values and sources | GAP | Team 3; values are VERIFY since blueprint does not pin them numerically (governance §2 forbids agent-supplied calibration values). |
+| §7.3 wk18 | Cross-country panel LP-IV (Prediction 2); HHI energy-diversity interaction; Conley–Hansen–Rossi sensitivity bounds | GAP | |
+| §7.3 wk20 | Quant solver complete; reproduces reduced-form IRFs within ±20% | GAP | Team 3. |
+| §7.3 wk22 | **Decision gate 3 — make-or-break** | GAP | Checklist §13.3; `/gate3`. |
+| §7.4 wk24 | Out-of-sample replication on Suez 2021 | GAP (code) | Data SATISFIED (`event_panel_suez2021.parquet`). |
+| §7.4 wk25 | Out-of-sample replication on Bab-el-Mandeb 2024 and RU–UA 2022 gas | GAP (code) | Data SATISFIED. |
+| §7.4 wk26 | Robustness battery: 30+ specifications including the three imputation-protocol forms | GAP / VERIFY | Composition of the remaining 27+ specs not enumerated in blueprint. |
+| §7.4 wk28 | SPR/IEA release counterfactual (model 11 Mar 2026 release as Ē expansion with 1.43 mbpd cap) | GAP | |
+| §7.4 wk30 | ADCOP topological-rewiring counterfactual | GAP | |
+| §7.4 wk32 | Welfare distributional analysis (EU-SILC + WID + ECB CES); **Decision gate 4** | GAP | EU-SILC may be deferred to revision (blueprint §5.2.6 contingency); `/gate4`. |
+| §7.5 wk33–36 | Full manuscript draft; internal seminar | GAP | |
+| §7.5 wk38 | Peer institution seminar revisions | GAP | |
+| §7.5 wk40 | NBER SI / SED / EEA presentation | GAP | |
+| §7.5 wk42 | Replication package: single-command rebuild from raw public data; AEA Data Editor checklist | GAP | This repo's `make all` plus parent `cd ../.. && python3 code/rebuild_all.py` per CLAUDE.md §9. |
+| §7.5 wk44 | **Decision gate 5** — pre-submission referee pass | GAP | Checklist §13.5; `/gate5`. |
+| §7.5 wk46–48 | Incorporate mock-referee revisions; submit to *Econometrica* | GAP | |
 
-y_{t+h} − y_{t−1} = α^(h) + β^(h) X_t + Σ_{k=1}^{P} γ_k^(h) W_{t−k} + u_{t+h}
+## §13 Gate checklists (cross-reference summary)
 
-where X_t is the chokepoint-pressure index (transit-collapse measure) instrumented by Z_t (JWC-amendment binary × AIS transit-collapse intensity), W_{t−k} contains lags of X_t, y_t, and predetermined macro controls (MOVE, OVX, sovereign CDS, global financial-cycle proxy), and lag length P is selected by AIC. The set {β^(h)} across horizons constitutes the macro impulse-response function. Inference is lag-augmented following Montiel Olea & Plagborg-Møller (2021 Econometrica) (blueprint §4.2).
+Gates are derivative — every box reduces to a row above. Tracked operationally via repo slash commands `/gate1` through `/gate5`.
 
-[VERIFY: the full list of outcome variables y_{t+h} to be reported — the blueprint references Bundesbank WAI, Eurostat IPI, and STOXX 600 but does not enumerate the complete set of outcome series for the headline table.]
-
-### Cross-sectional δ₁ on σ_eff (blueprint §3.5, §4.2)
-
-In the cross-sectional regression of sector-specific impulse-response magnitudes on σ_eff, the coefficient δ₁ is the estimand. Prediction 1 requires δ₁ < 0 (blueprint §3.5).
-
-### Cross-country interaction φ^(h) (blueprint §3.5, §4.3)
-
-In the panel LP-IV interacting the chokepoint shock with the Herfindahl-complement H_c (energy import basket diversity), the interaction coefficient φ^(h) is the estimand at each horizon. Prediction 2 requires φ^(h) < 0 (blueprint §3.5).
-
-### Chokepoint multiplier (blueprint §2.1, §9.3)
-
-The structural object of interest is the ratio of the binding-regime welfare loss to the Hulten first-order approximation alone. The paper targets a specific headline number for this multiplier to appear in the introduction; this is a calibration output to be engineered from §5 starting in week 1 (blueprint §9.3). [VERIFY: the specific target magnitude is determined by Team 3's calibration and is not a blueprint-prescribed value.]
-
-The model must validate by reproducing reduced-form IRFs within ±20% (blueprint §7.3 week 20, §8.3).
-
-### Calibration target moments (blueprint §7.3)
-
-The calibration document due at week 16 must contain Ω, σ_eff, Ē, and Θ values with sources (blueprint §7.3 week 16). [VERIFY: the specific moment conditions the calibration must match are not enumerated in the blueprint — these are determined by Team 3 and documented in the week-16 calibration document.]
-
-### Counterfactual outputs (blueprint §2.3, §7.4)
-
-- **SPR/IEA release counterfactual:** model the 11 March 2026 release as an Ē expansion with 1.43 mbpd cap; compare model-implied to realized macro path (blueprint §7.4 week 28).
-- **ADCOP topological-rewiring counterfactual:** computed at week 30 (blueprint §7.4 week 30).
-- **Heterogeneous EV across income deciles:** welfare distributional analysis using EU-SILC + WID + ECB CES (blueprint §2.3, §7.4 week 32).
-
----
-
-## 3. Hypotheses
-
-Three testable predictions from blueprint §3.5, stated as the blueprint states them.
-
-**Prediction 1 — Sectoral heterogeneity** (tested in §4.2):
-> "Sectors with lower σ_{eff,i} exhibit larger amplification: δ₁ < 0 in the cross-sectional regression of sector-specific impulse-response magnitudes on σ_eff." (blueprint §3.5)
-
-**Prediction 2 — Cross-country diversity** (tested in §4.3):
-> "Countries with more diversified energy import baskets (higher Herfindahl-complement H_c) show smaller amplification: φ^(h) < 0 on the interaction term in panel LP-IV." (blueprint §3.5)
-
-**Prediction 3 — Regime classification** (tested in §4.4):
-> "The binding-regime IRF should be quantitatively distinguishable from the slack-regime IRF for the same nominal shock size. Episodes where transit volumes drop below a calibrated threshold should produce IRFs proportional to C^cp_i, not λ_i alone." (blueprint §3.5)
-
----
-
-## 4. Identification assumptions
-
-### Exclusion restriction (blueprint §4.4)
-
-The instrument's validity rests on: JWC amendments and AIS-derived transit collapse affect macro outcomes *only through* the physical chokepoint constraint, conditional on controls (blueprint §4.4).
-
-Three plausible alternative channels threaten this (blueprint §4.4):
-
-1. **Geopolitical risk premium.** The same news triggers JWC amendments and moves equity risk premia, sovereign CDS, the dollar, gold.
-2. **Anticipation / second-moment effects.** Markets price escalation probability; uncertainty raises the option value of waiting and depresses investment (Bloom 2009 Econometrica).
-3. **Financial sentiment.** Confidence indices respond to dramatic news independent of physical flows.
-
-### Five-pronged defense (blueprint §4.4)
-
-**Defense 1 — granular cross-sectional identification.** Regress sectoral outcomes on (energy intensity_i × Z_t) rather than Z_t on aggregate. Risk-premium and sentiment channels affect all sectors roughly proportionally; the chokepoint channel hits energy-intensive sectors disproportionately. The differential coefficient is the physical-channel estimator, in the spirit of Acemoglu, Carvalho, Ozdaglar, Tahbaz-Salehi (2016 AER) (blueprint §4.4).
-
-**Defense 2 — partial out risk-premium proxies.** Include MOVE, OVX, VIX, sovereign CDS as controls in the LP-IV. The remaining variation in the JWC instrument after partialling out these proxies is closer to the physical channel (blueprint §4.4).
-
-**Defense 3 — tight intra-day window.** Show that BDTI/BCTI (or the imputed equivalent — see §6) move sharply at the same instant equity risk premia barely budge. The high-frequency time stamp argues for a physical not financial reading of the surprise (blueprint §4.4).
-
-**Defense 4 — placebo using non-chokepoint maritime incidents.** Pseudo-incidents in non-JWC, non-chokepoint waters (North Sea, Gulf of Mexico routine groundings) should produce null effects (blueprint §4.4).
-
-**Defense 5 — Conley–Hansen–Rossi (2012 RES) sensitivity.** Quantify the magnitude of plausible-exogeneity violation that would overturn results (blueprint §4.4).
-
-The blueprint instructs: be explicit in the paper that the headline IV identifies a *combination* of channels, then use heterogeneous treatment effects to isolate the physical component (blueprint §4.4).
-
-### Weak-IV diagnostic rules (blueprint §4.3)
-
-- Report the Montiel Olea–Pflueger (2013 JBES) effective F-statistic with **τ = 10% worst-case bias** and α = 5%; critical value **23.109**.
-- Report robustness at **τ = 5%**; critical value **37.418**.
-- When the effective F falls below threshold, use **Anderson–Rubin robust confidence intervals**.
-
-(The critical value 23.109 is specifically for τ = 10%; τ must always be stated explicitly — prior AI blueprint omitted this. Blueprint §1.3, §4.3.)
+| blueprint_ref | role |
+|---|---|
+| §13.1 | Gate 1 (week 4) summary checklist — references §7.1 rows. |
+| §13.2 | Gate 2 (week 12) summary checklist — references §7.2 rows. |
+| §13.3 | Gate 3 (week 22, make-or-break) summary checklist — references §7.3 rows. |
+| §13.4 | Gate 4 (week 32) summary checklist — references §7.4 rows. |
+| §13.5 | Gate 5 (week 44, pre-submission referee pass) summary checklist — references §7.5 rows. |
 
 ---
 
-## 5. Robustness tests
+## Phase position
 
-### Defending identification (blueprint §4.4)
-
-| Test | What it defends against |
-|------|------------------------|
-| Defense 1: granular cross-sectional (energy intensity_i × Z_t) | Risk-premium and sentiment channels confounding aggregate IV |
-| Defense 2: partial out MOVE/OVX/VIX/sovereign CDS | Geopolitical risk-premium channel |
-| Defense 3: tight intra-day BDTI/BCTI window | Financial-channel confounds vs. physical surprise |
-| Defense 4: placebo — non-chokepoint maritime incidents (North Sea, Gulf of Mexico) | Instrument contamination from any maritime news |
-| Defense 5: Conley–Hansen–Rossi (2012 RES) sensitivity bounds | Plausible-exogeneity violation magnitude |
-
-### Three imputation-protocol forms (blueprint §6.4)
-
-Every headline empirical specification is reported in all three forms:
-
-| Form | Description |
-|------|-------------|
-| 1. Public-data only with imputation | Headline specification. Uses BDTI/BCTI/AP-rate/daily inflation as imputed series. |
-| 2. Public-data only without imputation | Restricted to series natively public at daily frequency; drops some auxiliary controls. |
-| 3. Public-data + selectively published broker quotes | Adds actual JWC AP rate observations on the ~200 days they were published in Lloyd's List articles. |
-
-Pass criterion: all three produce qualitatively identical results. If they diverge, this becomes a finding about sensitivity to data construction (blueprint §6.4).
-
-### Out-of-sample replication (blueprint §5.2.7, §7.4)
-
-- Suez 2021 (Ever Given) — week 24 (blueprint §7.4)
-- Bab-el-Mandeb 2024 (Houthi) — week 25 (blueprint §7.4)
-- Russia–Ukraine 2022 gas — week 25 (blueprint §7.4)
-
-Sign must replicate across all three events (blueprint §8.2 success criterion).
-
-### Full robustness battery (blueprint §7.4 week 26)
-
-30+ specifications including the three imputation-protocol forms above (blueprint §7.4 week 26).
-
-[VERIFY: the specific composition of the remaining 27+ specifications beyond the three imputation-protocol forms is not enumerated in the blueprint.]
-
----
-
-## 6. Imputation requirements
-
-Four series require imputation; one series uses a free substitute (blueprint §6.1).
-
-### BDTI — Baltic Dirty Tanker Index (blueprint §6.1, §6.2.1)
-
-- **Original frequency:** Daily, proprietary
-- **Target frequency:** Daily
-- **Method:** State-space model (Kalman smoother)
-- **State-space structure:** latent daily state y^(d)_t = F y^(d)_{t−1} + η_t (state evolution); weekly observation y^(w,obs)_t = H y^(d)_t + ε_t; daily covariates x^cov_t = G y^(d)_t + ν_t
-- **Training covariates:** UNCTAD weekly observations + Brent + OVX + AIS transit count
-- **Training window:** 2018–2023 (when full daily data was available in archived sources) (blueprint §6.3)
-- **Holdout:** 2024 entirely
-- **Implementation:** pykalman, statsmodels.tsa.statespace, or R MARSS
-- **§6.3 validation tests (all four must pass):**
-  1. **In-sample fit:** R² > 0.85 on training period
-  2. **Out-of-sample prediction:** Hold out 2024; train on 2018–2023; assess RMSE relative to standard deviation of the series
-  3. **Sign-preserving impulse responses:** LP-IV result must have same sign and within ±25% magnitude when run on imputed vs. true series in periods where both are available
-  4. **Sensitivity to specification:** Vary model form (state-space vs. MIDAS vs. simple regression) and confirm LP-IV result is qualitatively stable
-
-### BCTI — Baltic Clean Tanker Index (blueprint §6.1, §6.2.1)
-
-- **Original frequency:** Daily, proprietary
-- **Target frequency:** Daily
-- **Method:** State-space model; separate state vector from BDTI
-- **Training covariates:** Same as BDTI
-- **Training window:** [VERIFY: blueprint specifies 2018–2023 explicitly only for BDTI; confirm applicable window for BCTI]
-- **§6.3 validation tests:** Same four tests as BDTI
-
-### JWC AP rate — war-risk premia (blueprint §6.1, §6.2.3)
-
-- **Original frequency:** Bespoke broker quotes (irregular)
-- **Target frequency:** Daily
-- **Method:** Regression model
-- **Model specification:** AP_t̂ = α + β₁·1{JWC listed}_t + β₂·OVX_t + β₃·regional VIX_t + β₄·log(days since event_t) + ε_t
-- **Training data:** Published broker quotes archived in Lloyd's List articles and Reuters reports (legal with citation; point-in-time aggregates of bespoke contracts, not commercial datasets per se)
-- **Validation metric:** Out-of-sample R² on holdout windows
-- **§6.3 validation tests:** Same four tests as BDTI
-
-### PriceStats daily inflation (blueprint §6.1, §6.2.2)
-
-- **Original frequency:** Daily, commercial
-- **Target frequency:** Daily
-- **Method:** MIDAS mixed-frequency regression (Ghysels, Santa-Clara, Valkanov 2004)
-- **Model:** π̂^(d)_t = β₀ + Σ_{k=0}^{K} β₁·W(k;θ)·π^(m)_{t−k} + γ′z^(d)_t + u_t, where π^(m) is monthly HICP at lag k, W(k;θ) is Almon or beta polynomial weighting function, z^(d) contains daily Brent + EUR/USD + ECB tracker
-- **Training data:** Monthly HICP flash (Eurostat) + weekly ECB Inflation Tracker + daily Brent + EUR/USD
-- **Implementation:** midas-pro Python package or R midasr
-- **§6.3 validation tests:** Same four tests as BDTI
-
-### Intraday Brent sub-5-minute (blueprint §6.1)
-
-- **Original frequency:** Tick, commercial
-- **Target frequency:** 5-minute
-- **Method:** Substitute Yahoo Finance 5-minute bars (free via yfinance)
-- **Note:** Only needed for hourly event study
-- **§6.3 validation tests:** Same four tests, adapted to 5-minute granularity
-
-**Failure rule:** If any imputed series fails the four §6.3 tests, it is dropped from the headline specification and used only as a robustness check (blueprint §6.3).
-
----
-
-## 7. Decision gates
-
-Five gates from blueprint §13. At each gate, all listed conditions must be checked before proceeding.
-
-### Gate 1 — Week 4 (blueprint §13.1)
-
-- [ ] EMSA academic access requested
-- [ ] UN Global Platform registration submitted
-- [ ] AISHub + MarineCadastre archives downloaded
-- [ ] Hormuz event calendar drafted from public sources
-- [ ] Theory team has KKT setup and regime characterization
-- [ ] Imputation team has read state-space and MIDAS literature; selected packages
-- [ ] OECD ICIO 2025, ADB MRIO 2024, Eurostat sts_inpr_m, FRED Brent ingested
-
-Decisions at gate: pivot data sources if needed; scope theory if needed (blueprint §7.1 week 4).
-
-### Gate 2 — Week 12 (blueprint §13.2)
-
-- [ ] Theorems 1, 2, 3 complete with full proofs
-- [ ] Theorem 1 sent to one external senior theorist for early feedback
-- [ ] Imputation production pipeline online; daily BDTI/BCTI/AP/inflation flowing
-- [ ] Validation tests passed for all imputed series (R² > 0.85 in-sample; sign-preserving in LP-IV holdout)
-- [ ] Master daily/hourly panel built; chokepoint centrality computed
-
-Green light for quant team to begin solver (blueprint §13.2).
-
-### Gate 3 — Week 22 — the make-or-break gate (blueprint §13.3)
-
-- [ ] Headline LP-IV: F-stat > 23.109 at τ = 10%
-- [ ] Cross-sectional heterogeneity test (Prediction 1): δ₁ < 0 on σ_eff, statistically significant
-- [ ] Cross-country panel test (Prediction 2): interaction term φ^(h) < 0, significant
-- [ ] All three robustness protocols (with/without imputation, with broker-quote subset) produce qualitatively identical results
-- [ ] Quant model reproduces reduced-form IRFs within ±20%
-
-**Failure action:** rescope to AEJ:Macro tier or pivot the contribution. Do not proceed to counterfactuals on a wounded foundation (blueprint §13.3).
-
-### Gate 4 — Week 32 (blueprint §13.4)
-
-- [ ] Counterfactual 1 (SPR/IEA release) produces validation: model-implied path within reasonable error band of realized
-- [ ] Counterfactual 2 (ADCOP rewiring) produces a meaningful magnitude
-- [ ] Welfare distributional analysis usable, or explicitly deferred to revision
-- [ ] Robustness battery complete (30+ specifications)
-- [ ] Out-of-sample replications successful on Suez 2021, Bab-el-Mandeb 2024, Russia–Ukraine 2022 gas
-
-Decision: include or defer welfare analysis to revision (blueprint §13.4).
-
-### Gate 5 — Week 44 — pre-submission referee pass (blueprint §13.5)
-
-- [ ] Manuscript draft complete with all six sections + Appendix C
-- [ ] Mock referee report received from two external senior economists
-- [ ] Replication package: single-command rebuild from raw public data to all figures and tables
-- [ ] AEA Data Editor checklist satisfied
-- [ ] Cover letter drafted with the deliberate-public-data sentence
-- [ ] All citations verified against primary sources
-- [ ] No AI-generated content in manuscript without human verification
-
-If all five gates pass, submit to *Econometrica* in week 48 (blueprint §13.5).
-
----
-
-## 8. Prohibited AI uses
-
-Reproduced from blueprint §8.5.1 governance table.
-
-| Acceptable AI usage | Prohibited AI usage |
-|---------------------|---------------------|
-| Drafting boilerplate prose (institutional background, data appendix narrative) | Generating citations or factual claims about real-world events |
-| Code review and bug-finding | Theorem statements or proofs |
-| Literature search for related work | Calibration parameter values |
-| Translating between Python/R/Julia | Final manuscript prose without senior review |
-| Brainstorming robustness checks (proposals only — human decides) | Headline framing or contribution paragraph |
-
-From blueprint §8.5.1: `"No AI-drafted content enters the manuscript repo without a human verification pass against primary sources."`
-
-The original Vallarino sandpiles, Forman–Ricci curvature, hallucinated Bundesbank migration, and exaggerated Suez tail in the AI-generated documents are the failure modes this governance prevents (blueprint §8.5.1).
-
----
-
-## 9. Forbidden content
-
-Items from earlier AI-generated drafts that must never be reintroduced. From blueprint §1.3.
-
-1. **Vallarino (2026) sandpile economics / loss-of-dissipativity.** Built on a single non-peer-reviewed arXiv preprint (arXiv:2604.13890) by a non-economist; the cited "loss-of-dissipativity condition" references a Vallarino (2026b) companion paper that does not exist as a standalone artifact. **Cut entirely** (blueprint §1.3, §12.4).
-
-2. **Forman–Ricci curvature applied to production networks.** Machinery from financial-network and brain-network literature where it has not been established in production economics. Adds zero predictive content over the standard spectral argument and forces the paper to defend a borrowed concept. **Cut entirely** (blueprint §1.3, §3.3).
-
-3. **"Hulten's theorem fails."** Technically wrong framing. Correct framing: Hulten's theorem (the mathematical statement) holds; its first-order approximation becomes inadequate once σ_eff → 0, because second-order terms diverge. **Reframe correctly** (blueprint §1.3, §2.2).
-
-4. **Bundesbank BBKI series / 30 June 2026 SDMX migration.** Both are hallucinated. The actual Bundesbank product is the WAI (Weekly Activity Index), with no such migration. **Fix: use WAI from api.statistiken.bundesbank.de** (blueprint §1.3, §5.2.2).
-
-5. **Suez 2021 "22-day disruption tail."** The canal was physically blocked 6 days 7 hours; the backlog cleared in approximately 11 days total. **Use 11 days** (blueprint §1.3, §5.2.7).
-
-6. **Montiel Olea–Pflueger F-statistic without τ specification.** The critical value 23.109 is specifically for τ = 10% worst-case bias. **Always state τ explicitly** (blueprint §1.3, §4.3).
+Per CLAUDE.md §0 the inheritance shifts the project ladder: parent has completed Phase 4 (raw acquisition, 62 datasets) and the structural portion of Phase 5 (43 processed parquet/numpy files plus IO matrices). This repo is currently in **Phase 1 (blueprint extraction)** — this very file. The next deliverable is the **Phase 2 pre-analysis plan** (`docs/pre_analysis_plan.md`, to be git-tagged `pap-v1.0` before any estimation code runs per CLAUDE.md §4–§5). Before drafting the PAP the human must resolve the items in `docs/open_questions.md` (every VERIFY row above plus the two preexisting questions about §3.4 / §9.3 hard-precondition status and the Econometrica-tier journal pivot rule). Phases 4 and 5 are reopened only for the GAP rows above whose remediation is clearly inside this repo's scope (chiefly §6 imputation series and the §5.2.1–§5.2.5 small-tail acquisitions); inherited limitations are acknowledged, not resolved.

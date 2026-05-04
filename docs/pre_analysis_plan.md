@@ -270,6 +270,14 @@ Applied to every LP-IV regression at every (outcome, horizon) cell, per blueprin
 
 Tests blueprint §3.5 P1: δ₁ < 0.
 
+> **Estimation method augmented per `docs/pap_amendments.md` Amendment 1
+> (2026-05-05).** The monthly LP-IV specification below is retained as the
+> baseline and complemented by a three-method sparse-window stack
+> (MIDAS reverse-direction, Bayesian LP with informative priors, synthetic
+> control + matrix completion). Joint reporting; agreement across methods is
+> the inferential claim. See the amendment for spec details, identifying
+> assumptions, and the revised Gate 3 / Gate 5 criteria.
+
 ### 4.1 First step — sector-specific LP-IV
 
 For each NACE Rev.2 Section i, estimate by 2SLS with the energy-intensity-interacted
@@ -330,6 +338,11 @@ footnote.
 ## 5. Prediction 2 — cross-country panel
 
 Tests blueprint §3.5 P2: φ^(h) < 0.
+
+> **Estimation method augmented per `docs/pap_amendments.md` Amendment 1
+> (2026-05-05).** The monthly panel LP-IV specification below is retained
+> and complemented by the same three-method sparse-window stack as §4. See
+> the amendment for spec details and the revised Gate 3 / Gate 5 criteria.
 
 ### 5.1 Country sample
 
@@ -475,6 +488,13 @@ No binary pass/fail — informativeness criterion.
 
 Three pre-registered events (blueprint §5.2.7). Sign must replicate across all three
 (blueprint §8.2 success criterion).
+
+> **Inferential weight elevated per `docs/pap_amendments.md` Amendment 1
+> (2026-05-05).** These three events have full post-event monthly windows and
+> serve as the cross-event consistency check for the chokepoint-multiplier
+> magnitude estimated on the sparse Hormuz monthly window. The pass criteria
+> below are unchanged; numerical agreement across the four events is now a
+> co-headline reporting requirement.
 
 ### 8.1 Suez 2021 (Ever Given)
 
@@ -682,6 +702,12 @@ Script: `code/gates/gate2_check.py`.
 
 Script: `code/gates/gate3_check.py`.
 
+> **G3.2 and G3.3 evaluation rule amended per `docs/pap_amendments.md`
+> Amendment 1 (2026-05-05).** Each condition is now evaluated jointly across
+> the three monthly methods; the gate passes if at least 2 of 3 methods
+> produce the required sign with consistent magnitude. See the amendment for
+> the exact 2-of-3 rule and the magnitude-consistency definition.
+
 | ID | Condition | Criterion |
 |---|---|---|
 | G3.1 | Headline instrument strength | MOP effective F ≥ **23.109** at τ = 10% for WAI at h = h* |
@@ -713,6 +739,12 @@ Script: `code/gates/gate4_check.py`.
 ### 11.5 Gate 5 — week 44 (blueprint §13.5)
 
 Script: `code/gates/gate5_check.py`.
+
+> **Pre-submission referee pass scope amended per `docs/pap_amendments.md`
+> Amendment 1 (2026-05-05).** The mock-referee package must include an
+> explicit comparison of the three monthly methods (side-by-side IRF figure
+> or table per Prediction, brief discussion of method disagreement, and the
+> OOS-replication consistency check).
 
 | Condition | Criterion |
 |---|---|
