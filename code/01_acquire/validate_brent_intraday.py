@@ -5,7 +5,7 @@ Checks: non-empty, datetime index, Close > 0, NaN fraction < 10%,
 row count plausible for 60-day 5-min window (~18k rows max).
 
 Expected ticker: BZ=F (Brent crude, ICE). CL=F (WTI) is not acceptable per PI decision
-(Session 3.6). Fetch via code/01_acquire/fetch_brent_intraday.py (hardened, no fallback).
+(Session 3.6). Fetch via code/01_acquire/brent_intraday.py (hardened, BZ=F-only).
 
 Run: python3 code/01_acquire/validate_brent_intraday.py
 Exit 0 = pass, exit 1 = fail.

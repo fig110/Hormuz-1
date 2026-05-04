@@ -104,3 +104,37 @@ Options:
   (a) Re-fetch BZ=F from network/VPN with ICE futures access
   (b) Accept CL=F — add explicit [INHERITED-LIMITATION] note in imputation appendix
   (c) Use parent-repo fred_brent_dcoilbrenteu (daily Brent) for imputation; intraday only for Defense 3 window test
+
+## Session 3.7 — Final Acquisition Cleanup (2026-05-05)
+
+### brent_intraday.py dead-code removal
+- Removed silent CL=F (WTI) fallback branch entirely.
+- Removed sys.exit(1) deprecation guard (the dead code it guarded is gone).
+- File now contains only the BZ=F path with hardened retry-with-backoff (3 attempts, 5/30/120s) and structured failure logging to acquisition_log.md.
+- Consolidated: deleted code/01_acquire/fetch_brent_intraday.py (Session 3.6 temporary name); brent_intraday.py is now the single canonical hardened fetcher.
+- Updated references in code/01_acquire/register_brent_intraday.py and code/01_acquire/validate_brent_intraday.py to point at brent_intraday.py.
+- Idempotency confirmed: re-ran 2026-05-05 — produced 13289 BZ=F rows (sha256=871f6652ceb4beca…) covering 2026-02-23 05:00 → 2026-05-04 20:55 UTC; rolling-window growth vs Session 3.6's 13275 rows is expected behaviour.
+- `grep -i "CL=F\|fallback\|wti" code/01_acquire/brent_intraday.py` returns nothing.
+
+### acquire_freely_available.py — DELETED
+File removed. Rationale:
+1. Not referenced from anywhere — no Makefile target, no other script imports/calls it, no docs cite it.
+2. Mixes fetch + register concerns (one of the canonical CLAUDE.md §12 violations).
+3. Bundles many series in one script — violates CLAUDE.md §12 "one concern per script".
+4. Uses deprecated `tag:` manifest schema instead of `dataset_id:`.
+5. Would re-introduce the 4 parent-repo duplicate manifest entries (ovx_index, brent_daily, vix_index, hicp_ea_cp00) that Session 3.5 explicitly removed under CLAUDE.md §7.
+6. Would re-introduce iTraxx (DROPPED in Session 3.5) and Eurocoin (DEFERRED in Session 3.5) as PENDING entries.
+7. Superseded by the per-series `<series>.py` fetcher + `register_<series>.py` pattern established in Session 3.
+
+**Orphan files left on disk** (untracked, not registered in manifest, created by acquire_freely_available.py):
+- `data/raw/A/brent_daily.csv` — parent-repo duplicate (CLAUDE.md §7 forbids re-listing)
+- `data/raw/A/move_index.csv` — see note below
+- `data/raw/A/ovx_index.csv` — parent-repo duplicate
+- `data/raw/A/vix_index.csv` — parent-repo duplicate
+- `data/raw/B/eurostat_ipi.csv` — parent-repo duplicate
+- `data/raw/B/hicp_ea_cp00.csv` — parent-repo duplicate
+- `data/raw/B/stoxx600.csv` — superseded by `data/raw/B/stoxx600_daily.csv` (yfinance ^STOXX, registered)
+
+The orphan files are not committed and not registered. They have no effect on the verifier or downstream code. Disposition is a separate question for PI (delete from disk vs keep as scratch).
+
+**MOVE index follow-up (note for PI):** parent-repo `failed_sources.md` lists `fred_move` as failed (ICE BofA proprietary). The deleted script's `acquire_fred("MOVE", …)` call apparently succeeded — `data/raw/A/move_index.csv` exists on disk. If MOVE is in fact retrievable via the FRED CSV endpoint, it is a genuine GAP series that should be re-acquired through a dedicated `code/01_acquire/move.py` + `register_move.py` pair in a follow-up session. Not done in this session — the deleted script's output is not in a registerable schema, and re-fetching via a proper per-series script is the cleaner path.

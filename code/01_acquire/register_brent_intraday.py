@@ -2,7 +2,7 @@
 Registration: intraday crude 5-min bars (brent_intraday_5m.csv).
 
 Reads data/raw/A/brent_intraday_5m.csv, computes sha256, upserts manifest.
-Run AFTER fetch_brent_intraday.py (or code/01_acquire/brent_intraday.py) succeeds.
+Run AFTER code/01_acquire/brent_intraday.py succeeds.
 
 Run: python3 code/01_acquire/register_brent_intraday.py
 """
