@@ -8,8 +8,8 @@ NOTE: This file is a rolling 60-day window. Re-running the fetcher on a later
 date will change the sha256. The manifest entry is overwritten on each re-fetch;
 prior hash is lost. For the frozen defense3_intraday analysis, freeze the file
 once the event window (Feb-May 2026) is fully within the 60-day window.
-[INHERITED-LIMITATION: intraday Brent coverage limited to rolling 60-day window
-— see data/raw/acquisition_log.md]
+NOTE: yfinance 60-day limit is a collection constraint of this repo, not an inherited
+parent-repo gap. Documented in data/raw/acquisition_summary.md and docs/acquisition_failures.md.
 
 Run: python3 code/scripts/register_brent_intraday.py
 """

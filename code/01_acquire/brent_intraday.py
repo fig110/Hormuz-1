@@ -16,8 +16,8 @@ Re-fetch required periodically to extend coverage for the event window.
 NOTE: yfinance limits intraday history to approximately 60 days. The Hormuz
 event window (Feb–May 2026) requires forward-looking re-fetches as that period
 is within the 60-day window, then freezing the file once the period has passed.
-[INHERITED-LIMITATION: intraday Brent coverage limited to rolling 60-day window
-— see data/raw/acquisition_log.md]
+NOTE: yfinance 60-day limit is a collection constraint of this repo, not an inherited
+parent-repo gap. Documented in data/raw/acquisition_summary.md and docs/acquisition_failures.md.
 
 Run: python3 code/01_acquire/brent_intraday.py
 """
