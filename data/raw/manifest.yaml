@@ -131,19 +131,6 @@ files:
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
-- dataset_id: brent_intraday_5m
-  path: data/raw/A/brent_intraday_5m.csv
-  source_url: 'https://finance.yahoo.com (via yfinance CL=F ticker, interval=5m, period=60d)
-    — NOTE: BZ=F (Brent) returned empty; CL=F (WTI) used as proxy. PI decision required
-    on CL=F acceptability for §6.2.3 war-risk premium imputation.'
-  fetch_date: '2026-05-04T18:31:20Z'
-  sha256: 7e89771cda0ec1c6c8198528b4f9751e10e7778b2068635eb0ff9144673b72a9
-  intended_use: Intraday WTI crude 5-min bars (CL=F proxy for Brent BZ=F); Defense
-    3 intraday window exclusion-restriction test (PAP §6 Defense 3). PROXY — PI must
-    confirm WTI acceptable before frozen promotion.
-  license_note: Yahoo Finance data; personal and educational/research use only; not
-    for redistribution
-  parent_repo_equivalent_id_if_any: null
 - dataset_id: ecb_ces
   path: data/raw/F/ecb_ces.csv
   source_url: https://data-api.ecb.europa.eu/service/data/CES (ECB SDW REST API)
