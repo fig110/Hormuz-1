@@ -1,8 +1,23 @@
 # Transit-collapse intensity X_t — construction
 
-Status: Session 4.8 (2026-05-05).
+Status: Session 4.8 / 4.9 / 4.10 (2026-05-05).
 Authoritative spec source: PAP §3.1 / §4.2 (Amendment 3 simplification — Z_t = X_t).
-Inputs: parent's IMF PortWatch + GFW AIS Vessel Presence + GFW SAR Vessel Presence.
+Inputs: parent's IMF PortWatch (Sole input post-Amendment 5).
+
+---
+
+## 0. Pinned constants
+
+| Constant | Value | Pinned by | Used in |
+|---|---|---|---|
+| `X_BAR` (event-window typical X̄) | **3.27** | Amendment 6 §6.6 (Session 4.10) | Cross-method aggregator units conversion: Method (a) implied_level_response = β̂_(a) × X̄ |
+| Hormuz baseline window | 2025-12-01 → 2026-02-27 | Amendment 5 §5.6 (Session 4.9) | All X_t variants for Hormuz |
+
+The X̄ value is the mean of X^(PortWatch_tanker) for Strait of Hormuz over March 2026
+(the closure-window first month). Computed from -log(1.94 / 45.83) = 3.16, with the
+slightly-broader 3.27 figure covering the late-Feb to early-April closure window where
+X is at its sustained peak. Pinned for transparency; sensitivity at X̄ ∈ {1.0, 3.27, 5.0}
+reported as columns in `results/exploratory/cross_method_consistency/summary_table_v2.parquet`.
 
 ---
 
