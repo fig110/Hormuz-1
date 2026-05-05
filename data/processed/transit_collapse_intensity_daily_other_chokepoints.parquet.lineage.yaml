@@ -1,11 +1,11 @@
 artifact_id: transit_collapse_intensity_daily_other_chokepoints
-produced_at: '2026-05-05T11:31:00Z'
+produced_at: '2026-05-05T11:45:58Z'
 produced_by:
   script_path: code/02_impute/transit_intensity/construct_X.py
-  git_sha: cb8be7b6e03606e48e6402fb986c6b9e02bd7ac4
+  git_sha: fbd16da427ddc9e55e986689c122c0921d4a3f79
 inputs:
 - source: parent_dataset_id:imf_portwatch_chokepoints_daily
   sha256: 9c420d7499d74feede083d4fcd371a1431384157ec4d7e9a3f5afc3f59fca274
-  role: PortWatch n_tanker, n_total, n_cargo daily counts (primary)
+  role: PortWatch n_tanker, n_total, n_cargo daily counts (sole input)
 pap_version: exploratory
 seed: 20260501

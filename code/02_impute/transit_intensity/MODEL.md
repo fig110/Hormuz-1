@@ -41,6 +41,17 @@ downstream.
 
 ## 3. Variants
 
+> **Variant set finalized per `docs/pap_amendments.md` Amendment 5
+> (Session 4.9, 2026-05-05).** Two variants only: PortWatch_tanker
+> (headline) and PortWatch_total (sensitivity). The Session-4.8
+> GFW_polygon_nonfishing and GFW_SAR_proxy variants are removed from
+> the X_t parquet — they measure different constructs (polygon-presence,
+> per-pass SAR detections) from PortWatch's gate-crossings, and a
+> robustness comparison would be apples-to-oranges. SAR is repurposed
+> as a separate descriptive **trapped-vessel index** at
+> `code/02_impute/trapped_vessel_index/construct_TVI.py` →
+> `data/processed/trapped_vessel_index_daily.parquet`.
+
 ### 3.1 PortWatch_tanker (HEADLINE)
 
 - Source: parent `imf_portwatch_chokepoints_daily` column `n_tanker`

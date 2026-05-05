@@ -10,3 +10,4 @@ parent_consumers:
   - transit_collapse_intensity_daily
   gfw_sar_detections_hormuz:
   - transit_collapse_intensity_daily
+  - trapped_vessel_index_daily

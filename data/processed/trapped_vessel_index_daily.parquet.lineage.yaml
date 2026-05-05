@@ -1,0 +1,11 @@
+artifact_id: trapped_vessel_index_daily
+produced_at: '2026-05-05T11:45:59Z'
+produced_by:
+  script_path: code/02_impute/trapped_vessel_index/construct_TVI.py
+  git_sha: fbd16da427ddc9e55e986689c122c0921d4a3f79
+inputs:
+- source: parent_dataset_id:gfw_sar_detections_hormuz
+  sha256: 9302631eee9ffbbbc5150372c163787b07c57dd3de48e2497a49d0d830f1b56c
+  role: GFW SAR Vessel Presence; aggregated to daily detection counts in Hormuz polygon
+pap_version: exploratory
+seed: 20260501

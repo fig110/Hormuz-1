@@ -26,8 +26,6 @@ import lineage as _lineage_mod
 
 PARENT_DATA = REPO / ".." / ".." / "Data"
 PORTWATCH_CSV = PARENT_DATA / "raw" / "block_a_chokepoint" / "portwatch" / "portwatch_chokepoints_daily.csv"
-GFW_AIS_JSONL = PARENT_DATA / "raw" / "block_a_chokepoint" / "gfw" / "gfw_ais_presence_hormuz.jsonl"
-GFW_SAR_JSONL = PARENT_DATA / "raw" / "block_a_chokepoint" / "gfw" / "gfw_sar_detections_hormuz.jsonl"
 PARENT_MANIFEST = PARENT_DATA / "manifest.json"
 
 OUT_DIR = REPO / "data" / "processed"
@@ -68,60 +66,10 @@ def parent_sha256(parent_id: str) -> str:
     return "parent_id_not_found"
 
 
-def aggregate_gfw_ais_to_daily(jsonl_path: Path) -> pd.DataFrame:
-    """Sum unique mmsi per date for non-fishing vesselType (CARGO + OTHER + BUNKER + PASSENGER + CARRIER).
-
-    IMPORTANT (Session 4.8 finding): GFW Vessel Presence measures POLYGON PRESENCE
-    not GATE CROSSINGS. A vessel anchored in the polygon for 5 days is counted on
-    each of those 5 days; a vessel transiting quickly is counted only once. This
-    diverges fundamentally from PortWatch's gate-line methodology — pre-event
-    daily-by-daily correlation is ~zero (vs ≥0.85 expected if both measured the
-    same construct). The GFW polygon-presence metric is NOT a substitute for
-    PortWatch tanker counts. Used here as a complementary signal with explicit
-    caveat — see MODEL.md §3.3.
-
-    GFW vesselType taxonomy in the v3 4Wings public-presence dataset DOES NOT
-    include 'TANKER' as a category. Tankers are subsumed under 'OTHER' in the
-    public-tier classification. Filtering to non-fishing types is the closest
-    achievable proxy.
-    """
-    NONFISHING = {"CARGO", "OTHER", "BUNKER", "PASSENGER", "CARRIER"}
-    daily: defaultdict = defaultdict(set)
-    with open(jsonl_path) as f:
-        for line in f:
-            try:
-                rec = json.loads(line)
-            except Exception:
-                continue
-            vt = rec.get("vesselType")
-            if vt not in NONFISHING:
-                continue
-            d = rec.get("date")
-            mmsi = rec.get("mmsi")
-            if not d or not mmsi:
-                continue
-            daily[d].add(mmsi)
-    rows = [{"date": pd.Timestamp(d), "n_ais_polygon_nonfishing": len(mmsis)}
-            for d, mmsis in daily.items()]
-    return pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
-
-
-def aggregate_gfw_sar_to_daily(jsonl_path: Path) -> pd.DataFrame:
-    """Sum SAR detection counts across spatial cells per date."""
-    daily: defaultdict = defaultdict(int)
-    with open(jsonl_path) as f:
-        for line in f:
-            try:
-                rec = json.loads(line)
-            except Exception:
-                continue
-            d = rec.get("date")
-            n = rec.get("detections")
-            if not d or n is None:
-                continue
-            daily[d] += int(n)
-    rows = [{"date": pd.Timestamp(d), "n_sar_detections": v} for d, v in daily.items()]
-    return pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
+# GFW aggregation moved to code/02_impute/trapped_vessel_index/construct_TVI.py
+# per Amendment 5 (Session 4.9). The polygon-presence and SAR signals do not
+# belong in the X_t variant set because they measure different constructs from
+# PortWatch's gate-crossings (Session 4.8 surface-and-stop finding).
 
 
 def compute_X(transits: pd.Series, baseline: float) -> tuple[pd.Series, pd.Series]:
@@ -139,59 +87,30 @@ def build_hormuz_panel() -> pd.DataFrame:
     print("Loading PortWatch chokepoint daily counts …")
     pw = pd.read_csv(PORTWATCH_CSV, parse_dates=["date"])
     hormuz_pw = pw[pw["portname"] == "Strait of Hormuz"].copy()
-    hormuz_pw = hormuz_pw[["date", "n_tanker", "n_total", "n_cargo"]].sort_values("date")
+    hormuz_pw = hormuz_pw[["date", "n_tanker", "n_total", "n_cargo"]].sort_values("date").reset_index(drop=True)
     print(f"  PortWatch Hormuz: {len(hormuz_pw)} rows, {hormuz_pw['date'].min().date()} → {hormuz_pw['date'].max().date()}")
 
-    print("Aggregating GFW AIS Vessel Presence …")
-    ais = aggregate_gfw_ais_to_daily(GFW_AIS_JSONL)
-    print(f"  GFW AIS daily: {len(ais)} rows, {ais['date'].min().date()} → {ais['date'].max().date()}")
-
-    print("Aggregating GFW SAR detections …")
-    sar = aggregate_gfw_sar_to_daily(GFW_SAR_JSONL)
-    print(f"  GFW SAR daily: {len(sar)} rows, {sar['date'].min().date()} → {sar['date'].max().date()}")
-
-    # Outer-join on date — use earliest start across all sources
-    df = hormuz_pw.merge(ais, on="date", how="outer").merge(sar, on="date", how="outer")
-    df = df.sort_values("date").reset_index(drop=True)
+    df = hormuz_pw.copy()
     df["chokepoint"] = "Strait of Hormuz"
 
-    # Compute baselines from Hormuz pre-event window
+    # Baselines from PortWatch pre-event window
     bw = df[(df["date"] >= HORMUZ_BASELINE_START) & (df["date"] <= HORMUZ_BASELINE_END)]
     baselines = {
         "n_tanker": float(bw["n_tanker"].mean()),
         "n_total": float(bw["n_total"].mean()),
-        "n_ais_polygon_nonfishing": float(bw["n_ais_polygon_nonfishing"].mean()),
-        "n_sar_detections": float(bw["n_sar_detections"].mean()),
     }
     print(f"\nBaselines (Hormuz, {HORMUZ_BASELINE_START.date()}→{HORMUZ_BASELINE_END.date()}):")
     for k, v in baselines.items():
         print(f"  {k:30s}  baseline = {v:.2f}/day")
 
-    # Compute X variants. Naming reflects the actual metric each measures
-    # (gate-crossings vs polygon-presence) so downstream consumers do not
-    # accidentally treat them as substitutes — see MODEL.md §3.
+    # Two X variants per Amendment 5 §5.3 Decision 1.
     df["X_PortWatch_tanker"], df["floor_pw_tanker"] = compute_X(df["n_tanker"], baselines["n_tanker"])
     df["X_PortWatch_total"], df["floor_pw_total"] = compute_X(df["n_total"], baselines["n_total"])
-    df["X_GFW_polygon_nonfishing"], df["floor_gfw_ais"] = compute_X(df["n_ais_polygon_nonfishing"], baselines["n_ais_polygon_nonfishing"])
-    df["X_GFW_SAR_proxy"], df["floor_gfw_sar"] = compute_X(df["n_sar_detections"], baselines["n_sar_detections"])
 
-    # Diagnostic: pre-event correlation between PortWatch n_tanker (gate-crossing)
-    # and GFW non-fishing presence (polygon-presence). Expected to be LOW because
-    # the two metrics measure different constructs (Session 4.8 finding).
+    # Sensitivity correlation (sanity): tanker vs total internal consistency
     pre = df[(df["date"] >= PRE_EVENT_CORR_START) & (df["date"] <= PRE_EVENT_CORR_END)]
-    pre_clean = pre.dropna(subset=["n_tanker", "n_ais_polygon_nonfishing"])
-    corr_pre = float(pre_clean[["n_tanker", "n_ais_polygon_nonfishing"]].corr().iloc[0, 1])
-    print(
-        f"\nPre-event 2024+2025 correlation, PortWatch n_tanker (gate-crossing) "
-        f"vs GFW non-fishing (polygon-presence):  {corr_pre:.3f}"
-    )
-    print(
-        "  This near-zero correlation is EXPECTED — PortWatch counts unique "
-        "gate-line crossings while GFW Vessel Presence counts polygon-resident "
-        "MMSI-days. The two metrics are not substitutes; do not interpret the "
-        "GFW polygon-presence variant as an independent reconstruction of "
-        "transit counts. SAR variant has its own polygon-vs-gate caveat."
-    )
+    corr_pre = float(pre[["X_PortWatch_tanker", "X_PortWatch_total"]].corr().iloc[0, 1])
+    print(f"\nInternal consistency (X_PortWatch_tanker vs X_PortWatch_total), pre-event 2024+2025: {corr_pre:.3f}")
     return df, baselines, corr_pre
 
 
@@ -221,13 +140,12 @@ def build_other_chokepoint_panel() -> pd.DataFrame:
 def write_diagnostics(hormuz_df: pd.DataFrame, baselines: dict,
                       corr_pre: float, other_df: pd.DataFrame) -> None:
     print("\nWriting diagnostics …")
-    # 1. 4-variant overlay (text-based since matplotlib not assumed)
+    # 1. 2-variant overlay (per Amendment 5 — only the 2 PortWatch variants now)
     diag_subset = hormuz_df[(hormuz_df["date"] >= pd.Timestamp("2025-10-01"))
                              & (hormuz_df["date"] <= pd.Timestamp("2026-04-30"))][
-        ["date", "X_PortWatch_tanker", "X_PortWatch_total",
-         "X_GFW_polygon_nonfishing", "X_GFW_SAR_proxy"]
+        ["date", "X_PortWatch_tanker", "X_PortWatch_total"]
     ]
-    diag_subset.to_csv(DIAG_DIR / "hormuz_4_variants.csv", index=False)
+    diag_subset.to_csv(DIAG_DIR / "hormuz_2_variants.csv", index=False)
 
     # 2. Headline n_tanker raw counts annotated
     head = hormuz_df[(hormuz_df["date"] >= pd.Timestamp("2025-12-01"))
@@ -240,7 +158,7 @@ def write_diagnostics(hormuz_df: pd.DataFrame, baselines: dict,
     pre = hormuz_df[(hormuz_df["date"] >= PRE_EVENT_CORR_START)
                       & (hormuz_df["date"] <= PRE_EVENT_CORR_END)]
     evt = hormuz_df[(hormuz_df["date"] >= EVENT_START)]
-    cols_X = ["X_PortWatch_tanker", "X_PortWatch_total", "X_GFW_polygon_nonfishing", "X_GFW_SAR_proxy"]
+    cols_X = ["X_PortWatch_tanker", "X_PortWatch_total"]
     pre_corr = pre[cols_X].corr().round(3)
     evt_corr = evt[cols_X].corr().round(3)
     with open(DIAG_DIR / "pairwise_corr_table.csv", "w") as f:
@@ -276,17 +194,11 @@ def main():
     # Diagnostics
     write_diagnostics(hormuz_df, baselines, corr_pre, other_df)
 
-    # Lineage sidecar
+    # Lineage sidecar — PortWatch only per Amendment 5 §5.3 Decision 1
     inputs = [
         {"source": "parent_dataset_id:imf_portwatch_chokepoints_daily",
          "sha256": parent_sha256("imf_portwatch_chokepoints_daily"),
-         "role": "PortWatch n_tanker, n_total, n_cargo daily counts (primary)"},
-        {"source": "parent_dataset_id:gfw_ais_presence_hormuz_hourly",
-         "sha256": parent_sha256("gfw_ais_presence_hormuz_hourly"),
-         "role": "GFW AIS Vessel Presence; aggregated to daily unique-mmsi counts (vesselType in TANKER, CARGO)"},
-        {"source": "parent_dataset_id:gfw_sar_detections_hormuz",
-         "sha256": parent_sha256("gfw_sar_detections_hormuz"),
-         "role": "GFW SAR Vessel Presence; daily detection counts (length filter not applied — caveat in MODEL.md)"},
+         "role": "PortWatch n_tanker, n_total, n_cargo daily counts (sole input)"},
     ]
     _lineage_mod.write_lineage_header(
         artifact_path=OUT_HORMUZ,
@@ -299,16 +211,12 @@ def main():
     _lineage_mod.write_lineage_header(
         artifact_path=OUT_OTHER,
         artifact_id="transit_collapse_intensity_daily_other_chokepoints",
-        inputs=[inputs[0]],  # PortWatch only for the other-chokepoints panel
+        inputs=inputs,
         produced_by="code/02_impute/transit_intensity/construct_X.py",
         pap_version="exploratory",
         seed=20260501,
     )
     _lineage_mod.update_consumed_by("imf_portwatch_chokepoints_daily",
-                                    "transit_collapse_intensity_daily", scope="parent")
-    _lineage_mod.update_consumed_by("gfw_ais_presence_hormuz_hourly",
-                                    "transit_collapse_intensity_daily", scope="parent")
-    _lineage_mod.update_consumed_by("gfw_sar_detections_hormuz",
                                     "transit_collapse_intensity_daily", scope="parent")
     _lineage_mod.update_consumed_by("imf_portwatch_chokepoints_daily",
                                     "transit_collapse_intensity_daily_other_chokepoints", scope="parent")
@@ -318,19 +226,19 @@ def main():
     print(f"Pre-event 2025-Q4 mean (Hormuz):")
     pre_q4 = hormuz_df[(hormuz_df["date"] >= pd.Timestamp("2025-10-01"))
                           & (hormuz_df["date"] <= pd.Timestamp("2025-12-31"))]
-    for col in ["n_tanker", "n_total", "n_ais_polygon_nonfishing", "n_sar_detections"]:
-        print(f"  {col:30s}  {pre_q4[col].mean():.2f}/day")
+    for col in ["n_tanker", "n_total"]:
+        print(f"  {col:25s}  {pre_q4[col].mean():.2f}/day")
     print(f"\nMarch 2026 mean (Hormuz):")
     mar = hormuz_df[(hormuz_df["date"] >= pd.Timestamp("2026-03-01"))
                        & (hormuz_df["date"] <= pd.Timestamp("2026-03-31"))]
-    for col in ["n_tanker", "n_total", "n_ais_polygon_nonfishing", "n_sar_detections"]:
-        print(f"  {col:30s}  {mar[col].mean():.2f}/day")
+    for col in ["n_tanker", "n_total"]:
+        print(f"  {col:25s}  {mar[col].mean():.2f}/day")
     print(f"\nApril 2026 mean (Hormuz):")
     apr = hormuz_df[(hormuz_df["date"] >= pd.Timestamp("2026-04-01"))
                        & (hormuz_df["date"] <= pd.Timestamp("2026-04-30"))]
-    for col in ["n_tanker", "n_total", "n_ais_polygon_nonfishing", "n_sar_detections"]:
-        print(f"  {col:30s}  {apr[col].mean():.2f}/day")
-    print(f"\nPre-event correlation (gate-crossing vs polygon-presence): {corr_pre:.3f}  (expected near zero — different constructs)")
+    for col in ["n_tanker", "n_total"]:
+        print(f"  {col:25s}  {apr[col].mean():.2f}/day")
+    print(f"\nPortWatch tanker vs total internal consistency (pre-event): {corr_pre:.3f}")
 
 
 if __name__ == "__main__":
