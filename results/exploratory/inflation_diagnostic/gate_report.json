@@ -1,0 +1,34 @@
+{
+  "sigma_y_pct": 1.7179421751527335,
+  "test_1_in_sample_r2_beta": 0.9754882487368034,
+  "test_1_pass": true,
+  "test_2_rmse_holdout_pct": 0.2265100558784685,
+  "test_2_rmse_over_sigma": 0.1318496391523368,
+  "test_2_pass": true,
+  "test_3_corr_aggregated": 0.717687530354665,
+  "test_3_mag_diff_over_sigma": 0.06815240503347537,
+  "test_3_pass": true,
+  "test_4_corr_min_pairwise": 0.06786511268471018,
+  "test_4_max_pairwise_rmse_over_sigma": 0.7989519755271629,
+  "test_4_pairs": {
+    "beta_vs_almon": {
+      "corr": 0.736726225923732,
+      "rmse_over_sigma": 0.6031625463258542
+    },
+    "beta_vs_unr": {
+      "corr": 0.5013239394195835,
+      "rmse_over_sigma": 0.22989550452434385
+    },
+    "almon_vs_unr": {
+      "corr": 0.06786511268471018,
+      "rmse_over_sigma": 0.7989519755271629
+    }
+  },
+  "test_4_pass": false,
+  "spec_in_sample_r2": {
+    "beta": 0.9754882487368034,
+    "almon": 0.7658609667111684,
+    "unrestricted": 0.985661949715082
+  },
+  "all_tests_pass": false
+}
