@@ -16,3 +16,6 @@ parent_consumers:
   eurostat_sts_inpr_m:
   - method_a_midas_per_country_estimates
   - method_b_bayes_lp_posterior_irfs
+  - method_c_synth_control_per_country_gaps
+  un_comtrade_api:
+  - method_c_synth_control_per_country_gaps

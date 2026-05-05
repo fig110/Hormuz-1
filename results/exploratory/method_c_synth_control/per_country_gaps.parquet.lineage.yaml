@@ -1,0 +1,17 @@
+artifact_id: method_c_synth_control_per_country_gaps
+produced_at: '2026-05-05T12:06:01Z'
+produced_by:
+  script_path: code/03_estimate/method_c_synth_control/run_method_c.py
+  git_sha: 5518d6827eefa44ae47924be3f7a1c493e01dbc0
+inputs:
+- source: parent_dataset_id:eurostat_sts_inpr_m
+  sha256: 02c6e997fbc75855aca3394af116bfe3358c144afddbd9a295424b0041a096c0
+  role: monthly IPI panel
+- source: this_repo_dataset_id:hicp_panel_extended
+  sha256: see_lineage_sidecar
+  role: monthly HICP panel
+- source: parent_dataset_id:un_comtrade_api
+  sha256: parent_no_sha
+  role: Hormuz import share (donor-pool definition ε_c ≤ 0.05)
+pap_version: exploratory
+seed: 20260501
