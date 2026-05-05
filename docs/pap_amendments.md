@@ -247,3 +247,124 @@ hereby superseded; the gate logic in PAP §11.3 G3.2 / G3.3 is whatever
 this clarification specifies, namely the 2-of-3 cross-method headline
 rule. PAP §11.3 already carries the cross-reference pointer to this
 amendment (added Session 3.95).
+
+---
+
+## Amendment 2 — 2026-05-05T00:00:00Z
+
+**PAP sections affected:** §1.1 (Appendix C target output reference),
+§9 (imputation validation gates — series under validation, four-test
+gate scope), §9.1 (imputation series list), §11 (Gate 4 / Gate 5
+deliverables that mention Appendix C scope).
+
+**Decision maker:** PI (Ali, 2026-05-05).
+
+**Pre-amendment results:** None. No imputation outputs exist; no
+estimation code in `code/03_estimate/`; no exploratory or frozen
+estimates. The Session 4 survey explicitly stopped before any fit because
+all four series had hard input or toolchain blockers.
+
+### 2.1 Rationale
+
+The original PAP §9 listed four series (BDTI, BCTI, JWC AP rate, daily
+HICP inflation) as the imputation deliverable, with Appendix C framed as
+"the freestanding methodological contribution — paper Appendix C". The
+Session 4 survey found that three of the four series have hard input or
+toolchain blockers that cannot be resolved within blueprint §5.1's
+public-data framing without compromising it (BDTI/BCTI archival series
+require licensed Baltic Exchange access; JWC AP rate broker quotes live
+behind paywalls; rpy2/midasr requires R as a system dependency that
+breaks the AEA Data Editor single-command rebuild). Rather than weaken
+the public-data framing or add an R toolchain to the rebuild path, the
+PI elected to narrow the imputation deliverable.
+
+### 2.2 What was learned
+
+Three lessons from the Session 4 survey crystallised the trade-offs:
+
+1. The headline LP-IV pricing channel is already identified by inherited
+   parent series (`fred_brent_dcoilbrenteu`, `fred_ovx`) plus this-repo
+   `brent_intraday_5m` for Defense 3. The Baltic Tanker indices (BDTI /
+   BCTI) were a robustness cross-check, not load-bearing for the
+   headline; the Session 3.95 PAP entry that placed them in §9.1 did so
+   for completeness rather than necessity.
+2. The JWC AP rate magnitude was a Defense 2 robustness control. The
+   binary listing indicator (the LP-IV instrument component per
+   blueprint §4.2) is a *separate* artefact, extractable from the
+   parent's `jwc_lma_bulletins` Firecrawl scrape without imputation.
+3. R-as-system-dependency is not free under the AEA Data Editor
+   replication-package constraint. A pure-Python MIDAS path
+   (`midas-pro`, fall back to numpy/scipy from Ghysels-Santa-Clara-
+   Valkanov 2004) preserves the methodological content of blueprint
+   §6.2.2 without forcing a non-Python toolchain into the rebuild.
+
+### 2.3 Decisions (verbatim from PI 2026-05-05)
+
+**Decision 1 — Series 1 BDTI: deferred to post-submission revision.**
+Removed from Appendix C scope. Rationale: not load-bearing for headline
+LP-IV (Brent + OVX + intraday Brent cover the pricing channel);
+licensed-mirror acquisition would compromise blueprint §5.1 public-data
+framing.
+
+**Decision 2 — Series 2 BCTI: deferred to post-submission revision.**
+Same rationale.
+
+**Decision 3 — Series 3 JWC AP rate: AP-rate magnitude regression
+dropped.** The JWC binary listing indicator is retained as the LP-IV
+instrument component per blueprint §4.2 (Z_t = JWC-amendment binary ×
+AIS transit-collapse intensity). The binary indicator is extracted from
+the parent's `jwc_lma_bulletins` Firecrawl JSON, not imputed. AP-rate
+magnitude was a Defense-2 robustness control; dropping it removes one
+robustness column from §4.4 of the paper, not headline.
+
+**Decision 4 — Series 4 daily inflation MIDAS: toolchain switched from
+rpy2/midasr (Session 3.96 Item 1, hereby superseded) to pure-Python.**
+Primary: `midas-pro` Python package. If `midas-pro` lacks a required
+feature, fall back to a numpy/scipy scratch implementation following
+Ghysels-Santa-Clara-Valkanov 2004. Rationale: reproducibility hardens
+— no R dependency in the AEA Data Editor rebuild path; `midas-pro` is
+sufficient for beta-polynomial / Almon / monthly-to-daily MIDAS which
+is what blueprint §6.2.2 specifies.
+
+### 2.4 Supersession of Session 3.96 Item 1
+
+Session 3.96 added a clarification to Amendment 1 §1.2 method (b) /
+Method (c) and was the source of the rpy2/midasr toolchain mandate for
+the Series 4 MIDAS imputation. **Decision 4 above hereby supersedes
+Session 3.96 Item 1's toolchain choice.** All other Session 3.96
+clarifications (Method (a) FE-reduction in §1.2 paragraph 1; cross-method
+agreement as headline gate in §1.4) are unaffected and remain in force.
+
+### 2.5 PAP delta — what is now narrower
+
+| PAP location | Pre-Amendment-2 status | Post-Amendment-2 status |
+|---|---|---|
+| §9.1 series list (4 rows: BDTI, BCTI, JWC AP, daily HICP, intraday Brent) | All 5 rows authoritative for first-submission Appendix C | Only the daily HICP inflation row authoritative for first-submission Appendix C; intraday Brent row unchanged (no imputation, just substitute); BDTI / BCTI rows deferred to post-submission revision; JWC AP row dropped from imputation scope (binary listing indicator retained as a separate non-imputed extraction artefact under `code/01_acquire/extract_jwc_binary.py`). |
+| §9.2 Test 1 (in-sample R² > 0.85) | Applied to all 4 imputed series | Applied to daily HICP inflation only |
+| §9.3 Test 2 (RMSE/σ ≤ 0.50 on holdout) | Same | Same |
+| §9.4 Test 3 (sign-preserving check) | Same | Same — for daily HICP inflation, ground truth gap forces the test to run on monthly-aggregated imputed vs real monthly HICP per Session 4 PI note in S12. |
+| §9.5 Test 4 (specification sensitivity, 3 model classes) | Same | Same |
+| §9.6 Failure rule | Per-series | Per-series; with 1 series in scope, failure = drop the daily-inflation imputation entirely from headline. |
+| §1.1 "Target output: Appendix C; Table C.1" | LP-IV β̂^(h) tables for all outcomes | Unchanged (LP-IV target output is separate from imputation appendix). |
+| Reference at §9 line 541 ("freestanding methodological contribution — paper Appendix C") | 4-series methodological appendix | 1-series demonstration of the §6.3 four-test validation framework. The methodological framework remains the contribution; the empirical demonstration narrows. |
+| §11.4 Gate 4 condition "Robustness battery: All 34 specifications complete" | Includes 4 imputed-series robustness comparators | Same 34 specifications, but BDTI/BCTI/JWC-AP comparators replaced by `[deferred to revision]` annotations in the comparator family; the count remains 34. |
+| §11.5 Gate 5 "Manuscript complete: six sections + Appendix C present" | Appendix C covers 4-series imputation framework | Appendix C covers 1-series imputation framework + a "Series Deferred" subsection citing this amendment. |
+
+### 2.6 Implementation checkpoints
+
+- The JWC binary extraction (Decision 3, retained instrument component)
+  is processing of inherited data, not new acquisition. No new
+  `data/raw/manifest.yaml` entry. Lineage records `parent_dataset_id:
+  jwc_lma_bulletins` as the input.
+- The EUR/USD daily acquisition for Decision 4 is a small ECB SDW pull.
+  This-repo `dataset_id: eurostat_eurusd_daily`.
+- The daily-inflation MIDAS pipeline runs `midas-pro` first; if
+  `midas-pro` lacks a feature, the agent surfaces and the PI decides
+  between scratch numpy/scipy implementation or spec reduction.
+
+### 2.7 Acceptance contract
+
+This amendment becomes effective on commit. The PAP cross-reference
+pointers at §9, §9.1, §1.1 (Appendix C reference), and §11.4 / §11.5
+land in the same commit so that any future reader of the PAP sees the
+narrowed scope at the relevant location.

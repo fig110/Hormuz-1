@@ -78,7 +78,9 @@ No estimand may be added post-tag without a PAP amendment.
 
 - **Pass threshold:** ≤ 20% deviation between model-implied IRFs and reduced-form LP-IV
   IRFs at every targeted moment (blueprint §8.3).
-- **Target output:** Appendix C; Table C.1.
+- **Target output:** Appendix C; Table C.1. *(Imputation appendix scope narrowed
+  to a single series — daily HICP inflation MIDAS — per
+  `docs/pap_amendments.md` Amendment 2.)*
 
 ### 1.7 SPR/IEA release counterfactual
 
@@ -539,6 +541,14 @@ Every imputed series must pass all four blueprint §6.3 tests *before* it enters
 headline specification. Failure → series is dropped from headline and used only as
 robustness check. Validation report deliverable: `docs/imputation_validation_appendix.md`
 (this is the freestanding methodological contribution — paper Appendix C).
+
+> **Series scope narrowed per `docs/pap_amendments.md` Amendment 2 (2026-05-05).**
+> BDTI and BCTI imputations deferred to post-submission revision; JWC AP-rate
+> magnitude regression dropped (binary listing indicator retained as a
+> non-imputed extraction artefact, see Decision 3). Only the daily HICP
+> inflation MIDAS imputation remains in scope for first-submission
+> Appendix C. Toolchain for the surviving series switched to pure-Python
+> (`midas-pro`); Session 3.96 Item 1 (rpy2/midasr) hereby superseded.
 
 ### 9.1 Series under validation
 
