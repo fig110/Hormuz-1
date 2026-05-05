@@ -1,0 +1,17 @@
+artifact_id: cross_method_consistency_summary
+produced_at: '2026-05-05T12:08:06Z'
+produced_by:
+  script_path: code/03_estimate/cross_method/run_cross_method.py
+  git_sha: d6d5dffcb1b14914ff97341f2f70ad92a72fffe8
+inputs:
+- source: upstream_artifact_id:method_a_midas_per_country_estimates
+  sha256: see_lineage_sidecar
+  role: Method (a) MIDAS β̂ per country
+- source: upstream_artifact_id:method_b_bayes_lp_posterior_irfs
+  sha256: see_lineage_sidecar
+  role: Method (b) λ=0.10 h=0 posterior mean per country
+- source: upstream_artifact_id:method_c_synth_control_per_country_gaps
+  sha256: see_lineage_sidecar
+  role: Method (c) event-mean gap per country
+pap_version: exploratory
+seed: 20260501
