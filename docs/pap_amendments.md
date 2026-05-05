@@ -467,6 +467,24 @@ This is a conservative reading; if a stricter reader views the
 "primary defense" framing as a spec change, file a small follow-up
 amendment.
 
+**Session 4.7 update (2026-05-05).** After Session 4.7, daily AIS-derived
+transit data is available via parent's `imf_portwatch_chokepoints_daily`
+(74,844 daily-chokepoint rows × 28 chokepoints, 2019-01-01 → 2026-04-26)
+and the token-deferred `gfw_ais_presence_hormuz_hourly` /
+`gfw_sar_detections_hormuz`. The "AIS Feb 28 – May 3 forward-streamer gap"
+INHERITED-LIMITATION is replaced by the documented vessel-AIS-darkness
+measurement-error caveat (PortWatch's own warning that vessels under
+sanctions or in conflict zones may switch off AIS transponders); this is
+a different, more bounded limitation. It should be addressed in §4.4
+Defense-1 narrative as a known **endogenous undercount** during the
+closure — vessels going dark *as a behavioural response to* the closure
+sharpens rather than confounds the LP-IV first stage (the undercount goes
+the right direction relative to the treatment-effect sign and is itself a
+manifestation of the chokepoint stress). The headline `Z_t = X_t`
+identification under the simplified Bartik decomposition (§3.4) is
+unchanged; PortWatch supplies the X_t values that the daily LP-IV
+(Session 6) consumes.
+
 ---
 
 ## Amendment 4 — 2026-05-05T00:00:00Z
