@@ -15,3 +15,4 @@ parent_consumers:
   - hicp_panel_extended
   eurostat_sts_inpr_m:
   - method_a_midas_per_country_estimates
+  - method_b_bayes_lp_posterior_irfs

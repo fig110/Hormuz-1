@@ -1,0 +1,14 @@
+artifact_id: method_b_bayes_lp_posterior_irfs
+produced_at: '2026-05-05T12:03:12Z'
+produced_by:
+  script_path: code/03_estimate/method_b_bayes_lp/run_method_b.py
+  git_sha: 90064db2d1531c33a6a9f0d6443c7f6cc1abf6b1
+inputs:
+- source: parent_dataset_id:eurostat_sts_inpr_m
+  sha256: 02c6e997fbc75855aca3394af116bfe3358c144afddbd9a295424b0041a096c0
+  role: monthly IPI panel (sector-aggregated)
+- source: this_repo_dataset_id:hicp_panel_extended
+  sha256: see_lineage_sidecar_at_data_processed
+  role: monthly HICP panel
+pap_version: exploratory
+seed: 20260501
