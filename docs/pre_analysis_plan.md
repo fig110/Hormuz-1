@@ -167,6 +167,16 @@ X_t = 0 when transit ≥ baseline (slack); X_t > 0 when transit collapses below 
 
 Following `pap_decisions.md` P2.
 
+> **X_t variant set finalized per `docs/pap_amendments.md` Amendment 5
+> (2026-05-05).** X_t has two columns in `data/processed/transit_collapse_intensity_daily.parquet`:
+> headline `X_PortWatch_tanker` (gate-crossings, Hormuz n_tanker / 2025-Q4
+> baseline; placebo-validated against 7 control chokepoints, March 2026
+> X = 3.27 vs max elsewhere = 0.17) and sensitivity `X_PortWatch_total`
+> (broader vessel scope, internal consistency at corr 0.90 pre-event).
+> GFW polygon-presence and SAR-detection variants removed from X_t (they
+> measure different constructs); SAR is repurposed as a separate
+> descriptive trapped-vessel index — see Amendment 5 §5.3.
+
 > **Instrument structure simplified per `docs/pap_amendments.md` Amendment 3
 > (2026-05-05).** The JWC binary listing-event multiplier is dropped (parent
 > Firecrawl scrape did not capture LMA underwriter-decision bulletins; alternative
@@ -456,6 +466,17 @@ All five defenses pre-registered and required (blueprint §4.4). None is optiona
 > argument here becomes the primary exclusion-restriction defense. The
 > spec below is unchanged; what shifts is the inferential weight.
 
+> **Within-event SAR-vs-AIS robustness removed per `docs/pap_amendments.md`
+> Amendment 5 (2026-05-05).** The originally-planned Stage-4 SAR-vs-AIS
+> within-event robustness check (Session 4.8 plan) is replaced by (i) the
+> eight-chokepoint contemporaneous placebo (within-event, cross-chokepoint
+> — Hormuz uniquely shows X_t = 3.27 in March 2026 while seven controls
+> remain near zero), and (ii) the OOS replication suite (Suez 2021, BAM
+> 2024, RU-UA 2022) per Amendment 1 §1.3 + §8 (cross-event consistency).
+> AIS-darkness referee response: footnote citing PortWatch's documented
+> caveat plus Amendment 3 §3.4's "endogenous undercount sharpens the
+> first stage" framing.
+
 Sector-specific LP-IV from §4.1 with instrument (EI_i × Z_t) is Defense 1. The differential
 coefficient on energy intensity is the physical-channel estimator, in the spirit of
 Acemoglu, Carvalho, Ozdaglar, Tahbaz-Salehi (2016 *AER*).
@@ -514,6 +535,15 @@ Three pre-registered events (blueprint §5.2.7). Sign must replicate across all 
 > magnitude estimated on the sparse Hormuz monthly window. The pass criteria
 > below are unchanged; numerical agreement across the four events is now a
 > co-headline reporting requirement.
+
+> **OOS now carries the SOLE within-event robustness load per
+> `docs/pap_amendments.md` Amendment 5 (2026-05-05).** With the
+> Session-4.8 SAR-vs-AIS within-event robustness check removed
+> (construct-mismatch finding), the OOS replication suite below is now
+> the primary cross-event robustness check for the chokepoint
+> multiplier. All four events (Hormuz + 3 OOS) use the PortWatch
+> `n_tanker` construction for X_t per Amendment 5 §5.3 Decision 1, so
+> the cross-event comparison is methodologically uniform.
 
 ### 8.1 Suez 2021 (Ever Given)
 

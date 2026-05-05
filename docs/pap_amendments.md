@@ -606,3 +606,145 @@ The MIDAS pipeline re-runs with the new Test 4 definition; if it passes,
 Stage D production lands in the next commit (`data/processed/imputed_daily_inflation.parquet`
 with full lineage sidecar). If even the redefined Test 4 fails, the
 imputation is dropped from headline per PAP §9.6 failure rule.
+
+---
+
+## Amendment 5 — 2026-05-05T00:00:00Z
+
+**PAP sections affected:** §3.2 (X_t variant set), §4.4 (Defense
+narrative — replaces SAR robustness with eight-chokepoint placebo),
+§5.4 (quant model auxiliary signals — adds trapped-vessel index), §8
+(OOS replication carries within-event robustness load).
+
+**Decision maker:** PI (Ali, 2026-05-05, Session 4.9).
+
+**Pre-amendment results:** None promoted to `results/frozen/`. Session
+4.8's `data/processed/transit_collapse_intensity_daily.parquet` carried
+4 X variants (PortWatch_tanker, PortWatch_total, GFW_polygon_nonfishing,
+GFW_SAR_proxy); this amendment narrows the X_t set in that parquet to
+two variants and migrates the SAR-derived series to a separate
+descriptive parquet. No estimation has yet consumed the wider variant
+set.
+
+### 5.1 Rationale
+
+Session 4.8's S4 surface-and-stop trip-wire fired: pre-event
+correlation between PortWatch n_tanker (gate-crossing) and GFW non-
+fishing daily count (polygon-presence) was -0.008, far below the 0.85
+threshold. Investigation showed the disagreement is **not** a
+methodology bug but a fundamental construct mismatch — PortWatch
+counts gate-line crossings (each transit once) while GFW Vessel
+Presence counts polygon-resident MMSI-days (an anchored vessel is
+counted on each day of presence). The two metrics measure different
+things; comparing them for "robustness" was apples-to-oranges from
+inception.
+
+Two options existed: (a) build a per-vessel trajectory gate-crossing
+reconstruction from GFW's `/v3/events` per-position endpoint (real
+work, ~1 session); (b) accept that PortWatch is the right
+gate-crossing source on its own (with placebo validation) and
+repurpose the GFW SAR signal into a separate descriptive role. The
+PI chose (b) because the eight-chokepoint placebo result (Hormuz
+March 2026 X = 3.27 vs max elsewhere = 0.17) provides overwhelming
+identification on PortWatch alone — a within-event SAR comparator
+adds methodological complexity without strengthening the headline.
+
+### 5.2 What was learned
+
+Three lessons crystallised from Session 4.8:
+
+1. **PortWatch is the canonical free public source** for chokepoint
+   gate-crossing daily transit counts. Coverage 2019–2026 across 28
+   chokepoints with vessel-class disaggregation; methodology
+   citations Cerdeiro-Komaromi-Liu-Saeed (IMF WP 20/57) and
+   Arslanalp-Koepke-Verschuur (IMF WP 25/93) anchor the citation
+   record. No substitute is needed.
+2. **GFW Vessel Presence and SAR detections measure different
+   constructs** from PortWatch and from each other. Forcing them into
+   a "robustness ensemble" with PortWatch confounds the
+   exclusion-restriction story. SAR retains value as a descriptive
+   signal of stuck-vessel accumulation (the 44% SAR decline vs 96%
+   gate-crossing decline is *itself* evidence of trapped tankers,
+   consistent with the IEA OMR April 2026 estimate of ~390 trapped
+   vessels with ~210 laden).
+3. **The eight-chokepoint contemporaneous placebo** is the natural
+   defense against alternative-shock confounds (e.g., did global
+   maritime traffic decline in March 2026 for unrelated reasons?).
+   With the seven non-Hormuz chokepoints showing flat X_t in March
+   2026, that confound class is ruled out. This becomes a primary
+   methodological finding for the paper §4.4 Defense narrative —
+   stronger than any AIS-vs-SAR within-event comparison.
+
+### 5.3 Decisions (verbatim from PI 2026-05-05)
+
+**Decision 1 — X_t architecture finalized.**
+- Headline X_t = X_t^(PortWatch_tanker). Placebo-validated against 7
+  control chokepoints (Hormuz March 2026 X = 3.27, max elsewhere =
+  0.17).
+- X_t^(PortWatch_total) retained as a sensitivity check (broader
+  vessel scope, internal consistency at corr 0.90 pre-event).
+- X_t^(GFW_polygon_nonfishing) and X_t^(GFW_SAR_proxy) REMOVED from
+  the X_t variant set. They measure different constructs (polygon-
+  presence and per-pass SAR detections vs gate-crossing) and a
+  robustness comparison would be conceptually wrong.
+
+**Decision 2 — SAR data repurposed.**
+- SAR detection counts become a separate descriptive signal: the
+  "trapped-vessel index" capturing stuck-tanker accumulation during
+  the closure.
+- The 44% SAR decline vs 96% gate-crossing decline is itself
+  informative — it confirms the IEA OMR finding of ~390 trapped
+  tankers (210 laden) during the closure window.
+- Move SAR-derived series to a separate parquet:
+  `data/processed/trapped_vessel_index_daily.parquet` with its own
+  lineage.
+- Document this signal's role in MODEL.md as descriptive (not LP-IV
+  instrument, not its robustness, but useful for figures and §3
+  chokepoint-multiplier interpretation).
+
+**Decision 3 — Robustness architecture.**
+- Drop within-event SAR-vs-AIS robustness from the headline plan.
+- Cross-event consistency via OOS replication (Suez 2021 / Bab 2024 /
+  RU-UA 2022, all using PortWatch n_tanker construction) carries the
+  robustness load. Per Amendment 1 §1.3, this is already part of the
+  design.
+- The eight-chokepoint contemporaneous placebo result becomes a
+  primary methodological finding for the paper (§4.4 Defense
+  narrative).
+- AIS-darkness referee response: footnote citing PortWatch's
+  documented caveat plus Amendment 3 §3.4 reweighting note. No
+  within-event AIS-independent X_t variant required.
+
+### 5.4 Supersession
+
+None. Amendment 5 is **additive** to Amendment 3 (which simplified Z_t
+= X_t) — Amendment 5 specifies *which* X_t variant set is canonical.
+Amendment 1 §1.3 OOS replication elevation is reinforced
+(carry the within-event robustness load now that SAR comparator is
+removed). Sessions 4.7 / 4.8 PortWatch and GFW acquisitions remain
+intact in the parent repo; the data continue to live there for future
+referee-response work.
+
+### 5.5 PAP delta — what is now narrower
+
+| PAP location | Pre-Amendment-5 spec | Post-Amendment-5 spec |
+|---|---|---|
+| §3.2 X_t variants | 4 candidate variants per Session 4.8 spec (PortWatch_tanker, PortWatch_total, GFW_polygon_nonfishing, GFW_SAR_proxy) | **2 variants**: PortWatch_tanker (headline) + PortWatch_total (sensitivity). GFW variants removed from the X_t variant set. |
+| §4.4 Defense plan — within-event robustness | Stage 4 SAR-independent robustness on Method (b) per Session 4.8 plan | **Removed.** Replaced by (i) eight-chokepoint contemporaneous placebo (within-event, cross-chokepoint), (ii) OOS replication cross-event consistency per Amendment 1 §1.3 (Suez 2021, BAM 2024, RU-UA 2022, all using PortWatch n_tanker construction). |
+| §5.4 quant model auxiliary signals | Not previously specified | **Added.** Trapped-vessel index (SAR detections in Hormuz polygon, daily) as a descriptive auxiliary signal for the chokepoint-multiplier interpretation in §3 and for figures. Lives in `data/processed/trapped_vessel_index_daily.parquet`. Not an LP-IV instrument; not a robustness comparator. |
+| §8 OOS replication weight | Per Amendment 1 §1.3 — co-headline cross-event consistency check | Reinforced — OOS now carries the *sole* within-event robustness load (because the SAR within-event comparator is removed). |
+| §4.4 AIS-darkness referee response | Stage 4 SAR-independent X_t variant | Footnote citing PortWatch's documented AIS-darkness caveat plus Amendment 3 §3.4 reweighting note (the "endogenous undercount sharpens the first stage" framing). |
+
+### 5.6 Acceptance contract
+
+This amendment becomes effective on commit. The PAP cross-reference
+pointers at §3.2, §4.4, §5.4, §8 land in the same commit so any
+future reader of the PAP sees the narrowed X_t variant set, the
+elevated placebo / OOS robustness, and the trapped-vessel index
+auxiliary signal at the relevant locations.
+
+The X_t parquet at `data/processed/transit_collapse_intensity_daily.parquet`
+is rewritten in the next commit to drop the GFW variants. The
+trapped-vessel index parquet at `data/processed/trapped_vessel_index_daily.parquet`
+is created in the same commit. Both carry full lineage sidecars per
+CLAUDE.md §13.
