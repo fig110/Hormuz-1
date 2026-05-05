@@ -222,6 +222,18 @@ X_t = a^(h) + c^(h) Z_t + Σ_{k=1}^{P+h} d_k^(h) W_{t−k} + ε_{t+h}
 
 ### 3.4 Lag length P (selection rule)
 
+> **Daily LP-IV spec — sample window, horizon set, control lag structure
+> revised per `docs/pap_amendments.md` Amendment 8 (2026-05-05).**
+> Family B headline: event-window estimation (60 trading days pre-event
+> + 60 trading days post-event ≈ 120 days), horizon set h ∈ {0, 1, 2,
+> 3, 5, 7, 10, 15, 20, 25, 30}, lagged (h-1 day) risk-volatility controls.
+> Family A (the original full-panel + h ∈ {0,1,2,5,10} + same-day
+> controls spec) is retained as a robustness exercise demonstrating
+> spec sensitivity. Cross-event consistency now reads from
+> `cross_event_consistency_family_b.parquet`. Eight-chokepoint placebo
+> (locked at d30342c per Amendment 7 §7.3) remains headline identifying
+> evidence regardless of Family B quantitative results.
+
 Following `pap_decisions.md` P5. AIC computed on the *reduced-form OLS* regression of
 (y_{t+h} − y_{t−1}) on Z_t and W_{t−k}, before IV. P is selected once per
 (outcome, frequency) pair and held fixed across all horizons h for that outcome. AIC =

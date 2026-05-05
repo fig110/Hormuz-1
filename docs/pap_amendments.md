@@ -1027,3 +1027,177 @@ The agent will not file additional amendments to gate specifications
 unless genuinely orthogonal methodological issues arise. Amendments
 that arise from anticipated maturation (more data → more cells → more
 power) are not amendments — they are normal gate-evaluation outputs.
+
+---
+
+## Amendment 8 — 2026-05-05T00:00:00Z
+
+**PAP sections affected:** §3 (Headline LP-IV specification — sample
+window, horizon set, control structure all revised), §3.4 (LP-IV
+equation under Family B), §11 (Gate 3 G3.1 instrument-strength reading
+under Family B), §13 (Decision Gate rerun schedule).
+
+**Decision maker:** PI (Ali, 2026-05-05, Session 4.14).
+
+**Pre-amendment results:** Session 4.12 daily LP-IV (commits `7c57f13`,
+`274e267`, `93eba8b`) returned a weak-result pattern (22/30 CI include
+zero, 11/30 sign mismatches, all 30 F-eq < 23.109, 0/6 cross-event
+sign agreement at h=0). Session 4.13 diagnostic investigation
+(commit `ddf61f8`) surfaced three substantive technical causes
+ranked by magnitude:
+
+1. **Pre-event noise dominance (8.7×).** Post-event-only window
+   (n=38) gives Brent h=1 β̂ = +3.564 with CI [+0.96, +6.17] and F-eq
+   7.17. Full-panel (n=586) gives Brent h=1 β̂ = +0.145 with CI
+   [-0.07, +0.91]. The full panel dilutes the post-event signal 8.7×.
+2. **Horizon misspecification.** Diagnostic 3 peak-day analysis:
+   OVX peaks at day +11, **VIX peaks at day +27**, **MOVE peaks at
+   day +26**, Brent cumulative log-return peaks at day +30 at +53.6%.
+   The horizon set {0, 1, 2, 5, 10} captures only the early shoulder.
+3. **Bad controls (3.2×).** Same-day OVX/VIX/MOVE first-differences
+   are themselves outcomes of the chokepoint event; including them as
+   contemporaneous regressors absorbs the transmission paths the
+   LP-IV identifies. No-controls Diagnostic 4 spec gives Brent h=1
+   β̂ = +0.464 with CI [+0.02, +0.91] versus full-controlled +0.145
+   with CI including zero — a 3.2× shift.
+
+These three findings compose; addressing them together is more
+informative than addressing any one in isolation. Amendment 8
+implements all three.
+
+### 8.1 Rationale
+
+LP-IV identification depends on (i) the regressor having sufficient
+variance over the regression sample, (ii) the horizon set capturing
+the response peak, and (iii) controls being predetermined relative to
+the treatment. The Session 4.12 spec failed all three by accident of
+inheritance from the original blueprint design — the PAP §3 spec was
+calibrated to a hypothetical immediate-impact event with constant
+day-to-day X variation, while the actual Hormuz event produces a
+discrete X jump from ~zero pre-event variation to a sustained +3.0
+plateau, with response peaks distributed across 30 days post-event.
+
+Per PI Decision 1, Amendment 8 implements three corrections together
+that address the three diagnostic findings in their measured order
+of magnitude. Family A (the original Session-4.12 spec) is retained
+as a transparent robustness exercise so the paper documents spec
+sensitivity rather than concealing the original weak result.
+
+### 8.2 What was learned
+
+Three lessons from Sessions 4.12 / 4.13:
+
+1. **Event-window estimation is the standard treatment for discrete-shock
+   LP-IV.** Stock & Watson 2018 (`docs/verification/stock_watson_2018.md`)
+   establish that LP-IV under instrument relevance limited to a discrete
+   event window is methodologically standard. The 525 trading days of
+   pre-event noise in the original sample contributed ~94% of the panel
+   but ~0% of the identifying X-variation; reducing the pre-event
+   window to ~60 trading days preserves baseline-variance estimation
+   while removing the dilution.
+
+2. **Response peaks are a property of the data, not the spec.** The
+   blueprint's horizon set {0, 1, 2, 5, 10} was a planning choice; the
+   actual distribution of response peaks across 6 outcomes is
+   data-determined and ranges from h=2 (EUR/USD) to h=27 (VIX). A spec
+   that hard-codes the horizon set risks systematically missing peaks
+   for any subset of outcomes whose response curve is slower than
+   anticipated. Family B reports h ∈ {0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30}
+   to span the empirically-observed peak distribution.
+
+3. **Lagged controls are predetermined; same-day are not.** Per
+   Montiel-Olea & Plagborg-Møller 2021
+   (`docs/verification/montiel_olea_plagborg_moller_2021.md`),
+   lag-augmentation produces more robust LP-IV inference under
+   persistent processes. Replacing same-day OVX/VIX/MOVE with their
+   h-1 day lags makes the controls predetermined relative to X_t while
+   preserving the Defense-2 risk-premium partial-out per Amendment 3
+   §3.4.
+
+### 8.3 Decisions (verbatim from PI 2026-05-05)
+
+**Decision 1 — Amendment 8 implements all three corrections together.**
+
+  (a) **Event-window LP-IV estimation.** Restrict regression sample to
+      a tight window around the event: 60 trading days pre-event
+      (2025-12-04 → 2026-02-27) + 60 trading days post-event
+      (2026-02-28 → 2026-04-30 plus any subsequent), totaling ~120
+      trading days. Pre-event window provides baseline variance;
+      post-event window provides identification. Justification:
+      Stock-Watson and Montiel-Olea / Plagborg-Møller LP-IV literature
+      explicitly recommends event-window estimation when pre-event X_t
+      variance is much smaller than event-window variance.
+
+  (b) **Horizon extension.** Replace {0, 1, 2, 5, 10} with
+      {0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30}. The blueprint specified
+      the original set without knowledge of event-window dynamics;
+      Diagnostic 3 establishes that VIX and MOVE peak at h=26-27,
+      well past h=10. Reporting horizons up to h=30 captures the
+      full response curve.
+
+  (c) **Lagged controls.** Replace contemporaneous (same-day) risk-
+      volatility controls with lagged (h-1 day) versions.
+      `ovx_{t-1}`, `vix_{t-1}`, `move_close_{t-1}` are predetermined
+      relative to X_t and acceptable per Amendment 3 §3.4 Defense-2
+      reweighting.
+
+**Decision 2 — Both spec families reported in the paper.** Family A
+(original) becomes a robustness/transparency exercise demonstrating
+spec sensitivity. Family B (corrected per Amendment 8) becomes the
+headline LP-IV.
+
+**Decision 3 — Re-evaluate cross-event consistency under Family B.**
+Expect substantial improvement vs Session 4.12's 0/6 outcomes at h=0
+expected-sign agreement.
+
+**Decision 4 — Eight-chokepoint placebo remains locked headline per
+Amendment 7 §7.3.** Family B LP-IV becomes the *quantitative* support
+for the placebo's identification, not a replacement for it.
+
+**Decision 5 — No further amendments unless genuinely orthogonal
+issues arise during this session.**
+
+### 8.4 Supersession
+
+None. Amendment 8 is **additive** to PAP §3.4 (which specified the
+LP-IV equation form but not the sample window, horizon set, or control
+lag structure with binding precision). Family A remains a fully-defined
+spec under PAP §3.4 (literal reading of the original); Family B adds
+the three Amendment-8 corrections. Both are reported in the paper.
+Amendments 1, 6, 7 (cross-method gate logic) are unaffected — those
+amendments specify the cross-method aggregator's behaviour, which now
+operates over Family B inputs.
+
+### 8.5 PAP delta — what is now narrower
+
+| PAP location | Pre-Amendment-8 spec | Post-Amendment-8 spec |
+|---|---|---|
+| §3.4 LP-IV sample window | Implicit full-panel (2024-01-01 → 2026-04-26 daily, ~575 trading days) | **Family A retains full-panel as Family-A robustness exercise.** Family B headline: 60 trading days pre-event (2025-12-04 → 2026-02-27) + 60 trading days post-event (2026-02-28 → 2026-04-30+) ≈ 120 trading days. |
+| §3.4 horizon set | h ∈ {0, 1, 2, 5, 10} | **Family A retains {0, 1, 2, 5, 10}.** Family B headline: h ∈ {0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30}. |
+| §3.5 control structure | "OVX, VIX, MOVE as risk-premium controls" without explicit lag specification — Session 4.12 implementation interpreted as same-day first-differences | **Family A retains same-day first-differences.** Family B headline: lagged (h-1 day) values of the same risk-volatility controls. |
+| §11 cross-method consistency table | Reads from `summary_table_v2.parquet` (Amendment 6) | Cross-event consistency now reads from `cross_event_consistency_family_b.parquet` for the headline. The cross-method monthly gate (§11 Gate 3 G3.2/G3.3) is unaffected — that operates on monthly methods (a)/(b)/(c) at lower frequencies. |
+| §13 Decision Gate rerun schedule | Per Amendment 7 — Gates 2/3/4/5 with monotonically growing post-event observations | Unchanged — Family B operates within the same gate ladder. |
+| Cross-event consistency target | `cross_event_consistency.parquet` (Family A) | `cross_event_consistency_family_b.parquet` (Family B headline). Family A version retained for robustness. |
+
+### 8.6 Acceptance contract
+
+This amendment becomes effective on commit. The PAP cross-reference
+pointers at §3.4 and §11 land in the same commit so any future reader
+of the PAP sees the Family B / Family A distinction at the relevant
+locations.
+
+The Family B implementation lives in `code/03_estimate/daily_lp_iv/`
+under a `--spec` flag (default `family_b`); the Family A path remains
+identical to the Session-4.12 implementation for regression-test
+purposes. Both pipelines produce parquet outputs alongside lineage
+sidecars per CLAUDE.md §13.
+
+The eight-chokepoint placebo (locked at `d30342c` per Amendment 5
+§5.3 Decision 3 / Amendment 7 §7.3 Decision 3) **remains the headline
+identifying evidence** regardless of Family B's quantitative LP-IV
+results. Family B serves as the quantitative support for the placebo's
+identification, not as a replacement for it.
+
+The agent will not file additional amendments to LP-IV specifications
+unless genuinely orthogonal methodological issues arise during the
+remainder of this session.
