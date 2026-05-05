@@ -1,0 +1,135 @@
+# Paper Use Catalog
+
+Forward-looking registry of every result, planned claim, display object, and
+paper section. Updated by every results-producing session per the §14.1
+process rule.
+
+This is NOT manuscript prose. This is plumbing — `claim_id` →
+`supporting_artifact_id` mapping that allows Phase 9 manuscript assembly to
+walk forward (each catalog row produces a paper claim) rather than backward
+(reverse-engineering provenance). Per CLAUDE.md §2 the agent does not write
+the paper claims themselves; the catalog records *planned* claims for human
+authorship.
+
+## Schema
+
+Each entry has:
+
+| Field | Type | Description |
+|---|---|---|
+| `claim_id` | str | short snake_case identifier (e.g. `headline_chokepoint_multiplier`) |
+| `planned_claim` | str | one-sentence factual description; agent-safe per CLAUDE.md §2 (no interpretation) |
+| `paper_section` | str | target section per blueprint §2.3 (e.g. `§4.1 reduced-form results`, `§3 theory`, `§4.4 defense`) |
+| `display` | str | `figure` / `table` / `inline_number` / `footnote` / `appendix_section` |
+| `display_id` | str | planned figure or table number (e.g. `fig_3`, `tab_2`, `inline_abstract`) |
+| `supporting_artifact_id` | str | the lineage node that backs the claim |
+| `artifact_path` | str | filesystem path to the artifact |
+| `status` | str | `planned` (artifact does not yet exist) / `exploratory` (in `results/exploratory/`, not validated for promotion) / `locked` (frozen-by-decision but not formally promoted to `results/frozen/`) / `promoted` (in `results/frozen/` per §6 criteria) |
+| `last_updated` | ISO date | last session that touched the row |
+| `notes` | str | any specifics |
+
+Status promotion path: `planned` → `exploratory` → `locked` → `promoted`.
+Each transition logged in the `last_updated` field.
+
+---
+
+## Headline claims (what the paper will lead with)
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `headline_chokepoint_multiplier` | Daily LP-IV β̂^(h) for Brent and OVX outcomes at h ∈ {0,1,2,5,10} measures the chokepoint-pressure response to the Hormuz closure. | §4.1 reduced-form results | figure | fig_2 | daily_lp_iv_estimates_hormuz | results/exploratory/daily_lp_iv/hormuz_2026/lp_iv_estimates.parquet | planned | 2026-05-05 | Session 6 produces; current state is scaffolded only |
+| `headline_eight_chokepoint_placebo` | Strait of Hormuz March 2026 X = +3.04 vs max non-Hormuz = +0.47 (Luzon) — 6× separation, 7 control chokepoints near zero. | §4.4 Defense narrative | figure | fig_3 | eight_chokepoints_event_window_X_panel | results/exploratory/eight_chokepoints/event_window_X_panel.parquet | locked | 2026-05-05 | Locked at d30342c per Amendment 5 §5.3 Decision 3 / Amendment 7 §7.3 Decision 3 |
+| `headline_chokepoint_collapse_quantification` | Hormuz daily transit-collapse: 2025-Q4 mean 45.83 tankers/day → 2026-03 trough 0/day; trapped-vessel index shows only 44% SAR decline vs 96% gate-crossing decline (consistent with IEA OMR ~390 trapped). | §3 chokepoint multiplier interpretation | inline_number + footnote | inline_intro | transit_collapse_intensity_daily + trapped_vessel_index_daily | data/processed/transit_collapse_intensity_daily.parquet, data/processed/trapped_vessel_index_daily.parquet | exploratory | 2026-05-05 | X_t and TVI both ready; intro paragraph + footnote pending |
+
+---
+
+## Supporting evidence claims
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `sectoral_heterogeneity` | Method (a) MIDAS reverse-direction per-country β̂ on monthly IPI panel under Amendment 1 §1.7 country-FE reduction. | §4.2 Prediction 1 | table | tab_2 | method_a_midas_per_country_estimates | results/exploratory/method_a_midas/per_country_estimates.parquet | exploratory | 2026-05-05 | Synthetic recovery PASS; cross-method temporal-window caveat per Amendment 7 |
+| `cross_country_diversity` | Method (b) Bayesian LP Minnesota posterior IRFs and Method (c) synthetic control gaps per country panel. | §4.3 Prediction 2 | table | tab_3 | method_b_bayes_lp_posterior_irfs + method_c_synth_control_per_country_gaps | results/exploratory/method_b_bayes_lp/posterior_irfs.parquet, results/exploratory/method_c_synth_control/per_country_gaps.parquet | exploratory | 2026-05-05 | Spain placebo_pct 0.000 (extreme tail); France 0.778 (median) |
+| `regime_classification` | Prediction 3 regime-conditional LP-IV at the calibrated transit-volume threshold τ_R per pap_decisions C3. | §4.4 Prediction 3 | table | tab_4 | (pending Session 6 daily LP-IV outputs) | TBD | planned | 2026-05-05 | Awaits Session 6 estimation; no τ_R value yet |
+| `imputation_framework_inflation` | Daily HICP inflation MIDAS imputation (beta-poly headline) passing all 4 §6.3 validation tests under Amendment 4 redefined Test 4. | §C.2 Appendix C imputation framework | appendix_section + table | tab_C1 | imputed_daily_inflation | data/processed/imputed_daily_inflation.parquet | exploratory | 2026-05-05 | Session 4-final delivered; one of two originally-planned imputed series (BDTI/BCTI deferred per Amendment 2) |
+
+---
+
+## Robustness claims
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `cross_event_consistency` | Daily LP-IV β̂^(h*) for Brent and OVX shows consistent sign + magnitude across Hormuz 2026, Suez 2021, BAM 2024, RU-UA 2022 — all using PortWatch n_tanker construction. | §4.5 cross-event robustness | table | tab_5 | (pending Session 6 OOS run) cross_event_consistency_table | results/exploratory/daily_lp_iv/cross_event_consistency.parquet | planned | 2026-05-05 | Session 6 produces |
+| `x_variant_sensitivity` | X_PortWatch_tanker (headline) vs X_PortWatch_total (broader vessel scope) at corr 0.90 pre-event, 0.80 event-window — internal consistency check. | §C.3 Appendix C robustness | table | tab_C2 | transit_collapse_intensity_daily | data/processed/transit_collapse_intensity_daily.parquet | exploratory | 2026-05-05 | Internal consistency 0.896 confirmed |
+| `cross_method_temporal_resolution` | Cross-method 2-of-3 verdict at Gate 2 / 3 / 4 / 5 with monotonically growing post-event observations; Session 4.10 0/12 v2 verdict at first analysis pass is the gate's correct conservative behaviour under sparse data. | §C.4 Appendix C — sparse-window methodology | appendix_section + table | tab_C3 | cross_method_consistency_summary_v2 | results/exploratory/cross_method_consistency/summary_table_v2.parquet | exploratory | 2026-05-05 | Per Amendment 7 §7.5 — temporal-window caveat documented as a maturation feature |
+
+---
+
+## Methodological claims (Appendix C / replication framework)
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `public_data_replicability` | All raw inputs are free public sources; replication achievable via single-command `make all` from a clean checkout per CLAUDE.md §9. | §C.1 Appendix C — data architecture | appendix_section | inline_appendix_C1 | (parent manifest.json + this-repo manifest.yaml; no single artifact) | n/a | exploratory | 2026-05-05 | 6 this-repo manifest entries + parent's 62-source registry; Amendment 2 deferrals (BDTI/BCTI) noted |
+| `trapped_vessel_index` | SAR-derived daily detection counts in Hormuz polygon decline only 44% vs gate-crossing decline of 96% — descriptive evidence of trapped-tanker accumulation per IEA OMR ~390 trapped/210 laden. | §3 chokepoint multiplier auxiliary signal | inline_number + footnote | inline_section_3 | trapped_vessel_index_daily | data/processed/trapped_vessel_index_daily.parquet | exploratory | 2026-05-05 | Per Amendment 5 §5.3 Decision 2; not LP-IV instrument, not robustness |
+| `lineage_completeness` | Every artifact under `results/frozen/` and `paper/` resolves to a primary source within ≤6 hops per CLAUDE.md §13. | §C.5 Appendix C — replication infrastructure | appendix_section | inline_appendix_C5 | docs/lineage/graph.json (rebuildable) | n/a | exploratory | 2026-05-05 | 28 nodes / 30 edges as of Session 4.11; graph regenerable via `make lineage` |
+
+---
+
+## Pending claims (require artifacts not yet produced)
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `quantitative_chokepoint_multiplier` | Quantitative chokepoint multiplier (model-implied % output loss per unit X) per blueprint §9.3 headline structural number. | §3 theory + §5 quant model | inline_abstract + figure | fig_5 | (pending Phase 7 quant model) | TBD | planned | 2026-05-05 | Engineered out in Phase 7 (Session 7+) — calibration + counterfactual |
+| `spr_release_counterfactual` | Counterfactual: model-implied output / price under simulated SPR release schedule. | §5 quant counterfactual | figure | fig_6 | (pending Phase 7 quant model) | TBD | planned | 2026-05-05 | Per blueprint §5; calibration + counterfactual after Session 6 LP-IV results land |
+| `adcop_topological_rewiring` | Counterfactual: ADCOP pipeline rerouting reduces effective chokepoint pressure by N%. | §5 quant counterfactual | figure | fig_7 | (pending Phase 7 quant model) | TBD | planned | 2026-05-05 | Per blueprint §5 |
+| `welfare_distributional_analysis` | Welfare cost across income deciles per blueprint §5.2.6 / EU-SILC 2019 ad-hoc module. | §5.5 welfare | figure | fig_8 | (pending EU-SILC publication or post-submission revision) | TBD | planned | 2026-05-05 | INHERITED-LIMITATION per Session 3.5; deferral logged in failed_sources.md |
+| `regime_classification_threshold` | Calibrated regime-binding threshold τ_R per pap_decisions C3 / blueprint §4.4. | §4.4 Prediction 3 | inline_number | inline_section_4_4 | (pending Session 6 daily LP-IV; threshold to be calibrated post-estimation) | TBD | planned | 2026-05-05 | C3 resolution pending Session 6 outputs |
+
+---
+
+## Inventory cross-check (Session 4.12 baseline)
+
+Every artifact under `results/exploratory/` with a lineage sidecar has a
+catalog row, OR is documented here as a deliberate exception:
+
+| Artifact | Catalog row(s) | Status |
+|---|---|---|
+| `transit_collapse_intensity_daily.parquet` | `headline_chokepoint_collapse_quantification`, `x_variant_sensitivity` | mapped |
+| `transit_collapse_intensity_daily_other_chokepoints.parquet` | `cross_event_consistency` (sole input for cross-event LP-IV) | mapped |
+| `trapped_vessel_index_daily.parquet` | `trapped_vessel_index`, `headline_chokepoint_collapse_quantification` | mapped |
+| `hicp_panel_extended.parquet` | (consumed by Methods b/c — supporting `cross_country_diversity`) | mapped (consumer) |
+| `imputed_daily_inflation.parquet` | `imputation_framework_inflation` | mapped |
+| `daily_lp_iv_panel.parquet` | (consumed by Session 6 estimation — supporting `headline_chokepoint_multiplier`) | mapped (consumer) |
+| `eight_chokepoints/event_window_X_panel.parquet` | `headline_eight_chokepoint_placebo` | mapped (locked) |
+| `method_a_midas/per_country_estimates.parquet` | `sectoral_heterogeneity` | mapped |
+| `method_b_bayes_lp/posterior_irfs.parquet` | `cross_country_diversity` | mapped |
+| `method_c_synth_control/per_country_gaps.parquet` | `cross_country_diversity` | mapped |
+| `cross_method_consistency/summary_table.parquet` | (deprecated v1; superseded by v2 per Session 4.10) | exception — historical record only |
+| `cross_method_consistency/summary_table_v2.parquet` | `cross_method_temporal_resolution` | mapped |
+
+**No artifact is unmapped.** The deprecated v1 cross-method summary
+(`summary_table.parquet`) is intentionally preserved as a historical record
+of the pre-Amendment-6 verdict; per Amendment 6 §6.5 PAP delta the v2 table
+is the authoritative current state. The v1 row is kept for git-history
+completeness, not for paper use.
+
+---
+
+## Process rule (CLAUDE.md §14.1)
+
+This catalog is **append-only by session**. Sessions must update the catalog
+immediately before any commit that produces or modifies a result artifact:
+
+1. **New artifact produced** → add a new row mapping it to a `claim_id` and
+   target paper section, status=`exploratory`.
+2. **Artifact promoted** (`exploratory` → `locked` or `locked` → `promoted`
+   under §6 frozen-promotion criteria) → update the row's `status` and
+   `last_updated` fields.
+3. **New evidentiary need** revealed → add a `pending` claim row even before
+   the artifact exists, so future sessions know to produce it.
+4. **Artifact deprecated** (e.g., a v1 superseded by v2) → mark the row as
+   exception in the inventory cross-check.
+
+The verifier-agent Check #6 (frozen artifact metadata) is extended in
+Session 4.12 to require that any artifact promoted to `results/frozen/` has
+a corresponding catalog row with status `promoted` or `locked`. Block on
+missing row.

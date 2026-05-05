@@ -87,6 +87,7 @@ For promotions to `results/frozen/`:
 - PAP version must match a tag in the repo
 - For `raw_data_hashes`: must match `data/raw/manifest.yaml`
 - For `parent_dataset_ids`: each ID must resolve to an entry in `../../Data/manifest.json`. Do not recompute hashes against parent files; the parent manifest is authoritative.
+- **Paper-use catalog row required (CLAUDE.md §14.1, Session 4.12 extension):** the artifact's `artifact_id` must appear in `docs/paper_use_catalog.md` with status `promoted` or `locked`. Block if the catalog has no matching row, or if the row's status is `planned` / `exploratory` at the moment of promotion.
 
 Any missing or stale → BLOCK.
 

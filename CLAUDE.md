@@ -204,3 +204,20 @@ Operationally:
 - If a separate-commit-first path is taken, the prior-scope commit must carry its own message describing what it actually contains (not the current session's name). The current session's commit then lands clean.
 
 This rule was added in Session 3.96 after the agent repeatedly bundled un-committed prior-session edits with scope-named commits in Sessions 3.8 and 3.95. The pre-commit hook does not enforce this; it is an agent-discipline rule that the verifier-agent may inspect on `/verify` invocation by reading the staged diff and flagging out-of-scope file paths against the commit message.
+
+### 14.1 Paper-use catalog discipline
+
+Every session that produces or modifies a result artifact must update `docs/paper_use_catalog.md` *before* committing. The update either:
+
+- (a) **adds new rows** for newly-produced artifacts mapping them to a `claim_id` and target paper section, status=`exploratory`;
+- (b) **updates status fields** (`exploratory` → `locked` → `promoted`) when artifacts move through the §6 promotion pipeline;
+- (c) **adds new pending claims** when a session reveals a new evidentiary need so future sessions know to produce it; or
+- (d) **marks deprecated rows** as exceptions in the inventory cross-check (e.g., v1 superseded by v2).
+
+The catalog is append-only by session. Status transitions are logged in the row's `last_updated` field. The schema and current rows are documented in `docs/paper_use_catalog.md` itself.
+
+The verifier-agent Check #6 (frozen artifact metadata) is extended to require that any artifact promoted to `results/frozen/` has a corresponding catalog row with status `promoted` or `locked`. Block on missing catalog row.
+
+The catalog is forward-looking plumbing — it records *planned* claims for human authorship per CLAUDE.md §2 (the agent does not write paper claims, only their structural mapping). Phase 9 manuscript assembly walks the catalog forward to draft each section against the locked / promoted artifacts.
+
+This rule was added in Session 4.12 to prevent reverse-engineering of provenance during manuscript assembly.
