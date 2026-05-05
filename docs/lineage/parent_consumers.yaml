@@ -1,6 +1,7 @@
 parent_consumers:
   fred_brent_dcoilbrenteu:
   - imputed_daily_inflation
+  - daily_lp_iv_panel
   ecb_icp_hicp_csv:
   - imputed_daily_inflation
   imf_portwatch_chokepoints_daily:
@@ -20,3 +21,7 @@ parent_consumers:
   - method_c_synth_control_per_country_gaps
   un_comtrade_api:
   - method_c_synth_control_per_country_gaps
+  fred_ovx:
+  - daily_lp_iv_panel
+  fred_vix:
+  - daily_lp_iv_panel

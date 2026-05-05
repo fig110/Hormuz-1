@@ -32,7 +32,8 @@ files:
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
-  consumed_by: []
+  consumed_by:
+  - daily_lp_iv_panel
 - dataset_id: stoxx600_daily
   path: data/raw/B/stoxx600_daily.csv
   source_url: https://finance.yahoo.com (via yfinance ^STOXX ticker)
@@ -43,7 +44,8 @@ files:
   license_note: Yahoo Finance data; personal and educational/research use only; not
     for redistribution
   parent_repo_equivalent_id_if_any: null
-  consumed_by: []
+  consumed_by:
+  - daily_lp_iv_panel
 - dataset_id: eurostat_eurusd_daily
   path: data/raw/A/eurusd_daily.csv
   source_url: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01
@@ -56,6 +58,7 @@ files:
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - imputed_daily_inflation
+  - daily_lp_iv_panel
 - dataset_id: eurostat_hicp_postevent_panel
   path: data/raw/B/hicp_panel_postevent.csv
   source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?coicop=CP00&geo=...&sinceTimePeriod=2025-12

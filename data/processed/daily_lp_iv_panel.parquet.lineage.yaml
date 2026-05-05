@@ -1,0 +1,29 @@
+artifact_id: daily_lp_iv_panel
+produced_at: '2026-05-05T12:43:48Z'
+produced_by:
+  script_path: code/03_estimate/daily_lp_iv/prepare_daily_panel.py
+  git_sha: b35fceeac5b7bd398ad63f7544a9825d5cf6b89f
+inputs:
+- source: this_repo_dataset_id:transit_collapse_intensity_daily
+  sha256: see_lineage_sidecar_at_data_processed
+  role: X_t LP-IV instrument (PortWatch_tanker headline + PortWatch_total sensitivity)
+- source: parent_dataset_id:fred_brent_dcoilbrenteu
+  sha256: b1250e4a5f99775af5773280dafec7b4d38ca8319ddbfc9e6cbab227cb68f70a
+  role: daily Brent crude USD/bbl (FRED)
+- source: parent_dataset_id:fred_ovx
+  sha256: db7979f2976a3c25bf33f3a1a83651abb02505a0b792aed49bdc0c54e3b19071
+  role: CBOE Oil Volatility daily index
+- source: parent_dataset_id:fred_vix
+  sha256: 62e12be9b4575c08bb899142d5cf451fcbdee4dc1ca39542f1243f48759fdba3
+  role: CBOE VIX daily index
+- source: this_repo_dataset_id:move_index
+  sha256: c487d52ecc819eb1ca40b0ee6b97a2a8682a6f7b2c43cdc52cfd6083b741b067
+  role: ICE BofA MOVE Treasury Volatility (yfinance ^MOVE)
+- source: this_repo_dataset_id:stoxx600_daily
+  sha256: b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4
+  role: STOXX 600 broad equity (yfinance ^STOXX)
+- source: this_repo_dataset_id:eurostat_eurusd_daily
+  sha256: 1d5994a1b3ecc97d74fbc30c96d911d97c38ff18a12a76f325eb382099cb0562
+  role: ECB EUR/USD reference rate daily
+pap_version: exploratory
+seed: 20260501
