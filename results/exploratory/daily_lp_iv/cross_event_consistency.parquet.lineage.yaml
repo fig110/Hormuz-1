@@ -1,0 +1,14 @@
+artifact_id: daily_lp_iv_cross_event_consistency
+produced_at: '2026-05-05T15:46:59Z'
+produced_by:
+  script_path: code/03_estimate/daily_lp_iv/cross_event_consistency.py
+  git_sha: 274e267aa29cfa5f9c22c7463bacf47fa36ef1af
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz
+  sha256: see_lineage_sidecar
+  role: Hormuz 2026 LP-IV β̂
+- source: upstream_artifact_id:daily_lp_iv_oos_replication_results
+  sha256: see_lineage_sidecar
+  role: OOS LP-IV β̂ (Suez 2021, BAM 2024, RU-UA 2022)
+pap_version: exploratory
+seed: 20260501
