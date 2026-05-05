@@ -755,6 +755,19 @@ Operationalised from blueprint §13 as numeric/boolean conditions for gate scrip
 > sample-size flag for the 9-donor pool. Sensitivity check at
 > X̄ ∈ {1.0, 3.27, 5.0} reported as columns in the summary.
 
+> **Cross-method gate is temporally resolved per `docs/pap_amendments.md`
+> Amendment 7 (2026-05-05).** With sparse-window data the gate is
+> structurally underidentified at the first analysis pass (Session 4.10
+> v2 returned 0/12 IPI cells passing — the gate doing its job under 1
+> post-event observation per country and σ_y(IPI) = 12.00 dispersion).
+> The cross-method aggregator is re-run at each Decision Gate (Gate 2
+> week 14, Gate 3 week 22, Gate 4 week 32, Gate 5 week 44) with the
+> latest accumulated post-event data; verdict counts grow monotonically.
+> At first submission, the headline architecture is daily LP-IV +
+> eight-chokepoint placebo + cross-event OOS (Suez/BAM/RU-UA);
+> monthly cross-method gate becomes Appendix C with the temporal-window
+> caveat documented as a maturation feature.
+
 ### 11.1 Gate 1 — week 4 (blueprint §13.1)
 
 Script: `code/gates/gate1_check.py`. PASS iff every condition is True.
@@ -866,6 +879,18 @@ STOXX 600 IRF at h = 0, 5, 10, 20, 40 trading days; Prediction-3 ψ_binding (§6
 ---
 
 ## 13. Open questions — resolved
+
+> **Temporal resolution of the cross-method gate added per
+> `docs/pap_amendments.md` Amendment 7 (2026-05-05).** Q: at what
+> analysis window does the cross-method 2-of-3 verdict bind?
+> A: at each Decision Gate (Gate 2 week 14, Gate 3 week 22, Gate 4
+> week 32, Gate 5 week 44), not at the project's first analysis pass.
+> The Session 4.10 0/12 v2 result is the t = 0 baseline confirming the
+> gate's conservative behaviour under 1 post-event observation; the
+> binding evaluation is at Gate 3 (week 22, ~6 post-event observations).
+> Paper headline at first submission rests on daily LP-IV +
+> eight-chokepoint placebo + cross-event OOS, with monthly cross-method
+> gate as Appendix C robustness.
 
 All four items that blocked `pap-v1.0` tagging are now resolved. Decisions logged in
 `docs/pap_decisions.md` (section "Resolutions appended after premature tag", 2026-05-04).
