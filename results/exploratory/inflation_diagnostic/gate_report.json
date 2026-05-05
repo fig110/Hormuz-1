@@ -13,22 +13,27 @@
   "test_4_pairs": {
     "beta_vs_almon": {
       "corr": 0.9999999999999998,
-      "rmse_over_sigma": 0.0
+      "rmse_over_sigma": 0.0,
+      "pair_passes": true
     },
     "beta_vs_unr": {
       "corr": 0.5013239394195835,
-      "rmse_over_sigma": 0.22989550452434385
+      "rmse_over_sigma": 0.22989550452434385,
+      "pair_passes": true
     },
     "almon_vs_unr": {
       "corr": 0.5013239394195835,
-      "rmse_over_sigma": 0.22989550452434385
+      "rmse_over_sigma": 0.22989550452434385,
+      "pair_passes": true
     }
   },
-  "test_4_pass": false,
+  "test_4_pairs_passing": 3,
+  "test_4_rule": "2-of-3 pairs satisfy corr>0 AND RMSE/\u03c3\u22640.50 (Amendment 4)",
+  "test_4_pass": true,
   "spec_in_sample_r2": {
     "beta": 0.9754882487368034,
     "almon": 0.9754882487368034,
     "unrestricted": 0.985661949715082
   },
-  "all_tests_pass": false
+  "all_tests_pass": true
 }

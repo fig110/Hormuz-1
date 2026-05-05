@@ -1,0 +1,5 @@
+parent_consumers:
+  fred_brent_dcoilbrenteu:
+  - imputed_daily_inflation
+  ecb_icp_hicp_csv:
+  - imputed_daily_inflation

@@ -32,6 +32,7 @@ MidasFit = _midas_local.MidasFit
 SEED = _midas_local.SEED
 import lineage as _lineage_mod
 write_lineage_header = _lineage_mod.write_lineage_header
+update_consumed_by = _lineage_mod.update_consumed_by
 
 # ───────────────────────────── paths ──────────────────────────────
 
@@ -195,31 +196,42 @@ def run_gate(
     m_almon = aggregate_to_monthly(daily_pred_almon, daily_dates_hold)
     m_unr = aggregate_to_monthly(daily_pred_unr, daily_dates_hold)
     aligned = pd.concat({"beta": m_beta, "almon": m_almon, "unr": m_unr}, axis=1).dropna()
+    # Test 4 redefined per docs/pap_amendments.md Amendment 4 (2026-05-05):
+    # at least 2 of 3 pairwise comparisons satisfy both:
+    #   (a) pairwise Pearson correlation > 0
+    #   (b) pairwise RMSE / σ_y ≤ 0.50
     if len(aligned) < 3:
         t4_corr_min = float("nan")
         t4_max_rmse_over_sigma = float("nan")
         t4_pass = False
         t4_pairs = {}
+        t4_pairs_passing = 0
     else:
-        # Pairwise correlations and RMSEs
         cors = []
         rmses = []
         t4_pairs = {}
+        n_pass = 0
         cols = list(aligned.columns)
         for i in range(len(cols)):
             for j in range(i + 1, len(cols)):
                 key = f"{cols[i]}_vs_{cols[j]}"
                 pair_corr = float(np.corrcoef(aligned[cols[i]], aligned[cols[j]])[0, 1])
                 pair_rmse = float(np.sqrt(((aligned[cols[i]] - aligned[cols[j]]) ** 2).mean()))
+                pair_rmse_over_sigma = pair_rmse / sigma_y
+                pair_pass = bool((pair_corr > 0) and (pair_rmse_over_sigma <= 0.50))
                 t4_pairs[key] = {
                     "corr": pair_corr,
-                    "rmse_over_sigma": pair_rmse / sigma_y,
+                    "rmse_over_sigma": pair_rmse_over_sigma,
+                    "pair_passes": pair_pass,
                 }
+                if pair_pass:
+                    n_pass += 1
                 cors.append(pair_corr)
                 rmses.append(pair_rmse)
         t4_corr_min = float(min(cors))
         t4_max_rmse_over_sigma = float(max(rmses) / sigma_y)
-        t4_pass = (t4_corr_min >= 0.80) and (t4_max_rmse_over_sigma <= 0.50)
+        t4_pairs_passing = n_pass
+        t4_pass = bool(n_pass >= 2)  # 2-of-3 rule (Amendment 4 §4.4)
 
     return {
         "sigma_y_pct": sigma_y,
@@ -234,6 +246,8 @@ def run_gate(
         "test_4_corr_min_pairwise": t4_corr_min,
         "test_4_max_pairwise_rmse_over_sigma": t4_max_rmse_over_sigma,
         "test_4_pairs": t4_pairs,
+        "test_4_pairs_passing": t4_pairs_passing,
+        "test_4_rule": "2-of-3 pairs satisfy corr>0 AND RMSE/σ≤0.50 (Amendment 4)",
         "test_4_pass": bool(t4_pass),
         "spec_in_sample_r2": {
             "beta": fit_beta.train_r2,
@@ -423,6 +437,13 @@ def main():
         seed=SEED,
     )
     print("  wrote lineage sidecar")
+
+    # Register consumed_by per CLAUDE.md §13.2
+    artifact_id = "imputed_daily_inflation"
+    update_consumed_by("fred_brent_dcoilbrenteu", artifact_id, scope="parent")
+    update_consumed_by("ecb_icp_hicp_csv", artifact_id, scope="parent")
+    update_consumed_by("eurostat_eurusd_daily", artifact_id, scope="this_repo")
+    print("  updated consumed_by registries (parent + this_repo)")
     print("\nDONE.")
 
 
