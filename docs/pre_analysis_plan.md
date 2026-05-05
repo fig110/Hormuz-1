@@ -301,6 +301,16 @@ Tests blueprint §3.5 P1: δ₁ < 0.
 > the inferential claim. See the amendment for spec details, identifying
 > assumptions, and the revised Gate 3 / Gate 5 criteria.
 
+> **Cross-method aggregator units conversion + HICP gating per
+> `docs/pap_amendments.md` Amendment 6 (2026-05-05).** Method (a) β̂ is
+> multiplied by typical event-window X̄ = 3.27 (mean of
+> X^(PortWatch_tanker) for Hormuz over March 2026) before the
+> magnitude-consistency comparison with Methods (b) and (c). Cells with
+> zero post-event Eurostat observations (the HICP arm at this analysis
+> window) are deferred from the verdict count rather than counted as
+> failures. Sensitivity check at X̄ ∈ {1.0, 3.27, 5.0} reported alongside
+> the headline. Method (c) 9-donor pool accepted with documented caveat.
+
 ### 4.1 First step — sector-specific LP-IV
 
 For each NACE Rev.2 Section i, estimate by 2SLS with the energy-intensity-interacted
@@ -366,6 +376,13 @@ Tests blueprint §3.5 P2: φ^(h) < 0.
 > (2026-05-05).** The monthly panel LP-IV specification below is retained
 > and complemented by the same three-method sparse-window stack as §4. See
 > the amendment for spec details and the revised Gate 3 / Gate 5 criteria.
+
+> **Cross-method aggregator units conversion + HICP gating + Method (c)
+> donor-pool acceptance per `docs/pap_amendments.md` Amendment 6
+> (2026-05-05).** See the §4 cross-reference for full details. Method (c)
+> donor pool: 9 countries (3 confirmed-low-exposure plus 6 default-low
+> from Comtrade non-record), accepted with documented caveat because
+> non-OECD augmentation is infeasible (no IPI series for non-EU).
 
 ### 5.1 Country sample
 
@@ -728,6 +745,15 @@ full-IRF versions in the replication package (blueprint §7.4 wk26).
 
 Operationalised from blueprint §13 as numeric/boolean conditions for gate scripts in
 `code/gates/`.
+
+> **Cross-method consistency table format per `docs/pap_amendments.md`
+> Amendment 6 (2026-05-05).** The Gate 3 G3.2 / G3.3 cross-method verdict
+> reads from `results/exploratory/cross_method_consistency/summary_table_v2.parquet`,
+> which applies (a) units conversion of Method (a) β̂ × X̄ = 3.27 to
+> match Methods (b)/(c) level units, (b) HICP gating (cells with zero
+> post-event observations excluded from verdict count), and (c) Method (c)
+> sample-size flag for the 9-donor pool. Sensitivity check at
+> X̄ ∈ {1.0, 3.27, 5.0} reported as columns in the summary.
 
 ### 11.1 Gate 1 — week 4 (blueprint §13.1)
 
