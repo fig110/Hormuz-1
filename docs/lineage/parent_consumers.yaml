@@ -3,3 +3,10 @@ parent_consumers:
   - imputed_daily_inflation
   ecb_icp_hicp_csv:
   - imputed_daily_inflation
+  imf_portwatch_chokepoints_daily:
+  - transit_collapse_intensity_daily
+  - transit_collapse_intensity_daily_other_chokepoints
+  gfw_ais_presence_hormuz_hourly:
+  - transit_collapse_intensity_daily
+  gfw_sar_detections_hormuz:
+  - transit_collapse_intensity_daily

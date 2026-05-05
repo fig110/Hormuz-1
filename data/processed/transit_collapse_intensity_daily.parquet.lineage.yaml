@@ -1,0 +1,19 @@
+artifact_id: transit_collapse_intensity_daily
+produced_at: '2026-05-05T11:31:00Z'
+produced_by:
+  script_path: code/02_impute/transit_intensity/construct_X.py
+  git_sha: cb8be7b6e03606e48e6402fb986c6b9e02bd7ac4
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: 9c420d7499d74feede083d4fcd371a1431384157ec4d7e9a3f5afc3f59fca274
+  role: PortWatch n_tanker, n_total, n_cargo daily counts (primary)
+- source: parent_dataset_id:gfw_ais_presence_hormuz_hourly
+  sha256: c7d6b7a897b9a3b33e161c2dd2fc5245b1bad31bd1a8701de12debef6d639fd6
+  role: GFW AIS Vessel Presence; aggregated to daily unique-mmsi counts (vesselType
+    in TANKER, CARGO)
+- source: parent_dataset_id:gfw_sar_detections_hormuz
+  sha256: 9302631eee9ffbbbc5150372c163787b07c57dd3de48e2497a49d0d830f1b56c
+  role: GFW SAR Vessel Presence; daily detection counts (length filter not applied
+    — caveat in MODEL.md)
+pap_version: exploratory
+seed: 20260501

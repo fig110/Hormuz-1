@@ -1,0 +1,15 @@
+# Pre-event window 2024-01-01 → 2025-12-31
+,X_PortWatch_tanker,X_PortWatch_total,X_GFW_polygon_nonfishing,X_GFW_SAR_proxy
+X_PortWatch_tanker,1.0,0.896,0.092,-0.003
+X_PortWatch_total,0.896,1.0,0.135,0.003
+X_GFW_polygon_nonfishing,0.092,0.135,1.0,0.038
+X_GFW_SAR_proxy,-0.003,0.003,0.038,1.0
+
+# Event window 2026-02-28 →
+,X_PortWatch_tanker,X_PortWatch_total,X_GFW_polygon_nonfishing,X_GFW_SAR_proxy
+X_PortWatch_tanker,1.0,0.797,0.403,0.117
+X_PortWatch_total,0.797,1.0,0.356,0.155
+X_GFW_polygon_nonfishing,0.403,0.356,1.0,0.149
+X_GFW_SAR_proxy,0.117,0.155,0.149,1.0
+
+# raw transit-count corr PortWatch n_tanker vs GFW AIS, pre-event: 0.1968
