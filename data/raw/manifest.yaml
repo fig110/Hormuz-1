@@ -60,3 +60,14 @@ files:
     for redistribution
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: eurostat_eurusd_daily
+  path: data/raw/A/eurusd_daily.csv
+  source_url: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01
+  fetch_date: '2026-05-05T00:50:06Z'
+  sha256: 1d5994a1b3ecc97d74fbc30c96d911d97c38ff18a12a76f325eb382099cb0562
+  intended_use: Daily EUR/USD reference exchange rate; covariate in MIDAS imputation
+    of daily HICP inflation per Amendment 2 Decision 4 (PAP §9 / blueprint §6.2.2)
+  license_note: ECB open data; ECB Terms of Use; free for research and educational
+    use
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
