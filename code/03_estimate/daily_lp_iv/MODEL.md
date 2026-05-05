@@ -1,8 +1,9 @@
 # Daily LP-IV — model specification
 
-Status: scaffolding written Session 4.11 (2026-05-05); estimation deferred to Session 6.
+Status: Family A runs complete Session 4.12 (2026-05-05); Family B implemented Session 4.14 (2026-05-06).
 Authoritative spec source: PAP §3 (Headline LP-IV specification), Amendment 3 (Z_t = X_t),
-Amendment 5 (X_t variant set), Amendment 7 (paper headline architecture at first submission).
+Amendment 5 (X_t variant set), Amendment 7 (paper headline architecture at first submission),
+Amendment 8 (Family B corrections: event-window sample + extended horizons + lagged controls).
 SEED: 20260501.
 
 ---
@@ -52,37 +53,57 @@ VIX, MOVE).
 
 ## 3. Horizons
 
-Per blueprint §4 daily LP-IV spec:
-- h ∈ {0, 1, 2, 5, 10} trading days
+Two families per Amendment 8 §8.5:
 
-Total 6 outcomes × 5 horizons = 30 (outcome, horizon) regressions.
+| Family | Horizon set | Total regressions (2 X-variants) |
+|---|---|---|
+| Family A (PAP literal) | {0, 1, 2, 5, 10} | 6 outcomes × 5 horizons × 2 = 60 |
+| Family B (headline per Amendment 8) | {0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30} | 6 × 11 × 2 = 132 |
+
+**Family B horizon set rationale (PI decision 2026-05-06):** Amendment 8 §8.2
+explicitly specifies {0,1,2,3,5,7,10,15,20,25,30}. PI confirmed that this
+diagnostic-motivated set, rather than all integers h ∈ [0,60], captures all
+empirically-observed response peaks (Brent ≈h30, VIX ≈h27, MOVE ≈h26,
+OVX ≈h11) without uninformative intermediate-horizon noise. The set is
+explicitly enumerated in Amendment 8 and requires no further amendment.
 
 ---
 
 ## 4. Sample windows
 
-| Window | Dates | Trading days |
-|---|---|---|
-| Pre-event training | 2024-01-01 → 2026-02-27 | ≈ 525 |
-| Event window | 2026-02-28 → latest available | ≈ 50 |
-| Total daily LP-IV sample | 2024-01-01 → latest available | ≈ 575 |
+| Family | Pre-event start | Event start | Total trading days |
+|---|---|---|---|
+| Family A (robustness) | 2024-01-01 | 2026-02-28 | ≈ 575 |
+| Family B (headline) | 2025-12-04 (~60 pre-event) | 2026-02-28 | ≈ 120 |
 
-The pre-event sample provides the bulk of the regression sample; the
-event-window observations are the identification core (where X_t > 0).
+Family A pre-event sample dominates the panel with ~525 trading days of
+near-zero X-variation; identification relies almost entirely on the ~50
+post-event days. Diagnostic 4.13 finding #1: this 8.7× dilution is the
+primary cause of the Session-4.12 weak-result pattern.
+
+Family B restricts to 60 trading days pre-event (2025-12-04 → 2026-02-27)
+providing baseline variance estimation without pre-event noise domination,
+plus all post-event trading days through latest available. Per Amendment 8
+§8.3 Decision 1(a) and Stock-Watson 2018 event-window LP-IV recommendation.
 
 ---
 
 ## 5. Controls
 
-Per PAP §3.5 control set:
-- Lagged y (1–4 trading-day lags)
-- Lagged X (1–2 trading-day lags)
-- OVX, VIX, MOVE as risk-premium controls (per Amendment 3 §3.4 Defense-2
-  partial-out requirement; included for non-OVX outcomes)
+| Control set | Family A | Family B |
+|---|---|---|
+| Lagged y | y_{t-1} … y_{t-4} (same for both) | y_{t-1} … y_{t-4} |
+| Lagged X | X_{t-1}, X_{t-2} (same for both) | X_{t-1}, X_{t-2} |
+| Risk-premium controls | Δovx_t, Δvix_t, Δmove_t (same-day first-diffs) | ovx_{t-1}, vix_{t-1}, move_{t-1} (lagged levels) |
 
-For the four-volatility-index outcomes (OVX, VIX, MOVE, EUR/USD), the
-controls subset excludes the contemporaneous own-series to avoid
-endogeneity.
+**Family B control rationale:** Same-day first-differences of OVX/VIX/MOVE
+are themselves outcomes of the Hormuz shock — including them as contemporaneous
+regressors absorbs the transmission paths the LP identifies (Diagnostic 4.13
+finding #3: 3.2× attenuation vs no-controls). Per Montiel-Olea & Plagborg-Moller
+2021 lag-augmentation, lagged levels are predetermined relative to X_t and
+acceptable under Amendment 3 §3.4 Defense-2 partial-out. The own-series is
+excluded from risk controls for volatility-index outcomes (OVX, VIX, MOVE)
+to avoid collinearity.
 
 ---
 
@@ -143,3 +164,42 @@ verifier-agent review.
 - Amendment 7 (paper headline at first submission: daily LP-IV +
   eight-chokepoint placebo + cross-event OOS carry identification;
   monthly cross-method gate is Appendix C with temporal-window caveat)
+- Amendment 8 (Family B: event-window sample 2025-12-04+, extended horizons
+  {0,1,2,3,5,7,10,15,20,25,30}, lagged controls ovx_{t-1}/vix_{t-1}/move_{t-1})
+
+---
+
+## 10. Family B implementation notes (Session 4.14)
+
+### 10.1 Horizon set
+
+Amendment 8 §8.2 explicitly specifies `h ∈ {0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30}`.
+PI confirmed 2026-05-06 that this is the diagnostic-motivated set capturing
+all empirically-observed response peaks without filling intermediate horizons
+uninformatively. This set is in `estimate_lp_iv.py:SPEC_CONFIGS["family_b"]["horizons"]`
+and `run_event_replications.py:SPEC_CONFIGS["family_b"]["horizons"]`.
+
+### 10.2 Control lag implementation
+
+Family B lagged controls are implemented as `df[rc].shift(1)` — yesterday's
+level of OVX, VIX, and MOVE. Column names: `ovx_lag1`, `vix_lag1`, `move_close_lag1`.
+These are internal DataFrame column names; the output parquet does not expose them.
+
+### 10.3 Event-window sample for OOS events
+
+For OOS events, Family B restricts the pre-event window to 60 trading days
+before each event's `event_start` date via `apply_event_window()` in
+`run_event_replications.py`. Post-event data runs through the event's `panel_end`.
+Short post-event windows (Suez 2021 ≈27 trading days) may produce ok=False
+at high horizons (h≥28) due to insufficient observations after outcome shift —
+this is expected and handled gracefully.
+
+### 10.4 Output file layout
+
+| Spec | Hormuz output | OOS output | Cross-event output |
+|---|---|---|---|
+| Family A | `hormuz_2026/lp_iv_estimates.parquet` (Session 4.12) | `oos_replication_results.parquet` | `cross_event_consistency.parquet` |
+| Family A re-run | `hormuz_results_family_a.parquet` | `oos_replication_results_family_a.parquet` | `cross_event_consistency_family_a.parquet` |
+| Family B (headline) | `hormuz_results_family_b.parquet` | `oos_replication_results_family_b.parquet` | `cross_event_consistency_family_b.parquet` |
+
+All paths relative to `results/exploratory/daily_lp_iv/`.

@@ -2,30 +2,25 @@
 OOS replication of daily LP-IV across Suez 2021 / BAM 2024 / RU-UA 2022.
 
 Per Amendment 1 §1.3 (OOS as co-headline robustness) + Amendment 7 §7.3
-(OOS carries within-event robustness load now that Stage 4 SAR-vs-AIS
-is removed). All four events use the same PortWatch n_tanker
-construction (Amendment 5 §5.3 Decision 1).
+(OOS carries within-event robustness load) + Amendment 8 §8.3 (Family B
+corrections apply to all estimations including OOS).
 
-For each OOS event:
-  - Re-baseline X_t using the event-specific pre-event window
-    (parent's PortWatch n_tanker for the chokepoint, mean over
-    [event_start - 90d, event_start - 1d]).
-  - Pull daily outcomes (Brent, OVX, VIX, STOXX, EUR/USD, MOVE) from
-    parent + this-repo across an event-centred window.
-  - Apply the same LP regression as Hormuz (lagged y 1-4, lagged X 1-2,
-    risk-premium controls excluding own series, HAC SE bandwidth=h+1).
+--spec family_a: original Session-4.12 spec (full event panel, same-day controls).
+--spec family_b: Amendment-8 corrected spec (60-trading-day pre-event window,
+                 extended horizons, lagged controls). DEFAULT.
 
 Events:
   Suez 2021     → Suez Canal,            event 2021-03-23 → 2021-04-30
   BAM 2024      → Bab el-Mandeb Strait,  event 2024-11-01 → 2025-02-28
   RU-UA 2022    → Bosporus Strait proxy, event 2022-02-24 → 2022-09-30
 
-Output: results/exploratory/daily_lp_iv/oos_replication_results.parquet
-        with columns: event, chokepoint, outcome, horizon, x_variant,
-        beta_hat, hac_se, ci95_lo, ci95_hi, f_equiv, n_obs, sample_start,
-        sample_end, ok, weak_instrument
+Note: for short post-event windows (Suez 2021 ≈ 27 post-event trading days),
+high-horizon regressions (h ≥ 28) may return ok=False due to insufficient
+observations after outcome shift. These are excluded from cross-event tables.
 
-Run: python3 code/03_estimate/daily_lp_iv/run_event_replications.py --run
+Output: results/exploratory/daily_lp_iv/oos_replication_results_family_{a|b}.parquet
+
+Run: python3 code/03_estimate/daily_lp_iv/run_event_replications.py --run [--spec family_b]
 """
 import sys
 from pathlib import Path
@@ -45,8 +40,7 @@ THIS_MOVE = REPO / "data" / "raw" / "A" / "move_index.csv"
 THIS_STOXX = REPO / "data" / "raw" / "B" / "stoxx600_daily.csv"
 THIS_EURUSD = REPO / "data" / "raw" / "A" / "eurusd_daily.csv"
 
-OUT_DIR = REPO / "results" / "exploratory" / "daily_lp_iv"
-OUT_PARQUET = OUT_DIR / "oos_replication_results.parquet"
+BASE_OUT_DIR = REPO / "results" / "exploratory" / "daily_lp_iv"
 
 EVENTS = [
     {"name": "suez_2021", "chokepoint": "Suez Canal",
@@ -67,13 +61,29 @@ OUTCOMES = [
     ("stoxx600_close", "log_diff"),
     ("eurusd", "log_diff"),
 ]
-HORIZONS = [0, 1, 2, 5, 10]
-LAG_Y, LAG_X = 4, 2
 RISK_CONTROLS_BASE = ["ovx", "vix", "move_close"]
+LAG_Y, LAG_X = 4, 2
 MOP_F_THRESHOLD = 23.109
 
+SPEC_CONFIGS = {
+    "family_a": {
+        "horizons": [0, 1, 2, 5, 10],
+        "event_window_days": None,  # use full panel
+        "lagged_controls": False,
+        "artifact_id": "daily_lp_iv_oos_replication_results_family_a",
+        "out_path": BASE_OUT_DIR / "oos_replication_results_family_a.parquet",
+    },
+    "family_b": {
+        "horizons": [0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30],
+        "event_window_days": 60,  # 60 trading days pre-event per Amendment 8
+        "lagged_controls": True,
+        "artifact_id": "daily_lp_iv_oos_replication_results_family_b",
+        "out_path": BASE_OUT_DIR / "oos_replication_results_family_b.parquet",
+    },
+}
 
-def load_x_for_event(chokepoint: str, event_start: str) -> pd.DataFrame:
+
+def load_x_for_event(chokepoint: str, event_start: str) -> tuple[pd.DataFrame, float]:
     pw = pd.read_csv(PORTWATCH_CSV, parse_dates=["date"])
     sub = pw[pw["portname"] == chokepoint][["date", "n_tanker"]].sort_values("date").reset_index(drop=True)
     es = pd.Timestamp(event_start)
@@ -96,9 +106,19 @@ def assemble_panel(panel_start: str, panel_end: str) -> pd.DataFrame:
     eur = pd.read_csv(THIS_EURUSD, parse_dates=["TIME_PERIOD"])
     eur = eur.rename(columns={"TIME_PERIOD": "date_utc", "OBS_VALUE": "eurusd"})[["date_utc", "eurusd"]]
 
-    panel = pdaily.merge(move, on="date_utc", how="left").merge(
-        stoxx, on="date_utc", how="left").merge(eur, on="date_utc", how="left")
+    panel = (pdaily
+             .merge(move, on="date_utc", how="left")
+             .merge(stoxx, on="date_utc", how="left")
+             .merge(eur, on="date_utc", how="left"))
     return panel.sort_values("date_utc").reset_index(drop=True)
+
+
+def apply_event_window(panel: pd.DataFrame, event_start: str, n_pre: int) -> pd.DataFrame:
+    """Restrict panel to n_pre trading-day rows before event_start + all post-event rows."""
+    es = pd.Timestamp(event_start)
+    pre = panel[panel["date_utc"] < es].sort_values("date_utc").tail(n_pre)
+    post = panel[panel["date_utc"] >= es]
+    return pd.concat([pre, post], ignore_index=True).sort_values("date_utc").reset_index(drop=True)
 
 
 def transform_outcome(s: pd.Series, kind: str) -> pd.Series:
@@ -122,7 +142,8 @@ def hac_se(X: np.ndarray, resid: np.ndarray, bw: int) -> np.ndarray:
 
 
 def fit_event_lp(panel: pd.DataFrame, x_df: pd.DataFrame,
-                  y_name: str, y_kind: str, horizon: int) -> dict:
+                 y_name: str, y_kind: str, horizon: int,
+                 lagged_controls: bool = False) -> dict:
     df = panel.merge(x_df[["date_utc", "X_PortWatch_tanker"]], on="date_utc", how="left")
     df = df.dropna(subset=[y_name]).reset_index(drop=True)
     fill_cols = ["X_PortWatch_tanker"] + RISK_CONTROLS_BASE
@@ -138,12 +159,17 @@ def fit_event_lp(panel: pd.DataFrame, x_df: pd.DataFrame,
         df[f"x_lag_{lag}"] = df["X_PortWatch_tanker"].shift(lag)
         feature_cols.append(f"x_lag_{lag}")
     for rc in risk_controls:
-        df[f"{rc}_t"] = transform_outcome(df[rc], "level_diff")
-        feature_cols.append(f"{rc}_t")
+        if lagged_controls:
+            col = f"{rc}_lag1"
+            df[col] = df[rc].shift(1)
+        else:
+            col = f"{rc}_t"
+            df[col] = transform_outcome(df[rc], "level_diff")
+        feature_cols.append(col)
     df["y_h"] = df["y_t"].shift(-horizon)
     keep = ["date_utc", "y_h"] + feature_cols
     df = df[keep].dropna()
-    if len(df) < 60:
+    if len(df) < 30:
         return {"outcome": y_name, "horizon": horizon, "ok": False,
                 "reason": "insufficient data", "n_obs": len(df)}
     X = np.column_stack([np.ones(len(df))] + [df[c].values for c in feature_cols])
@@ -169,42 +195,71 @@ def fit_event_lp(panel: pd.DataFrame, x_df: pd.DataFrame,
     }
 
 
-def main():
+def main() -> int:
     if "--run" not in sys.argv:
         print("Skeleton mode — pass --run to execute.")
         return 0
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    spec = "family_b"
+    args = sys.argv[1:]
+    i = 0
+    while i < len(args):
+        if args[i] == "--spec" and i + 1 < len(args):
+            spec = args[i + 1]
+            i += 2
+        elif args[i].startswith("--spec="):
+            spec = args[i].split("=", 1)[1]
+            i += 1
+        else:
+            i += 1
+
+    if spec not in SPEC_CONFIGS:
+        print(f"ERROR: unknown spec '{spec}'. Use --spec family_a or --spec family_b")
+        return 1
+
+    cfg = SPEC_CONFIGS[spec]
+    print(f"Running OOS LP-IV --spec {spec}")
+    print(f"  horizons:            {cfg['horizons']}")
+    print(f"  event_window_days:   {cfg['event_window_days']}")
+    print(f"  lagged_controls:     {cfg['lagged_controls']}")
+
+    BASE_OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
     for ev in EVENTS:
         print(f"\n=== {ev['name']} (chokepoint: {ev['chokepoint']}) ===")
         x_df, baseline = load_x_for_event(ev["chokepoint"], ev["event_start"])
         print(f"  pre-event baseline n_tanker (90d): {baseline:.2f}/day")
         panel = assemble_panel(ev["panel_start"], ev["panel_end"])
-        print(f"  panel rows: {len(panel)} ({ev['panel_start']} → {ev['panel_end']})")
+        if cfg["event_window_days"] is not None:
+            panel = apply_event_window(panel, ev["event_start"], cfg["event_window_days"])
+        print(f"  panel rows used: {len(panel)} ({panel['date_utc'].min().date()} → {panel['date_utc'].max().date()})")
+
         for outcome, kind in OUTCOMES:
-            for h in HORIZONS:
-                r = fit_event_lp(panel, x_df, outcome, kind, h)
+            for h in cfg["horizons"]:
+                r = fit_event_lp(panel, x_df, outcome, kind, h, cfg["lagged_controls"])
                 r["event"] = ev["name"]
                 r["chokepoint"] = ev["chokepoint"]
                 r["x_variant"] = "X_PortWatch_tanker"
                 r["x_baseline_n_tanker"] = baseline
+                r["spec"] = spec
                 rows.append(r)
 
     out = pd.DataFrame(rows)
-    out.to_parquet(OUT_PARQUET, index=False)
-    print(f"\nWrote {OUT_PARQUET.relative_to(REPO)}: {len(out)} regressions across {len(EVENTS)} events")
+    out_path = cfg["out_path"]
+    out.to_parquet(out_path, index=False)
+    n_ok = int(out["ok"].sum())
+    print(f"\nWrote {out_path.relative_to(REPO)}: {len(out)} regressions across {len(EVENTS)} events ({n_ok} ok)")
 
-    # Per-event h=0 summary for headline outcomes
+    # Per-event h=1 headline summary
     print()
-    print("=== OOS HEADLINE β̂ (X_PortWatch_tanker, h=0) ===")
-    print(f"{'event':28s} {'outcome':18s}    {'β̂':>9s}  {'95% CI':>22s}  {'F-eq':>6s}")
-    headline = out[out["ok"] & (out["horizon"] == 0)]
-    for _, r in headline.iterrows():
+    print(f"=== OOS HEADLINE β̂ (X_PortWatch_tanker, h=1) ===")
+    print(f"{'event':32s} {'outcome':18s}  {'β̂':>8s}  {'95% CI':>22s}  {'F-eq':>6s}")
+    h1 = out[out["ok"] & (out["horizon"] == 1)]
+    for _, r in h1.iterrows():
         ci = f"[{r['ci95_lo']:+.3f}, {r['ci95_hi']:+.3f}]"
-        print(f"{r['event']:28s} {r['outcome']:18s}    {r['beta_hat']:+.4f}  {ci:>22s}  {r['f_equiv']:6.2f}")
+        print(f"{r['event']:32s} {r['outcome']:18s}  {r['beta_hat']:+.4f}  {ci:>22s}  {r['f_equiv']:6.2f}")
 
-    # Lineage
+    # Lineage sidecar
     inputs = [
         {"source": "parent_dataset_id:imf_portwatch_chokepoints_daily",
          "sha256": "see_parent_manifest",
@@ -229,15 +284,15 @@ def main():
          "role": "EUR/USD daily"},
     ]
     _lineage_mod.write_lineage_header(
-        artifact_path=OUT_PARQUET,
-        artifact_id="daily_lp_iv_oos_replication_results",
+        artifact_path=out_path,
+        artifact_id=cfg["artifact_id"],
         inputs=inputs,
         produced_by="code/03_estimate/daily_lp_iv/run_event_replications.py",
         pap_version="exploratory",
         seed=20260501,
     )
     _lineage_mod.update_consumed_by("imf_portwatch_chokepoints_daily",
-                                    "daily_lp_iv_oos_replication_results", scope="parent")
+                                    cfg["artifact_id"], scope="parent")
     return 0
 
 

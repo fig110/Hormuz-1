@@ -1,0 +1,29 @@
+artifact_id: daily_lp_iv_oos_replication_results_family_b
+produced_at: '2026-05-05T22:40:58Z'
+produced_by:
+  script_path: code/03_estimate/daily_lp_iv/run_event_replications.py
+  git_sha: 90ec9785759a11a729054a8b150d63ee65d3b613
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: see_parent_manifest
+  role: PortWatch n_tanker per chokepoint (event-specific re-baselined)
+- source: parent_dataset_id:fred_brent_dcoilbrenteu
+  sha256: see_parent_manifest
+  role: Brent crude daily
+- source: parent_dataset_id:fred_ovx
+  sha256: see_parent_manifest
+  role: OVX daily
+- source: parent_dataset_id:fred_vix
+  sha256: see_parent_manifest
+  role: VIX daily
+- source: this_repo_dataset_id:move_index
+  sha256: see_manifest
+  role: MOVE daily
+- source: this_repo_dataset_id:stoxx600_daily
+  sha256: see_manifest
+  role: STOXX 600 daily
+- source: this_repo_dataset_id:eurostat_eurusd_daily
+  sha256: see_manifest
+  role: EUR/USD daily
+pap_version: exploratory
+seed: 20260501

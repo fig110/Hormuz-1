@@ -1,0 +1,11 @@
+artifact_id: daily_lp_iv_estimates_hormuz_family_b
+produced_at: '2026-05-05T22:40:04Z'
+produced_by:
+  script_path: code/03_estimate/daily_lp_iv/estimate_lp_iv.py
+  git_sha: 90ec9785759a11a729054a8b150d63ee65d3b613
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_panel
+  sha256: see_lineage_sidecar_at_data_processed
+  role: Daily LP-IV panel (X_t + 6 outcomes)
+pap_version: exploratory
+seed: 20260501

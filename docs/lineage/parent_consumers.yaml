@@ -9,6 +9,7 @@ parent_consumers:
   - transit_collapse_intensity_daily_other_chokepoints
   - eight_chokepoints_event_window_X_panel
   - daily_lp_iv_oos_replication_results
+  - daily_lp_iv_oos_replication_results_family_b
   gfw_ais_presence_hormuz_hourly:
   - transit_collapse_intensity_daily
   gfw_sar_detections_hormuz:
