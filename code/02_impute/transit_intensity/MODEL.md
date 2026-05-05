@@ -149,6 +149,39 @@ deferred — a Session 4.9+ task if PI authorises.
   the satellite count is constant (e.g. event window 2026-02-28 → 2026-04-17
   has 2 satellites consistently).
 
+## 3.5 Eight-chokepoint contemporaneous placebo (HEADLINE FINDING — locked Session 4.10)
+
+The eight-chokepoint event-window panel at
+`results/exploratory/eight_chokepoints/event_window_X_panel.parquet`
+produced in Session 4.9 commit `d30342c` is **locked as a permanent
+finding** per PI Decision 5 (Session 4.10).
+
+**Headline result:** Hormuz event-window (2026-02-28 → 2026-04-30) mean
+X^(PortWatch_tanker) = +3.04, vs. max non-Hormuz = +0.47 (Luzon Strait);
+6× separation. Within the eight PI-headline chokepoints (Hormuz, Suez,
+BAM, Bosporus, Panama, Malacca, Gibraltar, Dover), Hormuz is uniquely
+visible — the seven controls span -0.28 to +0.15 (essentially baseline
+noise).
+
+This becomes a primary §4.4 Defense-narrative finding in the paper per
+Amendment 5 §5.3 Decision 3 — the contemporaneous cross-chokepoint
+placebo rules out alternative-shock confounds (e.g., did global
+maritime traffic decline in March 2026 for unrelated reasons?). With
+seven non-Hormuz chokepoints showing flat X_t, that confound class is
+ruled out.
+
+The locked artefact carries:
+- `event_window_X_panel.parquet` — 4,116 rows × 28 chokepoints × event
+  window 2025-12 → 2026-04
+- `event_window_rank.csv` — rank ordering by event-window mean X
+- `HEADLINE_FINDING.md` — one-line marker pinning the result at
+  d30342c
+- Lineage sidecar tracing back to parent's `imf_portwatch_chokepoints_daily`
+
+Headline figure source for Session 5.5.
+
+---
+
 ## 4. OOS-replication chokepoints
 
 Same construction applied to seven other PortWatch chokepoints relevant
