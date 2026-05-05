@@ -167,6 +167,17 @@ X_t = 0 when transit ≥ baseline (slack); X_t > 0 when transit collapses below 
 
 Following `pap_decisions.md` P2.
 
+> **Instrument structure simplified per `docs/pap_amendments.md` Amendment 3
+> (2026-05-05).** The JWC binary listing-event multiplier is dropped (parent
+> Firecrawl scrape did not capture LMA underwriter-decision bulletins; alternative
+> sources rejected). `Z_t` becomes AIS-derived transit-collapse intensity
+> alone: `Z_t = X_t`. The aggregate (§3.3) and cross-section (§4.1) and
+> panel (§5.3) instrument expressions simplify accordingly. Defense 1
+> (§7.1) becomes the primary exclusion-restriction defense; identification
+> flows from cross-sectional variation in energy intensity rather than
+> from a Bartik multiplier's exogeneity claim. The Gate 3 G3.1 instrument-
+> strength threshold (MOP effective F ≥ 23.109) is unchanged.
+
 **JWC binary.** `JWC_binary_t` = 1 if any JWLA circular issued or amended in [t−6, t]
 (7-day look-back) added or expanded a Listed Area covering the Hormuz Strait or Persian
 Gulf, 0 otherwise. Source: lmalloyds.com public circulars; event panel JWLA-029 through
@@ -438,6 +449,12 @@ binding criterion (`pap_decisions.md` does not promote it to gate-binding status
 All five defenses pre-registered and required (blueprint §4.4). None is optional.
 
 ### 7.1 Defense 1 — Granular cross-sectional identification
+
+> **Inferential weight elevated per `docs/pap_amendments.md` Amendment 3
+> (2026-05-05).** With the JWC binary multiplier dropped from `Z_t` (see §3.2
+> cross-reference), the cross-sectional energy-intensity-interaction
+> argument here becomes the primary exclusion-restriction defense. The
+> spec below is unchanged; what shifts is the inferential weight.
 
 Sector-specific LP-IV from §4.1 with instrument (EI_i × Z_t) is Defense 1. The differential
 coefficient on energy intensity is the physical-channel estimator, in the spirit of

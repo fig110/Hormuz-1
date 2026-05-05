@@ -368,3 +368,101 @@ This amendment becomes effective on commit. The PAP cross-reference
 pointers at §9, §9.1, §1.1 (Appendix C reference), and §11.4 / §11.5
 land in the same commit so that any future reader of the PAP sees the
 narrowed scope at the relevant location.
+
+---
+
+## Amendment 3 — 2026-05-05T00:00:00Z
+
+**PAP sections affected:** §3.2 (Instrument Z_t — definition revised), §3.8
+(weak-IV diagnostics — single-instrument context), §7.1 (Defense 1 —
+granular cross-sectional identification, reweighted), §10 (risk register
+— Decision Gate 1 anticipated this scenario).
+
+**Decision maker:** PI (Ali, 2026-05-05).
+
+**Pre-amendment results:** None. No estimation code in `code/03_estimate/`;
+no exploratory or frozen estimates depending on the JWC binary.
+
+### 3.1 Rationale
+
+Amendment 2 §2.3 Decision 3 specified retention of the JWC binary listing
+indicator as the LP-IV instrument component — extracted from the parent's
+`jwc_lma_bulletins` Firecrawl JSON rather than imputed. Session 4-resume
+Stage 2 inspection found that the Firecrawl JSON does NOT contain the
+underwriter-decision listing-event records the binary indicator requires:
+
+- `lma_public_jwac.md` (the only file targeting LMA War Committee) is
+  cookie-wall navigation chrome — the actual JWAC listing bulletins live
+  behind a Cloudflare authentication wall the scraper did not pass.
+- `imo_msc_hormuz.md` is IMO Maritime Safety Committee landing-page
+  chrome with no Hormuz-specific listing dates.
+- `imo_gisis_msd.md` is a paywalled login wall (1.9 KB).
+- The structured content present in the JSON (`ukmto_incidents_2026.md`,
+  41 attack/suspicious-activity reports between 28 Feb 2026 and 02 May
+  2026) is observed-event data, not underwriter-decision data — using it
+  would replace an exogenous war-risk shifter with an outcome of the
+  chokepoint stress, compromising the LP-IV exclusion restriction.
+
+Two unblock paths existed: (i) re-scrape LMA JWAC with a
+cookie-authenticated browser session (via `data-engineer-agent`); (ii)
+substitute UKMTO incidents and re-define `Z_t` with a documented
+exclusion-restriction caveat. Both were rejected. Path (i) is
+TOS-questionable for the LMA site and out of session 4-resume scope.
+Path (ii) compromises identification.
+
+The PI's choice was Path (iii): drop the war-risk binary instrument
+component entirely. The instrument simplifies to AIS-derived
+transit-collapse intensity alone.
+
+### 3.2 What was learned
+
+Three lessons from Sessions 3.5 / 4 / 4-resume crystallised the case for
+Path (iii):
+
+1. The blueprint §10 risk register explicitly anticipated this scenario
+   under Decision Gate 1: "AIS coverage adequate for headline" was the
+   stated criterion, not "AIS adequate AND JWC listing data adequate."
+   The headline LP-IV identification is preserved by AIS coverage alone.
+2. The Bartik-style decomposition `Z_t = JWC_binary_t × X_t` had `X_t`
+   itself as the exposure weight (AIS transit-collapse intensity). With
+   the binary multiplier dropped, `Z_t = X_t` — the exposure series IS
+   the instrument, with identification flowing from cross-sectional
+   variation in energy intensity (Defense 1 / PAP §7.1) rather than from
+   the binary multiplier's exogeneity claim.
+3. Defense 1 (granular cross-sectional identification, blueprint §4.4 /
+   PAP §7.1) becomes the *primary* exclusion-restriction defense rather
+   than a secondary refinement; the Acemoglu-Carvalho-Ozdaglar-Tahbaz-
+   Salehi (2016 *AER*) energy-intensity-interaction argument carries
+   more inferential weight in this revised structure.
+
+### 3.3 Decision (verbatim from PI 2026-05-05)
+
+**Decision A — JWC binary: drop the war-risk binary instrument component
+entirely. `Z_t` becomes AIS-derived transit-collapse intensity alone.**
+Document as Amendment 3.
+
+### 3.4 PAP delta — what is now narrower
+
+| PAP location | Pre-Amendment-3 spec | Post-Amendment-3 spec |
+|---|---|---|
+| §3.2 "Instrument Z_t" — JWC binary definition (lines 170–173) | `JWC_binary_t = 1 if any JWLA circular ... in [t−6, t] (7-day look-back)`; source = `lmalloyds.com public circulars; event panel JWLA-029 through JWLA-040` | **Dropped.** No JWC binary; no event panel reference. The binary indicator is removed from the Z_t construction. |
+| §3.2 "Instrument" line (line 175) | `Z_t = JWC_binary_t × X_t` (Bartik-style: JWC_binary_t exogenous, X_t exposure) | `Z_t = X_t`. The AIS-derived transit-collapse intensity is itself the instrument; identification flows from cross-sectional variation in energy intensity per Defense 1. |
+| §3.8 weak-IV diagnostics | Pre-specified MOP effective F at τ = 10% with the interacted instrument structure | Same MOP effective F threshold; the diagnostic now applies to the simplified single-component instrument. The 23.109 threshold from §3.8 / Gate 3 G3.1 carries forward unchanged but the instrument-strength interpretation is more demanding (a weaker signal has fewer sources of identifying variation). |
+| §4.1 cross-section instrument | `Z_{i,t} = JWC_binary_t × (EI_i × X_t)` | `Z_{i,t} = EI_i × X_t`. The energy-intensity interaction with AIS-exposure is the instrument; sector heterogeneity in EI_i drives cross-sectional identification. |
+| §5.3 panel instrument | `Z_{c,t} = JWC_binary_t × X_{c,t}` for main term; `(H_c × Z_{c,t})` for interaction | `Z_{c,t} = X_{c,t}` (= ε_c × X_t) for main term; `H_c × X_{c,t}` for interaction. The diversity-index interaction with country-level AIS exposure drives cross-country identification. |
+| §7.1 Defense 1 — granular cross-sectional identification | Secondary refinement; primary identification leaned on the JWC-binary's exogeneity claim | **Primary** exclusion-restriction defense. Cross-sectional energy-intensity variation now carries the bulk of identification weight. The Acemoglu-Carvalho-Ozdaglar-Tahbaz-Salehi (2016 *AER*) granular-instrument argument becomes the headline narrative for Defense 1 rather than a robustness check on the JWC-binary path. |
+| §10 risk register | "AIS coverage adequate for headline" (Decision Gate 1) was a stated success criterion | Unchanged — this scenario is the realised case. Identification preserved per the original risk-register design. |
+
+### 3.5 Acceptance contract
+
+This amendment becomes effective on commit. The PAP cross-reference
+pointers at §3.2 and §7.1 land in the same commit so any future reader
+of the PAP sees the simplified instrument structure at the relevant
+location.
+
+The Defense-1 reweighting in §7.1 is *narrative*, not a spec change —
+the PAP §7.1 text is unchanged; what shifts is the inferential weight
+attached to the same defence within the revised instrument structure.
+This is a conservative reading; if a stricter reader views the
+"primary defense" framing as a spec change, file a small follow-up
+amendment.
