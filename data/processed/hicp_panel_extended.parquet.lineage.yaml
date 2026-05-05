@@ -1,0 +1,14 @@
+artifact_id: hicp_panel_extended
+produced_at: '2026-05-05T11:47:30Z'
+produced_by:
+  script_path: code/01_acquire/hicp_postevent.py
+  git_sha: 27641722cb100be6f9d61e376a8bb7872703f755
+inputs:
+- source: parent_dataset_id:eurostat_hicp_prc_hicp_manr
+  sha256: see_parent_manifest_for_authoritative_hash
+  role: pre-2026 HICP panel rows (filtered to All-items HICP)
+- source: this_repo_dataset_id:eurostat_hicp_postevent_panel
+  sha256: 3bfa4adcb0a705827fac40998d79c6a534075d6e0be4fa1f6804fb3c36e12f96
+  role: post-event HICP rows 2026-01 → latest
+pap_version: exploratory
+seed: 20260501

@@ -11,3 +11,5 @@ parent_consumers:
   gfw_sar_detections_hormuz:
   - transit_collapse_intensity_daily
   - trapped_vessel_index_daily
+  eurostat_hicp_prc_hicp_manr:
+  - hicp_panel_extended

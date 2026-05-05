@@ -56,3 +56,15 @@ files:
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - imputed_daily_inflation
+- dataset_id: eurostat_hicp_postevent_panel
+  path: data/raw/B/hicp_panel_postevent.csv
+  source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?coicop=CP00&geo=...&sinceTimePeriod=2025-12
+  fetch_date: '2026-05-05T11:47:30Z'
+  sha256: 3bfa4adcb0a705827fac40998d79c6a534075d6e0be4fa1f6804fb3c36e12f96
+  intended_use: Post-event HICP CP00 monthly annual rate for 12 EU geos (2026-01 →
+    latest); concatenated with parent's master_block_b_hicp_panel.parquet to produce
+    data/processed/hicp_panel_extended.parquet for Methods (b) and (c).
+  license_note: Eurostat open data, free reuse with attribution
+  parent_repo_equivalent_id_if_any: null
+  consumed_by:
+  - hicp_panel_extended
