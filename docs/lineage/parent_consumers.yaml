@@ -6,6 +6,7 @@ parent_consumers:
   imf_portwatch_chokepoints_daily:
   - transit_collapse_intensity_daily
   - transit_collapse_intensity_daily_other_chokepoints
+  - eight_chokepoints_event_window_X_panel
   gfw_ais_presence_hormuz_hourly:
   - transit_collapse_intensity_daily
   gfw_sar_detections_hormuz:

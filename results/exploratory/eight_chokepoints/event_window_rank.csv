@@ -1,0 +1,29 @@
+chokepoint,is_headline_eight,X_PortWatch_tanker
+Strait of Hormuz,True,3.043835794257661
+Luzon Strait,False,0.46730706091530055
+Balabac Strait,False,0.33587838088520955
+Ombai Strait,False,0.2923908765337138
+Korea Strait,False,0.23244278799708623
+Makassar Strait,False,0.1874356104548831
+Oresund Strait,False,0.17941231128791515
+Torres Strait,False,0.15722132102317582
+Bosporus Strait,True,0.1536535825270986
+Windward Passage,False,0.14585993561736252
+Malacca Strait,True,0.13625824070565146
+Taiwan Strait,False,0.10917219889958718
+Sunda Strait,False,0.07520425111206155
+Mona Passage,False,0.07189053867639096
+Gibraltar Strait,True,0.04667398987344956
+Dover Strait,True,0.045462904296738535
+Mindoro Strait,False,0.039073948290011144
+Tsugaru Strait,False,0.022789318454957738
+Bohai Strait,False,0.015600332188818055
+Cape of Good Hope,False,0.00933421788988464
+Lombok Strait,False,0.004673196057724211
+Suez Canal,True,-0.01878305289380986
+Magellan Strait,False,-0.07272915329796699
+Bab el-Mandeb Strait,True,-0.08592416277568994
+Yucatan Channel,False,-0.12444965208100253
+Panama Canal,True,-0.2801206083543731
+Kerch Strait,False,-0.6586615939612177
+Bering Strait,False,-0.8400383003743994

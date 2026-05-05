@@ -1,0 +1,11 @@
+artifact_id: eight_chokepoints_event_window_X_panel
+produced_at: '2026-05-05T12:10:22Z'
+produced_by:
+  script_path: code/05_figures/prep_eight_chokepoints_panel.py
+  git_sha: 4759b679500b42ba749819959acdf90dece22046
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: 9c420d7499d74feede083d4fcd371a1431384157ec4d7e9a3f5afc3f59fca274
+  role: PortWatch n_tanker daily counts for all chokepoints
+pap_version: exploratory
+seed: 20260501
