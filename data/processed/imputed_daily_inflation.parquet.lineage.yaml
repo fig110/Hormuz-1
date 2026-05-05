@@ -1,0 +1,17 @@
+artifact_id: imputed_daily_inflation
+produced_at: '2026-05-05T01:25:04Z'
+produced_by:
+  script_path: code/02_impute/inflation/fit_midas.py
+  git_sha: 4da608f8b190f20dee53d32a5968024a5c9bee2c
+inputs:
+- source: parent_dataset_id:fred_brent_dcoilbrenteu
+  sha256: b1250e4a5f99775af5773280dafec7b4d38ca8319ddbfc9e6cbab227cb68f70a
+  role: daily covariate (Brent log change)
+- source: parent_dataset_id:ecb_icp_hicp_csv
+  sha256: a511b279c5da5db278c4b21ce8aa9b87ad6de7a86c68f66dd079d11c061588c7
+  role: monthly HICP YoY anchor (via master_block_b_monthly.parquet column ecb_hicp_rate_ea)
+- source: this_repo_dataset_id:eurostat_eurusd_daily
+  sha256: 1d5994a1b3ecc97d74fbc30c96d911d97c38ff18a12a76f325eb382099cb0562
+  role: daily covariate (EUR/USD log change)
+pap_version: exploratory
+seed: 20260501

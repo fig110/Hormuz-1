@@ -154,3 +154,37 @@ with role and the manifest sha256 at production time.
 
 No hyperparameter search is performed in this version. If gate fails,
 the diagnostic plots include a K-grid sensitivity for K ∈ {6, 9, 12, 18}.
+
+---
+
+## 5. Internal model uncertainty — dual-imputation robustness requirement
+
+The Amendment 4 redefined Test 4 records that the constrained pair
+(beta = Almon, R² 0.976) and the unrestricted spec (R² 0.986) disagree
+at corr 0.50 / RMSE-σ 0.23 on monthly-aggregated 2024 holdout
+predictions. Both pairs satisfy the 2-of-3 gate (corr > 0 AND
+RMSE/σ ≤ 0.50), but the disagreement is non-trivial.
+
+**Forward-pointing requirement (Session 5 +).** When this imputed daily
+inflation series enters any estimation specification (Method (a) MIDAS
+reverse-direction, Method (b) Bayesian LP, Method (c) synthetic control
+in Session 5; daily LP-IV in Session 6+), the spec must run under a
+**robustness pair**:
+
+  - Variant 1 (headline): beta-spec imputed daily inflation
+  - Variant 2 (sensitivity): unrestricted-spec imputed daily inflation
+
+Reporting rule: headline uses beta-imputed series; the unrestricted-imputed
+series enters Family E robustness (PAP §10) with sign + factor-of-2
+magnitude consistency vs. headline as the pass criterion.
+
+Operationally, this means `fit_midas.py` should produce TWO production
+parquets — one per spec — when downstream estimation actually consumes
+the daily inflation series. As of Session 4-final, only the beta-spec
+imputation is written (`data/processed/imputed_daily_inflation.parquet`).
+The second production run (`imputed_daily_inflation_unrestricted.parquet`)
+is deferred until first downstream estimation consumption requires it.
+
+This requirement is project policy as of Session 5 prelim (commit pending
+on the .gitignore lineage-sidecar change), per the operational note in
+the Session 5 PI brief.
