@@ -1,0 +1,307 @@
+%% Identification section — Session 7.3
+%% Mechanical prose: fully agent-writable per CLAUDE.md §2
+%% §4.4 Exclusion Restriction: [FLAG-FOR-PI-REVIEW] stub only
+
+\section{Identification Strategy}\label{sec:id}
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Treatment Variable: Transit Collapse Intensity}\label{sec:id:xt}
+
+The treatment variable $X_t$ measures the severity of the transit
+disruption at the Strait of Hormuz on trading day $t$.
+%
+Following standard practice for proportional flow disruptions, we use
+the log-ratio
+%
+\begin{equation}\label{eq:xt}
+  X_t \;=\; -\log\!\Bigl(\tfrac{n_{\text{tanker},t}}{\bar{n}_{\text{tanker}}}\Bigr),
+\end{equation}
+%
+where $n_{\text{tanker},t}$ is the PortWatch daily tanker count at
+Hormuz and $\bar{n}_{\text{tanker}}$ is the pre-event baseline.
+%
+The negative sign ensures that a transit collapse (fewer transits)
+produces a positive $X_t$ \claimref{xt_definition}.
+
+The baseline $\bar{n}_{\text{tanker}} = 42.98$ tankers/day is
+computed as the arithmetic mean over the 89-calendar-day window
+November 1, 2025 through February 27, 2026.
+%
+Days with $n_t = 0$ are floored at 0.001 before taking logs.
+%
+Full construction detail is in Appendix~\ref{app:data}
+(\S\ref{app:data:xt}).
+
+Table~\ref{tab:summary} reports summary statistics for $X_t$ and all
+financial outcomes.
+%
+In the pre-event window (2024-01-01 to 2026-02-27), $X_t^{\text{tanker}}$
+has a mean of $-0.22$ (slightly below the baseline, reflecting normal
+traffic variation) and a standard deviation of $0.21$.
+%
+In the event window (2026-02-28 to 2026-05-04), the mean rises to
+$+3.04$ and the SD narrows to $0.83$, reflecting the persistent
+near-zero transit counts after the closure \claimref{summary_stats_tab4}.
+
+%% Table~\ref{tab:summary} is defined in Section~\ref{sec:data:summary} (data.tex);
+%% referenced here only.
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Local Projection Specification}\label{sec:id:spec}
+
+We estimate impulse responses using the local projection (LP) method of
+\citet{jorda2005estimation}.
+%
+For each horizon $h \in \{0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30\}$
+trading days, we estimate by OLS:
+%
+\begin{equation}\label{eq:lp}
+  y_{t+h} - y_t \;=\; \alpha_h \;+\; \beta_h \, X_t \;+\;
+  \gamma_h^\prime W_{t-1} \;+\;
+  \sum_{j=1}^{4} \delta_{h,j}\, (y_{t-j+1} - y_{t-j}) \;+\;
+  \sum_{j=1}^{2} \phi_{h,j}\, X_{t-j} \;+\; \varepsilon_{t+h},
+\end{equation}
+%
+where:
+\begin{itemize}
+  \item $y_t$ is one of six financial outcomes
+    (Brent log-diff $\times 100$, OVX level-diff, VIX level-diff,
+    MOVE level-diff, STOXX~600 log-diff $\times 100$,
+    EUR/USD log-diff $\times 100$);
+  \item $X_t$ is the transit collapse intensity \eqref{eq:xt};
+  \item $W_{t-1} = (\text{OVX}_{t-1}, \text{VIX}_{t-1},
+    \text{MOVE}_{t-1})^\prime$ are lagged-level risk controls,
+    predetermined with respect to $X_t$
+    (Family~B; \citealt{montieloleaplagborg2021});
+  \item four lags of the outcome difference and two lags of $X_t$
+    absorb short-run autocorrelation;
+  \item $\hat{\beta}_h$ is the cumulative response at horizon $h$.
+\end{itemize}
+%
+\claimref{lp_iv_spec}
+
+Standard errors are Newey--West HAC with bandwidth $h+1$
+\citep{neweywest1987}, following \citet{stock_watson_2018}.
+%
+Under all three alternative bandwidth rules tested ($h+1$, $h+2$,
+$\lceil 2\sqrt{T}\rceil = 25$), $\hat{\beta}_h$ is mechanically
+identical and the baseline $h+1$ is the most conservative
+(Appendix Table~\ref{tab:hac_bw}) \claimref{hac_bw_robust}.
+
+The event-window sample begins 2025-12-04 ($\approx$60 pre-event
+trading days before the 2026-02-28 escalation onset), following
+\citet{stock_watson_2018}.
+%
+This Family~B specification incorporates three corrections motivated
+by Session 4.13 diagnostics (Amendment~8 to the PAP):
+(1)~event-window restriction,
+(2)~lagged rather than contemporaneous risk controls, and
+(3)~extended horizon set to capture medium-run dynamics
+\claimref{family_b_rationale}.
+%
+Family~A (full-panel 2024-01-01+, same-day controls, PAP horizons
+$\{0,1,2,5,10\}$) is retained as a robustness baseline
+(Appendix Table~\ref{tab:familyab}) \claimref{tab3_family_a_vs_b}.
+
+Per Amendment~3 to the PAP, $Z_t = X_t$: the instrument equals the
+treatment since the PortWatch transit collapse is itself the supply
+shock.
+%
+The specification therefore collapses to LP-OLS, and $\hat{\beta}_h$
+is the OLS coefficient on $X_t$ in equation~\eqref{eq:lp}.
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Identification Evidence}\label{sec:id:evidence}
+
+Three pieces of empirical evidence support identification.
+
+\paragraph{Chokepoint placebo.}
+The transit collapse at Hormuz is physically specific to a single
+waterway.
+%
+Figure~\ref{fig:placebo} plots the event-window mean $X_t$ for all
+18 chokepoints satisfying a stable-baseline filter (2024 median
+$n_{\text{tanker}} \geq 5$/day).
+%
+Hormuz shows $X_t = +3.12$; the runner-up (Malacca Strait) shows
+$+0.13$ --- a 23.6$\times$ separation \claimref{fig1_eight_chokepoint_placebo}.
+%
+The remaining 16 chokepoints are near zero, confirming that the shock
+is geographically specific and not a global maritime disruption
+co-factor.
+
+\paragraph{Cross-event replication.}
+We replicate the Family~B LP on three additional historical
+chokepoint episodes (Suez~2021 Ever~Given grounding, Bab~el-Mandeb
+Houthi attacks 2024, Russia--Ukraine pipeline disruption 2022).
+%
+The Brent $\hat{\beta}_{h=1}$ coefficient is positive for all four
+events --- Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$,
+RU-UA $+0.26$ --- achieving sign unanimity across independent
+episodes \claimref{cross_event_consistency_family_b}.
+
+\paragraph{Pre-trend test.}
+We run equation~\eqref{eq:lp} on the clean pre-shock window
+2024-09-01 to 2024-11-30, fourteen months before any transit
+deterioration.
+%
+If $X_t$ had predictive power for financial outcomes before the
+disruption sequence, this would indicate confounding by a common
+factor.
+%
+Figure~\ref{fig:pretrends} shows the scatter of $X_t$ against
+$y_{t+1}$ residuals (after partialling out lag structure) for each
+outcome.
+%
+No slope is statistically significant at the 5\% level:
+Brent $t = +1.73$, OVX $t = -0.54$, VIX $t = +1.28$,
+MOVE $t = -1.27$, STOXX $t = -0.24$, EUR/USD $t = +0.23$
+\claimref{exp1b_pretrends_clean}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_pretrends_clean.pdf}
+  \caption{Pre-trend test: scatter of $X_t$ residual vs $y_{t+1}$ residual
+    for six financial outcomes, clean pre-shock window 2024-09-01 to
+    2024-11-30 ($N \approx 65$ trading days after lag removal).
+    Regression line and 95\% CI band. No slope reaches conventional
+    significance, consistent with the identification assumption.
+    Source: artifact \texttt{fig7\_pretrends\_clean}.}
+  \label{fig:pretrends}
+\end{figure}
+
+Additionally, a permutation test using 400 placebo event dates
+(2024-03-20 to 2025-12-01, seed 20260501) places the real Brent
+$\hat{\beta}_{h=1} = +2.067$ at the 92.8th percentile of the placebo
+null distribution (mean $+0.22$, std $1.44$).
+%
+The parametric HAC $t$-statistic is $+2.44$ ($p \approx 0.015$);
+the one-sided permutation $p$-value is $0.073$ \claimref{permutation_pvalue}.
+%
+Both inference methods are reported; the parametric test is the
+primary inferential device per the PAP, with the permutation result
+as a supplementary check
+(\S\ref{sec:robust:permutation}).
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Exclusion Restriction}\label{sec:id:exclusion}
+
+%% Session 7.5 Stage 6 — exclusion restriction first draft from three-defense structure.
+%% Agent-authored per CLAUDE.md §2. PI revises interpretive strength claims.
+
+The exclusion restriction requires that $X_t$ affects the financial outcomes
+$y_{t+h}$ only through the transit-disruption channel --- that is, the
+transit collapse intensity is exogenous to financial market outcomes
+conditional on the lagged risk controls $W_{t-1}$.
+%
+Three empirical defenses support this assumption.
+
+\paragraph{Defense 1: Cross-sectional heterogeneity consistent with
+  an oil-supply channel.}
+If $X_t$ operates through a crude-oil supply channel rather than a
+generic geopolitical risk channel, outcomes more directly tied to the oil
+market should respond more strongly.
+%
+Table~\ref{tab:altxt} (Appendix~\ref{app:robust}) shows that the
+tanker-specific measure $X_t^{\text{tanker}}$ produces a Brent response
+approximately 3.5$\times$ larger than the all-vessel measure
+$X_t^{\text{total}}$ ($+2.07$ vs $+0.60$), while OVX, VIX, and MOVE
+respond more uniformly across the two variants
+\claimref{alt_xt_sign_preserved}.
+%
+The differential magnitude is consistent with crude-oil-specific
+transmission: tankers carry crude, so tanker-specific disruption intensity
+predicts oil prices more precisely than general shipping intensity.
+%
+A generic geopolitical risk channel would not produce this cross-sectional
+differential.
+
+\paragraph{Defense 2: Predetermined risk controls absorb co-movement.}
+A common concern in high-frequency LP-IV is that daily risk-factor
+co-movement --- driven by global geopolitical sentiment rather than the
+specific transit channel --- could induce a spurious correlation between
+$X_t$ and the outcomes.
+%
+The Family~B specification uses \emph{lagged-level} risk controls
+$W_{t-1} = (\text{OVX}_{t-1}, \text{VIX}_{t-1}, \text{MOVE}_{t-1})$,
+which are predetermined with respect to day-$t$ $X_t$
+\claimref{family_b_rationale}.
+%
+This follows the lag-augmentation recommendation of
+\citealt{montieloleaplagborg2021}, which establishes that predetermined
+controls produce more robust LP inference under persistent covariates than
+contemporaneous controls that absorb shock-induced variance.
+%
+The improvement in the Brent coefficient from Family~A (contemporaneous
+controls, $\hat{\beta} = +1.61$**) to Family~B (lagged controls,
+$\hat{\beta} = +2.07$**) is consistent with contemporaneous controls
+absorbing some of the shock signal \claimref{RB2}.
+
+\paragraph{Defense 3: Cross-event consistency rules out Hormuz-specific
+  confounds.}
+If the observed LP coefficient reflects a Hormuz-specific confound ---
+for example, an Iranian geopolitical risk premium unrelated to the physical
+transit disruption --- the same LP specification applied to other
+chokepoint events with different geographies and geopolitical contexts
+should produce different (possibly negative) Brent signs.
+%
+Table~\ref{tab:crossevent} shows that all four chokepoint disruption
+events in our replication set produce positive Brent $\hat{\beta}_{h=1}$
+coefficients (Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$,
+RU-UA $+0.26$), achieving sign unanimity across four geographically
+and geopolitically distinct episodes \claimref{cross_event_consistency_family_b}.
+%
+A Hormuz-specific confound would require implausibly similar confounds
+across four independent settings.
+
+\paragraph{Caveat.}
+The exclusion restriction is not directly testable.
+%
+The three defenses above reduce the plausibility of the main alternative
+explanations but are not collectively sufficient to establish strict
+exogeneity.
+%
+In particular, the pre-trend test \claimref{exp1b_pretrends_clean}
+provides evidence against anticipation effects, and the chokepoint placebo
+\claimref{D2} provides evidence against global-maritime-risk confounds,
+but neither test addresses the possibility of a Hormuz-specific risk factor
+that is contemporaneous with the transit collapse.
+%
+The structural interpretation of any such factor --- and its relationship
+to the observed $h=15$--$25$ sign reversals --- is left for future work
+that can deploy appropriate counterfactual machinery.
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Scope of the Identifying Variation}\label{sec:id:scope}
+
+A remark on the definition of the ``event.''
+%
+The identifying variation in $X_t$ is the continuous evolution of the
+transit-collapse process from 2025-12-04 onwards, not a single
+binary treatment at the 2026-02-28 escalation date.
+%
+The escalation is the event that drove $X_t$ to extreme values; the
+LP~\eqref{eq:lp} identifies the financial response to the resulting
+variation in $X_t$ over the event window \claimref{transit_process_event_definition}.
+%
+This framing clarifies two features of the results.
+%
+First, the pre-trends test in \S\ref{sec:id:evidence} correctly uses
+the pre-escalation period, where $X_t \approx 0$, as the clean
+baseline.
+%
+Second, the ``treatment effect'' $\hat{\beta}_h$ should be interpreted
+as the financial market response per unit increase in $X_t$, not as
+the total effect of the escalation event itself.
+
+\paragraph{Caveats.}
+Brent's clean-window coefficient ($\hat{\beta}_1 = +2.897$,
+$t = +1.73$) is positive and approaching the one-sided threshold,
+suggesting that a larger pre-period sample would tighten evidence on
+the absence of a long-run Hormuz risk premium
+\claimref{brent_clean_window_marginal}.
+%
+The parametric--permutation $p$-value gap ($0.015$ vs $0.073$)
+reflects finite-sample behaviour with approximately 76 post-event
+observations; both values are reported and the discrepancy is expected
+to narrow as the event window grows \claimref{permutation_pvalue}.

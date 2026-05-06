@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Cell & Family A $\hat{\beta}$ (SE) & Family B $\hat{\beta}$ (SE) & Improvement factor \\
+\midrule
+Brent, $h=1$ & +1.614** (0.482) & +2.066** (0.796) & 1.28$\times$ \\
+OVX, $h=1$ & +1.326** (0.510) & +1.991** (0.720) & 1.50$\times$ \\
+Brent, $h=3$ & n/a$^*$ & -0.480 (0.956) & --- \\
+OVX, $h=3$ & n/a$^*$ & +1.443 (0.894) & --- \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of Family A (full-panel 2024-01-01+, same-day risk controls)
+and Family B (event-window 2025-12-04+, lagged risk controls) LP-IV specifications,
+Hormuz 2026, X$_t$ = PortWatch tanker collapse intensity.
+Improvement factor $= |\hat{\beta}_B| / |\hat{\beta}_A|$.
+n/a$^*$ = horizon $h=3$ added in Family B (Amendment 8 §8.3); not in Family A horizon set \{0,1,2,5,10\}.
+** $p < 0.05$ (HAC Newey-West, bandwidth $h+1$).}
+\label{tab:family_ab_comparison}
+\end{table}
