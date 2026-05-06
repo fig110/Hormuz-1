@@ -82,19 +82,53 @@ The lagged-control Family~B specification follows the lag-augmentation
 robustness arguments of \citet{montieloleaplagborg2021}.
 
 \textit{Oil supply shocks and financial markets.}
-\flagpi{PI to add literature paragraph on Hamilton (1983), Kilian and Park
-(2009), Ready (2018), and the energy-economics identification literature.
-Agent does not know the current consensus framing well enough to position
-without risk of error. Scaffold: the LP-IV approach here provides
-event-window identification that addresses the confoundedness concerns in
-structural VAR approaches.}
+The macroeconomic literature on oil supply shocks identifies
+price-response heterogeneity across shock types and time horizons.
+\citet{hamilton_1983_jpe} established the core empirical relationship
+between oil price shocks and U.S. macroeconomic outcomes;
+\citet{kilian_2009_aer} demonstrated that supply, aggregate-demand, and
+oil-specific demand shocks have meaningfully different macroeconomic
+responses, motivating a generation of structural VAR work that
+distinguishes among them.
+\citet{baumeister_hamilton_2019_aer} extended this identification
+framework with Bayesian techniques that handle incomplete identification,
+while \citet{kanzig_2021_aer} used OPEC announcements as exogenous
+variation to identify oil supply news shocks.
+This literature has been built primarily on monthly or quarterly data
+and on aggregate or producer-level identification.
+The chokepoint disruption studied in this paper provides a different
+identifying variation: a geographically-localized, daily-frequency
+capacity shock to a specific transit corridor that does not require
+disentangling demand from supply because the disruption is observable
+directly in transit data.
+The methodology developed here is therefore complementary to rather
+than a substitute for the structural VAR tradition; it enables
+identification at higher frequency and finer geographic resolution at
+the cost of being event-specific rather than aggregate
+\claimref{chokepoint_variation_distinct_from_aggregate}.
 
 \textit{Maritime disruption event studies.}
-Prior work on chokepoint disruptions includes
-\flagpi{PI to add: Carrière-Swallow et al. on Bab-el-Mandeb;
-papers on Suez 2021 Ever Given; additional maritime econometrics papers.
-Create docs/verification/ files for each citation before adding to bib.
-Agent cannot supply these citations without PI verification.}
+A growing maritime econometrics literature uses Automatic Identification
+System data to study trade and shipping dynamics.
+\citet{cerdeiro_2020_imf_wp_ais} demonstrated that AIS-based nowcasts can
+reconstruct seaborne trade in real time, and \citet{komaromi_2022_imf_wp}
+extended this approach to study port congestion globally.
+%% NOTE (Session 7.8 reply (i)): the PI-supplied prose at this point
+%% cited Carriere-Swallow et al. (proposed bibkey
+%% carriere_swallow_2023_imf_wp, IMF WP/23/172, 2023) on the 2024
+%% Bab-el-Mandeb disruption. That paper number does not match any
+%% actual IMF Working Paper. The closest match is
+%% Carriere-Swallow, Deb, Furceri, Jimenez, Ostry (2022) "Shipping Costs
+%% and Inflation" IMF WP/22/61 -- which is about 1992-2021 shipping
+%% cost shocks, not the 2024 Bab-el-Mandeb event. PI confirmation
+%% required on which paper to cite; sentence omitted pending PI
+%% clarification. See Session 7.8 reply (i).
+Relative to this literature, the present paper contributes a Local
+Projection IV identification strategy with a transferable
+instrument-validation tool (the eight-chokepoint contemporaneous placebo)
+and demonstrates that the chokepoint econometric pipeline runs entirely
+on freely-accessible public data sources, lowering the cost of entry for
+academic chokepoint research.
 %
 The use of satellite AIS data for trade measurement is documented in
 \citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp};
