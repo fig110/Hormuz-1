@@ -82,20 +82,58 @@ that event-window designs reduce pre-event noise dilution.
 
 \subsection{HAC Bandwidth Sensitivity}
 
-\flagpi{To be completed once experiment N4 is run. The claim: main
-results (especially Brent h=1) are robust to bandwidth choices
-BW = 2(h+1) and BW = $\lceil\sqrt{T}\rceil$.}
+The headline specification uses Newey--West standard errors with bandwidth
+$BW = h+1$, following Jord\`{a} (2005).
+%
+We verify that the Brent $h=1$ coefficient is invariant to bandwidth choice.
+%
+Results are mechanically identical across rules since HAC only affects
+standard errors, not point estimates:
+\begin{itemize}
+  \item $BW = h+1$ (baseline): $\hat{\beta} = +2.066$, SE $= 0.848$,
+    $t = +2.44$**
+  \item $BW = h+2$: $\hat{\beta} = +2.066$, SE $= 0.769$, $t = +2.69$**
+  \item $BW = \lceil 2\sqrt{T}\rceil = 25$: $\hat{\beta} = +2.066$,
+    SE $= 0.362$, $t = +5.71$**
+\end{itemize}
+The baseline ($BW = h+1$) delivers the most conservative standard error.
+Under all three rules the Brent $h=1$ estimate remains significant at the
+5\% level \claimref{hac_bw_robust}.
+%
+Source: artifact \texttt{exp4\_hac\_bandwidth}.
 
 \subsection{Pre-Event Window Sensitivity}
 
-\flagpi{To be completed once experiment N3 is run. The claim: Brent h=1
-coefficient is stable across 30-day, 60-day, and 90-day pre-event windows.
-60-day is the headline; shorter windows test whether pre-event baseline
-choice drives results.}
+The Family B sample begins at 2025-12-04 (60 trading days before the
+2026-02-28 event date).
+%
+To verify this choice does not drive results, we re-estimate with
+pre-event window lengths of 30, 45, 60, 90, and 120 trading days.
+%
+The Brent $h=1$ point estimate ranges from $+2.010$ (120-day window) to
+$+2.118$ (30-day window) --- a range of less than 0.11 percentage points
+across a factor-of-four variation in window length.
+%
+All five specifications are significant at the 5\% level \claimref{window_sensitivity_stable}.
+%
+The baseline 60-day window is well-supported.
+%
+Source: artifact \texttt{exp3\_window\_sensitivity}.
 
 \subsection{Alternative Shock Measures}
 
-\flagpi{To be completed once experiment N5 is run. Compare X\_PortWatch\_tanker
-(headline) to X\_PortWatch\_total (all vessel types) and X\_PortWatch\_cargo.
-If results are qualitatively similar, it supports that the channel is oil
-supply (tanker-specific), not general shipping disruption.}
+The headline shock measure $X_t^{\text{tanker}} = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$
+uses PortWatch tanker counts specifically.
+%
+We compare to $X_t^{\text{total}}$, which uses all vessel types.
+%
+All six outcomes preserve sign at $h=1$:
+Brent ($+2.07$ vs $+0.60$), OVX ($+1.99$ vs $+0.62$),
+VIX ($+0.67$ vs $+0.40$), MOVE ($+1.46$ vs $+0.95$),
+STOXX\,600 ($-0.49$ vs $-0.40$), EUR/USD ($-0.14$ vs $-0.10$).
+%
+The tanker-specific measure is 3.5$\times$ stronger for Brent, consistent
+with crude oil markets responding to tanker disruption specifically
+rather than general shipping activity \claimref{alt_xt_sign_preserved}.
+%
+Source: artifact \texttt{exp5\_alt\_xt}.

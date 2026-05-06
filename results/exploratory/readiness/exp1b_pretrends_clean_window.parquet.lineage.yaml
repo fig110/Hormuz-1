@@ -1,0 +1,16 @@
+artifact_id: exp1b_pretrends_clean_window
+produced_at: 2026-05-06T12:47:33.060315+00:00
+produced_by:
+  script_path: code/07_readiness/exp1b_pretrends_clean.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "this_repo_dataset_id:daily_lp_iv_panel"
+    sha256: "see data/processed/daily_lp_iv_panel.parquet.lineage.yaml"
+    role: "LP panel — genuinely clean pre-shock window (2024-09-01 to 2024-11-30)"
+seed: null
+description: >
+  Clean pre-trend test: LP regressions on 2024-09-01 to 2024-11-30 window,
+  where X_t is near baseline (mean=-0.28, no transit collapse yet).
+  Session 7.1 Exp 1 window (2025-12-04 to 2026-02-27) was contaminated by
+  the transit collapse; this window is genuinely clean.

@@ -53,11 +53,27 @@ to positive territory at $h=10$, though remaining insignificant.
 A similar pattern holds for OVX and VIX: positive and significant at $h=1$,
 attenuating by $h=5$, and reversing at $h=10$.
 %
-\flagpi{Interpretation of horizon dynamics: PI to write. Candidate
-explanation for h=10+ attenuation: the March 11 SPR/IEA announcement
-(gray band, Fig~\ref{fig:irfs}) dampened price pressure. The agent flags
-this as a plausible mechanism but cannot establish causality without
-additional identification. See claim M1 in dashboard.html.}
+We document a two-period structure in the Brent IRF.
+%
+The immediate response at $h=1$ is positive and significant
+($\hat{\beta}_1 = +2.07$**, CI excludes zero).
+%
+By $h=3$--$10$, the response is statistically indistinguishable from zero.
+%
+The extended horizon set (Amendment~8, $h \in \{0, \ldots, 30\}$) reveals
+statistically significant \emph{negative} coefficients at $h=15$
+($\hat{\beta}_{15} = -2.24$**, SE $0.66$, $t = -3.39$) and $h=25$
+($\hat{\beta}_{25} = -3.02$**, SE $0.50$, $t = -6.04$) \claimref{pap_horizon_justification}.
+%
+This two-period structure --- positive shock at $h=1$, reversal at $h\approx 15$--$25$ ---
+is documented here as an empirical regularity.
+%
+Structural interpretation of the reversal is deferred to future work
+(Paper~3 of this series), which will embed the LP-IV responses in a
+production-network model capable of identifying competing mechanisms.
+%
+A PAP specification restricted to $h \in \{0,1,2,5,10\}$ would not have
+detected these medium-horizon dynamics.
 
 Table~\ref{tab:main} reports the full coefficient matrix.
 
