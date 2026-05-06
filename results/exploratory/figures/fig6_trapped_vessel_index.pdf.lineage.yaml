@@ -1,8 +1,8 @@
 artifact_id: fig6_trapped_vessel_index
-produced_at: '2026-05-06T09:38:35Z'
+produced_at: '2026-05-06T10:10:45Z'
 produced_by:
   script_path: code/05_figures/fig06_trapped_vessel_index.py
-  git_sha: f86cc851b933251c37cb4d8a3a742a8bdfc72093
+  git_sha: 0f2aed4064ed49dd88fb4f9c587f02077556869e
 inputs:
 - source: upstream_artifact_id:transit_collapse_intensity_daily
   sha256: see_lineage_sidecar

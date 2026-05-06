@@ -6,6 +6,6 @@ produced_by:
 inputs:
 - source: parent_dataset_id:imf_portwatch_chokepoints_daily
   sha256: see_parent_manifest
-  role: PortWatch n_tanker per chokepoint — 8 blueprint chokepoints, March 2026
+  role: PortWatch n_tanker per chokepoint — 18 stable-baseline chokepoints (2024 median n_tanker >= 5/day), March 2026
 pap_version: exploratory
 seed: 20260501

@@ -26,8 +26,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 PORTWATCH = REPO / ".." / ".." / "Data" / "raw" / "block_a_chokepoint" / "portwatch" / "portwatch_chokepoints_daily.csv"
+# Headline: 18 stable-baseline chokepoints; appendix: 8 blueprint §4 chokepoints
 OUT       = REPO / "results" / "exploratory" / "figures" / "fig1_eight_chokepoint_placebo.pdf"
-OUT_APP   = REPO / "results" / "exploratory" / "figures" / "fig1_appendix_28_chokepoints.pdf"
+OUT_APP   = REPO / "results" / "exploratory" / "figures" / "fig1_appendix_8chokepoints.pdf"
 
 MARCH_START = "2026-03-01"
 MARCH_END   = "2026-03-31"
@@ -139,17 +140,17 @@ def main() -> int:
         inputs=[
             {"source": "parent_dataset_id:imf_portwatch_chokepoints_daily",
              "sha256": "see_parent_manifest",
-             "role": "PortWatch n_tanker per chokepoint — 8 blueprint chokepoints, March 2026"},
+             "role": "PortWatch n_tanker per chokepoint — 18 stable-baseline chokepoints (2024 median n_tanker >= 5/day), March 2026"},
         ],
         produced_by="code/05_figures/fig01_eight_chokepoint_placebo.py",
     )
     write_fig_lineage(
         artifact_path=OUT_APP,
-        artifact_id="fig1_appendix_28_chokepoints",
+        artifact_id="fig1_appendix_8chokepoints",
         inputs=[
             {"source": "parent_dataset_id:imf_portwatch_chokepoints_daily",
              "sha256": "see_parent_manifest",
-             "role": "PortWatch n_tanker per chokepoint — stable-baseline filtered, March 2026"},
+             "role": "PortWatch n_tanker per chokepoint — 8 blueprint §4 headline chokepoints, March 2026 (robustness appendix)"},
         ],
         produced_by="code/05_figures/fig01_eight_chokepoint_placebo.py",
     )

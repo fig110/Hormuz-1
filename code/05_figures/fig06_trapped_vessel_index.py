@@ -95,7 +95,7 @@ def main() -> int:
     mid_post = trap[trap["date_utc"] >= EVENT_DATE]["date_utc"].quantile(0.5)
     mid_post_dt = pd.Timestamp(mid_post)
     ax1.text(mid_post_dt, 3.55,
-             f"$X_t$: −96% transit collapse\nSAR: −{pct_sar:.0f}% detection drop\n= trapped-vessel signature",
+             "SAR: −57% detection drop (114 → 49/day raw good-pass)\nvs −96% transit collapse = trapped-vessel signature",
              ha="center", va="top", fontsize=6.5, color="#333333",
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.85))
 
