@@ -1201,3 +1201,13 @@ identification, not as a replacement for it.
 The agent will not file additional amendments to LP-IV specifications
 unless genuinely orthogonal methodological issues arise during the
 remainder of this session.
+
+---
+
+## Amendment 9 — Factual correction to Amendment 8 preamble — 2026-05-06T00:00:00Z
+
+**PAP sections affected:** Amendment 8 §8.1 preamble only (one figure corrected). No PAP sections, decisions, or delta tables are affected.
+
+**Decision maker:** PI (Ali, 2026-05-06, Session 4.15).
+
+Amendment 8 §8.1 preamble cited Brent h=1 β=+0.145 (CI includes zero) as the Family A full-spec result. Session 4.14 Stage 2 regression test established the correct figure: Family A full-spec Brent h=1 β=+1.614, 95% CI [+0.67, +2.56], CI excludes zero. The +0.145 figure derived from the no-controls diagnostic sub-spec run in Session 4.13 Diagnostic 4, not from the main estimate_lp_iv.py Family A path. The three corrections in Amendment 8 (event-window sample, extended horizons, lagged controls) remain directionally motivated and quantitatively effective: Brent h=1 improves from +1.614 (Family A) to +2.067 (Family B). Amendment 8's scope, decisions, and PAP delta are unchanged. This amendment corrects one figure only.
