@@ -1,0 +1,15 @@
+artifact_id: fig8_permutation_histogram
+produced_at: 2026-05-06T14:15:09.393031+00:00
+produced_by:
+  script_path: code/05_figures/fig08_permutation_histogram.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "upstream_artifact_id:exp6_permutation"
+    sha256: "see results/exploratory/readiness/exp6_permutation.parquet.lineage.yaml"
+    role: "permutation null distribution and real beta result"
+seed: 20260501
+description: >
+  Histogram of 400 placebo-date LP Brent h=1 beta_hat values.
+  Real beta = +2.067 marked at 92.75th percentile (permutation p=0.073).
+  Parametric p=0.015 from HAC t-statistic. Both inference methods shown.
