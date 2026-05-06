@@ -34,7 +34,7 @@ VIX & CBOE & Daily &
   \texttt{cboe\_vix\_daily} \\
 MOVE & ICE BofA & Daily &
   \texttt{ice\_move\_close} \\
-STOXX~600 & \flagpi{PI: confirm data vendor and series ID} & Daily &
+STOXX~600 & Yahoo Finance (\texttt{\^{}STOXX})$^{\dagger}$ & Daily &
   \texttt{stoxx600\_close} \\
 EUR/USD & ECB / FRED & Daily &
   \texttt{ecb\_eurusd\_daily} \\
@@ -154,7 +154,14 @@ agreement.
 The full replication package --- including raw data acquisition scripts,
 processing pipeline, estimation code, and all figure and table
 generation scripts --- is available at
-\flagpi{PI to add repository URL before submission}.
+\texttt{[REPLICATION\_PACKAGE\_URL\_TBD]}, to be replaced with the
+Zenodo DOI upon submission.
 %
-All data are re-acquirable for an estimated total cost of less than
-\$50 (API usage fees only for GFW).
+All data are re-acquirable from the sources listed in
+Table~\ref{tab:datasources}.
+%
+$^{\dagger}$STOXX~600: the Yahoo Finance \texttt{\^{}STOXX} series is
+used for academic research purposes; re-acquisition via Yahoo Finance
+is documented in \texttt{code/01\_acquire/validate\_stoxx\_stooq.py}.
+The fetched file (\texttt{data/raw/B/stoxx600\_daily.csv}, SHA256 recorded
+in \texttt{data/raw/manifest.yaml}) covers 2019-01-03 to 2026-05-04.

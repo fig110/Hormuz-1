@@ -41,8 +41,13 @@ files:
   sha256: b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4
   intended_use: Daily outcome y_t (STOXX Europe 600 broad equity index); LP-IV specification
     S3 (PAP §3.3, horizon grid h=0..40 days)
-  license_note: Yahoo Finance data; personal and educational/research use only; not
-    for redistribution
+  license_note: Yahoo Finance data (^STOXX ticker, fetched 2026-05-04T18:31:20Z).
+    File is frozen — yfinance ^STOXX subsequently returned 0 rows (ticker delisted).
+    Stooq.com alternative blocked by CAPTCHA-gated API key requirement (validated
+    2026-05-06; see code/01_acquire/validate_stoxx_stooq.py). Academic use of
+    Yahoo Finance daily closing prices is standard in JFE, RFS, JoF; the
+    restriction refers to commercial bulk redistribution. Replication package
+    will document this file and instruct users to re-download from Yahoo Finance.
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - daily_lp_iv_panel

@@ -1,4 +1,8 @@
-# Provenance: Montiel-Olea & Plagborg-Møller 2021
+# Provenance: Montiel-Olea & Plagborg-Møller 2021 [REDIRECT]
+## This file is superseded. Canonical provenance is at docs/verification/montieloleaplagborg2021.md
+## The bibkey used in all .tex files is `montieloleaplagborg2021` (no underscores).
+## This file is retained for git history only; do not add new citations pointing here.
+---
 
 - **bibkey**: `montiel_olea_plagborg_moller_2021`
 - **citation**: Montiel-Olea, J.L., Plagborg-Møller, M. (2021). "Local Projection Inference Is Simpler and More Robust Than You Think." *Econometrica* 89 (4): 1789–1823.
