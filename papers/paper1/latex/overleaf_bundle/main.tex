@@ -36,11 +36,16 @@
   urlcolor=blue!60!black,
 }
 
-% Flag macro for PI review items
-\newcommand{\flagpi}[1]{\textcolor{orange!70!black}{\textbf{[FLAG-FOR-PI-REVIEW: #1]}}}
+% Flag macro for PI review items.
+% \detokenize lets the argument contain underscores and other special
+% characters (catcode 12) so the macro is safe in text mode regardless
+% of the artifact-ID convention used by the project.
+\newcommand{\flagpi}[1]{\textcolor{orange!70!black}{\textbf{[FLAG-FOR-PI-REVIEW: \detokenize{#1}]}}}
 
-% Claim reference macro
-\newcommand{\claimref}[1]{\textcolor{blue!60!black}{\small[claim: #1]}}
+% Claim reference macro. Renders the artifact ID in monospace and
+% \detokenize'd so underscores in IDs render literally rather than
+% triggering math-mode subscript.
+\newcommand{\claimref}[1]{\textcolor{blue!60!black}{\small[claim: \texttt{\detokenize{#1}}]}}
 
 \doublespacing
 
