@@ -1,0 +1,11 @@
+artifact_id: fig5_ais_transit_collapse
+produced_at: '2026-05-06T08:13:43Z'
+produced_by:
+  script_path: code/05_figures/fig05_ais_transit_collapse.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: see_parent_manifest
+  role: PortWatch n_tanker Strait of Hormuz, Dec 2025 – Apr 2026
+pap_version: exploratory
+seed: 20260501

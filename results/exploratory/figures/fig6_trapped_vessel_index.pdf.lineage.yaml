@@ -1,0 +1,14 @@
+artifact_id: fig6_trapped_vessel_index
+produced_at: '2026-05-06T08:13:45Z'
+produced_by:
+  script_path: code/05_figures/fig06_trapped_vessel_index.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: upstream_artifact_id:transit_collapse_intensity_daily
+  sha256: see_lineage_sidecar
+  role: X_t (PortWatch tanker transit collapse, Hormuz)
+- source: upstream_artifact_id:trapped_vessel_index_daily
+  sha256: see_lineage_sidecar
+  role: SAR vessel detection count (GFW)
+pap_version: exploratory
+seed: 20260501

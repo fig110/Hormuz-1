@@ -1,0 +1,14 @@
+artifact_id: tab2_cross_event_h1
+produced_at: '2026-05-06T08:13:52Z'
+produced_by:
+  script_path: code/06_tables/tab02_cross_event.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see_lineage_sidecar
+  role: Hormuz 2026 β̂_h=1
+- source: upstream_artifact_id:daily_lp_iv_oos_replication_results_family_b
+  sha256: see_lineage_sidecar
+  role: OOS β̂_h=1 (Suez, BAM, RU-UA)
+pap_version: exploratory
+seed: 20260501

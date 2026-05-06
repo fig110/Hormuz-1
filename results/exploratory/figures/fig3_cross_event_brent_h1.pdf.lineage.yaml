@@ -1,0 +1,14 @@
+artifact_id: fig3_cross_event_brent_h1
+produced_at: '2026-05-06T08:13:35Z'
+produced_by:
+  script_path: code/05_figures/fig03_cross_event_brent.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see_lineage_sidecar
+  role: Hormuz 2026 Brent h=1 β̂
+- source: upstream_artifact_id:daily_lp_iv_oos_replication_results_family_b
+  sha256: see_lineage_sidecar
+  role: OOS Brent h=1 β̂ (Suez, BAM, RU-UA)
+pap_version: exploratory
+seed: 20260501

@@ -1,0 +1,11 @@
+artifact_id: fig4_hormuz_event_timeline
+produced_at: '2026-05-06T08:13:36Z'
+produced_by:
+  script_path: code/05_figures/fig04_event_timeline.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: parent_dataset_id:fred_brent_dcoilbrenteu
+  sha256: see_parent_manifest
+  role: Daily Brent crude USD/bbl
+pap_version: exploratory
+seed: 20260501

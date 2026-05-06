@@ -65,6 +65,27 @@ Each transition logged in the `last_updated` field.
 
 ---
 
+## Report material — Figures (Session 5.5)
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `fig1_eight_chokepoint_placebo` | 28-chokepoint March 2026 event-window mean X_t bar chart; Hormuz X≈3.27, next highest Luzon X≈0.44 (6× separation). | §4.4 Defense narrative | figure | fig_1 | fig1_eight_chokepoint_placebo | results/exploratory/figures/fig1_eight_chokepoint_placebo.pdf | exploratory | 2026-05-06 | Locked parquet source: eight_chokepoints/event_window_X_panel.parquet. Slight X difference vs locked result (+3.27 vs +3.04 in d30342c) due to March 2026 averaging window; aligned directionally. |
+| `fig2_lp_iv_irfs_family_b` | Family B LP-IV IRFs (6 outcomes × 11 horizons). 95%+90% CI bands. Gray band h=10–25. Vertical break at h=5. | §4.1 reduced-form results | figure | fig_2 | fig2_lp_iv_irfs_family_b | results/exploratory/figures/fig2_lp_iv_irfs_family_b.pdf | exploratory | 2026-05-06 | All 6 outcomes plotted; Brent h=1 CI excludes zero. Sign reversals at h>=5 visible. |
+| `fig3_cross_event_brent_h1` | 4-event Brent h=1 bar chart: Hormuz +2.07**, Suez +0.81, BAM +0.16, RU-UA +0.26 — all positive. | §4.5 cross-event robustness | figure | fig_3 | fig3_cross_event_brent_h1 | results/exploratory/figures/fig3_cross_event_brent_h1.pdf | exploratory | 2026-05-06 | 4/4 positive Brent h=1 directional consistency; Hormuz CI excludes zero. |
+| `fig4_hormuz_event_timeline` | Daily Brent Feb–Apr 2026 with 7 event markers from blueprint §4.1 calendar. | §3 chokepoint multiplier interpretation | figure | fig_4 | fig4_hormuz_event_timeline | results/exploratory/figures/fig4_hormuz_event_timeline.pdf | exploratory | 2026-05-06 | Event dates PI-provided (blueprint §4.1). Brent data from parent FRED. |
+| `fig5_ais_transit_collapse` | Hormuz daily n_tanker Dec 2025 – Apr 2026; pre-event baseline 42.98/day. | §3 chokepoint multiplier interpretation | figure | fig_5 | fig5_ais_transit_collapse | results/exploratory/figures/fig5_ais_transit_collapse.pdf | exploratory | 2026-05-06 | PortWatch Strait of Hormuz only. |
+| `fig6_trapped_vessel_index` | Dual-axis: X_t (left) and SAR detections (right) Feb–Apr 2026; shows divergence between gate collapse and SAR count. | §3 chokepoint multiplier auxiliary signal | figure | fig_6 | fig6_trapped_vessel_index | results/exploratory/figures/fig6_trapped_vessel_index.pdf | exploratory | 2026-05-06 | SAR detection count sparse (27 points); X_t daily. |
+
+## Report material — Tables (Session 5.5)
+
+| claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `tab1_lp_iv_family_b_hormuz` | LaTeX tabular: Family B β̂_h (HAC SE) for 6 outcomes × h=0,1,3,5,10,15,20,25. Stars at 10% and 5% significance. | §4.1 reduced-form results | table | tab_1 | tab1_lp_iv_family_b_hormuz | results/exploratory/tables/tab1_lp_iv_family_b_hormuz.tex | exploratory | 2026-05-06 | Cross-references headline_chokepoint_multiplier catalog claim. |
+| `tab2_cross_event_h1` | LaTeX tabular: β̂_h=1 for 6 outcomes × 4 events; sign-count column with blueprint-expected dagger. | §4.5 cross-event robustness | table | tab_2 | tab2_cross_event_h1 | results/exploratory/tables/tab2_cross_event_h1.tex | exploratory | 2026-05-06 | Brent+OVX+MOVE show majority expected sign (dagger); VIX/STOXX/EUR-USD mixed. |
+| `tab3_family_a_vs_b` | LaTeX tabular: Family A vs Family B β̂ for Brent/OVX at h=1,3; improvement factor column. h=3 not in Family A horizon set. | §4.1 robustness footnote or Appendix C | table | tab_3 | tab3_family_a_vs_b | results/exploratory/tables/tab3_family_a_vs_b.tex | exploratory | 2026-05-06 | h=3 Family A shows n/a; Brent h=1 improvement 1.28×, OVX 1.50×. |
+
+---
+
 ## Methodological claims (Appendix C / replication framework)
 
 | claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |

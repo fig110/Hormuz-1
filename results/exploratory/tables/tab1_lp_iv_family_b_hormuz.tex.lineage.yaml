@@ -1,0 +1,11 @@
+artifact_id: tab1_lp_iv_family_b_hormuz
+produced_at: '2026-05-06T08:13:46Z'
+produced_by:
+  script_path: code/06_tables/tab01_lp_iv_family_b.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see_lineage_sidecar
+  role: Family B LP-IV β̂_h and HAC SE
+pap_version: exploratory
+seed: 20260501

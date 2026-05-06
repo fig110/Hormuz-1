@@ -130,6 +130,10 @@ Orphan check: any file in `results/frozen/` lacking a corresponding `.lineage.ya
 
 Stub-grandfathered artifacts (those listed in `docs/lineage/backfill_plan.md` with `inputs: []`) are exempt from input resolution but still require all other header fields.
 
+**Extension (Session 5.5):** Figures (`.pdf`) and tables (`.tex`) are treated identically to parquet artifacts for lineage purposes:
+- Under `results/frozen/figures/` or `results/frozen/tables/`: lineage sidecar required; orphan check applies; same promotion criteria as §6.
+- Under `results/exploratory/figures/` or `results/exploratory/tables/`: lineage sidecar strongly recommended but absence is not blocking on commit to `results/exploratory/`. The verifier emits a non-blocking note (not BLOCK) for any figure/table in `results/exploratory/` that lacks a sidecar.
+
 Missing sidecar, malformed sidecar, unresolved input, broken claim chain, or stale `pap_version`/`git_sha` → BLOCK.
 
 ## Output format

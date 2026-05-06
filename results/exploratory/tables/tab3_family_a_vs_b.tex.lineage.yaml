@@ -1,0 +1,14 @@
+artifact_id: tab3_family_a_vs_b
+produced_at: '2026-05-06T08:14:22Z'
+produced_by:
+  script_path: code/06_tables/tab03_family_ab.py
+  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+inputs:
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_a
+  sha256: see_lineage_sidecar
+  role: Family A LP-IV β̂ and SE
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see_lineage_sidecar
+  role: Family B LP-IV β̂ and SE
+pap_version: exploratory
+seed: 20260501
