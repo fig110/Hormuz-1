@@ -66,20 +66,29 @@ def main() -> int:
         ci90_lo = beta - Z90 * se
         ci90_hi = beta + Z90 * se
 
-        # Use actual horizon values for x positions
-        x = h
+        # Map horizon values to evenly-spaced categorical positions so the
+        # densely-sampled short horizons (0,1,2,3,5,7) don't crowd the left edge.
+        h_sorted = sorted(h)
+        h_to_cat = {hv: i for i, hv in enumerate(h_sorted)}
+        x = np.array([h_to_cat[hv] for hv in h])
+        # Map BREAK_H and GRAY_BAND to categorical space
+        break_cat = h_to_cat.get(BREAK_H, None)
+        band_lo = h_to_cat.get(GRAY_BAND[0], None)
+        band_hi = h_to_cat.get(GRAY_BAND[1], None)
 
         # Policy-response gray band (h=10-25)
-        ax.axvspan(GRAY_BAND[0], GRAY_BAND[1],
-                   color=COLORS["gray_band"], alpha=0.7, zorder=0,
-                   label="Policy-response window (h=10–25)")
+        if band_lo is not None and band_hi is not None:
+            ax.axvspan(band_lo, band_hi,
+                       color=COLORS["gray_band"], alpha=0.7, zorder=0,
+                       label="Policy-response window (h=10–25)")
 
         # Zero reference line
         ax.axhline(0, color="#555555", linewidth=0.8, linestyle="-", zorder=1)
 
         # Structural break line at h=5
-        ax.axvline(BREAK_H, color="#888888", linewidth=0.9, linestyle="--",
-                   alpha=0.8, zorder=2)
+        if break_cat is not None:
+            ax.axvline(break_cat, color="#888888", linewidth=0.9, linestyle="--",
+                       alpha=0.8, zorder=2)
 
         # 90% CI outer band
         ax.fill_between(x, ci90_lo, ci90_hi,
@@ -96,8 +105,9 @@ def main() -> int:
         ax.set_title(label, fontsize=9)
         ax.set_xlabel("Horizon $h$ (trading days)")
         ax.set_ylabel(r"$\hat{\beta}_h$")
-        ax.set_xticks(sorted(h))
-        ax.set_xticklabels([str(v) for v in sorted(h)], rotation=45, ha="right", fontsize=7)
+        # Tick labels: actual horizon values at categorical positions
+        ax.set_xticks(list(range(len(h_sorted))))
+        ax.set_xticklabels([str(v) for v in h_sorted], rotation=45, ha="right", fontsize=7.5)
 
         # Add legend only to first panel
         if idx == 0:

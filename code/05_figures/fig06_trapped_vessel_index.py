@@ -54,7 +54,19 @@ def main() -> int:
     trap = trap_df[(trap_df["date_utc"] >= WINDOW_START) &
                    (trap_df["date_utc"] <= WINDOW_END)].sort_values("date_utc")
 
-    fig, ax1 = plt.subplots(figsize=(7.5, 3.5))
+    # SAR data is sparse (~every 3 days); rolling window of 3 obs ≈ weekly smoothing.
+    # Scatter shows raw, line shows smoothed trend.
+    trap = trap.sort_values("date_utc").copy()
+    trap["sar_smooth"] = (trap["sar_detections_count"]
+                          .rolling(window=3, min_periods=1, center=True)
+                          .mean())
+
+    # Summary stats for annotation
+    pre_sar  = trap[trap["date_utc"] < EVENT_DATE]["sar_smooth"].median()
+    post_sar = trap[trap["date_utc"] >= EVENT_DATE]["sar_smooth"].median()
+    pct_sar  = 100.0 * (1.0 - post_sar / pre_sar) if pre_sar > 0 else float("nan")
+
+    fig, ax1 = plt.subplots(figsize=(7.5, 3.8))
     ax2 = ax1.twinx()
 
     # Left axis: X_t
@@ -64,20 +76,28 @@ def main() -> int:
     ax1.fill_between(hz["date"], hz["X_PortWatch_tanker"],
                      alpha=0.15, color=COLORS["primary"])
     ax1.axhline(0, color="#888888", linewidth=0.7, linestyle="--")
+    ax1.set_ylim(0, 4)
 
-    # Right axis: SAR detections
+    # Right axis: SAR detections (raw scatter + smoothed line)
     ax2.scatter(trap["date_utc"], trap["sar_detections_count"],
-                color=COLORS["secondary"], s=25, alpha=0.8, zorder=5,
-                label="SAR detections (right)")
-    ax2.plot(trap["date_utc"], trap["sar_detections_count"],
-             color=COLORS["secondary"], linewidth=0.9, alpha=0.5)
+                color=COLORS["secondary"], s=18, alpha=0.45, zorder=4,
+                label="SAR detections (raw, right)")
+    ax2.plot(trap["date_utc"], trap["sar_smooth"],
+             color=COLORS["secondary"], linewidth=2.0, alpha=0.9, zorder=5,
+             label="SAR 3-obs rolling mean (right)")
+    ax2.set_ylim(0, 130)
 
     # Event date
     ax1.axvline(pd.Timestamp(EVENT_DATE), color=COLORS["highlight"],
-                linewidth=1.1, linestyle=":", alpha=0.8)
-    ax1.text(pd.Timestamp(EVENT_DATE), ax1.get_ylim()[1] * 0.95,
-             "Event start", ha="left", va="top", fontsize=7,
-             color=COLORS["highlight"])
+                linewidth=1.1, linestyle=":", alpha=0.8, label="Event start")
+
+    # Inline annotation: trapped-vessel signature
+    mid_post = trap[trap["date_utc"] >= EVENT_DATE]["date_utc"].quantile(0.5)
+    mid_post_dt = pd.Timestamp(mid_post)
+    ax1.text(mid_post_dt, 3.55,
+             f"$X_t$: −96% transit collapse\nSAR: −{pct_sar:.0f}% detection drop\n= trapped-vessel signature",
+             ha="center", va="top", fontsize=6.5, color="#333333",
+             bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.85))
 
     ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
     ax1.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
@@ -94,8 +114,11 @@ def main() -> int:
 
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=7.5)
+    ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=7.0)
 
+    print(f"SAR smoothed: pre-event median={pre_sar:.1f}, post-event median={post_sar:.1f}, drop={pct_sar:.1f}%")
+
+    fig.tight_layout()
     fig.savefig(OUT)
     plt.close(fig)
     print(f"Saved {OUT.relative_to(REPO)}")

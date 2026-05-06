@@ -1,8 +1,8 @@
 artifact_id: fig2_lp_iv_irfs_family_b
-produced_at: '2026-05-06T08:13:33Z'
+produced_at: '2026-05-06T09:38:23Z'
 produced_by:
   script_path: code/05_figures/fig02_lp_iv_irfs.py
-  git_sha: 97eaee2118d668ae68350dcb660716f7c16c7025
+  git_sha: f86cc851b933251c37cb4d8a3a742a8bdfc72093
 inputs:
 - source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
   sha256: see_lineage_sidecar

@@ -1,0 +1,11 @@
+artifact_id: fig1_appendix_28_chokepoints
+produced_at: '2026-05-06T09:38:11Z'
+produced_by:
+  script_path: code/05_figures/fig01_eight_chokepoint_placebo.py
+  git_sha: f86cc851b933251c37cb4d8a3a742a8bdfc72093
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: see_parent_manifest
+  role: PortWatch n_tanker per chokepoint — stable-baseline filtered, March 2026
+pap_version: exploratory
+seed: 20260501
