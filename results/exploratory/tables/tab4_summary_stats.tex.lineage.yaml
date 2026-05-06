@@ -1,0 +1,11 @@
+artifact_id: tab4_summary_stats
+produced_at: '2026-05-06T13:16:25Z'
+produced_by:
+  script_path: code/06_tables/tab04_summary_stats.py
+  git_sha: 40c1b17a661ac1a85faeb6bf5bfe2a99de64fa3f
+inputs:
+- source: upstream_artifact_id:exp2_summary_stats
+  sha256: see_lineage_sidecar
+  role: pre/event window summary statistics for all outcomes and X_t
+pap_version: exploratory
+seed: null

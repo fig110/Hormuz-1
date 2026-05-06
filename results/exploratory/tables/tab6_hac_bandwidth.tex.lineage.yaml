@@ -1,0 +1,11 @@
+artifact_id: tab6_hac_bandwidth
+produced_at: '2026-05-06T13:16:25Z'
+produced_by:
+  script_path: code/06_tables/tab06_hac_bandwidth.py
+  git_sha: 40c1b17a661ac1a85faeb6bf5bfe2a99de64fa3f
+inputs:
+- source: upstream_artifact_id:exp4_hac_bandwidth
+  sha256: see_lineage_sidecar
+  role: Brent h=1 β̂ and SE under three HAC bandwidth rules
+pap_version: exploratory
+seed: null

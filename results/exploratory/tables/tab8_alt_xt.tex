@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrl}
+\toprule
+Outcome & Tanker $\hat{\beta}_1$ (SE) & Total $\hat{\beta}_1$ (SE) & Sign \\
+\midrule
+Brent (\%) & $+2.066$** (0.848) & $+0.597$ (0.932) & \checkmark \\
+OVX (pts) & $+1.991$** (0.756) & $+0.616$ (0.767) & \checkmark \\
+VIX (pts) & $+0.673$** (0.252) & $+0.397$ (0.370) & \checkmark \\
+MOVE (pts) & $+1.463$** (0.737) & $+0.950$ (0.651) & \checkmark \\
+STOXX~600 (\%) & $-0.486$** (0.218) & $-0.403$ (0.265) & \checkmark \\
+EUR/USD (\%) & $-0.137$** (0.068) & $-0.096$ (0.066) & \checkmark \\
+\bottomrule
+\end{tabular}
+\caption{Alternative shock measure comparison at $h=1$.
+Tanker: $X_t^{\text{tanker}} = -\log(n_{\text{tanker},t}/\bar{n}_{\text{tanker}})$
+(headline). Total: $X_t^{\text{total}}$ uses all vessel types.
+All six outcomes preserve sign across measures.
+Tanker-specific measure is 3.5$\times$ larger for Brent, consistent
+with crude-specific channel. ** $p < 0.05$ (HAC, BW $= h+1$).}
+\label{tab:alt_xt}
+\end{table}

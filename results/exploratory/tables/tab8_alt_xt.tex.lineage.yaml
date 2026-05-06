@@ -1,0 +1,11 @@
+artifact_id: tab8_alt_xt
+produced_at: '2026-05-06T13:16:27Z'
+produced_by:
+  script_path: code/06_tables/tab08_alt_xt.py
+  git_sha: 40c1b17a661ac1a85faeb6bf5bfe2a99de64fa3f
+inputs:
+- source: upstream_artifact_id:exp5_alt_xt
+  sha256: see_lineage_sidecar
+  role: h=1 β̂ under X_PortWatch_tanker vs X_PortWatch_total for 6 outcomes
+pap_version: exploratory
+seed: null

@@ -1,0 +1,19 @@
+artifact_id: fig7_pretrends_clean
+produced_at: 2026-05-06T13:16:35.745472+00:00
+produced_by:
+  script_path: code/05_figures/fig07_pretrends_clean.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "this_repo_dataset_id:daily_lp_iv_panel"
+    sha256: "see data/processed/daily_lp_iv_panel.parquet.lineage.yaml"
+    role: "LP panel filtered to clean pre-trend window 2024-09-01 to 2024-11-30"
+  - source: "upstream_artifact_id:exp1b_pretrends_clean_window"
+    sha256: "see results/exploratory/readiness/exp1b_pretrends_clean_window.parquet.lineage.yaml"
+    role: "pre-computed β̂ and t-statistics for annotation"
+seed: null
+description: >
+  2x3 panel scatter plot of X_t vs outcome residuals in the clean pre-shock
+  window. All 6 panels show no significant relationship (all t < 2).
+  Confirms identification assumption: X_t has no predictive power for
+  financial outcomes in the genuine pre-event baseline.

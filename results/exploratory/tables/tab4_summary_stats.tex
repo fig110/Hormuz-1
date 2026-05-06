@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Series & \multicolumn{2}{c}{Pre-event} & \multicolumn{2}{c}{Event window} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Mean & SD & Mean & SD \\
+\midrule
+Brent crude (\% change) & +0.038 & 1.830 & +1.244 & 6.442 \\
+OVX ($\Delta$ index pts) & +0.079 & 2.489 & +0.634 & 6.516 \\
+VIX ($\Delta$ index pts) & -0.050 & 1.986 & +0.097 & 2.215 \\
+MOVE ($\Delta$ index pts) & -0.912 & 3.710 & +0.645 & 7.287 \\
+STOXX~600 (\% change) & +0.050 & 0.749 & -0.032 & 1.384 \\
+EUR/USD (\% change) & +0.011 & 0.418 & -0.001 & 0.496 \\
+$X_t^{\text{tanker}}$ (log-ratio) & -0.220 & 0.213 & +3.044 & 0.834 \\
+$X_t^{\text{total}}$ (log-ratio) & -0.180 & 0.184 & +2.676 & 0.750 \\
+\bottomrule
+\end{tabular}
+\caption{Summary statistics for financial outcomes and transit shock measures.
+Pre-event window: 2024-01-01 to 2026-02-27 ($N=789$ trading days).
+Event window: 2026-02-28 to 2026-05-04 ($N=64$ trading days).
+Outcomes are log-differences $\times 100$ (Brent, STOXX~600, EUR/USD) or
+level differences (OVX, VIX, MOVE). $X_t$ values are undifferenced log-ratios.}
+\label{tab:summary}
+\end{table}
