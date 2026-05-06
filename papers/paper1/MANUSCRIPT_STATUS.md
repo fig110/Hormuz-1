@@ -1,6 +1,8 @@
 # Paper 1 — Manuscript Status
 
-Final agent-side status as of Session 7.9 (2026-05-07).
+Final agent-side status as of Session 7.11 (2026-05-07).
+Last manuscript-content update: Session 7.10. Last
+infrastructure-handoff update: Session 7.11.
 
 After this session, the agent's structural work on Paper 1 is complete.
 Remaining work is PI manuscript review and submission preparation.
@@ -14,9 +16,9 @@ Remaining work is PI manuscript review and submission preparation.
 | Open `\flagpi{}` macros (active) | **0** |
 | Open verifier blockers | 0 |
 | Open issues | **None** |
-| Last verifier run | PASS (8/8 checks) — Session 7.9 Stage 3 commit |
-| Overleaf bundle | `papers/paper1/latex/overleaf_bundle/` (321 KiB) and `overleaf_bundle.tar.gz` (117 KiB) |
-| HEAD commit | `09ac6ac` (Session 7.9 Stage 4) |
+| Last verifier run | PASS (8/8 checks) — Session 7.10 cleanup commit |
+| Overleaf bundle | `papers/paper1/latex/overleaf_bundle/` (322 KiB) and `overleaf_bundle.tar.gz` (124 KiB) |
+| HEAD commit | `bbc8ae7` (Session 7.10 cleanup) plus subsequent Session 7.11 handoff commits |
 
 ---
 
@@ -186,5 +188,8 @@ calls, not agent-resolvable defects:
 | 7.7 | Pillar 1 framing softened; mechanical \\flagpi stubs resolved (Brent peak, GFW citation); PI authorship queue created |
 | 7.8 | 6 PI-authorship \\flagpi macros resolved with PI-supplied prose; 6 literature provenance files; Overleaf bundle generated |
 | 7.9 | Carrière-Swallow citation dropped per PI decision; 4 PI revisions applied (h=5 break definition added; "complementary to" softened to "complements"; maritime bridge sentence; "freely-accessible public sources" qualifier); `tab:crossevent` dangling reference fixed; Overleaf bundle regenerated; zero open issues |
+| 7.9.5 (compile fixes) | Overleaf first-compile produced 188 errors. Two root fixes: \\claimref/\\flagpi macros redefined with \\detokenize so underscores in artifact-IDs render literally; bare X_t in data.tex line 40 wrapped in \$X\_t\$. Pre-existing Hamilton snippet trimmed from 18 to 12 words to satisfy §7 ≤15-word ceiling. |
+| 7.10 | Five cleanup-pass fixes: title and prose LP-IV → Local Projection (collapsed to OLS per Amendment 3, Z\_t = X\_t); §6.1 broken \\texttt{path} replaced with descriptive sentence; §5.3 pre-trend phrasing tightened; Tab 1 split short (h ∈ {0,1,3,5}, §4.2) vs full (8 horizons, App B §B.7); §6.2 23.6× duplicate cut. Bundle regenerated 124 KiB. |
+| 7.11 | Project handoff infrastructure: PROJECT\_HANDOFF.md (repo root), papers/SERIES\_PLAN.md, three quick-start guides under docs/handoff/, consistency sweep of existing infra, handoff\_terminal\_report.md. No manuscript changes. |
 
-Total commits across paper-drafting sessions: 30+ (see `git log`).
+Total commits across paper-drafting sessions: 35+ (see `git log`).

@@ -5,11 +5,20 @@ paper section. Updated by every results-producing session per the §14.1
 process rule.
 
 This is NOT manuscript prose. This is plumbing — `claim_id` →
-`supporting_artifact_id` mapping that allows Phase 9 manuscript assembly to
-walk forward (each catalog row produces a paper claim) rather than backward
-(reverse-engineering provenance). Per CLAUDE.md §2 the agent does not write
-the paper claims themselves; the catalog records *planned* claims for human
-authorship.
+`supporting_artifact_id` mapping that lets the manuscript walk forward
+(each catalog row produces a paper claim) rather than backward
+(reverse-engineering provenance from prose). Per the current `CLAUDE.md` §2
+(traceability discipline, updated 2026-05-06), the agent may author paper
+claims provided every claim cites an artifact ID or `docs/verification/`
+file; the catalog is the registry that makes that mapping explicit.
+
+**Current state (Session 7.11):** 88 rows; 16 unique citation-provenance
+files; 42 unique `\claimref{}` IDs invoked across the manuscript;
+0 open `FLAG-FOR-PI-REVIEW` rows (the four notes-field "FLAG-FOR-PI"
+mentions in rows for `pretrends_brent_ns`, `pretrends_ovx_eurusd_flag`,
+`permutation_pvalue`, and `exp1b_pretrends_clean` are historical
+session-7.1 artefacts that were resolved by Sessions 7.2–7.5 — see the
+row notes for resolution pointers).
 
 ## Schema
 
