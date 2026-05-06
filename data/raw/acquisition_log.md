@@ -138,3 +138,36 @@ File removed. Rationale:
 The orphan files are not committed and not registered. They have no effect on the verifier or downstream code. Disposition is a separate question for PI (delete from disk vs keep as scratch).
 
 **MOVE index follow-up (note for PI):** parent-repo `failed_sources.md` lists `fred_move` as failed (ICE BofA proprietary). The deleted script's `acquire_fred("MOVE", …)` call apparently succeeded — `data/raw/A/move_index.csv` exists on disk. If MOVE is in fact retrievable via the FRED CSV endpoint, it is a genuine GAP series that should be re-acquired through a dedicated `code/01_acquire/move.py` + `register_move.py` pair in a follow-up session. Not done in this session — the deleted script's output is not in a registerable schema, and re-fetching via a proper per-series script is the cleaner path.
+
+---
+
+### 2026-05-06 | Session 7.6 Stage 1 | ECB EURO STOXX 50 acquisition — FAILED
+
+**Goal:** Replace Yahoo Finance STOXX 600 with ECB SDW EURO STOXX 50 daily series for redistribution-clean sourcing of the equity outcome variable.
+
+**Series key attempted (per PI instruction):** `FM.D.U2.EUR.DS.EI.DJES50I.HSTA`
+
+**ECB SDW data API endpoints tested (all returned HTTP 404, "No results found"):**
+
+| URL | HTTP | Body |
+|-----|------|------|
+| `data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.DS.EI.DJES50I.HSTA?format=csvdata&startPeriod=2024-01-01&endPeriod=2024-01-15` | 404 | `{"detail":"No results found."}` |
+| `data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.DS.EI.DJES50I.HSTA?format=csvdata` | 404 | `{"detail":"No results found."}` |
+| `data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.DS.EI.DJES50I.` (wildcard suffix) | 404 | `{"detail":"No results found."}` |
+| `data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.DS.EI.SXE5E.HSTA` (alt code) | 404 | `{"detail":"No results found."}` |
+| `data.ecb.europa.eu/data-detail-api/FM.D.U2.EUR.DS.EI.DJES50I.HSTA` (new portal) | 200 | `{"message":"No record found for provided input"}` |
+
+**Confirmation that the dimension code exists in the data structure:**
+The codelist `ECB:CL_PROVIDER_FM_ID(1.0)` returned by `data-api.ecb.europa.eu/service/datastructure/ECB/ECB_FMD2/1.0?references=children` does contain a code `DJES50I` (and 24 sister codes `DJESAUT`, `DJESBNK`, ..., `DJESUTI` for sectoral indices). So the series key is **structurally valid** in the FM data structure metadata but **no observations are published** under any tested combination.
+
+**Diagnosis:** Consistent with the ECB SDW → ECB Data Portal migration in 2024, during which several financial-market indicator series (stock indices in particular) were withdrawn — the structure metadata persists but the observation tables are empty. ECB does not appear to publish the EURO STOXX 50 daily series via any free public API at this time. This is consistent with the index being a Deutsche Börse / STOXX licensed product; ECB's prior redistribution may have been under a license that has since lapsed.
+
+**Decision per CLAUDE.md / Session 7.6 S4:** Do not improvise an alternative source. ECB SDW failed; surface and stop. No fetcher, register, validate scripts written. No manifest entry created. No pipeline changes attempted. Paper currently retains Yahoo Finance STOXX 600 (frozen 2026-05-04) with the redistribution caveat established in Session 7.5 Stage 1.
+
+**Decision required from PI:** Choose one of the following paths.
+1. **Stay on Yahoo Finance STOXX 600.** Keep the current frozen CSV; document the gratis-not-libre caveat in the replication-package README at submission. This is the current state.
+2. **Stooq with API key.** PI obtains a Stooq API key (currently CAPTCHA-gated for free users) and runs a Stooq-based fetcher. Symbol resolution for `^stoxx` / `^sxxp` is uncertain (failed in Session 7.5 without API key).
+3. **Bundesbank time series database.** PI checks whether Bundesbank publishes EURO STOXX 50 closes (it has a more permissive redistribution policy than ECB for some series).
+4. **Paid acquisition from STOXX Ltd.** Direct license; out of scope for the project's free-data framing (Pillar 1 contribution).
+
+**No file mutations performed in this session for Stage 1.** No commit needed.
