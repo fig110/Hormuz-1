@@ -1,0 +1,43 @@
+%% Abstract — confirmed facts backed by artifacts; [FLAG] for interpretation claims
+%%
+%% Artifact chain: hormuz_results_family_b.parquet → estimate_lp_iv.py → family_b spec
+%% Cross-event: oos_replication_results_family_b.parquet
+%% Placebo: fig1_eight_chokepoint_placebo.pdf
+
+We estimate the causal financial-market response to a major chokepoint
+disruption using local projections with PortWatch tanker transit data as
+the shock measure.
+%
+The 2026 Strait of Hormuz closure reduced daily tanker transits by 96\%
+relative to the November 2025--February 2026 baseline
+\claimref{D1},
+with Hormuz exhibiting a transit collapse intensity 23.6 times greater
+than the nearest alternative chokepoint across 18 comparable shipping
+lanes \claimref{D2}.
+%
+Estimating a daily LP specification on an event window beginning
+2025-12-04, we find that a unit increase in the PortWatch transit
+collapse index raises Brent crude by
+$\hat{\beta}_{h=1} = +2.07\%$
+(95\% CI: $[+0.51, +3.63]$; \claimref{R1}),
+oil-market implied volatility (OVX) by $+1.99$ points \claimref{R2},
+broader financial volatility (VIX) by $+0.67$ points \claimref{R3},
+and depresses European equities (STOXX~600) by $-0.49\%$ \claimref{R5}.
+%
+All six blueprint outcomes respond in their expected direction at the
+one-day horizon \claimref{R7}.
+%
+The financial response pattern is consistent across four independent
+chokepoint disruption episodes (Hormuz 2026, Suez 2021, BAM 2024,
+Russia--Ukraine 2022), with positive Brent coefficients in all four
+cases \claimref{RB1}.
+%
+\flagpi{Economic interpretation sentence — what this tells us about
+financial-market price discovery and energy-security risk: PI to write.}
+
+\medskip\noindent
+\textbf{Keywords:} chokepoint disruption, oil price, local projections,
+event study, financial markets, energy security.
+
+\medskip\noindent
+\textbf{JEL codes:} \flagpi{PI to assign — likely Q41, G15, F44, E44}

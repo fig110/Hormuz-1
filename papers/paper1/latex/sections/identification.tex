@@ -1,0 +1,104 @@
+%% Identification section
+%% Mechanical LP-IV setup: fully writable
+%% Exclusion restriction narrative: [FLAG-FOR-PI-REVIEW]
+
+\section{Identification Strategy}\label{sec:id}
+
+\subsection{Event Context}
+
+The crisis began on February 28, 2026, when Iranian strikes on two tankers
+in the northern Strait initiated the closure sequence.
+%
+The IRGC declared an exclusion zone on March 2; the JWLA-033 order
+suspending transit insurance was issued March 3; Protection \& Indemnity
+(P\&I) cover was withdrawn March 5.
+%
+The International Energy Agency (IEA) announced a coordinated strategic
+petroleum reserve (SPR) release on March 11 (Bryan Mound drawdown commenced
+March 21).
+%
+Vessel seizures resumed April 22.
+%
+All event dates are from the blueprint \S4.1 calendar (PI-provided,
+Session 4.15) and documented in \texttt{code/01\_acquire/event\_dates.yaml}.
+
+\flagpi{Additional event context and sourcing: PI to verify each date
+against contemporaneous news sources and file docs/verification/ provenance
+files before paper submission. Agent does not generate citations to
+real-world events without provenance files (CLAUDE.md \S7).}
+
+\subsection{Local Projection Specification}
+
+We estimate impulse responses using the local projection (LP) method of
+\citet{jorda2005estimation}.
+%
+For horizon $h = 0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30$ trading days,
+we estimate by OLS:
+%
+\begin{equation}\label{eq:lp}
+  y_{t+h} - y_t \;=\; \alpha_h \;+\; \beta_h \, X_t \;+\;
+  \gamma_h^\prime W_{t-1} \;+\; \varepsilon_{t+h},
+\end{equation}
+%
+where:
+\begin{itemize}
+  \item $y_t$ is one of six financial outcomes (Brent log-diff,
+    OVX level-diff, VIX level-diff, MOVE level-diff,
+    STOXX~600 log-diff, EUR/USD log-diff);
+  \item $X_t = -\log(n_{\text{tanker},t}/\bar{n}_{\text{tanker}})$
+    is the PortWatch transit collapse intensity defined in equation
+    \eqref{eq:xt};
+  \item $W_{t-1} = (\text{OVX}_{t-1}, \text{VIX}_{t-1},
+    \text{MOVE}_{t-1})^\prime$ are lagged-level risk controls
+    (Family B specification, per \citealt{montieloleaplagborg2021});
+  \item $\hat{\beta}_h$ is the cumulative response at horizon $h$.
+\end{itemize}
+
+Standard errors are Newey--West HAC with bandwidth $h+1$
+\citep{neweywest1987}.
+%
+The sample covers the event window: 60 pre-event trading days
+(2025-12-04 to 2026-02-27) plus all post-event trading days through
+2026-04-27 (the last available PortWatch observation).
+
+\subsection{Identification Assumption}
+
+\flagpi{Exclusion restriction narrative — PI to write. The key claim is
+that $X_t$ (PortWatch tanker transit collapse at Hormuz) affects the
+outcome $y_t$ only through the oil-supply disruption channel, conditional
+on the lagged risk controls. The agent can scaffold the argument structure
+but cannot write the economic justification for why this holds. PI should
+address: (1) why the transit collapse is not anticipated by markets
+pre-Feb-28; (2) why lagged controls absorb relevant confounders;
+(3) why the Hormuz-specificity of the shock (Section~\ref{sec:data})
+rules out global-risk confounds.}
+
+The lagged-level control specification follows the lag-augmentation
+procedure of \citet{montieloleaplagborg2021}, which ensures that the
+controls $W_{t-1}$ are predetermined with respect to $X_t$ by
+construction.
+%
+\flagpi{Further discussion of why lag-augmentation is the appropriate
+choice here vs same-day first-difference controls (Family A): PI to
+write. The relevant tradeoff is noise reduction vs potential endogeneity
+of same-day controls.}
+
+\subsection{Pre-Trends}
+
+\flagpi{Pre-trends figure (Fig~7) to be inserted once experiment N1 is run
+(see readiness.md). The claim to make: no systematic relationship between
+$X_t$ and $y_{t+h} - y_t$ in the pre-event window, consistent with
+parallel trends. This is a critical identification check.}
+
+\subsection{Instrument Construction and Validity}
+
+Since $Z_t = X_t$ in our specification (the instrument is the treatment,
+per Amendment 3 to the PAP), the LP collapses to LP-OLS.
+%
+The shock $X_t$ is physically determined by the closure of a physical
+chokepoint and is not directly controlled by financial-market
+participants, supporting its use as an identifying variation.
+
+\flagpi{Formal first-stage / instrument-strength table (Tab~5) to be
+inserted once experiment N4 is run. Montiel-Olea \& Pflueger (2013)
+effective F-statistic to be computed.}

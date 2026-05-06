@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1 — Claim Dashboard</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         max-width: 980px; margin: 0 auto; padding: 24px; background: #f8f9fa; color: #212529; }
+  h1 { font-size: 1.4rem; border-bottom: 3px solid #1f77b4; padding-bottom: 8px; }
+  h2 { font-size: 1.05rem; color: #495057; margin-top: 2em; border-left: 4px solid #1f77b4; padding-left: 10px; }
+  .section-label { display: inline-block; background: #e9ecef; border-radius: 4px;
+                   padding: 2px 8px; font-size: 0.78rem; color: #6c757d; margin-bottom: 8px; }
+  details { background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+            margin: 8px 0; padding: 0; }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 0.92rem;
+            display: flex; align-items: flex-start; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▶"; font-size: 0.7rem; color: #adb5bd; flex-shrink: 0; margin-top: 3px; }
+  details[open] summary::before { content: "▼"; }
+  .claim-body { padding: 0 16px 16px 42px; }
+  .badge { display: inline-block; border-radius: 4px; padding: 1px 7px;
+           font-size: 0.75rem; font-weight: 600; margin-right: 6px; }
+  .b-confirmed { background: #d4edda; color: #155724; }
+  .b-flag { background: #fff3cd; color: #856404; }
+  .b-needed { background: #f8d7da; color: #721c24; }
+  .chain { background: #f1f3f5; border-left: 3px solid #1f77b4; border-radius: 0 4px 4px 0;
+           padding: 10px 14px; margin: 10px 0; font-size: 0.85rem; font-family: monospace; }
+  .chain-step { margin: 4px 0; }
+  .chain-step::before { content: "→ "; color: #6c757d; }
+  .stat { background: #e7f5ff; border: 1px solid #a5d8ff; border-radius: 4px;
+          padding: 8px 12px; margin: 8px 0; font-size: 0.88rem; }
+  .stat code { font-weight: 700; color: #1c7ed6; }
+  .note { background: #fff9db; border-left: 3px solid #fcc419; padding: 8px 12px;
+          border-radius: 0 4px 4px 0; font-size: 0.85rem; margin: 8px 0; }
+  .flag { background: #fff3cd; border-left: 3px solid #f59f00; padding: 8px 12px;
+          border-radius: 0 4px 4px 0; font-size: 0.85rem; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: #e9ecef; text-align: left; padding: 6px 10px; }
+  td { padding: 5px 10px; border-bottom: 1px solid #f1f3f5; }
+  tr:last-child td { border-bottom: none; }
+  .toc { background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+         padding: 16px 20px; margin-bottom: 24px; font-size: 0.88rem; }
+  .toc a { color: #1f77b4; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc li { margin: 4px 0; }
+  .status-bar { display: flex; gap: 16px; background: #fff; border: 1px solid #dee2e6;
+                border-radius: 6px; padding: 12px 20px; margin-bottom: 20px; font-size: 0.85rem; }
+  .status-item { text-align: center; }
+  .status-num { font-size: 1.6rem; font-weight: 700; color: #1f77b4; }
+  .status-label { color: #6c757d; }
+</style>
+</head>
+<body>
+
+<h1>Paper 1 — Traceable Claim Dashboard</h1>
+<p style="font-size:0.88rem; color:#6c757d;">
+  <strong>Paper:</strong> "Chokepoint Shocks and Financial Markets: LP-IV Evidence from the 2026 Strait of Hormuz Crisis"<br>
+  <strong>Last updated:</strong> 2026-05-06 &nbsp;|&nbsp;
+  <strong>HEAD commit:</strong> f4ff58f &nbsp;|&nbsp;
+  <strong>PI:</strong> Ali (aerostami@gmail.com)
+</p>
+<p style="font-size:0.83rem; color:#868e96;">
+  Click any claim to expand its full evidence chain: result artifact → estimation code → data source → primary URL.
+  <span class="badge b-confirmed">CONFIRMED</span> = backed by locked artifact.
+  <span class="badge b-flag">FLAG-FOR-PI</span> = agent uncertain; needs PI judgment.
+  <span class="badge b-needed">NEEDED</span> = experiment not yet run.
+</p>
+
+<div class="status-bar">
+  <div class="status-item"><div class="status-num">6</div><div class="status-label">outcomes estimated</div></div>
+  <div class="status-item"><div class="status-num">11</div><div class="status-label">horizons (Family B)</div></div>
+  <div class="status-item"><div class="status-num">4</div><div class="status-label">events (OOS)</div></div>
+  <div class="status-item"><div class="status-num">6</div><div class="status-label">figures locked</div></div>
+  <div class="status-item"><div class="status-num">3</div><div class="status-label">tables (exploratory)</div></div>
+  <div class="status-item"><div class="status-num">5</div><div class="status-label">experiments needed</div></div>
+</div>
+
+<div class="toc">
+  <strong>Jump to section:</strong>
+  <ul style="columns:2; margin:8px 0 0 0; padding-left:20px;">
+    <li><a href="#sec-data">D — Data &amp; Measurement</a></li>
+    <li><a href="#sec-id">I — Identification Strategy</a></li>
+    <li><a href="#sec-results">R — Main Results</a></li>
+    <li><a href="#sec-robust">RB — Robustness</a></li>
+    <li><a href="#sec-mechanism">M — Mechanism</a></li>
+    <li><a href="#sec-needed">N — Needed Experiments</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════ DATA ═══════════════════════════════════════ -->
+<h2 id="sec-data">D — Data &amp; Measurement</h2>
+<span class="section-label">§3 Data</span>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> D1 — Hormuz tanker transits collapsed 96% in March 2026 relative to the Nov 2025–Feb 2026 baseline</summary>
+<div class="claim-body">
+  <div class="stat">
+    Pre-event baseline: <code>42.98</code> tankers/day (Nov 2025–Feb 2026 mean)<br>
+    March 2026 mean: <code>~1.7</code> tankers/day<br>
+    Collapse: <code>−96%</code>
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>transit_collapse_intensity_daily.parquet</code> (X_PortWatch_tanker, post-event mean ≈ 3.04)</div>
+    <div class="chain-step">produced by: <code>code/02_build/build_transit_intensity.py</code></div>
+    <div class="chain-step">input: <code>parent_dataset_id:imf_portwatch_chokepoints_daily</code></div>
+    <div class="chain-step">primary source: IMF PortWatch API &lt;portwatch.imf.org&gt;</div>
+    <div class="chain-step">figure: <code>fig5_ais_transit_collapse.pdf</code> (locked)</div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> D2 — Hormuz shows 23.6× greater transit collapse intensity than the runner-up chokepoint (Malacca Strait)</summary>
+<div class="claim-body">
+  <div class="stat">
+    Hormuz March 2026 mean X_t: <code>3.122</code><br>
+    Malacca Strait (runner-up): <code>0.132</code><br>
+    Separation factor: <code>23.6×</code>
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>fig1_eight_chokepoint_placebo.pdf</code> (locked, headline 18-chokepoint)</div>
+    <div class="chain-step">produced by: <code>code/05_figures/fig01_eight_chokepoint_placebo.py</code></div>
+    <div class="chain-step">input: <code>parent_dataset_id:imf_portwatch_chokepoints_daily</code></div>
+    <div class="chain-step">filter: 2024 median n_tanker ≥ 5/day (18 of 28 chokepoints pass)</div>
+    <div class="chain-step">commit: <code>0f2aed4</code></div>
+  </div>
+  <div class="note">The 8 blueprint §4 chokepoints produce the same qualitative result (fig1_appendix_8chokepoints.pdf). Runner-up in 8-chokepoint set is also Malacca at 0.132.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> D3 — SAR vessel detections fell 57% (raw good-pass) vs 96% gate collapse — the trapped-vessel signature</summary>
+<div class="claim-body">
+  <div class="stat">
+    Pre-event SAR good-pass median: <code>114/day</code><br>
+    Post-event SAR median (smoothed): <code>49/day</code><br>
+    SAR drop: <code>−57%</code> &nbsp;|&nbsp; Gate-crossing drop: <code>−96%</code><br>
+    Divergence: vessels present but not crossing → trapped-vessel signature
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>fig6_trapped_vessel_index.pdf</code> (locked)</div>
+    <div class="chain-step">produced by: <code>code/05_figures/fig06_trapped_vessel_index.py</code></div>
+    <div class="chain-step">SAR input: <code>data/processed/trapped_vessel_index_daily.parquet</code></div>
+    <div class="chain-step">X_t input: <code>data/processed/transit_collapse_intensity_daily.parquet</code></div>
+    <div class="chain-step">primary source: Global Fishing Watch SAR detection API</div>
+  </div>
+  <div class="note">SAR data is sparse (27 obs in 89-day window); good-pass days identified by raw count ≥ 10. 3-obs rolling mean applied for smoothing in figure; annotation uses raw good-pass numbers.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> D4 — Brent peaked at $138.21/bbl on 2026-04-07 (FRED dcoilbrenteu)</summary>
+<div class="claim-body">
+  <div class="stat">
+    Peak: <code>$138.21/bbl</code> on <code>2026-04-07</code><br>
+    April month mean: <code>$116.45/bbl</code><br>
+    Pre-event Feb 2026 level: ~$67–75/bbl
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>fig4_hormuz_event_timeline.pdf</code> (locked)</div>
+    <div class="chain-step">produced by: <code>code/05_figures/fig04_event_timeline.py</code></div>
+    <div class="chain-step">input: <code>parent_dataset_id:fred_brent_dcoilbrenteu</code></div>
+    <div class="chain-step">primary source: Federal Reserve Bank of St. Louis FRED &lt;fred.stlouisfed.org/series/DCOILBRENTEU&gt;</div>
+  </div>
+  <div class="note">Blueprint §4.1 cited "~$120/bbl" as approximation. FRED data confirms actual peak $138.21. Verified in Session 5.6 via python3 direct query.</div>
+</div>
+</details>
+
+<!-- ═══════════════════════════════════════ IDENTIFICATION ═══════════════════════════════════════ -->
+<h2 id="sec-id">I — Identification Strategy</h2>
+<span class="section-label">§4 Identification</span>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> I1 — Local Projection IV specification: Y_{t+h} − Y_t = α_h + β_h · X_t + γ_h · W_{t−1} + ε_{t+h}</summary>
+<div class="claim-body">
+  <div class="stat">
+    Outcome: Y ∈ {Brent log-diff, OVX, VIX, MOVE, STOXX 600, EUR/USD}<br>
+    Instrument/treatment: X_t = −log(n_tanker_t / baseline_t) [PortWatch Hormuz]<br>
+    Controls W: OVX_{t−1}, VIX_{t−1}, MOVE_{t−1} (lagged levels, Family B)<br>
+    Sample: 2025-12-04+ (~60 pre-event trading days + post-event)<br>
+    SE: HAC Newey-West, bandwidth = h+1
+  </div>
+  <div class="chain">
+    <div class="chain-step">spec source: <code>docs/pre_analysis_plan.md</code> (pap-v1.0) + Amendment 8</div>
+    <div class="chain-step">code: <code>code/03_estimate/daily_lp_iv/estimate_lp_iv.py</code> (SPEC_CONFIGS["family_b"])</div>
+    <div class="chain-step">amendment: <code>docs/pap_amendments.md</code> Amendment 8 §8.1–8.3</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> Exclusion restriction narrative — why X_t affects Y only through the oil-supply disruption channel and not through confounding geopolitical channels. Agent can scaffold; PI must write the credibility argument.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> I2 — Z_t = X_t (LP-OLS collapse): instrument is the treatment under Amendment 3</summary>
+<div class="claim-body">
+  <div class="chain">
+    <div class="chain-step">spec source: <code>docs/pap_amendments.md</code> Amendment 3</div>
+    <div class="chain-step">reasoning: PortWatch transit collapse is the shock itself; no separate IV needed given event-window design</div>
+    <div class="chain-step">implication: β_h is the LP-OLS coefficient, interpretable as the causal response under the event-window identification assumption</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> Montiel-Olea &amp; Plagborg-Møller (2021) lag augmentation is implemented (lagged controls). Formal exclusion restriction discussion requires PI sign-off on the economic argument.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-needed">NEEDED</span> I3 — Pre-trends test: LP-IV on pre-event window shows no systematic trend in Y before X_t rises</summary>
+<div class="claim-body">
+  <div class="note"><strong>Not yet run.</strong> Priority experiment before submission. Run LP regression on the 60-day pre-event window using X_t as regressor; coefficients should be near zero. Constitutes the "parallel trends" analog for the event-window design.</div>
+  <div class="chain">
+    <div class="chain-step">script needed: <code>code/03_estimate/daily_lp_iv/estimate_pretrends.py</code></div>
+    <div class="chain-step">output needed: <code>results/exploratory/daily_lp_iv/pretrends_test.parquet</code></div>
+    <div class="chain-step">figure needed: Fig 7 (pre-trends)</div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-needed">NEEDED</span> I4 — First-stage / instrument strength table</summary>
+<div class="claim-body">
+  <div class="note"><strong>Not yet run.</strong> Since Z=X (LP-OLS), the "first-stage" is trivially R²=1. However a meaningful instrument-strength metric is the R² of X_t in the outcome equation and the effective F-statistic. Referees will ask. Compute Montiel-Olea &amp; Pflueger (2013) effective F for each horizon.</div>
+</div>
+</details>
+
+<!-- ═══════════════════════════════════════ MAIN RESULTS ═══════════════════════════════════════ -->
+<h2 id="sec-results">R — Main Results</h2>
+<span class="section-label">§5 Results</span>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R1 — Brent crude: +2.07% response per unit X_t at h=1 (95% CI [+0.51, +3.63]; CI excludes zero)</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>+2.066</code>% &nbsp;|&nbsp; HAC SE = <code>0.796</code> &nbsp;|&nbsp; t = <code>2.60</code><br>
+    95% CI: [<code>+0.506</code>, <code>+3.626</code>] — excludes zero<br>
+    β̂_{h=0} = +0.018 (n.s.) &nbsp;|&nbsp; β̂_{h=3} = −0.480 (n.s.)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, row: outcome=brent_fred, horizon=1, x_variant=X_PortWatch_tanker</div>
+    <div class="chain-step">table: <code>tab1_lp_iv_family_b_hormuz.tex</code> (exploratory)</div>
+    <div class="chain-step">figure: Fig 2, panel (0,0) (locked)</div>
+    <div class="chain-step">code: <code>code/03_estimate/daily_lp_iv/estimate_lp_iv.py</code>, spec=family_b</div>
+    <div class="chain-step">input: <code>parent_dataset_id:fred_brent_dcoilbrenteu</code>, <code>parent_dataset_id:imf_portwatch_chokepoints_daily</code></div>
+    <div class="chain-step">PAP version: pap-v1.0 + Amendment 8</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> Economic interpretation of h=1 response as a "1-trading-day pass-through." The sign reversal at h=3,5 could reflect mean-reversion, SPR effects, or noise. Agent cannot distinguish these without PI guidance on the economic mechanism.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R2 — OVX (oil volatility): +1.99 pts at h=1 (95% CI [+0.58, +3.40])</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>+1.991</code> pts &nbsp;|&nbsp; HAC SE = <code>0.720</code> &nbsp;|&nbsp; t = <code>2.77</code><br>
+    β̂_{h=0} = +0.905 (n.s., t=1.31) &nbsp;|&nbsp; β̂_{h=10} = −2.813** (sign reversal)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, outcome=ovx, horizon=1</div>
+    <div class="chain-step">figure: Fig 2, panel (0,1)</div>
+    <div class="chain-step">input: <code>parent_dataset_id:cboe_ovx_daily</code></div>
+  </div>
+  <div class="note">OVX at h=10 shows −2.813** (sign reversal). Blueprint-expected sign is +. Possible interpretation: SPR/IEA announcement on March 11 dampened volatility. [FLAG-FOR-PI-REVIEW: h=10 reversal interpretation]</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R3 — VIX: +0.67 pts at h=1 (95% CI [+0.21, +1.14])</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>+0.673</code> pts &nbsp;|&nbsp; HAC SE = <code>0.238</code> &nbsp;|&nbsp; t = <code>2.83</code><br>
+    β̂_{h=5} = −0.868** (reversal); β̂_{h=10} = −0.675** (reversal)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, outcome=vix, horizon=1</div>
+    <div class="chain-step">figure: Fig 2, panel (1,0)</div>
+    <div class="chain-step">input: <code>parent_dataset_id:cboe_vix_daily</code></div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R4 — MOVE (bond volatility): +1.46 pts at h=1 (95% CI [+0.08, +2.84])</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>+1.463</code> pts &nbsp;|&nbsp; HAC SE = <code>0.707</code> &nbsp;|&nbsp; t = <code>2.07</code><br>
+    β̂_{h=5} = −1.431* (n=50, marginal)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, outcome=move_close, horizon=1</div>
+    <div class="chain-step">input: <code>parent_dataset_id:ice_move_close</code></div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R5 — STOXX 600: −0.49% at h=1 (95% CI [−0.93, −0.04]) — risk-off response</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>−0.486</code>% &nbsp;|&nbsp; HAC SE = <code>0.226</code> &nbsp;|&nbsp; t = <code>2.15</code><br>
+    Blueprint expected sign: − ✓
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, outcome=stoxx600_close, horizon=1</div>
+    <div class="chain-step">input: <code>parent_dataset_id:stoxx600_close</code></div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R6 — EUR/USD: −0.14% at h=1 (95% CI [−0.27, −0.01]) — euro depreciation</summary>
+<div class="claim-body">
+  <div class="stat">
+    β̂_{h=1} = <code>−0.137</code>% &nbsp;|&nbsp; HAC SE = <code>0.068</code> &nbsp;|&nbsp; t = <code>2.01</code><br>
+    Blueprint expected sign: − ✓
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code>, outcome=eurusd, horizon=1</div>
+    <div class="chain-step">input: <code>parent_dataset_id:ecb_eurusd_daily</code></div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> R7 — All 6 outcomes respond in blueprint-expected direction at h=1</summary>
+<div class="claim-body">
+  <table>
+    <tr><th>Outcome</th><th>Expected sign</th><th>β̂_h=1</th><th>SE</th><th>p&lt;0.05</th></tr>
+    <tr><td>Brent</td><td>+</td><td>+2.066</td><td>0.796</td><td>✓</td></tr>
+    <tr><td>OVX</td><td>+</td><td>+1.991</td><td>0.720</td><td>✓</td></tr>
+    <tr><td>VIX</td><td>+</td><td>+0.673</td><td>0.238</td><td>✓</td></tr>
+    <tr><td>MOVE</td><td>+</td><td>+1.463</td><td>0.707</td><td>✓</td></tr>
+    <tr><td>STOXX 600</td><td>−</td><td>−0.486</td><td>0.226</td><td>✓</td></tr>
+    <tr><td>EUR/USD</td><td>−</td><td>−0.137</td><td>0.068</td><td>✓</td></tr>
+  </table>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>hormuz_results_family_b.parquet</code> (all rows, horizon=1)</div>
+    <div class="chain-step">table: <code>tab1_lp_iv_family_b_hormuz.tex</code></div>
+    <div class="chain-step">PAP expected signs: <code>docs/pre_analysis_plan.md</code> §3.2</div>
+  </div>
+</div>
+</details>
+
+<!-- ═══════════════════════════════════════ ROBUSTNESS ═══════════════════════════════════════ -->
+<h2 id="sec-robust">RB — Robustness</h2>
+<span class="section-label">§6 Robustness</span>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB1 — Cross-event: all 4 chokepoint events show positive Brent h=1 coefficients</summary>
+<div class="claim-body">
+  <div class="stat">
+    Hormuz 2026: <code>+2.066**</code> (SE 0.796) &nbsp;|&nbsp;
+    Suez 2021: <code>+0.805</code> (SE 0.412)<br>
+    BAM 2024: <code>+0.159</code> (SE 0.496) &nbsp;|&nbsp;
+    RU-UA 2022: <code>+0.264</code> (SE 0.517)<br>
+    Sign agreement: <code>4/4</code> positive
+  </div>
+  <div class="chain">
+    <div class="chain-step">Hormuz: <code>hormuz_results_family_b.parquet</code></div>
+    <div class="chain-step">OOS: <code>oos_replication_results_family_b.parquet</code></div>
+    <div class="chain-step">consistency: <code>cross_event_consistency_family_b.parquet</code></div>
+    <div class="chain-step">figure: <code>fig3_cross_event_brent_h1.pdf</code> (locked)</div>
+    <div class="chain-step">table: <code>tab2_cross_event_h1.tex</code></div>
+    <div class="chain-step">code: <code>code/03_estimate/daily_lp_iv/run_event_replications.py</code></div>
+  </div>
+  <div class="note">Only Hormuz is statistically significant at 5%. Other events have wide CIs (short windows). Sign unanimity across 4 independent episodes is the key robustness claim.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB2 — Family A (full-panel) vs Family B (event-window): Brent h=1 improves from +1.614 to +2.066</summary>
+<div class="claim-body">
+  <div class="stat">
+    Family A β̂ = <code>+1.614</code> (SE 0.479) &nbsp;|&nbsp; CI: [+0.675, +2.553]<br>
+    Family B β̂ = <code>+2.066</code> (SE 0.796) &nbsp;|&nbsp; CI: [+0.506, +3.626]<br>
+    Improvement factor: <code>1.28×</code> magnitude
+  </div>
+  <div class="chain">
+    <div class="chain-step">Family A: <code>hormuz_results_family_a.parquet</code></div>
+    <div class="chain-step">Family B: <code>hormuz_results_family_b.parquet</code></div>
+    <div class="chain-step">table: <code>tab3_family_a_vs_b.tex</code></div>
+    <div class="chain-step">amendment: <code>docs/pap_amendments.md</code> Amendment 8 + Amendment 9</div>
+  </div>
+  <div class="note">Amendment 9 corrects Amendment 8 preamble: Family A Brent h=1 = +1.614, not +0.145. The +0.145 was a no-controls diagnostic sub-spec (Session 4.13 Diag 4).</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-needed">NEEDED</span> RB3 — HAC bandwidth sensitivity: results stable under BW = 2(h+1) and BW = ⌈√T⌉</summary>
+<div class="claim-body">
+  <div class="note"><strong>Not yet run.</strong> Standard referee request for LP-HAC specifications. Current: BW = h+1 (Jorda 2005 recommendation). Need to verify results hold under alternative bandwidths.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-needed">NEEDED</span> RB4 — Pre-event window sensitivity: 30-day / 60-day / 90-day pre-event windows compared</summary>
+<div class="claim-body">
+  <div class="note"><strong>Not yet run.</strong> Currently: 60-day pre-event window (Amendment 8 §8.2). Results should be stable across window lengths for the event-window identification to be credible. This is a critical robustness check.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-needed">NEEDED</span> RB5 — Alternative X_t: n_total and n_cargo variants produce qualitatively similar results</summary>
+<div class="claim-body">
+  <div class="note"><strong>Partially available.</strong> X_PortWatch_total and X_PortWatch_cargo exist in transit_collapse_intensity_daily.parquet. Need to run Family B with these variants and compare β̂_{h=1}.</div>
+</div>
+</details>
+
+<!-- ═══════════════════════════════════════ MECHANISM ═══════════════════════════════════════ -->
+<h2 id="sec-mechanism">M — Mechanism &amp; Context</h2>
+<span class="section-label">§3 + §7</span>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> M1 — SPR/IEA announcement on March 11 2026 followed by Bryan Mound release on March 21; Brent response at h=10–25 attenuates</summary>
+<div class="claim-body">
+  <div class="stat">
+    Event date: <code>2026-03-11</code> (SPR/IEA announced) &nbsp;|&nbsp; <code>2026-03-21</code> (Bryan Mound release)<br>
+    β̂_{h=10} = +0.497 (n.s.) — attenuated vs h=1<br>
+    Gray band h=10–25 in Fig 2 = policy-response window
+  </div>
+  <div class="chain">
+    <div class="chain-step">figure: <code>fig4_hormuz_event_timeline.pdf</code> (locked) — event markers at March 11, 21</div>
+    <div class="chain-step">event dates: <code>code/01_acquire/event_dates.yaml</code> (blueprint §4.1, PI-provided)</div>
+    <div class="chain-step">figure: <code>fig2_lp_iv_irfs_family_b.pdf</code> — gray policy band at h=10–25</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> Interpretation that SPR release caused the h=10+ attenuation requires a counterfactual claim. Agent can describe the pattern; PI writes the economic interpretation.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> M2 — Vessel seizure event on April 22 coincides with second Brent spike visible in Fig 4</summary>
+<div class="claim-body">
+  <div class="stat">
+    Event: <code>2026-04-22</code> (vessel seizures) — from blueprint §4.1 calendar<br>
+    Brent on Apr 22: <code>$113.44/bbl</code> (partial recovery from Apr 17 dip to $98.63)
+  </div>
+  <div class="chain">
+    <div class="chain-step">figure: <code>fig4_hormuz_event_timeline.pdf</code> (locked)</div>
+    <div class="chain-step">event source: <code>code/01_acquire/event_dates.yaml</code> (PI-provided)</div>
+    <div class="chain-step">price data: <code>parent_dataset_id:fred_brent_dcoilbrenteu</code></div>
+  </div>
+</div>
+</details>
+
+<!-- ═══════════════════════════════════════ NEEDED ═══════════════════════════════════════ -->
+<h2 id="sec-needed">N — Experiments Needed Before Submission</h2>
+<span class="section-label">Readiness gap</span>
+
+<details open>
+<summary><span class="badge b-needed">NEEDED</span> Priority checklist — 5 experiments before submission-ready draft</summary>
+<div class="claim-body">
+  <table>
+    <tr><th>#</th><th>Experiment</th><th>Why needed</th><th>Estimated effort</th></tr>
+    <tr>
+      <td>N1</td>
+      <td>Pre-trends test (Fig 7)</td>
+      <td>Identification credibility — referee will ask</td>
+      <td>1 session</td>
+    </tr>
+    <tr>
+      <td>N2</td>
+      <td>Summary statistics table (Tab 4)</td>
+      <td>Standard requirement for any empirical paper</td>
+      <td>Half session</td>
+    </tr>
+    <tr>
+      <td>N3</td>
+      <td>Pre-event window sensitivity (30/60/90 days)</td>
+      <td>Validates event-window design choice</td>
+      <td>1 session</td>
+    </tr>
+    <tr>
+      <td>N4</td>
+      <td>HAC bandwidth sensitivity (BW = h+1 vs 2(h+1))</td>
+      <td>Standard LP robustness</td>
+      <td>Half session</td>
+    </tr>
+    <tr>
+      <td>N5</td>
+      <td>Alternative X_t variants (n_total, n_cargo)</td>
+      <td>Shows Brent response is not specific to tanker series</td>
+      <td>Half session</td>
+    </tr>
+  </table>
+  <div class="note">After N1–N5 are done, all confirmed-fact sections of the manuscript can be written. [FLAG-FOR-PI-REVIEW: Introduction contribution framing + conclusion + identification narrative are reserved for PI draft with agent assist.]</div>
+</div>
+</details>
+
+<hr style="margin-top:40px; border-color:#dee2e6;">
+<p style="font-size:0.78rem; color:#adb5bd; text-align:center;">
+  Generated by Claude Sonnet 4.6 under PI supervision (Ali, aerostami@gmail.com) | 2026-05-06 |
+  All confirmed claims backed by <code>results/exploratory/</code> artifacts.
+  Claims marked [FLAG-FOR-PI-REVIEW] require PI judgment before paper submission.
+</p>
+
+</body>
+</html>

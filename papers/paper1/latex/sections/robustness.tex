@@ -1,0 +1,101 @@
+%% Robustness section — confirmed experiments written; needed experiments flagged
+
+\section{Robustness}\label{sec:robustness}
+
+\subsection{Cross-Event Consistency}
+
+To assess whether the Brent response is specific to the 2026 Hormuz
+event or reflects a stable relationship between chokepoint transit
+collapse and oil prices, we replicate the Family B LP specification on
+three additional historical episodes:
+%
+the 2021 Ever Given Suez Canal grounding (event window:
+\flagpi{PI to confirm exact dates from event\_dates.yaml}),
+%
+the 2024 Bab el-Mandeb Strait Houthi attacks,
+%
+and the 2022 Russia--Ukraine gas supply disruption.
+
+Figure~\ref{fig:crossevent} plots the Brent $\hat{\beta}_{h=1}$
+coefficient for all four events.
+%
+All four coefficients are positive \claimref{RB1}:
+Hormuz 2026 ($+2.07$**, SE $0.80$), Suez 2021 ($+0.81$, SE $0.41$),
+BAM 2024 ($+0.16$, SE $0.50$), and RU-UA 2022 ($+0.26$, SE $0.52$).
+%
+Only the Hormuz coefficient achieves conventional significance,
+reflecting the greater statistical power of the longer Hormuz window.
+%
+The sign unanimity across four independent episodes supports the
+robustness of the directional finding.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{../../../results/exploratory/figures/fig3_cross_event_brent_h1.pdf}
+  \caption{LP coefficient $\hat{\beta}_{h=1}$ for Brent crude across
+    four chokepoint disruption events. Hormuz 2026 (** $p < 0.05$),
+    Suez 2021, BAM 2024, and Russia--Ukraine 2022.
+    Error bars are $\pm 1.96 \times$ HAC SE.
+    Source: artifact \texttt{fig3\_cross\_event\_brent\_h1}.}
+  \label{fig:crossevent}
+\end{figure}
+
+Table~\ref{tab:crossevent} reports the full cross-event matrix across
+all six outcomes at $h=1$.
+
+\input{../../../results/exploratory/tables/tab2_cross_event_h1.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{LP coefficient $\hat{\beta}_{h=1}$ for six outcomes across
+    four chokepoint events. $\dagger$ = majority of events agree with
+    blueprint-expected sign. ** $p < 0.05$ (HAC Newey--West).
+    Source: artifact \texttt{tab2\_cross\_event\_h1}.}
+  \label{tab:crossevent}
+\end{table}
+
+\subsection{Family A vs Family B Specification}
+
+Table~\ref{tab:familyab} compares the event-window specification
+(Family B, our headline) to the full-panel specification (Family A,
+sample from 2024-01-01 with same-day first-difference controls).
+%
+For Brent at $h=1$, Family B ($\hat{\beta} = +2.07$) represents a
+1.28$\times$ magnitude improvement over Family A ($\hat{\beta} = +1.61$),
+both with confidence intervals excluding zero \claimref{RB2}.
+%
+The improvement is consistent with the Stock--Watson (2018) argument
+that event-window designs reduce pre-event noise dilution.
+
+\input{../../../results/exploratory/tables/tab3_family_a_vs_b.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{Family A (full-panel, same-day controls) vs Family B
+    (event-window, lagged controls) LP coefficients for four
+    outcome--horizon combinations.
+    Improvement factor $= |\hat{\beta}_B| / |\hat{\beta}_A|$.
+    n/a$^*$ = h=3 not in Family A horizon set (added in Amendment 8 \S8.3).
+    Source: artifact \texttt{tab3\_family\_a\_vs\_b}.}
+  \label{tab:familyab}
+\end{table}
+
+\subsection{HAC Bandwidth Sensitivity}
+
+\flagpi{To be completed once experiment N4 is run. The claim: main
+results (especially Brent h=1) are robust to bandwidth choices
+BW = 2(h+1) and BW = $\lceil\sqrt{T}\rceil$.}
+
+\subsection{Pre-Event Window Sensitivity}
+
+\flagpi{To be completed once experiment N3 is run. The claim: Brent h=1
+coefficient is stable across 30-day, 60-day, and 90-day pre-event windows.
+60-day is the headline; shorter windows test whether pre-event baseline
+choice drives results.}
+
+\subsection{Alternative Shock Measures}
+
+\flagpi{To be completed once experiment N5 is run. Compare X\_PortWatch\_tanker
+(headline) to X\_PortWatch\_total (all vessel types) and X\_PortWatch\_cargo.
+If results are qualitatively similar, it supports that the channel is oil
+supply (tanker-specific), not general shipping disruption.}

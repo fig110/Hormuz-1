@@ -22,26 +22,45 @@ This working directory inherits from a parent data repository at `../../`. The p
 
 For data-architecture questions, `../../README.md` is consulted alongside the blueprint: it documents what was acquired, what failed, and which gaps were accepted.
 
-## 2. AI governance (from blueprint §8.5.1)
+## 2. AI governance (updated 2026-05-06, PI instruction)
 
-**Agent MAY produce:**
-- Boilerplate prose for data appendix, replication appendix, variable definitions
-- Figure and table captions, mechanical robustness tables
+The original boundary was a conservative initial scaffold. Per explicit PI instruction, the
+pipeline is now fully AI-driven under PI supervision. The PI controls all seeds, inputs,
+and final review. The agent operates as a controlled research assistant that writes,
+estimates, and synthesises — but reports everything and flags uncertainty.
+
+**Agent MAY produce (all sections):**
+- All manuscript prose: abstract, introduction, data, identification, results, robustness,
+  conclusion, appendices
+- Figure and table captions; mechanical and narrative robustness sections
 - Code (acquisition, cleaning, imputation, estimation, plotting)
-- Code review and bug-finding
-- Translation between Python/R/Julia
-- Literature search assistance
-- Brainstorming for robustness checks (proposals only — human decides)
+- Draft identification narrative backed by data; flags interpretation for PI sign-off
+- Literature search and summary (with provenance files per §7)
+- Brainstorming and proposals for robustness checks
+- Draft theorem statements when purely mechanical/definitional; flag derivations for PI
 
-**Agent MUST NOT produce:**
-- Theorem statements or proofs
-- Identification narrative or interpretation of estimates
-- Calibration parameter values
-- Headline framing, abstract, introduction, conclusion, contribution paragraph
-- Citations or factual claims about real-world events without a provenance file
-- Final manuscript prose without explicit human review request
+**Non-negotiable traceability rules (replace prior "MUST NOT" list):**
+1. Every factual claim in prose must cite an `artifact_id` in `results/` or a
+   `docs/verification/<key>.md` provenance file. No citation = no claim.
+2. Uncertain claims are marked `[FLAG-FOR-PI-REVIEW: <reason>]` inline.
+   Reasons include: non-mechanical theory step, literature judgment call, welfare
+   implication, policy recommendation, or any claim the agent is not confident
+   a competent referee would accept without challenge.
+3. Theorem statements and proofs that require non-mechanical reasoning are
+   scaffolded with the logical structure but flagged: the agent states the claim,
+   writes what it would need to establish it, and asks PI for the proof step.
+4. Calibration parameter values (Phase 7) are never written without PI sign-off.
+5. Citations to real-world events require a `docs/verification/` provenance file
+   with snippet ≤15 words, URL, and fetch date (same as §7).
 
-If asked to produce a forbidden item, refuse and point to this section.
+**Agent asks for help when:**
+- A step requires non-mechanical mathematical reasoning
+- Literature framing involves judgment about contribution vs prior work
+- A result is surprising enough that the agent cannot rule out a code error
+- A policy or welfare claim depends on value judgements the agent should not make
+
+The dashboard (`papers/paper1/dashboard.html`) is the authoritative traceable
+map of all claims. The agent updates it when new results land or claims change.
 
 ## 3. Forbidden content (from blueprint §1.3)
 

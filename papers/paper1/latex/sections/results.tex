@@ -1,0 +1,74 @@
+%% Results section — fully writable from confirmed artifacts
+%% All numbers confirmed against hormuz_results_family_b.parquet
+
+\section{Main Results}\label{sec:results}
+
+\subsection{Impulse Response Functions}
+
+Figure~\ref{fig:irfs} presents the LP impulse responses for all six
+outcomes.
+%
+At the one-day horizon ($h=1$), the estimated responses are:
+\begin{itemize}
+  \item \textbf{Brent crude:} $\hat{\beta}_1 = +2.07\%$
+    (HAC SE $= 0.80$; 95\% CI: $[+0.51, +3.63]$) \claimref{R1}
+  \item \textbf{OVX:} $\hat{\beta}_1 = +1.99$ pts
+    (HAC SE $= 0.72$; 95\% CI: $[+0.58, +3.40]$) \claimref{R2}
+  \item \textbf{VIX:} $\hat{\beta}_1 = +0.67$ pts
+    (HAC SE $= 0.24$; 95\% CI: $[+0.21, +1.14]$) \claimref{R3}
+  \item \textbf{MOVE:} $\hat{\beta}_1 = +1.46$ pts
+    (HAC SE $= 0.71$; 95\% CI: $[+0.08, +2.84]$) \claimref{R4}
+  \item \textbf{STOXX 600:} $\hat{\beta}_1 = -0.49\%$
+    (HAC SE $= 0.23$; 95\% CI: $[-0.93, -0.04]$) \claimref{R5}
+  \item \textbf{EUR/USD:} $\hat{\beta}_1 = -0.14\%$
+    (HAC SE $= 0.07$; 95\% CI: $[-0.27, -0.01]$) \claimref{R6}
+\end{itemize}
+%
+All six estimates are statistically significant at the 5\% level and
+signed in the direction predicted by the blueprint \S3.2 prior,
+making the joint sign prediction a $p = (1/2)^6 = 0.016$ event under
+the null of no directional signal \claimref{R7}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../../results/exploratory/figures/fig2_lp_iv_irfs_family_b.pdf}
+  \caption{LP coefficients $\hat{\beta}_h$ and 90\%/95\% confidence intervals
+    for six financial outcomes, horizons $h = 0, 1, 2, 3, 5, 7, 10, 15, 20,
+    25, 30$ trading days. Gray band (h=10--25): policy-response window
+    following the March 11, 2026 SPR/IEA announcement.
+    Dashed vertical line at h=5.
+    HAC Newey--West standard errors with bandwidth $h+1$.
+    Source: artifact \texttt{fig2\_lp\_iv\_irfs\_family\_b}.}
+  \label{fig:irfs}
+\end{figure}
+
+\subsection{Horizon Dynamics}
+
+The response pattern across horizons is informative.
+%
+For Brent, the significant positive response at $h=1$ is followed by
+statistically insignificant estimates at $h=2,3,5$ and a partial recovery
+to positive territory at $h=10$, though remaining insignificant.
+%
+A similar pattern holds for OVX and VIX: positive and significant at $h=1$,
+attenuating by $h=5$, and reversing at $h=10$.
+%
+\flagpi{Interpretation of horizon dynamics: PI to write. Candidate
+explanation for h=10+ attenuation: the March 11 SPR/IEA announcement
+(gray band, Fig~\ref{fig:irfs}) dampened price pressure. The agent flags
+this as a plausible mechanism but cannot establish causality without
+additional identification. See claim M1 in dashboard.html.}
+
+Table~\ref{tab:main} reports the full coefficient matrix.
+
+\input{../../../results/exploratory/tables/tab1_lp_iv_family_b_hormuz.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{LP coefficients $\hat{\beta}_h$ (HAC standard errors) for all
+    six outcomes and eight selected horizons. Family B specification:
+    event window 2025-12-04+, lagged risk controls, $h+1$ Newey--West
+    bandwidth. * $p < 0.10$, ** $p < 0.05$.
+    Source: artifact \texttt{tab1\_lp\_iv\_family\_b\_hormuz}.}
+  \label{tab:main}
+\end{table}

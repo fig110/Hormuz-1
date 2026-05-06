@@ -1,0 +1,86 @@
+%% ============================================================
+%% Paper 1 — Chokepoint Shocks and Financial Markets
+%% LP-IV Evidence from the 2026 Strait of Hormuz Crisis
+%% ============================================================
+%% [FLAG-FOR-PI-REVIEW: journal submission formatting — check target journal style guide]
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{threeparttable}
+\usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{appendix}
+
+% Provenance watermark for drafts
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{3}
+\SetWatermarkColor[gray]{0.92}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+% Flag macro for PI review items
+\newcommand{\flagpi}[1]{\textcolor{orange!70!black}{\textbf{[FLAG-FOR-PI-REVIEW: #1]}}}
+
+% Claim reference macro
+\newcommand{\claimref}[1]{\textcolor{blue!60!black}{\small[claim: #1]}}
+
+\doublespacing
+
+\title{\textbf{Chokepoint Shocks and Financial Markets:\\
+LP-IV Evidence from the 2026 Strait of Hormuz Crisis}\\[0.5em]
+\large\normalfont\textit{Draft --- \today}}
+
+\author{
+  \flagpi{Author names and affiliations --- PI to complete}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/identification}
+\input{sections/results}
+\input{sections/robustness}
+\input{sections/conclusion}
+
+\clearpage
+\bibliographystyle{aea}
+\bibliography{bibliography}
+
+\clearpage
+\begin{appendices}
+\input{sections/appendix_data}
+\input{sections/appendix_robustness}
+\end{appendices}
+
+\end{document}

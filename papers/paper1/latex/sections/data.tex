@@ -1,0 +1,152 @@
+%% Data section — fully writable from confirmed artifacts
+%% All provenance chains documented in papers/paper1/dashboard.html
+%% Artifact: all parent_dataset_id entries in ../../Data/manifest.json
+
+\section{Data}\label{sec:data}
+
+\subsection{Chokepoint Transit Intensity}
+
+Our primary shock measure is the PortWatch tanker transit collapse
+intensity at the Strait of Hormuz, constructed from daily vessel counts
+provided by the IMF PortWatch initiative \flagpi{cite: PortWatch paper/technical note — PI to supply}.
+%
+PortWatch records the daily number of vessels by type transiting each of
+28 major chokepoints worldwide, derived from Automatic Identification
+System (AIS) transponder signals processed in near real time.
+
+We construct the collapse intensity:
+%
+\begin{equation}\label{eq:xt}
+  X_t \;=\; -\log\!\left(\frac{n_{\text{tanker},t}}{\bar{n}_{\text{tanker}}}\right),
+\end{equation}
+%
+where $n_{\text{tanker},t}$ is the daily tanker count at the Strait of
+Hormuz on day $t$, and $\bar{n}_{\text{tanker}}$ is the pre-event
+baseline computed as the mean over 2025-11-01 to 2026-02-27.
+%
+The baseline equals 42.98 tankers per day.
+%
+$X_t = 0$ represents no disruption; $X_t > 0$ represents a reduction in
+transits below baseline, with $X_t = 3.76$ corresponding to the maximum
+observed March 2026 collapse (99\% transit reduction).
+
+Figure~\ref{fig:ais} plots the daily transit count from December 2025
+through April 2026.
+%
+Transits began collapsing on February 28, 2026, consistent with the
+timeline of events in Section~\ref{sec:id}.
+%
+\claimref{D1}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../../../results/exploratory/figures/fig5_ais_transit_collapse.pdf}
+  \caption{Daily PortWatch tanker transit count at the Strait of Hormuz,
+    December 2025 -- April 2026. Dashed horizontal line indicates the
+    November 2025 -- February 2026 baseline (42.98 tankers/day).
+    The vertical dashed line marks February 28, 2026 (event start).
+    Source: IMF PortWatch; artifact \texttt{fig5\_ais\_transit\_collapse}.}
+  \label{fig:ais}
+\end{figure}
+
+\subsection{Placebo: Cross-Chokepoint Comparison}
+
+To confirm the shock is Hormuz-specific and not a global shipping
+disruption, we compute $X_t$ for all 28 PortWatch chokepoints over the
+same March 2026 window and apply a stable-baseline filter
+(2024 median tanker traffic $\geq 5$/day, retaining 18 chokepoints).
+%
+Figure~\ref{fig:placebo} shows the ranking.
+%
+Hormuz registers a March 2026 mean $X_t = 3.12$; the runner-up
+(Malacca Strait) registers $X_t = 0.13$, a 23.6-fold separation.
+%
+\claimref{D2}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{../../../results/exploratory/figures/fig1_eight_chokepoint_placebo.pdf}
+  \caption{Event-window mean transit collapse intensity $X_t$ for 18
+    stable-baseline PortWatch chokepoints, March 2026.
+    Hormuz (highlighted) exceeds the runner-up (Malacca) by 23.6$\times$.
+    Source: IMF PortWatch; artifact \texttt{fig1\_eight\_chokepoint\_placebo}.}
+  \label{fig:placebo}
+\end{figure}
+
+\subsection{Financial Market Outcomes}
+
+We use six daily financial outcomes, all from standard public sources.
+
+\paragraph{Brent crude (log-difference).}
+Daily spot price of Brent crude oil in USD per barrel from the Federal
+Reserve Economic Data (FRED) database, series \texttt{DCOILBRENTEU}.
+We use the log-difference transformation: $y_t^{\text{Brent}} =
+100 \cdot (\log P_t - \log P_{t-1})$, so that $\hat{\beta}_h$
+measures the cumulative percentage-point response.
+
+\paragraph{OVX.}
+CBOE Crude Oil Volatility Index (OVX), the implied volatility of at-the-money
+1-month Brent options. Used in level differences.
+
+\paragraph{VIX.}
+CBOE Volatility Index, measuring S\&P 500 implied volatility.
+Used in level differences.
+
+\paragraph{MOVE.}
+ICE BofA MOVE index, measuring implied volatility of 1-month US
+Treasury options across maturities. Used in level differences.
+
+\paragraph{STOXX 600 (log-difference).}
+EURO STOXX 600 daily close (all-share European equity index),
+log-difference transformation.
+
+\paragraph{EUR/USD (log-difference).}
+Euro--US dollar exchange rate (USD per EUR), log-difference.
+
+All six series are sourced from the parent data repository
+\claimref{D4 provenance}; full details in Appendix~\ref{app:data}.
+
+\flagpi{Summary statistics table (Tab~4) to be inserted here once generated.
+See readiness.md item N2.}
+
+\subsection{Event Timeline}
+
+Figure~\ref{fig:timeline} plots daily Brent alongside the seven key
+events from the February--April 2026 crisis calendar.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../../../results/exploratory/figures/fig4_hormuz_event_timeline.pdf}
+  \caption{Daily Brent crude (USD/bbl) and key Hormuz crisis event dates,
+    February 1 -- April 30, 2026. Shaded region begins February 28 (event start).
+    Events from blueprint \S4.1 calendar (PI-provided). Peak: \$138.21/bbl on
+    April 7, 2026. Source: FRED \texttt{DCOILBRENTEU}; artifact
+    \texttt{fig4\_hormuz\_event\_timeline}.}
+  \label{fig:timeline}
+\end{figure}
+
+\subsection{Trapped Vessel Index (Mechanism Validation)}
+
+As an auxiliary series for the mechanism section, we use Global Fishing
+Watch (GFW) satellite synthetic aperture radar (SAR) vessel detections in
+the Strait of Hormuz region, sourced from the GFW API.
+%
+SAR detections measure physical vessel presence independent of AIS signals,
+providing a cross-check on the transit collapse intensity.
+%
+Figure~\ref{fig:trapped} shows the dual-axis comparison: gate-crossing
+transits collapsed 96\% while SAR detections fell by only 57\% (from a
+raw good-pass median of 114/day to 49/day), consistent with vessels being
+physically present but not transiting --- the trapped-vessel signature
+\claimref{D3}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../../../results/exploratory/figures/fig6_trapped_vessel_index.pdf}
+  \caption{Daily transit collapse intensity $X_t$ (left axis) and
+    3-observation rolling mean of SAR vessel detections (right axis),
+    February--April 2026. $X_t$ axis: 0--4; SAR axis: 0--130.
+    Source: IMF PortWatch (X_t) and Global Fishing Watch SAR API;
+    artifact \texttt{fig6\_trapped\_vessel\_index}.}
+  \label{fig:trapped}
+\end{figure}
