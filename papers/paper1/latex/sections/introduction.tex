@@ -1,55 +1,121 @@
-%% Introduction
-%% [FLAG-FOR-PI-REVIEW: contribution framing, literature positioning, and
-%%  motivation paragraph require PI authorship. Agent provides skeleton
-%%  with confirmed facts and open slots.]
+%% Introduction — Session 7.5 Stage 5
+%% Agent first draft from four-pillar framing (CONTRIBUTION_FRAMING.md)
+%% PI revises after review; all factual sentences carry \claimref{}
+%% Interpretive framing sentences flagged with \flagpi{} for PI revision
 
 \section{Introduction}\label{sec:intro}
 
-\flagpi{Opening motivation paragraph — PI to write. Should position the
-paper in terms of: (a) why chokepoint risk matters for financial markets,
-(b) the challenge of identifying causal responses vs confounded geopolitical
-noise, (c) what this paper contributes. The agent can provide supporting
-facts but the framing judgment is PI's.}
-
-On February 28, 2026, Iranian strikes initiated the most severe disruption
-to Strait of Hormuz shipping since the 1980s Tanker War.
+\paragraph{Motivation and context.}
+Major maritime chokepoint disruptions are rare events that test economic
+models of supply-chain transmission, but academic study has been gated by
+reliance on proprietary daily vessel data available only through commercial
+maritime intelligence subscriptions.
+%
+On February~28, 2026, Iranian strikes on commercial shipping initiated the
+most severe disruption to Strait of Hormuz transit since the 1980s Tanker
+War.
 %
 Within days, daily tanker transits through the strait collapsed from a
-baseline of 42.98 vessels per day to near zero, a 96\% reduction
+pre-event baseline of 42.98 vessels per day to near zero, a 96\% reduction
 \claimref{D1}.
 %
-Brent crude closed at \$138.21 per barrel on April 7, 2026 --- its highest
-level since \flagpi{historical comparison date: PI to verify against prior
-oil-price spike episodes} --- while European equity indices and the euro
-depreciated sharply against the US dollar.
-
-\flagpi{Literature review paragraph — PI to write. Key prior papers to
-discuss: (1) LP methodology: Jord\`{a} (2005), Montiel Olea and
-Plagborg-M{\o}ller (2021). (2) Oil-supply shocks and financial markets:
-Hamilton (1983, 2009), Kilian and Park (2009), Ready (2018). (3) Event
-studies of shipping disruptions: [FLAG: agent does not know specific prior
-papers on chokepoint event studies — PI must supply]. (4) PortWatch /
-satellite shipping data: [FLAG: PI to verify specific PortWatch citations].}
-
-\subsection*{This paper}
-
-We make three contributions.
+Over the following weeks, Brent crude closed at \$138.21 per barrel on
+April~7, 2026 --- its highest nominal level since \flagpi{PI: confirm
+historical comparison (April 2022 or March 2012); cite source} ---
+while European equity markets and the euro depreciated sharply
+\claimref{D4}.
 %
-\flagpi{Contribution 1: methodological novelty — PI to frame. Candidate:
-use of PortWatch high-frequency transit data as a physical shock measure
-that is both continuous and near-real-time, unlike prior dummy-variable
-event studies.}
-%
-\flagpi{Contribution 2: empirical result — agent provides facts. All six
-blueprint outcomes respond in expected direction at h=1; cross-event
-consistency across 4 episodes.}
-%
-\flagpi{Contribution 3: PI to frame. Candidate: implication for energy
-security policy / SPR release timing / financial market integration.}
+This paper estimates the causal financial-market response to the transit
+collapse using daily high-frequency data from the IMF PortWatch initiative,
+which provides free public satellite AIS transit counts at 28 global
+chokepoints \claimref{xt_definition}.
 
-The remainder of the paper is organized as follows.
-Section~\ref{sec:data} describes the data.
-Section~\ref{sec:id} presents the identification strategy.
-Section~\ref{sec:results} reports the main results.
-Section~\ref{sec:robustness} examines robustness.
+\paragraph{Approach.}
+We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$ from PortWatch vessel counts and estimate impulse responses by Local Projection \citep{jorda2005estimation} on an event window beginning 60 trading days before the escalation.
+%
+Identification rests on the geographic specificity of the disruption:
+Figure~\ref{fig:placebo} shows that Hormuz's event-window mean collapse
+intensity of $X_t = 3.12$ exceeds the runner-up chokepoint (Malacca
+Strait, $X_t = 0.13$) by a factor of $23.6\times$ across 18 comparable
+shipping lanes \claimref{D2}.
+%
+This contemporaneous placebo provides data-driven evidence that $X_t$
+identifies chokepoint-specific stress rather than a global maritime risk
+factor.
+
+\paragraph{Contributions.}
+This paper makes four contributions \claimref{contribution_framing_pillars}.
+
+First, we provide a free public-data architecture for daily chokepoint
+econometrics, demonstrating that the IMF PortWatch satellite AIS data is
+sufficient to construct a daily LP shock instrument without proprietary
+maritime data feeds \citep{cerdeiro_2020_imf_wp, arslanalp_2025_imf_wp}.
+
+Second, we introduce the eight-chokepoint contemporaneous placebo as a
+transferable instrument-validation tool, providing data-driven evidence of
+geographic specificity without ex-ante route-substitution assumptions.
+
+Third, we document a two-period impulse response structure --- positive at
+one trading day, reversing at fifteen to twenty-five days --- as an
+empirical regularity present across four independent chokepoint disruption
+events, motivating future structural decomposition \claimref{RB7}.
+
+Fourth, the paper's ten-amendment audit trail --- with all seeds, fetch
+dates, and SHA256 hashes committed to a public repository --- provides a
+reproducibility template for event-study econometrics under dynamic data
+arrival.
+
+\paragraph{Related literature.}
+This paper relates to three strands of literature.
+
+\textit{Local projection methods.}
+The LP identification strategy follows \citet{jorda2005estimation}, with
+HAC standard errors per \citet{neweywest1987} and event-window discipline
+per \citet{stock_watson_2018}.
+%
+The lagged-control Family~B specification follows the lag-augmentation
+robustness arguments of \citet{montieloleaplagborg2021}.
+
+\textit{Oil supply shocks and financial markets.}
+\flagpi{PI to add literature paragraph on Hamilton (1983), Kilian and Park
+(2009), Ready (2018), and the energy-economics identification literature.
+Agent does not know the current consensus framing well enough to position
+without risk of error. Scaffold: the LP-IV approach here provides
+event-window identification that addresses the confoundedness concerns in
+structural VAR approaches.}
+
+\textit{Maritime disruption event studies.}
+Prior work on chokepoint disruptions includes
+\flagpi{PI to add: Carrière-Swallow et al. on Bab-el-Mandeb;
+papers on Suez 2021 Ever Given; additional maritime econometrics papers.
+Create docs/verification/ files for each citation before adding to bib.
+Agent cannot supply these citations without PI verification.}
+%
+The use of satellite AIS data for trade measurement is documented in
+\citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp};
+the GFW SAR methodology for vessel detection is described in
+\citet{paolo_2024_nature}.
+
+\paragraph{Paper structure.}
+Section~\ref{sec:data} describes the data, including the PortWatch transit
+series, financial market outcomes, and the eight-chokepoint placebo
+validation.
+%
+Section~\ref{sec:id} presents the identification strategy: the LP-OLS
+specification, the three pieces of identification evidence (chokepoint
+placebo, cross-event replication, pre-trend test), and the exclusion
+restriction defenses.
+%
+Section~\ref{sec:results} reports the main results: the six-outcome
+one-day impulse responses, the two-period horizon dynamics, and the
+cross-event consistency analysis.
+%
+Section~\ref{sec:robust} examines seven robustness checks.
+%
+Section~\ref{sec:discuss} discusses methodological contributions,
+empirical findings, limitations, and future work.
+%
 Section~\ref{sec:conclusion} concludes.
+%
+Appendices document the data provenance and provide the full robustness
+tables and figures.

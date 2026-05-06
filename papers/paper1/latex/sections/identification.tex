@@ -43,16 +43,8 @@ In the event window (2026-02-28 to 2026-05-04), the mean rises to
 $+3.04$ and the SD narrows to $0.83$, reflecting the persistent
 near-zero transit counts after the closure \claimref{summary_stats_tab4}.
 
-\input{../../../results/exploratory/tables/tab4_summary_stats.tex}
-\addtocounter{table}{-1}
-\renewcommand{\tablename}{Table}
-\begin{table}[htbp]
-  \caption{Summary statistics for financial outcomes and transit shock
-    measures, split by pre-event (2024-01-01 to 2026-02-27) and event
-    window (2026-02-28 to 2026-05-04).
-    Source: artifact \texttt{tab4\_summary\_stats}.}
-  \label{tab:summary}
-\end{table}
+%% Table~\ref{tab:summary} is defined in Section~\ref{sec:data:summary} (data.tex);
+%% referenced here only.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Local Projection Specification}\label{sec:id:spec}
@@ -194,20 +186,90 @@ as a supplementary check
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Exclusion Restriction}\label{sec:id:exclusion}
 
-\flagpi{exclusion_restriction_argument — PI to write. The core
-claim is that $X_t$ affects the outcomes $y_t$ only through the
-oil-supply disruption channel, conditional on the lagged risk controls
-$W_{t-1}$. The argument requires addressing three potential confounds:
-(1)~anticipation: evidence from the pre-trends test supports this ---
-$X_t$ has no predictive power in the clean baseline window;
-(2)~global-risk factor: the chokepoint-specificity result (23.6$\times$
-Hormuz--Malacca separation) supports this --- a global maritime
-risk spike would appear across chokepoints;
-(3)~macro co-movement: the lagged-control structure per
-\citealt{montieloleaplagborg2021} absorbs daily risk-factor variation
-predetermined with respect to $X_t$.
-The agent provides this scaffold; PI writes the prose and judges
-whether the three defenses are collectively sufficient.}
+%% Session 7.5 Stage 6 — exclusion restriction first draft from three-defense structure.
+%% Agent-authored per CLAUDE.md §2. PI revises interpretive strength claims.
+
+The exclusion restriction requires that $X_t$ affects the financial outcomes
+$y_{t+h}$ only through the transit-disruption channel --- that is, the
+transit collapse intensity is exogenous to financial market outcomes
+conditional on the lagged risk controls $W_{t-1}$.
+%
+Three empirical defenses support this assumption.
+
+\paragraph{Defense 1: Cross-sectional heterogeneity consistent with
+  an oil-supply channel.}
+If $X_t$ operates through a crude-oil supply channel rather than a
+generic geopolitical risk channel, outcomes more directly tied to the oil
+market should respond more strongly.
+%
+Table~\ref{tab:altxt} (Appendix~\ref{app:robust}) shows that the
+tanker-specific measure $X_t^{\text{tanker}}$ produces a Brent response
+approximately 3.5$\times$ larger than the all-vessel measure
+$X_t^{\text{total}}$ ($+2.07$ vs $+0.60$), while OVX, VIX, and MOVE
+respond more uniformly across the two variants
+\claimref{alt_xt_sign_preserved}.
+%
+The differential magnitude is consistent with crude-oil-specific
+transmission: tankers carry crude, so tanker-specific disruption intensity
+predicts oil prices more precisely than general shipping intensity.
+%
+A generic geopolitical risk channel would not produce this cross-sectional
+differential.
+
+\paragraph{Defense 2: Predetermined risk controls absorb co-movement.}
+A common concern in high-frequency LP-IV is that daily risk-factor
+co-movement --- driven by global geopolitical sentiment rather than the
+specific transit channel --- could induce a spurious correlation between
+$X_t$ and the outcomes.
+%
+The Family~B specification uses \emph{lagged-level} risk controls
+$W_{t-1} = (\text{OVX}_{t-1}, \text{VIX}_{t-1}, \text{MOVE}_{t-1})$,
+which are predetermined with respect to day-$t$ $X_t$
+\claimref{family_b_rationale}.
+%
+This follows the lag-augmentation recommendation of
+\citealt{montieloleaplagborg2021}, which establishes that predetermined
+controls produce more robust LP inference under persistent covariates than
+contemporaneous controls that absorb shock-induced variance.
+%
+The improvement in the Brent coefficient from Family~A (contemporaneous
+controls, $\hat{\beta} = +1.61$**) to Family~B (lagged controls,
+$\hat{\beta} = +2.07$**) is consistent with contemporaneous controls
+absorbing some of the shock signal \claimref{RB2}.
+
+\paragraph{Defense 3: Cross-event consistency rules out Hormuz-specific
+  confounds.}
+If the observed LP coefficient reflects a Hormuz-specific confound ---
+for example, an Iranian geopolitical risk premium unrelated to the physical
+transit disruption --- the same LP specification applied to other
+chokepoint events with different geographies and geopolitical contexts
+should produce different (possibly negative) Brent signs.
+%
+Table~\ref{tab:crossevent} shows that all four chokepoint disruption
+events in our replication set produce positive Brent $\hat{\beta}_{h=1}$
+coefficients (Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$,
+RU-UA $+0.26$), achieving sign unanimity across four geographically
+and geopolitically distinct episodes \claimref{cross_event_consistency_family_b}.
+%
+A Hormuz-specific confound would require implausibly similar confounds
+across four independent settings.
+
+\paragraph{Caveat.}
+The exclusion restriction is not directly testable.
+%
+The three defenses above reduce the plausibility of the main alternative
+explanations but are not collectively sufficient to establish strict
+exogeneity.
+%
+In particular, the pre-trend test \claimref{exp1b_pretrends_clean}
+provides evidence against anticipation effects, and the chokepoint placebo
+\claimref{D2} provides evidence against global-maritime-risk confounds,
+but neither test addresses the possibility of a Hormuz-specific risk factor
+that is contemporaneous with the transit collapse.
+%
+The structural interpretation of any such factor --- and its relationship
+to the observed $h=15$--$25$ sign reversals --- is left for future work
+that can deploy appropriate counterfactual machinery.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Scope of the Identifying Variation}\label{sec:id:scope}
