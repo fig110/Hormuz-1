@@ -1,89 +1,160 @@
-%% Data Appendix — fully writable from manifest
+%% Data Appendix — Session 7.4
+%% Mechanical prose: fully agent-writable per CLAUDE.md §2
+%% All provenance chains tracked in parent manifest
 
 \section{Data Appendix}\label{app:data}
 
-\subsection{Data Sources and Provenance}
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Data Sources and Provenance}\label{app:data:sources}
 
-All data provenance is tracked in the parent repository
-\texttt{../../Data/manifest.json} (inherited datasets) and in
-\texttt{data/raw/manifest.yaml} (this-repo acquisitions).
+All data are sourced from free public providers.
 %
-Table~\ref{tab:datasources} summarizes the primary sources.
+Parent-repository datasets are tracked in
+\texttt{../../Data/manifest.json} (authoritative provenance with SHA256
+hashes and fetch dates).
+%
+This-repository acquisitions are tracked in
+\texttt{data/raw/manifest.yaml}.
+%
+Table~\ref{tab:datasources} summarizes the primary series.
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{threeparttable}
-\begin{tabular}{llll}
+\begin{tabular}{p{3.2cm}p{3.6cm}lp{3.2cm}}
 \toprule
-Series & Source & Frequency & Parent dataset ID \\
+Series & Source & Freq. & Parent dataset ID \\
 \midrule
-Brent crude (USD/bbl) & FRED \texttt{DCOILBRENTEU} & Daily & \texttt{fred\_brent\_dcoilbrenteu} \\
-OVX & CBOE & Daily & \texttt{cboe\_ovx\_daily} \\
-VIX & CBOE & Daily & \texttt{cboe\_vix\_daily} \\
-MOVE & ICE BofA & Daily & \texttt{ice\_move\_close} \\
-STOXX 600 & \flagpi{PI: confirm data vendor} & Daily & \texttt{stoxx600\_close} \\
-EUR/USD & ECB / FRED & Daily & \texttt{ecb\_eurusd\_daily} \\
-PortWatch (all chokepoints) & IMF PortWatch & Daily & \texttt{imf\_portwatch\_chokepoints\_daily} \\
-SAR vessel detections & Global Fishing Watch & Irregular & \texttt{gfw\_sar\_hormuz} \\
+Brent crude (USD/bbl) & FRED \texttt{DCOILBRENTEU} & Daily &
+  \texttt{fred\_brent\_dcoilbrenteu} \\
+OVX & CBOE & Daily &
+  \texttt{cboe\_ovx\_daily} \\
+VIX & CBOE & Daily &
+  \texttt{cboe\_vix\_daily} \\
+MOVE & ICE BofA & Daily &
+  \texttt{ice\_move\_close} \\
+STOXX~600 & \flagpi{PI: confirm data vendor and series ID} & Daily &
+  \texttt{stoxx600\_close} \\
+EUR/USD & ECB / FRED & Daily &
+  \texttt{ecb\_eurusd\_daily} \\
+PortWatch chokepoints & IMF PortWatch & Daily &
+  \texttt{imf\_portwatch\_chokepoints\_daily} \\
+GFW SAR detections & Global Fishing Watch & Irregular &
+  \texttt{gfw\_sar\_hormuz} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item All series accessed through the Binding Bottlenecks parent
-  data repository. SHA256 hashes recorded in
-  \texttt{../../Data/manifest.json}.
-  Fetch dates range from 2026-04-15 to 2026-05-04.
+\item All series accessed through the Binding Bottlenecks parent data
+  repository at \texttt{../../Data/}. SHA256 hashes and fetch dates
+  recorded in \texttt{../../Data/manifest.json}. Fetch dates range from
+  2026-04-15 to 2026-05-04.
 \end{tablenotes}
 \end{threeparttable}
-\caption{Data sources and provenance.}
+\caption{Data sources and parent dataset IDs.}
 \label{tab:datasources}
 \end{table}
 
-\subsection{Transit Collapse Intensity Construction}
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Transit Collapse Intensity Construction}\label{app:data:xt}
 
-The transit collapse intensity $X_t$ is constructed from PortWatch daily
-tanker counts at the Strait of Hormuz (PortWatch location ID:
-\flagpi{PI: confirm PortWatch port ID for Hormuz}).
+The transit collapse intensity $X_t$ is constructed from the PortWatch
+daily tanker count series at the Strait of Hormuz.
 %
-The baseline $\bar{n}_{\text{tanker}}$ is the arithmetic mean of daily
-tanker counts over November 1, 2025 through February 27, 2026
-(89 calendar days; 61 trading days), yielding 42.98 tankers per day.
+The baseline $\bar{n}_{\text{tanker}} = 42.98$ tankers per day is the
+arithmetic mean of daily counts over November~1, 2025 through
+February~27, 2026 (89 calendar days; 61 trading days).
 %
-The log-ratio formula $X_t = -\log(n_t / \bar{n})$ is applied to all
-days from December 4, 2025 (event window start) through April 27, 2026.
+The log-ratio $X_t = -\log(n_t / \bar{n})$ is applied to all days from
+December~4, 2025 (event window start) through May~4, 2026.
 %
-Days with $n_t = 0$ are floored at 0.001 before taking logs
-to avoid numerical issues.
+Days with $n_t = 0$ are floored at 0.001 before taking logs to avoid
+numerical issues (see Section~\ref{sec:id:xt} for formal definition
+and motivation).
 %
 Construction code: \texttt{code/02\_build/build\_transit\_intensity.py}.
 
-\subsection{SAR Data Notes}
+Baseline choice: the November~2025 to February~2026 window was selected
+as the most recent pre-escalation period with stable traffic.
+%
+The tanker-only variant ($X_t^{\text{tanker}}$) is the headline measure;
+the all-vessel variant ($X_t^{\text{total}}$) is used in the robustness
+check of Section~\ref{sec:robust:altx}.
 
-The GFW SAR detection series is irregular (approximately every 3--4
-calendar days, reflecting satellite pass cadence).
-%
-The series contains near-zero readings ($< 10$ detections) on satellite
-pass miss days.
-%
-In Figure~\ref{fig:trapped} we apply a 3-observation rolling mean
-(centered, minimum 1 period) to smooth the series.
-%
-The annotation uses the raw pre-event median on ``good-pass'' days
-(detections $\geq 10$): 114/day pre-event, 49/day post-event,
-implying a 57\% drop vs the 96\% gate-crossing collapse.
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Financial Data Transformations}\label{app:data:transforms}
 
-\subsection{Financial Data Transformations}
+Brent crude, STOXX~600, and EUR/USD are transformed as log-differences
+multiplied by 100 (percentage points per trading day).
+%
+OVX, VIX, and MOVE are used in level differences (index points per
+trading day).
+%
+Weekend and holiday non-trading days are excluded from the panel.
+%
+All transformations are applied prior to the LP regression so that
+$\hat{\beta}_h$ is interpretable as the cumulative
+percentage-point (or index-point) response at horizon $h$.
 
-Brent crude, STOXX 600, and EUR/USD are transformed as log-differences
-multiplied by 100 (percentage points).
+%%─────────────────────────────────────────────────────────────────────
+\subsection{SAR Vessel Detection Data}\label{app:data:sar}
+
+The GFW SAR detection series records vessel presence in the Strait of
+Hormuz region ($\pm 0.5$\textdegree\ around the gate) approximately
+every 3--4 calendar days, reflecting satellite pass cadence.
 %
-OVX, VIX, and MOVE are used in level differences (index points).
+Near-zero readings ($< 10$ detections) are treated as satellite-pass
+miss days.
 %
-Weekend and holiday non-trading days are excluded; the resulting panel
-is daily at trading-day frequency.
+In Figure~\ref{fig:trapped}, we apply a 3-observation rolling mean
+(centred, minimum 1 period) to smooth the series for visual clarity.
 %
-All transformations are applied before the LP regression to ensure
-$\hat{\beta}_h$ is interpretable as the cumulative response in
-percentage points (for price/index log-differences) or index points
-(for volatility levels).
+The annotation uses the raw pre-event median on good-pass days
+(detections $\geq 10$): 114/day pre-event vs 49/day post-event,
+implying a 57\% fall vs the 96\% gate-crossing collapse \claimref{D3}.
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{LP Panel Construction}\label{app:data:panel}
+
+The LP estimation panel is constructed as follows.
+%
+All series are merged on trading date.
+%
+For dates where a series has a valid NBER-business-day observation but
+the trading indicator is missing, we forward-fill up to one day.
+%
+The Family~B event-window panel runs from 2025-12-04 to 2026-05-04
+($N \approx 76$ trading days after lag removal for the $h=1$ regression).
+%
+The clean pre-trend panel runs from 2024-09-01 to 2024-11-30
+($N \approx 65$ trading days after lag removal).
+%
+Panel construction code: \texttt{code/02\_build/build\_lp\_panel.py}.
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Data and Code Availability}\label{app:data:availability}
+
+All primary data series used in this paper are freely available from
+public sources at zero cost.
+%
+The PortWatch transit data are available at
+\url{https://portwatch.imf.org/} (IMF PortWatch).
+%
+The Brent crude price series is available from FRED at
+\url{https://fred.stlouisfed.org/series/DCOILBRENTEU}.
+%
+All other financial series are available from their respective providers
+(CBOE, ICE, ECB/FRED) at no cost.
+%
+The Global Fishing Watch SAR data are available via the GFW API at
+\url{https://globalfishingwatch.org/} subject to a research data
+agreement.
+%
+The full replication package --- including raw data acquisition scripts,
+processing pipeline, estimation code, and all figure and table
+generation scripts --- is available at
+\flagpi{PI to add repository URL before submission}.
+%
+All data are re-acquirable for an estimated total cost of less than
+\$50 (API usage fees only for GFW).

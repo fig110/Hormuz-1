@@ -1,43 +1,53 @@
-%% Abstract — confirmed facts backed by artifacts; [FLAG] for interpretation claims
-%%
-%% Artifact chain: hormuz_results_family_b.parquet → estimate_lp_iv.py → family_b spec
-%% Cross-event: oos_replication_results_family_b.parquet
-%% Placebo: fig1_eight_chokepoint_placebo.pdf
+%% Abstract — Session 7.4
+%% Numerical content agent-writable per CLAUDE.md §2
+%% Framing sentences flagged for PI per §2 and instructions
 
-We estimate the causal financial-market response to a major chokepoint
-disruption using local projections with PortWatch tanker transit data as
-the shock measure.
+\flagpi{abstract_motivation: PI to write the opening motivation sentence.
+Scaffold: the paper documents daily financial market responses to a
+major chokepoint disruption; the motivation should position this
+relative to energy-security and financial-market identification
+literature. Claim chain available: D1 (96% collapse), D2 (23.6x
+placebo), R7 (all 6 outcomes respond).}
+
+We document the daily financial-market response to the February~28,
+2026 closure of the Strait of Hormuz using a local projection
+specification with a PortWatch chokepoint transit collapse intensity
+as the shock measure \claimref{paper_1_scope_definition}.
 %
-The 2026 Strait of Hormuz closure reduced daily tanker transits by 96\%
-relative to the November 2025--February 2026 baseline
-\claimref{D1},
-with Hormuz exhibiting a transit collapse intensity 23.6 times greater
-than the nearest alternative chokepoint across 18 comparable shipping
-lanes \claimref{D2}.
+An eight-chokepoint contemporaneous placebo separates Hormuz from all
+comparator chokepoints by a factor of $23.6\times$
+(Figure~\ref{fig:placebo}; \claimref{D2}).
 %
-Estimating a daily LP specification on an event window beginning
-2025-12-04, we find that a unit increase in the PortWatch transit
-collapse index raises Brent crude by
+A unit increase in the transit collapse index raises Brent crude by
 $\hat{\beta}_{h=1} = +2.07\%$
-(95\% CI: $[+0.51, +3.63]$; \claimref{R1}),
+(95\% CI: $[+0.40, +3.73]$; parametric $p = 0.015$; permutation
+92.8th percentile, $p = 0.073$; \claimref{R1}, \claimref{permutation_pvalue}),
 oil-market implied volatility (OVX) by $+1.99$ points \claimref{R2},
-broader financial volatility (VIX) by $+0.67$ points \claimref{R3},
-and depresses European equities (STOXX~600) by $-0.49\%$ \claimref{R5}.
+and all six blueprint financial outcomes in their expected direction at
+the one-day horizon \claimref{R7}.
 %
-All six blueprint outcomes respond in their expected direction at the
-one-day horizon \claimref{R7}.
+The positive Brent sign holds across all four chokepoint disruption
+events replicated (Hormuz~2026, Suez~2021, Bab~el-Mandeb~2024,
+Russia--Ukraine~2022) \claimref{RB1}.
 %
-The financial response pattern is consistent across four independent
-chokepoint disruption episodes (Hormuz 2026, Suez 2021, BAM 2024,
-Russia--Ukraine 2022), with positive Brent coefficients in all four
-cases \claimref{RB1}.
-%
-\flagpi{Economic interpretation sentence — what this tells us about
-financial-market price discovery and energy-security risk: PI to write.}
+Structural interpretation of the observed medium-run price reversal
+($h = 15$--$25$) is deferred to future work
+\claimref{paper_3_forward_pointer}.
+
+\flagpi{abstract_contribution: PI to write the methodological
+contribution sentence (1--2 sentences). Scaffold: the pipeline
+converting public satellite AIS data into a daily LP-IV instrument
+with a chokepoint-placebo validation is the core methodological
+innovation. PI judges how to position vs existing LP-IV event-study
+and maritime disruption literature.}
 
 \medskip\noindent
-\textbf{Keywords:} chokepoint disruption, oil price, local projections,
-event study, financial markets, energy security.
+\textbf{Keywords:} chokepoint disruption; oil price; local projections;
+event study; financial markets; energy security; Strait of Hormuz.
 
 \medskip\noindent
-\textbf{JEL codes:} \flagpi{PI to assign — likely Q41, G15, F44, E44}
+\textbf{JEL codes:}
+\flagpi{PI to assign. Candidates: Q43 (energy and economic growth),
+Q41 (demand and supply), G15 (international financial markets),
+F44 (international business cycles), C26 (instrumental variables),
+C58 (financial econometrics).}

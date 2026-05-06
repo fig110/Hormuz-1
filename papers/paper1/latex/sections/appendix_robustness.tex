@@ -1,31 +1,136 @@
-%% Robustness Appendix — stubs for needed experiments
+%% Robustness Appendix — Session 7.4
+%% Mechanical prose: fully agent-writable per CLAUDE.md §2
 
 \section{Additional Robustness Results}\label{app:robust}
 
-\flagpi{This appendix will contain: (1) pre-trends figure (Fig 7);
-(2) HAC bandwidth sensitivity table; (3) pre-event window sensitivity;
-(4) alternative X\_t variants. Sections below are stubs pending
-experiments N1--N5 from readiness.md.}
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Pre-Trends Test: Clean Baseline Window}\label{app:robust:pretrends}
 
-\subsection{Pre-Trends Test}
+Figure~\ref{fig:pretrends} plots the scatter of $X_t$ against
+$y_{t+1}$ residuals (after partialling out the lagged outcome, lagged
+$X_t$, and lagged risk controls) for each of the six outcomes.
+%
+The window is 2024-09-01 to 2024-11-30 ($N \approx 65$ trading days
+after lag removal), fourteen months before any transit deterioration.
+%
+No slope is statistically significant at the 5\% level \claimref{exp1b_pretrends_clean}.
 
-\flagpi{Fig 7 to be inserted: LP coefficients from the pre-event window
-regression. If identification is valid, coefficients should be near zero
-and insignificant. Experiment N1 in readiness.md.}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../../results/exploratory/figures/fig7_pretrends_clean.pdf}
+  \caption{Pre-trend test: scatter of $X_t$ residual vs $y_{t+1}$
+    residual for six financial outcomes.
+    Clean pre-shock window 2024-09-01 to 2024-11-30
+    ($N \approx 65$ trading days after lag removal).
+    Regression line and 95\% CI band. All slopes non-significant
+    at the 5\% level (all $|t| < 1.96$).
+    Source: artifact \texttt{fig7\_pretrends\_clean}.}
+  \label{fig:pretrends}
+\end{figure}
 
-\subsection{HAC Bandwidth Sensitivity}
+%%─────────────────────────────────────────────────────────────────────
+\subsection{HAC Bandwidth Sensitivity}\label{app:robust:hac}
 
-\flagpi{Tab 6 to be inserted: Brent h=1 coefficient under BW = h+1
-(baseline), BW = 2(h+1), and BW = $\lceil\sqrt{T}\rceil$.
-Experiment N4 in readiness.md.}
+Table~\ref{tab:hacbw} reports the Brent $h=1$ coefficient under three
+HAC bandwidth rules.
+%
+The point estimate $\hat{\beta}$ is identical across all rules by
+construction; only the standard error changes.
+%
+The baseline $BW = h+1$ delivers the most conservative standard error
+\claimref{RB3}.
 
-\subsection{Pre-Event Window Sensitivity}
+\input{../../../results/exploratory/tables/tab6_hac_bandwidth.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{HAC bandwidth sensitivity for the Brent $h=1$ coefficient.
+    $\hat{\beta}$ is mechanically identical across bandwidth rules;
+    only the standard error differs.
+    Baseline $BW = h+1$ delivers the most conservative SE.
+    $T \approx 76$ observations (Family~B event-window sample).
+    ** $p < 0.05$.
+    Source: artifact \texttt{tab6\_hac\_bandwidth}.}
+  \label{tab:hacbw}
+\end{table}
 
-\flagpi{Table comparing Brent h=1 under 30-day, 60-day (baseline),
-and 90-day pre-event windows. Experiment N3 in readiness.md.}
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Pre-Event Window Length Sensitivity}\label{app:robust:window}
 
-\subsection{Alternative Shock Measures}
+Table~\ref{tab:winsens} reports the Brent $h=1$ coefficient across five
+pre-event window lengths.
+%
+The baseline 60-trading-day window is indicated by $\dagger$.
+%
+All five specifications are significant at the 5\% level \claimref{RB4}.
 
-\flagpi{Table comparing $\hat{\beta}_{h=1}$ for Brent under
-X\_PortWatch\_tanker (baseline), X\_PortWatch\_total, and
-X\_PortWatch\_cargo. Experiment N5 in readiness.md.}
+\input{../../../results/exploratory/tables/tab7_window_sensitivity.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{Pre-event window sensitivity: Brent $h=1$ coefficient
+    under five pre-event window lengths (30--120 trading days).
+    $\dagger$ = baseline (60-day window).
+    ** $p < 0.05$.
+    Source: artifact \texttt{tab7\_window\_sensitivity}.}
+  \label{tab:winsens}
+\end{table}
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Alternative Shock Measures}\label{app:robust:altx}
+
+Table~\ref{tab:altxt} reports $\hat{\beta}_{h=1}$ for all six outcomes
+under $X_t^{\text{tanker}}$ (baseline) and $X_t^{\text{total}}$.
+%
+All six outcomes preserve sign under both measures \claimref{RB5}.
+
+\input{../../../results/exploratory/tables/tab8_alt_xt.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{Alternative shock measure comparison:
+    $\hat{\beta}_{h=1}$ under $X_t^{\text{tanker}}$ (baseline)
+    and $X_t^{\text{total}}$ (all vessel types) for six outcomes.
+    Check mark ($\checkmark$) indicates sign agreement between the
+    two measures. ** $p < 0.05$.
+    Source: artifact \texttt{tab8\_alt\_xt}.}
+  \label{tab:altxt}
+\end{table}
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Family A vs Family B: Full Comparison}\label{app:robust:families}
+
+Table~\ref{tab:familyab_full} (reproduced from Section~\ref{sec:robust:families})
+compares the full-panel (Family~A) and event-window (Family~B)
+specifications for four outcome--horizon combinations \claimref{RB2}.
+
+\input{../../../results/exploratory/tables/tab3_family_a_vs_b.tex}
+\addtocounter{table}{-1}
+\renewcommand{\tablename}{Table}
+\begin{table}[htbp]
+  \caption{Family~A (full-panel, same-day controls, PAP horizons) vs
+    Family~B (event-window, lagged controls, extended horizons).
+    n/a$^*$: $h=3$ not in Family~A's PAP horizon set.
+    Source: artifact \texttt{tab3\_family\_a\_vs\_b}.}
+  \label{tab:familyab_full}
+\end{table}
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Eight-Chokepoint Placebo: Full 18-Chokepoint Figure}\label{app:robust:chokepoints}
+
+Figure~\ref{fig:placebo_full} shows the full 18-chokepoint ranking
+with all chokepoint labels, including those excluded from the main
+text figure for space.
+%
+Hormuz's $X_t = 3.12$ exceeds all others by at least a factor of
+23.6 \claimref{D2}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../../results/exploratory/figures/fig1_appendix_8chokepoints.pdf}
+  \caption{Event-window mean transit collapse intensity $X_t$ for all
+    18 stable-baseline PortWatch chokepoints, March 2026.
+    Stable-baseline filter: 2024 median tanker traffic $\geq 5$/day.
+    Source: artifact \texttt{fig1\_appendix\_8chokepoints}.}
+  \label{fig:placebo_full}
+\end{figure}

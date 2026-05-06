@@ -134,6 +134,19 @@ Each transition logged in the `last_updated` field.
 | `regime_classification_threshold` | Calibrated regime-binding threshold τ_R per pap_decisions C3 / blueprint §4.4. | §4.4 Prediction 3 | inline_number | inline_section_4_4 | (pending Session 6 daily LP-IV; threshold to be calibrated post-estimation) | TBD | planned | 2026-05-05 | C3 resolution pending Session 6 outputs |
 | `lp_iv_diagnostic_resolution` | Amendment 8 Family B LP-IV resolution: event-window + extended horizons + lagged controls implements all three diagnostic corrections; Brent h=1 β=+2.07 CI excludes zero; cross-event h=3 shows 4/6 expected-sign agreement. | §4.1 (resolution affects this section's content) | inline_number + footnote | TBD | daily_lp_iv_estimates_hormuz_family_b + daily_lp_iv_cross_event_consistency_family_b | results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet | exploratory | 2026-05-06 | Session 4.14 implements Amendment 8. Diagnostic fully resolved: Family B Brent h=1 CI excludes zero (vs Family A CI includes zero). Unexpected sign reversals at h>=5 for several outcomes remain open for PI interpretation — does not affect identification narrative per Amendment 8 §8.6 (placebo remains headline). |
 
+
+---
+
+## Session 7.4 additions
+
+| `claim_id` | `planned_claim` | `paper_section` | `display` | `display_id` | `supporting_artifact_id` | `artifact_path` | `status` | `last_updated` | `notes` |
+|---|---|---|---|---|---|---|---|---|---|
+| `paper_1_scope_definition` | Paper 1 estimates the daily financial-market response to the Feb 28 2026 Hormuz closure using LP with PortWatch transit intensity as the shock measure. | Abstract | inline_number | inline_abstract | exp2_summary_stats + tab4_summary_stats | results/exploratory/readiness/exp2_summary_stats.parquet | exploratory | 2026-05-06 | Session 7.4. Scope sentence in abstract backed by summary stats artifact. |
+| `paper_3_forward_pointer` | Structural interpretation of the medium-run price reversal (h=15-25) is deferred to future work (Paper 3). | §5.3 + Abstract + §7.4 | inline_number | inline_discuss_future | pap_horizon_justification | results/exploratory/readiness/exp7_pap_horizons.parquet | exploratory | 2026-05-06 | Session 7.4. Forward pointer backed by pap_horizon_justification claim (reversals documented, interpretation deferred). |
+| `discussion_limitations` | Four limitations: Brent pre-trend t=1.73, parametric/permutation gap, small post-event sample (~64 days), single-event identification. | §7.3 Discussion | inline_number | inline_discuss_limits | exp1b_pretrends_clean_window + exp6_permutation | results/exploratory/readiness/ | exploratory | 2026-05-06 | Session 7.4. Limitations section backed by pre-trend and permutation parquets. |
+| `discussion_future_work` | Papers 2 and 3 of the series will address structural interpretation, welfare decomposition, and monthly GDP evidence. | §7.4 Discussion | inline_number | inline_discuss_future | (narrative — no artifact needed) | N/A | exploratory | 2026-05-06 | Session 7.4. Forward pointer to Papers 2 and 3. No numerical artifact. |
+| `fig8_permutation_histogram` | Permutation null distribution: histogram of 400 placebo-date Brent h=1 betas, real beta at 92.8th pct. | §6.2 Robustness | figure | fig8 | fig8_permutation_histogram | results/exploratory/figures/fig8_permutation_histogram.pdf | exploratory | 2026-05-06 | Session 7.4. Generated from exp6_permutation.parquet. Supports RB6 permutation test claim. |
+
 ---
 
 ## Inventory cross-check (Session 4.12 baseline)
