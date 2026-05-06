@@ -1,0 +1,15 @@
+artifact_id: exp1_pretrends_results
+produced_at: 2026-05-06T11:53:16.492390+00:00
+produced_by:
+  script_path: code/07_readiness/exp1_pretrends.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "this_repo_dataset_id:daily_lp_iv_panel"
+    sha256: "see data/processed/daily_lp_iv_panel.parquet.lineage.yaml"
+    role: "LP panel — pre-trend window filter applied (2025-12-04 to 2026-02-27)"
+seed: null
+description: >
+  Pre-trends test: LP regressions on pre-event window only.
+  If identification is valid, beta_hat should be near zero and insignificant
+  (transit disruption alone did not move financial markets before military strikes).

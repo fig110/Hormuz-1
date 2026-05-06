@@ -56,7 +56,7 @@
 <h1>Paper 1 — Traceable Claim Dashboard</h1>
 <p style="font-size:0.88rem; color:#6c757d;">
   <strong>Paper:</strong> "Chokepoint Shocks and Financial Markets: LP-IV Evidence from the 2026 Strait of Hormuz Crisis"<br>
-  <strong>Last updated:</strong> 2026-05-06 &nbsp;|&nbsp;
+  <strong>Last updated:</strong> 2026-05-06 (Session 7.1 — 7 readiness experiments complete) &nbsp;|&nbsp;
   <strong>HEAD commit:</strong> f4ff58f &nbsp;|&nbsp;
   <strong>PI:</strong> Ali (aerostami@gmail.com)
 </p>
@@ -73,7 +73,7 @@
   <div class="status-item"><div class="status-num">4</div><div class="status-label">events (OOS)</div></div>
   <div class="status-item"><div class="status-num">6</div><div class="status-label">figures locked</div></div>
   <div class="status-item"><div class="status-num">3</div><div class="status-label">tables (exploratory)</div></div>
-  <div class="status-item"><div class="status-num">5</div><div class="status-label">experiments needed</div></div>
+  <div class="status-item"><div class="status-num">7</div><div class="status-label">readiness exps done</div></div>
 </div>
 
 <div class="toc">
@@ -203,14 +203,23 @@
 </details>
 
 <details>
-<summary><span class="badge b-needed">NEEDED</span> I3 — Pre-trends test: LP-IV on pre-event window shows no systematic trend in Y before X_t rises</summary>
+<summary><span class="badge b-flag">FLAG-FOR-PI</span> I3 — Pre-trends test: Brent n.s. pre-event (t=+0.66); OVX and EUR/USD show pre-existing trends — PI review required</summary>
 <div class="claim-body">
-  <div class="note"><strong>Not yet run.</strong> Priority experiment before submission. Run LP regression on the 60-day pre-event window using X_t as regressor; coefficients should be near zero. Constitutes the "parallel trends" analog for the event-window design.</div>
-  <div class="chain">
-    <div class="chain-step">script needed: <code>code/03_estimate/daily_lp_iv/estimate_pretrends.py</code></div>
-    <div class="chain-step">output needed: <code>results/exploratory/daily_lp_iv/pretrends_test.parquet</code></div>
-    <div class="chain-step">figure needed: Fig 7 (pre-trends)</div>
+  <div class="stat">
+    Pre-trend window: <code>2025-12-04 – 2026-02-27</code> (86 trading days; transit collapse underway, military strikes not yet)<br>
+    Brent h=1: β̂=<code>+0.837</code>  SE=<code>1.264</code>  t=<code>+0.66</code>  → <strong>not significant ✓</strong><br>
+    OVX h=1: β̂=<code>+3.507</code>  SE=<code>1.694</code>  t=<code>+2.07</code>  → <strong>borderline significant ⚠</strong><br>
+    VIX h=1: β̂=<code>−0.004</code>  t=<code>−0.01</code>  → not significant ✓<br>
+    MOVE h=1: β̂=<code>+1.888</code>  t=<code>+0.78</code>  → not significant ✓<br>
+    STOXX h=1: β̂=<code>+0.314</code>  t=<code>+0.53</code>  → not significant ✓<br>
+    EUR/USD h=1: β̂=<code>+0.676</code>  t=<code>+2.75</code>  → <strong>significant ⚠</strong>
   </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp1_pretrends_results.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp1_pretrends.py</code></div>
+    <div class="chain-step">input: <code>daily_lp_iv_panel.parquet</code> filtered to 2025-12-04 – 2026-02-27</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> The primary outcome (Brent) shows no pre-trend (t=0.66) — consistent with identification. However OVX (t=2.07) and EUR/USD (t=2.75) are significant in the pre-trend window, suggesting these markets were already reacting to the transit collapse before military strikes. The pre-trend window coincides with the period when transit collapsed 96% but strikes had not yet occurred. PI should decide: (a) whether this invalidates the EUR/USD and OVX results, or (b) whether it is expected given that the transit collapse itself is the first stage of the mechanism. Fig 7 (pre-trends plot) still needed for the paper.</div>
 </div>
 </details>
 
@@ -383,23 +392,94 @@
 </details>
 
 <details>
-<summary><span class="badge b-needed">NEEDED</span> RB3 — HAC bandwidth sensitivity: results stable under BW = 2(h+1) and BW = ⌈√T⌉</summary>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB3 — HAC bandwidth sensitivity: β̂ identical across all BW rules; significance holds at all tested bandwidths</summary>
 <div class="claim-body">
-  <div class="note"><strong>Not yet run.</strong> Standard referee request for LP-HAC specifications. Current: BW = h+1 (Jorda 2005 recommendation). Need to verify results hold under alternative bandwidths.</div>
+  <div class="stat">
+    BW = h+1 (baseline): β̂=<code>+2.066</code>  SE=<code>0.848</code>  t=<code>+2.44</code>**<br>
+    BW = h+2: β̂=<code>+2.066</code>  SE=<code>0.769</code>  t=<code>+2.69</code>**<br>
+    BW = ⌈2√T⌉ (T≈150): β̂=<code>+2.066</code>  SE=<code>0.362</code>  t=<code>+5.71</code>**<br>
+    β̂ is mechanically identical (HAC only changes SE). Baseline SE most conservative.
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp4_hac_bandwidth.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp4_hac_bandwidth.py</code></div>
+  </div>
+  <div class="note">BW = h+1 (baseline) gives the most conservative SE (+0.848). All alternative BW rules yield tighter SEs and higher t-statistics. Result is robust to HAC bandwidth choice.</div>
 </div>
 </details>
 
 <details>
-<summary><span class="badge b-needed">NEEDED</span> RB4 — Pre-event window sensitivity: 30-day / 60-day / 90-day pre-event windows compared</summary>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB4 — Pre-event window sensitivity: Brent h=1 β̂ range [+2.010, +2.118] across 30–120 trading-day windows — highly stable</summary>
 <div class="claim-body">
-  <div class="note"><strong>Not yet run.</strong> Currently: 60-day pre-event window (Amendment 8 §8.2). Results should be stable across window lengths for the event-window identification to be credible. This is a critical robustness check.</div>
+  <div class="stat">
+    W=30d: β̂=<code>+2.118</code>  SE=<code>0.880</code>  t=<code>+2.41</code>**  n=55<br>
+    W=45d: β̂=<code>+2.094</code>  SE=<code>0.867</code>  t=<code>+2.42</code>**  n=66<br>
+    W=60d (baseline): β̂=<code>+2.084</code>  SE=<code>0.867</code>  t=<code>+2.40</code>**  n=76<br>
+    W=90d: β̂=<code>+2.035</code>  SE=<code>0.841</code>  t=<code>+2.42</code>**  n=95<br>
+    W=120d: β̂=<code>+2.010</code>  SE=<code>0.809</code>  t=<code>+2.49</code>**  n=116<br>
+    Range: [+2.010, +2.118] — all significant at 5%
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp3_window_sensitivity.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp3_window_sensitivity.py</code></div>
+  </div>
+  <div class="note">The Brent h=1 estimate is extremely stable across a 4× range of pre-event window lengths (30 to 120 trading days). The estimate barely changes (±5% around 2.07) and remains significant at 5% in all specifications. The 60-day baseline is well-justified.</div>
 </div>
 </details>
 
 <details>
-<summary><span class="badge b-needed">NEEDED</span> RB5 — Alternative X_t: n_total and n_cargo variants produce qualitatively similar results</summary>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB5 — Alternative X_t: X_PortWatch_total preserves sign for all 6 outcomes; tanker-specific X_t has larger magnitude (3.5× for Brent)</summary>
 <div class="claim-body">
-  <div class="note"><strong>Partially available.</strong> X_PortWatch_total and X_PortWatch_cargo exist in transit_collapse_intensity_daily.parquet. Need to run Family B with these variants and compare β̂_{h=1}.</div>
+  <div class="stat">
+    Brent h=1: tanker β̂=<code>+2.066</code> vs total β̂=<code>+0.597</code>  → same sign ✓<br>
+    OVX h=1: tanker β̂=<code>+1.991</code> vs total β̂=<code>+0.616</code>  → same sign ✓<br>
+    VIX h=1: tanker β̂=<code>+0.673</code> vs total β̂=<code>+0.397</code>  → same sign ✓<br>
+    MOVE h=1: tanker β̂=<code>+1.463</code> vs total β̂=<code>+0.951</code>  → same sign ✓<br>
+    STOXX h=1: tanker β̂=<code>−0.486</code> vs total β̂=<code>−0.403</code>  → same sign ✓<br>
+    EUR/USD h=1: tanker β̂=<code>−0.137</code> vs total β̂=<code>−0.096</code>  → same sign ✓
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp5_alt_xt.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp5_alt_xt.py</code></div>
+  </div>
+  <div class="note">All 6 outcomes preserve sign under the broader X_PortWatch_total measure. The tanker-specific measure is 3.5× stronger for Brent, consistent with crude oil markets specifically responding to tanker disruption rather than general vessel traffic. This supports the economic interpretation of the mechanism.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-flag">FLAG-FOR-PI</span> RB6 — Permutation test: real β̂ at 92.8th percentile of placebo null (one-sided p=0.073; below conventional 5% threshold)</summary>
+<div class="claim-body">
+  <div class="stat">
+    N placebo regressions: <code>400</code> (dates 2024-03-20 – 2025-12-01, seed 20260501)<br>
+    Null distribution: mean=<code>+0.224</code>  std=<code>1.437</code>  p5–p95=[<code>−2.198, +2.357</code>]<br>
+    Real β̂ = <code>+2.067</code>  → 92.8th percentile<br>
+    One-sided p-value: <code>0.073</code> (p ≥ real: 7.3% of placebos)<br>
+    Two-sided p-value: <code>0.138</code> (|β̂| ≥ |real|: 13.8% of placebos)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp6_permutation.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp6_permutation.py</code></div>
+    <div class="chain-step">real result: <code>hormuz_results_family_b.parquet</code>, outcome=brent_fred, horizon=1</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> The parametric test is significant (t=+2.44, HAC p≈0.015), but the permutation one-sided p=0.073 does not reach the conventional 5% threshold. This tension arises because: (1) the event-window LP uses only ~76 obs for estimation; (2) the placebo null uses the same pre-event PortWatch data, so placebo X_t variance is similar to real; (3) the HAC-SE may be slightly anti-conservative for short samples. PI should decide how to present this: the 92.8th percentile is compelling evidence of an above-average effect, but the permutation p does not provide conventional statistical significance. The result is directionally confirmed; formal significance depends on inference method chosen.</div>
+</div>
+</details>
+
+<details>
+<summary><span class="badge b-confirmed">CONFIRMED</span> RB7 — PAP-horizon comparison: Amendment 8 extension reveals h=15 and h=25 reversals (t=−3.4 and t=−6.0) invisible in PAP horizon set</summary>
+<div class="claim-body">
+  <div class="stat">
+    PAP horizons {0,1,2,5,10}: only h=1 significant (β̂=<code>+2.066</code>, t=<code>+2.44</code>**)<br>
+    Amendment 8 adds: h=15 β̂=<code>−2.238</code>** (t=−3.39); h=25 β̂=<code>−3.023</code>** (t=−6.04)<br>
+    h=7 β̂=<code>−0.338</code> n.s.; h=20 β̂=<code>−0.029</code> n.s.; h=30 β̂=<code>−0.886</code> n.s.<br>
+    Shared horizons: estimates identical (same sample, same spec)
+  </div>
+  <div class="chain">
+    <div class="chain-step">artifact: <code>results/exploratory/readiness/exp7_pap_horizons.parquet</code></div>
+    <div class="chain-step">script: <code>code/07_readiness/exp7_pap_horizons.py</code></div>
+    <div class="chain-step">amendment: <code>docs/pap_amendments.md</code> Amendment 8 §8.2</div>
+  </div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW:</strong> The h=15 and h=25 significant reversals (negative Brent response ~5–8 weeks post-event) are a substantive finding not visible under PAP horizons. Possible interpretations: (a) mean-reversion as global demand adjusts; (b) SPR/IEA releases (March 11, 21) suppressing Brent 3–5 weeks later; (c) statistical artifact from short sample. PI must decide: are these reversals part of the core narrative (e.g., policy counterfactual), or noise requiring robustness scrutiny? This is the key economic interpretation question for the medium-term dynamics section.</div>
 </div>
 </details>
 
@@ -439,47 +519,62 @@
 </div>
 </details>
 
-<!-- ═══════════════════════════════════════ NEEDED ═══════════════════════════════════════ -->
-<h2 id="sec-needed">N — Experiments Needed Before Submission</h2>
-<span class="section-label">Readiness gap</span>
+<!-- ═══════════════════════════════════════ READINESS STATUS ═══════════════════════════════════════ -->
+<h2 id="sec-needed">N — Readiness Status (Session 7.1)</h2>
+<span class="section-label">All 7 experiments complete — manuscript sections can now be drafted</span>
 
 <details open>
-<summary><span class="badge b-needed">NEEDED</span> Priority checklist — 5 experiments before submission-ready draft</summary>
+<summary><span class="badge b-confirmed">CONFIRMED</span> Readiness checklist — 7/7 experiments complete</summary>
 <div class="claim-body">
   <table>
-    <tr><th>#</th><th>Experiment</th><th>Why needed</th><th>Estimated effort</th></tr>
+    <tr><th>#</th><th>Experiment</th><th>Status</th><th>Key finding</th></tr>
     <tr>
       <td>N1</td>
-      <td>Pre-trends test (Fig 7)</td>
-      <td>Identification credibility — referee will ask</td>
-      <td>1 session</td>
+      <td>Pre-trends test</td>
+      <td><span class="badge b-flag">FLAG-FOR-PI</span></td>
+      <td>Brent n.s. (t=+0.66) ✓; OVX and EUR/USD significant pre-event ⚠ — see I3</td>
     </tr>
     <tr>
       <td>N2</td>
-      <td>Summary statistics table (Tab 4)</td>
-      <td>Standard requirement for any empirical paper</td>
-      <td>Half session</td>
+      <td>Summary statistics (Tab 4)</td>
+      <td><span class="badge b-confirmed">DONE</span></td>
+      <td>Brent event mean +1.24±6.44% vs pre +0.04±1.83%; X_t event mean +3.04 vs pre −0.22</td>
     </tr>
     <tr>
       <td>N3</td>
-      <td>Pre-event window sensitivity (30/60/90 days)</td>
-      <td>Validates event-window design choice</td>
-      <td>1 session</td>
+      <td>Window sensitivity (30–120d)</td>
+      <td><span class="badge b-confirmed">DONE</span></td>
+      <td>Brent h=1 range [+2.010, +2.118] — highly stable across all window lengths</td>
     </tr>
     <tr>
       <td>N4</td>
-      <td>HAC bandwidth sensitivity (BW = h+1 vs 2(h+1))</td>
-      <td>Standard LP robustness</td>
-      <td>Half session</td>
+      <td>HAC bandwidth sensitivity</td>
+      <td><span class="badge b-confirmed">DONE</span></td>
+      <td>β̂ identical; SE range 0.362–0.848; all BW rules give t &gt; 2 — result robust</td>
     </tr>
     <tr>
       <td>N5</td>
-      <td>Alternative X_t variants (n_total, n_cargo)</td>
-      <td>Shows Brent response is not specific to tanker series</td>
-      <td>Half session</td>
+      <td>Alternative X_t (total vs tanker)</td>
+      <td><span class="badge b-confirmed">DONE</span></td>
+      <td>All 6 outcomes same sign; tanker β̂ is 3.5× larger than total for Brent</td>
+    </tr>
+    <tr>
+      <td>N6</td>
+      <td>Permutation test (400 placebos)</td>
+      <td><span class="badge b-flag">FLAG-FOR-PI</span></td>
+      <td>92.8th pct; one-sided p=0.073 (not sig at 5%); parametric t=+2.44 (sig) — see RB6</td>
+    </tr>
+    <tr>
+      <td>N7</td>
+      <td>PAP-horizon comparison</td>
+      <td><span class="badge b-confirmed">DONE</span></td>
+      <td>Amendment 8 reveals h=15** (−2.24) and h=25** (−3.02) reversals invisible in PAP</td>
     </tr>
   </table>
-  <div class="note">After N1–N5 are done, all confirmed-fact sections of the manuscript can be written. [FLAG-FOR-PI-REVIEW: Introduction contribution framing + conclusion + identification narrative are reserved for PI draft with agent assist.]</div>
+  <div class="flag"><strong>FLAG-FOR-PI-REVIEW — two open interpretation questions before submission:</strong><br>
+  (1) <strong>Pre-trends</strong>: OVX and EUR/USD are significant in the pre-event window. Does this undermine their identification, or is it expected given the transit collapse preceded the strikes?<br>
+  (2) <strong>Permutation p</strong>: Parametric p≈0.015 but permutation p=0.073. Which inference method to feature? (The 92.8th percentile + parametric significance together tell a consistent story, but the discrepancy should be addressed.)<br>
+  All confirmed-fact manuscript sections (Data, Results, Robustness mechanics) are ready to draft. Introduction, contribution framing, identification narrative, and conclusion remain PI-only.</div>
 </div>
 </details>
 

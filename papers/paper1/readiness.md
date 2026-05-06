@@ -84,10 +84,17 @@ Status legend: ✓ complete | ⚠ partial/needs refinement | ✗ not done | [PI]
 
 ## PRIORITY NEXT STEPS (before submission-ready draft)
 
-1. **Pre-trends test** (Fig 7): run LP-IV on pre-event window only; confirm no trend
-2. **First-stage table** (Tab 5): compute R², partial F, Montiel-Olea & Pflueger statistic
-3. **Sample sensitivity**: vary pre-event window 30/60/90 days (currently 60)
-4. **Summary statistics table** (Tab 4): standard requirement
-5. **Start LaTeX writing**: all confirmed-fact sections can be written now
-6. **[PI]** Identification narrative and contribution framing
-7. **[PI]** Literature: which prior papers are cited for LP methodology, chokepoint economics
+1. **Pre-trends test** (Fig 7): run LP on pre-event window only (2025-12-04 – 2026-02-27); β̂ should be near zero for all outcomes.
+2. **Summary statistics table** (Tab 4): pre-event vs event-window means/SDs for all outcomes + X_t variants.
+3. **Window sensitivity**: Family B re-estimated at pre-event window lengths {30, 45, 60, 90, 120} days; Brent h=1 β̂ range.
+4. **HAC bandwidth sensitivity**: Family B re-estimated at BW = {h+1, h+2, int(2√T)}; β̂ stable, SE shifts.
+5. **Alternative X_t**: re-estimate Family B with X_PortWatch_total; sign/magnitude comparison.
+6. **Permutation test**: generate ~400 placebo event dates (2024-03-20 – 2025-12-01) using real PortWatch data; build null distribution of Brent h=1 β̂; report percentile of real +2.067 and p-value.
+7. **PAP-horizon comparison**: compare Family B results at PAP horizon set {0,1,2,5,10} vs Amendment 8 extended set {0,1,2,3,5,7,10,15,20,25,30}; shows why extension was justified.
+
+After 1–7 complete: all confirmed-fact LaTeX sections can be finalized.
+
+**[PI] items (not in scope for session 7.1):**
+- Identification narrative and contribution framing
+- Literature: LP methodology, chokepoint economics papers
+- Event date source verification (docs/verification/ files)

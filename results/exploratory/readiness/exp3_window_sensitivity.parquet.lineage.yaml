@@ -1,0 +1,15 @@
+artifact_id: exp3_window_sensitivity
+produced_at: 2026-05-06T11:53:26.996095+00:00
+produced_by:
+  script_path: code/07_readiness/exp3_window_sensitivity.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "this_repo_dataset_id:daily_lp_iv_panel"
+    sha256: "see data/processed/daily_lp_iv_panel.parquet.lineage.yaml"
+    role: "LP panel — varying pre-event window lengths (30/45/60/90/120 trading days)"
+seed: null
+description: >
+  Window sensitivity: Family B re-estimated at [30, 45, 60, 90, 120] pre-event trading
+  days before event start 2026-02-28. Baseline is 60 days (2025-12-04 start).
+  Reports Brent h=1 beta_hat range across window lengths.

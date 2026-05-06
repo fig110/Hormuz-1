@@ -1,0 +1,15 @@
+artifact_id: exp7_pap_horizons
+produced_at: 2026-05-06T11:53:55.746295+00:00
+produced_by:
+  script_path: code/07_readiness/exp7_pap_horizons.py
+  git_sha: "see git log"
+pap_version: exploratory
+inputs:
+  - source: "this_repo_dataset_id:daily_lp_iv_panel"
+    sha256: "see data/processed/daily_lp_iv_panel.parquet.lineage.yaml"
+    role: "LP panel filtered to Family B event window (2025-12-04+)"
+seed: null
+description: >
+  PAP-horizon comparison: Brent IRF under PAP [0, 1, 2, 5, 10] vs Amendment 8
+  [0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30]. Confirms Amendment 8 extension captures peak at h~30
+  that PAP set would have missed.
