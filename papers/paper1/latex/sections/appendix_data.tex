@@ -7,7 +7,7 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Data Sources and Provenance}\label{app:data:sources}
 
-All data are sourced from free public providers.
+All data are sourced from freely-accessible public providers.
 %
 Parent-repository datasets are tracked in
 \texttt{../../Data/manifest.json} (authoritative provenance with SHA256
@@ -135,7 +135,7 @@ Panel construction code: \texttt{code/02\_build/build\_lp\_panel.py}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Data and Code Availability}\label{app:data:availability}
 
-All primary data series used in this paper are freely available from
+All primary data series used in this paper are freely accessible from
 public sources at zero cost.
 %
 The PortWatch transit data are available at
@@ -159,9 +159,25 @@ Zenodo DOI upon submission.
 %
 All data are re-acquirable from the sources listed in
 Table~\ref{tab:datasources}.
+
+\paragraph{STOXX Europe 600 — redistribution exception.}
+The STOXX Europe 600 daily closing price series is acquired from Yahoo
+Finance via the \texttt{yfinance} Python package using ticker symbol
+\texttt{\^{}STOXX}.
 %
-$^{\dagger}$STOXX~600: the Yahoo Finance \texttt{\^{}STOXX} series is
-used for academic research purposes; re-acquisition via Yahoo Finance
-is documented in \texttt{code/01\_acquire/validate\_stoxx\_stooq.py}.
-The fetched file (\texttt{data/raw/B/stoxx600\_daily.csv}, SHA256 recorded
-in \texttt{data/raw/manifest.yaml}) covers 2019-01-03 to 2026-05-04.
+Yahoo Finance terms of use permit personal, educational, and research
+use but prohibit redistribution.
+%
+The replication package therefore includes the acquisition script
+(\texttt{code/01\_acquire/stoxx600.py}) and the SHA-256 hash of the frozen
+2026-05-04 file (\texttt{b3d91fdc4b74c15d7fed4b687cce415109e749a17409cdc0bb1ab688ca1442c4})
+recorded in \texttt{data/raw/manifest.yaml}, but does not redistribute
+the CSV itself; replicators run the acquisition script to obtain
+identical data under their own Yahoo Finance license.
+%
+This is the only outcome series in the paper requiring user-side
+acquisition; all other sources (FRED, IMF PortWatch, Global Fishing
+Watch, ECB SDW, Eurostat) permit direct redistribution under their
+respective open-data licenses.
+%
+The fetched file covers 2019-01-03 to 2026-05-04.

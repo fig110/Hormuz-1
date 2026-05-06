@@ -6,29 +6,37 @@ Locked in Session 7.5. All PI-authorship sections must use these as structural b
 artifact_id: contribution_framing_pillars
 claim_id: contribution_framing_pillars
 status: locked
-session: 7.5
+session: 7.5 (Pillar 1 refined in 7.7)
 
 ---
 
-## Pillar 1 — A free public-data architecture for daily chokepoint econometrics
+## Pillar 1 — A freely-accessible public-data architecture for daily chokepoint econometrics
 
 This paper demonstrates that the IMF PortWatch satellite AIS transit data,
-freely available at portwatch.imf.org, is sufficient to construct a daily
+freely accessible at portwatch.imf.org, is sufficient to construct a daily
 LP-IV shock instrument for chokepoint events without proprietary maritime
 data subscriptions. The instrument construction — converting raw vessel
 counts into a log-ratio collapse intensity with a documented baseline and
 event window — is fully reproducible from public sources at near-zero
 data acquisition cost.
 
+**Scope qualifier (Session 7.7).** All data sources are freely accessible
+without subscription; one source (STOXX Europe 600 daily closes) requires
+the replicator to perform the acquisition themselves under Yahoo Finance's
+terms of use rather than receiving the data directly from this paper's
+replication package. The acquisition script and SHA-256 hash of the frozen
+2026-05-04 file are published; the CSV itself is not redistributed. Detail
+in Appendix A §A.6.
+
 **Draft sentence for Introduction (§1 contribution 1):**
-"First, we provide a free public-data architecture for daily chokepoint
-econometrics, demonstrating that the IMF PortWatch satellite AIS data
-is sufficient to construct a daily LP-IV shock instrument without
+"First, we provide a freely-accessible public-data architecture for daily
+chokepoint econometrics, demonstrating that the IMF PortWatch satellite
+AIS data is sufficient to construct a daily LP-IV shock instrument without
 proprietary maritime data feeds."
 
 **Draft sentence for Abstract:**
-"We contribute a free public-data architecture for daily chokepoint
-econometrics, an eight-chokepoint placebo as a transferable
+"We contribute a freely-accessible public-data architecture for daily
+chokepoint econometrics, an eight-chokepoint placebo as a transferable
 instrument-validation tool, and a documented amendment audit trail
 as a reproducibility template."
 
