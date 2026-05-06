@@ -8,7 +8,7 @@
 \subsection{Methodological Contributions}\label{sec:discuss:method}
 
 This paper develops a replicable pipeline for converting public satellite
-AIS transit data into a daily LP-IV shock instrument.
+AIS transit data into a daily Local Projection shock instrument.
 %
 Three methodological elements are documented and released as part of the
 replication package.
@@ -27,11 +27,12 @@ Third, the full provenance chain from raw API calls through estimation to
 typeset tables is implemented in a ten-amendment audit trail, with all
 seed values, fetch dates, and SHA256 hashes committed to the repository.
 
-This paper makes four contributions, documented in full in
-\texttt{papers/paper1/CONTRIBUTION\_FRAMING.md}
+This paper makes four contributions, documented in full in the
+contribution-framing supplementary document released with this paper's
+replication package
 \claimref{contribution_framing_pillars}.
 %
-First, the PortWatch-to-LP-IV pipeline demonstrates that freely-accessible
+First, the PortWatch-to-LP pipeline demonstrates that freely-accessible
 satellite AIS data is sufficient for daily chokepoint identification
 without proprietary maritime data subscriptions; the pipeline is
 documented as a replicable public-data architecture
@@ -79,11 +80,6 @@ respectively \claimref{pap_horizon_justification}.
 This two-period structure is documented as an empirical regularity;
 structural interpretation is deferred to future work.
 
-The $23.6\times$ separation between Hormuz and the next-largest
-chokepoint provides direct evidence that $X_t$ identifies
-chokepoint-specific stress rather than generic maritime-traffic noise,
-supporting the LP instrument's identifying assumption \claimref{D2}.
-%
 The two-period IRF structure --- positive at $h=1$, reversing at
 $h \approx 15$--$25$ --- is consistent with the operation of multiple
 distinct economic mechanisms within the disruption window: a supply-shock
@@ -149,7 +145,7 @@ necessary, not sufficient, condition for the causal claim.
 
 Structural interpretation of the chokepoint multiplier and welfare
 decomposition are the subject of forthcoming work (Paper~3 of this
-series), which will embed the LP-IV responses in a production-network
+series), which will embed the Local Projection responses in a production-network
 model capable of identifying competing mechanisms for the medium-run
 reversal.
 %
@@ -158,7 +154,7 @@ reported as additional post-event data accumulate per the project's
 Decision Gate schedule (Paper~2).
 %
 The instrument construction methodology --- converting public PortWatch
-AIS data into a daily LP-IV shock measure with a chokepoint-placebo
+AIS data into a daily Local Projection shock measure with a chokepoint-placebo
 validation --- is intended as a reproducible template for future
 studies of disruptions at other maritime passages.
 
@@ -213,7 +209,7 @@ to that variation.
 %
 To the maritime econometrics literature exemplified by
 \citet{cerdeiro_2020_imf_wp_ais} and \citet{komaromi_2022_imf_wp},
-it adds an LP-IV identification framework with a transferable
+it adds a Local Projection identification framework with a transferable
 instrument-validation tool (the eight-chokepoint placebo) and
 demonstrates that public-data sources are sufficient for the chokepoint
 econometric pipeline.

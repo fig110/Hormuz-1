@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & $h=0$ & $h=1$ & $h=3$ & $h=5$ \\
+\midrule
+Brent (\%) & +0.018 (1.008) & +2.066** (0.796) & -0.480 (0.956) & -0.214 (1.146) \\
+OVX (pts) & +0.905 (0.691) & +1.991** (0.720) & +1.443 (0.894) & -0.372 (0.849) \\
+VIX (pts) & +0.010 (0.318) & +0.673** (0.238) & +0.339 (0.233) & -0.868** (0.315) \\
+MOVE (pts) & -1.033 (0.970) & +1.463** (0.707) & -0.131 (0.857) & -1.431* (0.736) \\
+STOXX 600 (\%) & +0.060 (0.333) & -0.486** (0.226) & -0.170 (0.148) & -0.007 (0.272) \\
+EUR/USD (\%) & +0.036 (0.100) & -0.137** (0.068) & -0.013 (0.091) & -0.107 (0.075) \\
+\bottomrule
+\end{tabular}
+\caption{Family B Local Projection coefficients $\hat{\beta}_h$ (HAC standard errors)
+at short horizons $h \in \{0, 1, 3, 5\}$. X$_t$ = PortWatch tanker transit collapse
+intensity, Hormuz 2026. Sample: 2025-12-04 to latest. Lagged controls:
+OVX$_{t-1}$, VIX$_{t-1}$, MOVE$_{t-1}$. Full results across all 11
+horizons in Appendix Table~\ref{tab:lp_full}.
+* $p < 0.10$, ** $p < 0.05$ (HAC Newey-West, bandwidth $h+1$).}
+\label{tab:lp_short}
+\end{table}

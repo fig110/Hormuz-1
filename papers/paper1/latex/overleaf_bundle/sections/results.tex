@@ -91,20 +91,11 @@ risk-off pressure is present but attenuated.
   \label{fig:irfs}
 \end{figure}
 
-Table~\ref{tab:main} reports the complete coefficient matrix for all
-outcomes and selected horizons.
+Table~\ref{tab:lp_short} reports the short-horizon coefficient matrix
+($h \in \{0, 1, 3, 5\}$) for all six outcomes; the full 8-horizon
+matrix is in Appendix Table~\ref{tab:lp_full}.
 
-\input{tables/tab1_lp_iv_family_b_hormuz.tex}
-\addtocounter{table}{-1}
-\renewcommand{\tablename}{Table}
-\begin{table}[htbp]
-  \caption{LP coefficients $\hat{\beta}_h$ (HAC standard errors in
-    parentheses) for all six outcomes at selected horizons.
-    Family B specification.
-    * $p < 0.10$, ** $p < 0.05$.
-    Source: artifact \texttt{tab1\_lp\_iv\_family\_b\_hormuz}.}
-  \label{tab:main}
-\end{table}
+\input{tables/tab1_lp_iv_family_b_hormuz_short.tex}
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Horizon Dynamics and the Policy-Response Window}\label{sec:results:horizons}
@@ -152,7 +143,7 @@ the counterfactual machinery developed in companion structural work
 
 Structural interpretation of the reversal and its relationship to
 observed policy responses (SPR/IEA releases, OPEC+ signalling) is
-deferred to future work that will embed these LP-IV responses in a
+deferred to future work that will embed these Local Projection responses in a
 production-network model (Paper~3 of this series).
 %
 A PAP specification restricted to $\{0,1,2,5,10\}$ would not detect
