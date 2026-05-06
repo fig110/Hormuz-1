@@ -1,10 +1,9 @@
 # Paper 1 — Manuscript Status
 
-Final agent-side status as of Session 7.8 (2026-05-07).
+Final agent-side status as of Session 7.9 (2026-05-07).
 
 After this session, the agent's structural work on Paper 1 is complete.
-Remaining work is PI manuscript review, revision-pass agent session
-applying PI edits, and submission preparation.
+Remaining work is PI manuscript review and submission preparation.
 
 ---
 
@@ -14,10 +13,10 @@ applying PI edits, and submission preparation.
 |---|---|
 | Open `\flagpi{}` macros (active) | **0** |
 | Open verifier blockers | 0 |
-| Single open issue | Carrière-Swallow citation pending PI confirmation (Session 7.8 reply (i)) |
-| Last verifier run | PASS (8/8 checks) — Session 7.8 Stages 2–7 commit |
-| Overleaf bundle | `papers/paper1/latex/overleaf_bundle/` (321 KiB) and `overleaf_bundle.tar.gz` (124 KiB) |
-| HEAD commit | `4dc9219` (Session 7.8 Stages 2–7) |
+| Open issues | **None** |
+| Last verifier run | PASS (8/8 checks) — Session 7.9 Stage 3 commit |
+| Overleaf bundle | `papers/paper1/latex/overleaf_bundle/` (321 KiB) and `overleaf_bundle.tar.gz` (117 KiB) |
+| HEAD commit | `09ac6ac` (Session 7.9 Stage 4) |
 
 ---
 
@@ -71,13 +70,21 @@ All 15 bibkeys have corresponding `docs/verification/<key>.md`
 provenance files with URL, fetch_date, snippet (≤15 words), and
 cited_by fields.
 
+> Citation count is unchanged from Session 7.8: the proposed
+> `carriere_swallow_2023_imf_wp` entry was never added as an active
+> `\cite` call (provenance verification failed in Session 7.8 Stage 1
+> per S1 "do not substitute"); Session 7.9 formalised the drop by
+> removing the queued `%%` comment blocks and adding a maritime
+> bridge sentence.
+
 ---
 
 ## Claim coverage
 
-- Active `\claimref{}` invocations across section files: **86 total**
-  (41 unique claim IDs).
-- Catalog rows in `docs/paper_use_catalog.md`: **87**.
+- Active `\claimref{}` invocations across section files: **91 total**
+  (42 unique claim IDs; +5 invocations / +1 unique since Session 7.8
+  with the addition of `h5_break_documented`).
+- Catalog rows in `docs/paper_use_catalog.md`: **88**.
 - Status mix: nearly all `confirmed`/`exploratory`/`mapped`; one row
   (`brent_historical_peak_comparison`) is exploratory and tied to a
   utility script rather than a frozen artifact.
@@ -92,72 +99,53 @@ cited_by fields.
 `fig5_ais_transit_collapse`, `fig6_trapped_vessel_index`,
 `fig7_pretrends_clean`, `fig8_permutation_histogram`.
 
-**Tables bundled** (6 LaTeX fragments): `tab1_lp_iv_family_b_hormuz`,
-`tab2_cross_event_h1`, `tab3_family_a_vs_b`, `tab4_summary_stats`,
+**Tables bundled** (7 LaTeX fragments, all `\input`'d in compiled output):
+`tab1_lp_iv_family_b_hormuz`, `tab2_cross_event_h1` (NEW Session 7.9 —
+now `\input`'d in §5.4), `tab3_family_a_vs_b`, `tab4_summary_stats`,
 `tab6_hac_bandwidth`, `tab7_window_sensitivity`, `tab8_alt_xt`.
 
-> Note: `tab2_cross_event_h1` is bundled but not currently `\input`'d;
-> the manuscript uses `\ref{tab:crossevent}` which does not resolve to
-> any active label. PI may wire this in during revision (see Session 7.8
-> reply (i)).
+> All `\ref{}` cross-references resolve. The Session 7.8-flagged
+> `tab:crossevent` dangling reference was fixed in Session 7.9 by
+> renaming the label in `tab2_cross_event_h1.tex` and `\input`'ing
+> the table in §5.4 Cross-Event Consistency.
 
 ---
 
 ## Open issues for PI review
 
-1. **Carrière-Swallow citation (Session 7.8).** PI-supplied
-   `carriere_swallow_2023_imf_wp` (proposed IMF WP/23/172, 2023) does
-   not match any actual IMF paper. Closest match is WP/22/61 (2022)
-   "Shipping Costs and Inflation," but its content (1992–2021 shipping
-   cost shocks) does not match the PI-supplied prose framing about the
-   2024 Bab-el-Mandeb disruption. Per S1 ("do not substitute"), the
-   sentence has been omitted from the introduction maritime-literature
-   paragraph and the conclusion three-literature paragraph; `%%`
-   comments document the omission. PI confirmation needed.
+**None blocking.** Three lightweight items remain that are PI judgment
+calls, not agent-resolvable defects:
 
-2. **`tab:crossevent` dangling reference.** Pre-existing: the label
-   referenced is `tab:cross_event_h1` in `tab2_cross_event_h1.tex`, and
-   the table is not `\input`'d in the manuscript. Either rename the
-   label or add the `\input` (with `\ref` updates) during revision pass.
+1. **Author block.** `main.tex` line 51–53 carries
+   `\flagpi{Author names and affiliations --- PI to complete}`. This
+   is deliberately retained — author identity is PI's call. Note that
+   this `\flagpi{}` lives in `main.tex`, not in `sections/*.tex`, so
+   it does not appear in the section-level zero-flagpi count.
 
-3. **Author block.** `main.tex` line 51–53 still carries
-   `\flagpi{Author names and affiliations --- PI to complete}`. This is
-   deliberately retained — author identity is PI's call.
-
-4. **Title-page formatting.** `main.tex` line 5 carries a top-of-file
+2. **Title-page formatting.** `main.tex` line 5 carries a top-of-file
    FLAG-FOR-PI-REVIEW comment about journal-style alignment (AER vs
    RFS vs Econometrica vs JFE templates differ in title-page handling).
 
+3. **Submission timing.** The frozen 2026-05-04 data cut implies ~64
+   trading days of post-event observations. PI may opt to submit now
+   with the current sample (Hormuz Family B headline result is stable),
+   or wait for the next decision-gate window before submission.
+
 ---
 
-## PI review checklist (next pass)
+## PI Review Checklist
 
-Suggested order:
-
-1. **Compile the Overleaf bundle.**
-   - Upload `papers/paper1/latex/overleaf_bundle.tar.gz` to Overleaf
-     via `New Project` -> `Upload Project`.
-   - Set main file to `main.tex`; click `Recompile`.
-   - Confirm clean compile (modulo the noted dangling `tab:crossevent`
-     reference, which produces a `??` not a fatal error).
-
-2. **Read the full PDF** end-to-end. Mark up prose revisions in a
-   separate document (annotated PDF, separate `.md`, or directly via
-   the Overleaf interface).
-
-3. **Check factual numbers** against `docs/paper_use_catalog.md`
-   claim rows. Any number in the manuscript should be reproducible from
-   the named artifact.
-
-4. **Resolve the Carrière-Swallow citation.** Either supply the correct
-   IMF WP number / journal article reference, or explicitly choose to
-   omit the sentence; notify the agent for follow-up provenance creation
-   if a citation is to be added.
-
-5. **Confirm or adjust JEL codes.** Currently F14, Q43, C26, C53, C58
-   in `abstract.tex`. PI override at any time.
-
-6. **Author block and affiliations.** Update `main.tex` line 52.
+1. Download `papers/paper1/latex/overleaf_bundle.tar.gz` (117 KiB).
+2. Upload to Overleaf as a new project; main file is `main.tex`.
+3. Recompile; verify all figures, tables, and citations render.
+4. Read the full PDF for layout, prose flow, and any factual concerns.
+5. Mark up revisions in a separate document (annotated PDF, separate
+   `.md`, or directly via the Overleaf interface).
+6. Decide: submit now, or wait for additional post-event data
+   accumulation under the project's decision-gate schedule.
+7. If submitting: prepare cover letter, finalize replication-package
+   URL (currently `[REPLICATION_PACKAGE_URL_TBD]`; replace with Zenodo
+   DOI), anticipate referee concerns.
 
 7. **Decide submission timing.** The frozen 2026-05-04 data cut implies
    ~64 trading days of post-event observations. The decision-gate
@@ -177,7 +165,7 @@ Suggested order:
 
 - All raw data hashed; parent-repo provenance in `../../Data/manifest.json`,
   this-repo provenance in `data/raw/manifest.yaml`.
-- All code commits traceable; HEAD `4dc9219`.
+- All code commits traceable; HEAD `09ac6ac` (Session 7.9 Stage 4).
 - Single-command rebuild from inherited processed data: `make all`
   (assumes `../../Data/processed/` exists; for upstream rebuild run
   `cd ../.. && python3 code/rebuild_all.py` first).
@@ -197,5 +185,6 @@ Suggested order:
 | 7.6 | ECB SDW EURO STOXX 50 acquisition blocker surfaced (per S4) |
 | 7.7 | Pillar 1 framing softened; mechanical \\flagpi stubs resolved (Brent peak, GFW citation); PI authorship queue created |
 | 7.8 | 6 PI-authorship \\flagpi macros resolved with PI-supplied prose; 6 literature provenance files; Overleaf bundle generated |
+| 7.9 | Carrière-Swallow citation dropped per PI decision; 4 PI revisions applied (h=5 break definition added; "complementary to" softened to "complements"; maritime bridge sentence; "freely-accessible public sources" qualifier); `tab:crossevent` dangling reference fixed; Overleaf bundle regenerated; zero open issues |
 
 Total commits across paper-drafting sessions: 30+ (see `git log`).

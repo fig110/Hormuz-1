@@ -133,7 +133,7 @@ No external dependencies.
 - `sections/` — abstract, introduction, data, identification, results,
   robustness, conclusion, appendix_data, appendix_robustness
 - `figures/` — 9 PDF figures
-- `tables/` — 6 LaTeX table fragments
+- `tables/` — 7 LaTeX table fragments
 
 ## Provenance
 
