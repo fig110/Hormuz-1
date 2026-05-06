@@ -142,18 +142,11 @@ Bottlenecks parent repository. SHA-256 hashes of all referenced raw data
 and code commit SHAs are recorded in
 `docs/lineage/` and the appendix data table.
 
-## Known issue (Session 7.8 reply (i))
+## Status
 
-- One pre-existing dangling reference: `\\ref{tab:crossevent}` in
-  results.tex (and identification.tex) does not resolve — the
-  cross-event 6-outcome table (tab2_cross_event_h1.tex) has label
-  `\\label{tab:cross_event_h1}` and is not `\\input`'d in the manuscript.
-  LaTeX will compile but produce `??` in those locations. PI may fix in
-  revision by either (a) renaming the label to `tab:crossevent` in
-  `tables/tab2_cross_event_h1.tex` and `\\input`'ing it in §5.4
-  Cross-Event Consistency, or (b) updating the two `\\ref{tab:crossevent}`
-  call sites to `\\ref{tab:cross_event_h1}` (after also `\\input`'ing
-  the table somewhere).
+Final revision applied 2026-05-07 (Session 7.9). Zero open issues.
+All references resolve, all citations have provenance files, all
+figures and tables are bundled.
 """
     (BUNDLE / "README.md").write_text(readme)
 

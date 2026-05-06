@@ -109,6 +109,12 @@ outcomes and selected horizons.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Horizon Dynamics and the Policy-Response Window}\label{sec:results:horizons}
 
+Across the four chokepoint events tested, the impulse responses exhibit
+a consistent $h=5$ trading-day break point: coefficients at $h=0$--$3$
+differ in sign from coefficients at $h=10$--$25$, with the transition
+concentrated around $h=5$ (Figure~\ref{fig:irfs}, vertical dashed line)
+\claimref{h5_break_documented}.
+
 For Brent, the significant positive response at $h=1$ attenuates to
 statistically insignificant estimates at $h=2$, $h=3$, and $h=5$.
 %
@@ -189,6 +195,8 @@ Brent (4/4), OVX (3/4), VIX (3/4), MOVE (3/4), STOXX~600 (3/4
 in expected direction), EUR/USD (3/4 in expected direction)
 \claimref{cross_event_consistency_family_b}.
 
+\input{tables/tab2_cross_event_h1.tex}
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\textwidth]{figures/fig3_cross_event_brent_h1.pdf}
@@ -199,6 +207,3 @@ in expected direction), EUR/USD (3/4 in expected direction)
     Source: artifact \texttt{fig3\_cross\_event\_brent\_h1}.}
   \label{fig:crossevent}
 \end{figure}
-
-%% Full six-outcome cross-event table (Tab 2) is in Section~\ref{sec:robust}
-%% (robustness.tex). Referenced here as Table~\ref{tab:crossevent}.
