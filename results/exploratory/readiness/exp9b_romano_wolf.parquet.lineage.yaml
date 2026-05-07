@@ -1,0 +1,14 @@
+artifact_id: exp9b_romano_wolf_pvalues_corrected
+produced_at: '2026-05-07T11:22:50Z'
+produced_by:
+  script_path: code/07_readiness/exp9b_romano_wolf.py
+  git_sha: 4e401eca3e1d6e7542e641f9c01b9afd509d23a5
+inputs:
+- source: upstream_artifact_id:exp8b_block_bootstrap_regmat_distribution
+  sha256: see results/exploratory/readiness/exp8b_block_bootstrap_regmat.parquet.lineage.yaml
+  role: Corrected (regmat-row) bootstrap β̂ and SE per cell per replicate (L=10)
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet.lineage.yaml
+  role: Observed β̂, HAC SE, parametric t for the 66-cell family
+pap_version: exploratory
+seed: 20260501
