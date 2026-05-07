@@ -1,0 +1,14 @@
+artifact_id: exp9_romano_wolf_pvalues
+produced_at: '2026-05-07T10:20:51Z'
+produced_by:
+  script_path: code/07_readiness/exp9_romano_wolf.py
+  git_sha: d3566be563e3d42f89848310f175068ca633cb66
+inputs:
+- source: upstream_artifact_id:exp8_block_bootstrap_distribution
+  sha256: see results/exploratory/readiness/exp8_block_bootstrap.parquet.lineage.yaml
+  role: Bootstrap β̂ and SE per cell per replicate (L=10)
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet.lineage.yaml
+  role: Observed β̂, HAC SE, parametric t for the 66-cell family
+pap_version: exploratory
+seed: 20260501
