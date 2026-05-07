@@ -1,0 +1,14 @@
+artifact_id: exp8b_block_bootstrap_regmat_distribution
+produced_at: '2026-05-07T11:20:06Z'
+produced_by:
+  script_path: code/07_readiness/exp8b_block_bootstrap_regmat.py
+  git_sha: 4e401eca3e1d6e7542e641f9c01b9afd509d23a5
+inputs:
+- source: this_repo_dataset_id:daily_lp_iv_panel
+  sha256: see data/processed/daily_lp_iv_panel.parquet.lineage.yaml
+  role: Family B event-window panel; regmat builds design matrix once per cell
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet.lineage.yaml
+  role: Cross-check baseline (β̂_obs from shared.fit_lp)
+pap_version: exploratory
+seed: 20260501

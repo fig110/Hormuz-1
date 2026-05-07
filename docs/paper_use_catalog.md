@@ -189,6 +189,34 @@ prose, tables, or bib citations were promoted in Session 2.
 
 ---
 
+## Session 2.5 — Items 2 and 3 retry with corrected (regmat-row) bootstrap
+
+Retry of Session 2's exp8/exp9 with the diagnosis-driven fix: bootstrap
+post-feature-construction regression matrix rows rather than raw panel
+rows. The new exp8b builds the LP-IV design matrix once per cell via
+`code/07_readiness/regmat.py::build_design_matrix` (replicating
+shared.py::fit_lp's lag construction step exactly, cross-checked to
+|Δβ̂| = 0 against the production fitter), then samples blocks of
+post-construction (X, y) row-pairs. This avoids the lag-mixing across
+block boundaries that biased exp8.
+
+The corrected bootstrap is properly centered (Brent h=1 / X_PortWatch_tanker
+at L=10: β̂_b mean +2.17 vs β̂_obs +2.07, bias 0.12 SE units; percentile
+CI [+0.67, +4.09] covers observed +2.07). Item 2 (Table 6 bootstrap-SE
+rows) is unblocked and delivered. Item 3 (Romano-Wolf companion table)
+is surface-and-stopped at exp9b: with K=66, T_eff~63-98, and HAC
+bandwidth bw=h+1 reaching 31 at h=30, several high-horizon cells exhibit
+heavy-tailed bootstrap |t̃| distributions (median family-wise max|t̃| =
+5.77 vs EVT prediction of 2.90), driving the family-wise correction to
+0/66 rejections at α=0.10. This is a genuine power/conservativeness
+issue at K/T ≈ 0.7, not a methodological bug. Surfaced for PI judgment.
+
+| `claim_id` | `planned_claim` | `paper_section` | `display` | `display_id` | `supporting_artifact_id` | `artifact_path` | `status` | `last_updated` | `notes` |
+|---|---|---|---|---|---|---|---|---|---|
+| `exp8b_block_bootstrap_regmat_distribution` | Corrected moving-block pair bootstrap on the LP-IV regression matrix (post-feature-construction rows). 6 outcomes × 11 horizons × 2 x_variants = 132 cells at headline L=10, plus Brent h=1 X_PortWatch_tanker sensitivity at L=5, 20. 1,000 replicates per (cell, L), seed 20260501. β̂_b distribution properly centered (bias ≤0.21 SE at L=5/10/20 for the headline Brent h=1 cell). | Appendix B Robustness (Table 6 input) | parquet | n/a | exp8b_block_bootstrap_regmat_distribution | results/exploratory/readiness/exp8b_block_bootstrap_regmat.parquet | exploratory | 2026-05-07 | Session 2.5 Item 2 retry. Corrected implementation of exp8 (raw-panel resampling biased β̂_b — see exp8 catalog row); exp8b resamples post-construction regression matrix rows. Cross-check |Δβ̂| = 0 against shared.py::fit_lp for all 134 cell evaluations. Wall-clock 54.8 s. |
+
+---
+
 ## Inventory cross-check (Session 4.12 baseline)
 
 Every artifact under `results/exploratory/` with a lineage sidecar has a
@@ -214,6 +242,7 @@ catalog row, OR is documented here as a deliberate exception:
 | `daily_lp_iv/cross_event_consistency_family_b.parquet` | `cross_event_consistency_family_b` | mapped |
 | `readiness/exp8_block_bootstrap.parquet` | `exp8_block_bootstrap_distribution` (surface-and-stopped Session 2; exploratory negative result) | mapped (exception) |
 | `readiness/exp9_romano_wolf.parquet` | `exp9_romano_wolf_pvalues` (surface-and-stopped Session 2; exploratory negative result) | mapped (exception) |
+| `readiness/exp8b_block_bootstrap_regmat.parquet` | `exp8b_block_bootstrap_regmat_distribution` (Session 2.5 corrected implementation; consumed by tab6 update) | mapped |
 
 **No artifact is unmapped.** The deprecated v1 cross-method summary
 (`summary_table.parquet`) is intentionally preserved as a historical record
