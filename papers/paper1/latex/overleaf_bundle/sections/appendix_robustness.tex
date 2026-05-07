@@ -29,27 +29,43 @@ No slope is statistically significant at the 5\% level \claimref{exp1b_pretrends
 \end{figure}
 
 %%─────────────────────────────────────────────────────────────────────
-\subsection{HAC Bandwidth Sensitivity}\label{app:robust:hac}
+\subsection{HAC Bandwidth and Block-Bootstrap Inference}\label{app:robust:hac}
 
 Table~\ref{tab:hacbw} reports the Brent $h=1$ coefficient under three
-HAC bandwidth rules.
+parametric HAC bandwidth rules and three moving-block pair-bootstrap
+block lengths.
 %
-The point estimate $\hat{\beta}$ is identical across all rules by
-construction; only the standard error changes.
+The point estimate $\hat{\beta}$ is identical across all rows by
+construction; only the standard error and 95\% CI columns change.
 %
-The baseline $BW = h+1$ delivers the most conservative standard error
-\claimref{RB3}.
+The baseline parametric $BW = h+1$ delivers the most conservative
+HAC standard error \claimref{RB3}.
+%
+The block-bootstrap rows resample blocks of post-feature-construction
+regression-matrix rows \citep{politis_white_2004} with 1{,}000 replicates
+per block length; the reported SE is the standard deviation of
+$\hat{\beta}_b$ across replicates and the 95\% CI is the percentile
+interval $[\hat{\beta}_b^{2.5\%},\hat{\beta}_b^{97.5\%}]$
+\claimref{tab6_block_bootstrap_se}.
 
 \input{tables/tab6_hac_bandwidth.tex}
 \addtocounter{table}{-1}
 \renewcommand{\tablename}{Table}
 \begin{table}[htbp]
-  \caption{HAC bandwidth sensitivity for the Brent $h=1$ coefficient.
-    $\hat{\beta}$ is mechanically identical across bandwidth rules;
-    only the standard error differs.
-    Baseline $BW = h+1$ delivers the most conservative SE.
-    $T \approx 76$ observations (Family~B event-window sample).
-    ** $p < 0.05$.
+  \caption{HAC bandwidth and block-bootstrap inference for the Brent
+    $h=1$ coefficient.
+    $\hat{\beta}$ is mechanically identical across rules; only the
+    standard error and 95\% CI columns differ.
+    Baseline parametric $BW = h+1$ delivers the most conservative HAC SE.
+    Block-bootstrap rows resample blocks of post-feature-construction
+    regression-matrix rows \citep{politis_white_2004} with 1{,}000
+    replicates per block length; the SE is the standard deviation of
+    $\hat{\beta}_b$ across replicates and the 95\% CI is the percentile
+    interval (not a normal-approximation interval).
+    $T \approx 76$ HAC observations; $T_{\text{eff}} = 92$
+    regression-matrix rows for the bootstrap.
+    ** $p < 0.05$ (HAC rows) or 95\% percentile CI excludes zero
+    (bootstrap rows).
     Source: artifact \texttt{tab6\_hac\_bandwidth}.}
   \label{tab:hacbw}
 \end{table}

@@ -1,11 +1,14 @@
 artifact_id: tab6_hac_bandwidth
-produced_at: '2026-05-06T13:16:25Z'
+produced_at: '2026-05-07T11:53:06Z'
 produced_by:
   script_path: code/06_tables/tab06_hac_bandwidth.py
-  git_sha: 40c1b17a661ac1a85faeb6bf5bfe2a99de64fa3f
+  git_sha: 5fd19675970910f16512963c935e74357ae57a0e
 inputs:
 - source: upstream_artifact_id:exp4_hac_bandwidth
-  sha256: see_lineage_sidecar
+  sha256: see results/exploratory/readiness/exp4_hac_bandwidth.parquet.lineage.yaml
   role: Brent h=1 β̂ and SE under three HAC bandwidth rules
+- source: upstream_artifact_id:exp8b_block_bootstrap_regmat_distribution
+  sha256: see results/exploratory/readiness/exp8b_block_bootstrap_regmat.parquet.lineage.yaml
+  role: Brent h=1 X_PortWatch_tanker bootstrap β̂ distribution at L=5, 10, 20
 pap_version: exploratory
 seed: null
