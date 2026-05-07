@@ -1211,3 +1211,211 @@ remainder of this session.
 **Decision maker:** PI (Ali, 2026-05-06, Session 4.15).
 
 Amendment 8 §8.1 preamble cited Brent h=1 β=+0.145 (CI includes zero) as the Family A full-spec result. Session 4.14 Stage 2 regression test established the correct figure: Family A full-spec Brent h=1 β=+1.614, 95% CI [+0.67, +2.56], CI excludes zero. The +0.145 figure derived from the no-controls diagnostic sub-spec run in Session 4.13 Diagnostic 4, not from the main estimate_lp_iv.py Family A path. The three corrections in Amendment 8 (event-window sample, extended horizons, lagged controls) remain directionally motivated and quantitatively effective: Brent h=1 improves from +1.614 (Family A) to +2.067 (Family B). Amendment 8's scope, decisions, and PAP delta are unchanged. This amendment corrects one figure only.
+
+---
+
+## Amendment 10 — CLAUDE.md §2 rewrite (authorship-forbid → traceability discipline) — 2026-05-06T00:00:00Z
+
+**PAP sections affected:** None directly. The PAP is silent on authorship;
+this entry consolidates a project-governance change that was previously
+recorded only in commit history. Verifier Check #7 (AI-governance) is
+relaxed in tandem with the rewrite.
+
+**Decision maker:** PI (Ali, 2026-05-06, effective Session 7.0).
+
+**Pre-amendment results:** Zero. The §2 rewrite preceded all agent-authored
+manuscript prose for Paper 1. Sessions 1–6 operated under the predecessor
+"agent CANNOT author paper sections" rule; no manuscript prose was committed
+before the rewrite, so no prior result is invalidated by the change.
+
+### 10.1 Rationale
+
+By Session 7.0 the project had matured past the data and estimation
+layers. The traceability infrastructure — per-claim `\claimref{}`
+resolution through `papers/paper1/dashboard.html`, lineage sidecars
+per CLAUDE.md §13, the nine-check verifier, the dashboard claim chain
+— provides a stronger guarantee of factual integrity than authorship
+boundaries: every assertion in the manuscript must resolve to an
+`artifact_id` or a `docs/verification/` provenance file regardless of
+who wrote the prose. PI authority on every section is unaffected.
+
+The rewrite replaces the original "agent MAY produce / MUST NOT
+produce" boundary with a fully AI-driven authorship model under PI
+supervision and five non-negotiable traceability rules.
+
+### 10.2 The five non-negotiable traceability rules (verbatim from CLAUDE.md §2)
+
+1. Every factual claim in prose must cite an `artifact_id` in
+   `results/` or a `docs/verification/<key>.md` provenance file.
+   No citation = no claim.
+2. Uncertain claims are marked `[FLAG-FOR-PI-REVIEW: <reason>]`
+   inline. Reasons include non-mechanical theory steps, literature
+   judgment calls, welfare implications, policy recommendations, or
+   any claim the agent is not confident a competent referee would
+   accept without challenge.
+3. Theorem statements and proofs that require non-mechanical reasoning
+   are scaffolded with the logical structure but flagged: the agent
+   states the claim, writes what it would need to establish it, and
+   asks the PI for the proof step.
+4. Calibration parameter values (Phase 7) are never written without
+   PI sign-off.
+5. Citations to real-world events require a `docs/verification/`
+   provenance file with snippet ≤15 words, URL, and fetch date
+   (mirroring CLAUDE.md §7).
+
+### 10.3 What did NOT change
+
+Four discipline anchors are preserved by the rewrite:
+
+- **PI override authority on every section.** Every paragraph remains
+  subject to PI revision before submission; agent authorship does not
+  diminish PI editorial control.
+- **Paper boundaries (Papers 1 / 2 / 3).** The series plan in
+  `papers/SERIES_PLAN.md` continues to bound this paper's claim
+  surface. Paper 3 (structural / welfare theory) remains human-only
+  authorship per the series plan; the §2 rewrite does not extend
+  agent authorship into Paper 3 territory.
+- **Citation provenance discipline.** CLAUDE.md §7 (snippet ≤15
+  words, fetch date ISO 8601, URL, citing-artifacts list) is
+  unchanged. Rule 5 of the rewritten §2 cross-references §7 directly.
+- **Lineage discipline.** CLAUDE.md §13 (artifact lineage headers,
+  manifest `consumed_by` field, paper claims sidecars, verifier
+  Check #9) is unchanged. The rewritten §2 explicitly relies on the
+  `\claimref{}` ↔ `artifact_id` resolution that §13 enforces.
+
+### 10.4 Verifier Check #7 (AI-governance) relaxation
+
+The pre-amendment Check #7 flagged any agent-authored manuscript
+prose. The post-amendment Check #7 verifies that (a) every factual
+sentence carries `\claimref{}`, (b) `\flagpi{}` markers carry a
+non-empty reason, (c) calibration parameter values do not appear
+without an accompanying PI sign-off note, and (d) the five rules
+above are satisfied at commit time. The implementation lives in the
+verifier-agent definition and is invoked by `/verify`.
+
+### 10.5 What was learned
+
+Three lessons from Sessions 1–6 motivated the rewrite:
+
+1. **Traceability gates are stronger than authorship gates.** Rule
+   enforcement at the `\cite{}` and `\claimref{}` boundary scales
+   to every sentence in the manuscript; rule enforcement at the
+   prose-author boundary does not.
+2. **PI bandwidth is the binding constraint.** Hand-authoring every
+   factual sentence does not increase paper quality when the agent
+   can produce a flagged draft for PI review and the PI's role
+   converges on review, interpretive judgment, and final sign-off
+   on welfare/policy claims and non-mechanical theorem steps.
+3. **The `[FLAG-FOR-PI-REVIEW]` discipline is operational.** Sessions
+   7.0 onward have used this routing extensively; the
+   post-Session-7.0 Paper 1 surface area has 0 unresolved `\flagpi{}`
+   markers as of Session 7.8 closure.
+
+### 10.6 Supersession
+
+Amendment 10 supersedes the original CLAUDE.md §2 in full. No prior
+PAP amendment is affected. The original §2 text remains in git
+history at the commit immediately preceding the rewrite for
+reference.
+
+### 10.7 PAP delta
+
+None. The PAP is silent on authorship; CLAUDE.md governance is
+external to the PAP. This entry is filed in the amendments ledger
+because the §2 rewrite is the document-of-record change of broadest
+scope in the project's history and was previously consolidated only
+in commit history.
+
+---
+
+## Amendment 11 — Pillar 1 framing softening; Carrière-Swallow citation removed — 2026-05-06T00:00:00Z
+
+**PAP sections affected:** None. Both decisions are manuscript-framing
+choices that do not alter the locked LP-IV specifications, gate
+logic, or sample windows.
+
+**Decision maker:** PI (Ali, effective Sessions 7.6–7.9).
+
+**Pre-amendment results:** None of the underlying empirical artifacts
+are affected. The Pillar 1 framing softening updates introduction
+and appendix prose around existing data-architecture artifacts; the
+Carrière-Swallow drop removes one bibliography entry, and the
+maritime-literature paragraph stands on the remaining two cited
+works.
+
+### 11.1 Decision A — Pillar 1 framing: "fully open-source" → "freely-accessible"
+
+Sessions 7.6–7.7 surfaced that the original Pillar 1 contribution
+framing ("fully open-source data architecture") overclaimed the
+licensing posture of one input:
+
+- **STOXX Europe 600 daily closes** are obtained via Yahoo Finance
+  (`yfinance`), which redistributes prices under terms that permit
+  gratis access for end users but explicitly disclaim libre
+  redistribution. The ECB SDW pre-2024 channel hosted STOXX index
+  closes under a redistributable license; the post-2024 SDW
+  migration de-licensed STOXX indices from that channel. Stooq
+  symbol resolution for STOXX 600 was tested and failed (no working
+  symbol returned a daily close series). Replicators must therefore
+  re-fetch STOXX 600 from Yahoo Finance themselves.
+
+The amended framing replaces "fully open-source" with
+"freely-accessible" in the Pillar 1 introduction sentence and the
+abstract. Appendix A §A.6 documents the Yahoo Finance / STOXX 600
+redistribution caveat; a footnote in the introduction directs the
+reader to that appendix.
+
+### 11.2 Decision B — Carrière-Swallow et al. citation removed
+
+The maritime-disruption literature paragraph in §1 originally
+cited "Carrière-Swallow et al. IMF Working Paper" alongside Cerdeiro
+2020 and Komaromi 2022 as part of the AIS-based real-time-trade
+literature. Session 7.7 fact-checking against the IMF Working
+Papers archive (fetched 2026-05-06) established that the specified
+IMF WP number does not exist; the closest match (WP/22/61) covers
+a different scope (the macroeconomic effects of the Suez 2021
+Ever Given grounding, not AIS-based trade nowcasting).
+
+Per CLAUDE.md §2 rule 5 and §7, no `docs/verification/` provenance
+file = no `\cite{}`. The Carrière-Swallow entry was removed from
+`bibliography.bib`, and the maritime-literature paragraph was
+rewritten to stand on `\citet{cerdeiro_2020_imf_wp}` and
+`\citet{komaromi_2022_imf_wp}`. The rewritten paragraph is the
+current `papers/paper1/latex/sections/introduction.tex` content
+(committed in Session 7.9 at `cebfa88`).
+
+### 11.3 What was learned
+
+Three lessons from the Pillar 1 investigation and the
+Carrière-Swallow fact-check:
+
+1. **Licensing posture is content-bearing, not stylistic.**
+   "Open-source" carries a specific meaning (libre + gratis +
+   redistributable); conflating it with "freely-accessible"
+   (gratis only) overclaims the replication package's portability.
+   Pillar 1's contribution remains substantive — the architecture
+   lowers the cost-of-entry barrier for academic chokepoint
+   research — but precise wording matters under referee review.
+2. **Citation existence is verifiable in <30 minutes** when the
+   primary archive (IMF Working Papers in this case) is searchable.
+   Adding citation-existence verification as a near-mechanical
+   checklist item before a `\cite{}` lands prevents one class of
+   factual drift.
+3. **The two-source maritime-econometrics paragraph is sufficient.**
+   `\citet{cerdeiro_2020_imf_wp}` (AIS-based nowcasts for seaborne
+   trade) and `\citet{komaromi_2022_imf_wp}` (port congestion)
+   cover the AIS-based real-time-trade literature without
+   Carrière-Swallow. Dropping the third citation does not weaken
+   the literature framing.
+
+### 11.4 Supersession
+
+None. Both decisions are manuscript-framing changes and do not
+supersede any prior amendment.
+
+### 11.5 PAP delta
+
+None. Both changes are documented in commit history through
+Sessions 7.6–7.9; this entry consolidates them in the amendments
+ledger so the PAP-amendments record is complete on its own without
+the reader needing to walk the commit log.
