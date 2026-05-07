@@ -165,6 +165,26 @@ Each transition logged in the `last_updated` field.
 
 ---
 
+## Session 2 (post-7.11) — Item 2 bootstrap experiment (surface-and-stop)
+
+Item 2 (Table 6 block-bootstrap SE rows) was halted at the inference
+stage by a surface-and-stop: the moving-block pair bootstrap on the
+raw event-window panel produces a β̂_b distribution biased −1.7 to −4.6
+SE units below the observed β̂_obs (depending on block length), and the
+percentile 95% CI does not cover the observed point estimate at L=5,
+L=10. Investigation confirmed the bias originates in the resampling
+step (not the recentering), driven by event-window data with a discrete
+X_t shock not satisfying the stationarity assumption underlying
+Politis-Romano 1994. The script and parquet below are committed as an
+exploratory artifact documenting the methodological investigation; no
+downstream prose, tables, or bib citations were promoted in Session 2.
+
+| `claim_id` | `planned_claim` | `paper_section` | `display` | `display_id` | `supporting_artifact_id` | `artifact_path` | `status` | `last_updated` | `notes` |
+|---|---|---|---|---|---|---|---|---|---|
+| `exp8_block_bootstrap_distribution` | Bootstrap β̂_b, SE_b, t_b for the 6 × 11 = 66-cell Family B grid plus Brent h=1 sensitivity at L=5, 20. Moving-block pair bootstrap on raw event-window panel, 1,000 replicates per (cell, L), seed 20260501, block-length headline L=10. | (none — surface-and-stopped) | parquet | n/a | exp8_block_bootstrap_distribution | results/exploratory/readiness/exp8_block_bootstrap.parquet | exploratory | 2026-05-07 | Session 2 Item 2 attempt. β̂_b distribution is biased away from β̂_obs (Brent h=1: bias −2.77 at L=10, percentile 95% CI excludes observed +2.07). Surface-and-stop fired; no downstream prose. Implementation per Politis-White 2004 / Politis-Romano 1994; bias attributable to event-window non-stationarity (discrete X_t shock at 2026-02-28 violates the stationary-series assumption). |
+
+---
+
 ## Inventory cross-check (Session 4.12 baseline)
 
 Every artifact under `results/exploratory/` with a lineage sidecar has a
@@ -188,6 +208,7 @@ catalog row, OR is documented here as a deliberate exception:
 | `daily_lp_iv/hormuz_results_family_b.parquet` | `headline_chokepoint_multiplier` (Family B headline), `lp_iv_diagnostic_resolution` | mapped |
 | `daily_lp_iv/oos_replication_results_family_b.parquet` | `cross_event_consistency_family_b` | mapped |
 | `daily_lp_iv/cross_event_consistency_family_b.parquet` | `cross_event_consistency_family_b` | mapped |
+| `readiness/exp8_block_bootstrap.parquet` | `exp8_block_bootstrap_distribution` (surface-and-stopped Session 2; exploratory negative result) | mapped (exception) |
 
 **No artifact is unmapped.** The deprecated v1 cross-method summary
 (`summary_table.parquet`) is intentionally preserved as a historical record

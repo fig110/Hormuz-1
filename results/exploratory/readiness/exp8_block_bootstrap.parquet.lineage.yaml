@@ -1,0 +1,14 @@
+artifact_id: exp8_block_bootstrap_distribution
+produced_at: '2026-05-07T10:20:18Z'
+produced_by:
+  script_path: code/07_readiness/exp8_block_bootstrap.py
+  git_sha: d3566be563e3d42f89848310f175068ca633cb66
+inputs:
+- source: this_repo_dataset_id:daily_lp_iv_panel
+  sha256: see data/processed/daily_lp_iv_panel.parquet.lineage.yaml
+  role: Family B event-window panel for moving-block resampling
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet.lineage.yaml
+  role: Cell ordering reference (outcome × horizon × x_variant grid)
+pap_version: exploratory
+seed: 20260501
