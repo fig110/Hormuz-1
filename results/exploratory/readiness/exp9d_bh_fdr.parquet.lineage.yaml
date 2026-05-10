@@ -1,0 +1,11 @@
+artifact_id: exp9d_bh_fdr_visible_family
+produced_at: '2026-05-10T06:09:30Z'
+produced_by:
+  script_path: code/07_readiness/exp9d_bh_fdr.py
+  git_sha: 06f6a500fb59f12bf8d3ad2b4e1803cd34debc58
+inputs:
+- source: upstream_artifact_id:exp9c_romano_wolf_visible_family
+  sha256: see results/exploratory/readiness/exp9c_romano_wolf_visible.parquet.lineage.yaml
+  role: Parametric two-sided p-values for the K=24 visible family (BH/Holm input)
+pap_version: exploratory
+seed: null
