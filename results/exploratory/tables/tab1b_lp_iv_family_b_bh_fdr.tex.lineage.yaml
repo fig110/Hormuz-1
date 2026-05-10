@@ -1,0 +1,11 @@
+artifact_id: tab1b_lp_iv_family_b_bh_fdr
+produced_at: '2026-05-10T06:17:28Z'
+produced_by:
+  script_path: code/06_tables/tab01b_bh_fdr.py
+  git_sha: a6d8a29a70f42f940be321abdc471f7e58834bb8
+inputs:
+- source: upstream_artifact_id:exp9d_bh_fdr_visible_family
+  sha256: see results/exploratory/readiness/exp9d_bh_fdr.parquet.lineage.yaml
+  role: Per-cell unadj, Holm, and BH-FDR p-values + rejection booleans
+pap_version: exploratory
+seed: null

@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & $h=0$ & $h=1$ & $h=3$ & $h=5$ \\
+\midrule
+Brent (\%) & 0.986 / 0.986 & \textbf{0.009 / 0.056} & 0.616 / 0.985 & 0.852 / 0.986 \\
+OVX (pts) & 0.190 / 0.380 & 0.006 / 0.046 & 0.106 / 0.284 & 0.661 / 0.986 \\
+VIX (pts) & 0.974 / 0.986 & 0.005 / 0.046 & 0.146 / 0.339 & 0.006 / 0.046 \\
+MOVE (pts) & 0.287 / 0.492 & \textbf{0.038 / 0.151} & 0.878 / 0.986 & 0.052 / 0.155 \\
+STOXX 600 (\%) & 0.857 / 0.986 & \textbf{0.032 / 0.151} & 0.252 / 0.465 & 0.980 / 0.986 \\
+EUR/USD (\%) & 0.722 / 0.986 & \textbf{0.044 / 0.151} & 0.888 / 0.986 & 0.155 / 0.339 \\
+\bottomrule
+\end{tabular}
+\caption{Multiple-testing-corrected $p$-values for the displayed Family~B
+coefficients of Table~\ref{tab:lp_short}. Each cell shows the parametric
+two-sided $p$-value (unadjusted, left) and the Benjamini-Hochberg FDR-adjusted
+$p$-value (right) for the family of $K = 24$ cells (six outcomes $\times$ four
+displayed horizons $h \in \{0,1,3,5\}$).
+At $\alpha = 0.05$, BH-FDR rejects 3 of 24 cells (versus 7 unadjusted); at $\alpha = 0.10$, 4 of 24 (versus 8).
+Cells where the BH-FDR $\alpha = 0.05$ conclusion differs from the unadjusted
+parametric conclusion are bolded.
+Family-wise error rate corrections (Romano-Wolf step-down with bootstrap, see \citet{romano_wolf_2005}; Bonferroni-Holm) reject zero hypotheses at $\alpha = 0.10$ in this sample regime (0/24 for Holm; see Sessions~2.5--2.6 methodological record); we report BH-FDR adjusted $p$-values \citep{benjamini_hochberg_1995} as the most informative
+multiple-testing correction available.}
+\label{tab:lp_iv_bh_fdr_companion}
+\end{table}
