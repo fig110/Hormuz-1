@@ -123,6 +123,23 @@ outcome--horizon combinations \claimref{RB2}.
 %% duplicate \label{tab:familyab} errors.
 
 %%─────────────────────────────────────────────────────────────────────
+\subsection{Pooled Cross-Event Regression}\label{app:robust:pooled}
+
+Table~\ref{tab:pooled_cross_event} reports the pooled Family~B
+regression at $h = 1$ across the four chokepoint events with event
+fixed effects (Hormuz baseline), complementing the per-event
+sign-unanimity decomposition in Table~\ref{tab:crossevent}.
+%
+Primary inference is the wild-cluster bootstrap with Webb's six-point
+weights \citep{webb_2023,cameron_gelbach_miller_2008}; the
+Driscoll-Kraay HAC SE \citep{driscoll_kraay_1998} is reported as a
+secondary reference. With only $G = 4$ event clusters, both methods
+carry small-cluster caveats; reporting both allows readers to evaluate
+robustness of the inference \claimref{pooled_cross_event_brent_h1}.
+
+\input{../../../results/exploratory/tables/tab9_pooled_cross_event.tex}
+
+%%─────────────────────────────────────────────────────────────────────
 \subsection{Eight-Chokepoint Placebo: Full 18-Chokepoint Figure}\label{app:robust:chokepoints}
 
 Figure~\ref{fig:placebo_full} shows the full 18-chokepoint ranking
