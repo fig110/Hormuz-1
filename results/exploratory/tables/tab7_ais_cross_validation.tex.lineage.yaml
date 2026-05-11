@@ -1,0 +1,14 @@
+artifact_id: tab7_ais_cross_validation
+produced_at: '2026-05-11T00:06:07Z'
+produced_by:
+  script_path: code/06_tables/tab07_ais_cross_validation.py
+  git_sha: 30d40fa6c6853166d68615325d45cefb108e6792
+inputs:
+- source: parent_dataset_id:imf_portwatch_chokepoints_daily
+  sha256: see ../../Data/manifest.json imf_portwatch_chokepoints_daily entry
+  role: PortWatch daily tanker transit count at Strait of Hormuz gate
+- source: upstream_artifact_id:gfw_hormuz_daily_unique_mmsi
+  sha256: see data/processed/gfw_hormuz_daily_unique_mmsi.parquet.lineage.yaml
+  role: GFW daily unique-MMSI count (cargo-only) in Hormuz polygon
+pap_version: exploratory
+seed: null
