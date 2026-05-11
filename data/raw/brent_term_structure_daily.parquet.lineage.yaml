@@ -1,0 +1,17 @@
+artifact_id: brent_term_structure_daily
+produced_at: '2026-05-11T00:41:06Z'
+produced_by:
+  script_path: code/01_acquire/fetch_brent_term_structure.py
+  git_sha: 2d2d248de0afafbd2eac60fe8e0806c403419e35
+inputs:
+- source: yfinance:BZ=F
+  sha256: n/a (fetched per session; idempotent at fixed window dates)
+  role: Brent crude front-month continuous daily close
+- source: yfinance:BZN26.NYM
+  sha256: n/a (fetched per session)
+  role: Brent ~3-month-deferred daily close (selected by coverage)
+- source: yfinance:BZX26.NYM
+  sha256: n/a (fetched per session)
+  role: Brent ~6-month-deferred daily close (optional)
+pap_version: exploratory
+seed: null
