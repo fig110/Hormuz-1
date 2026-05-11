@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Window & PortWatch & $\Delta$ & GFW & $\Delta$ \\
+       & (tanker transits/day) & & (unique-MMSI/day) & \\
+\midrule
+Pre-event baseline & $48.00$ & --- & $80.64$ & --- \\
+Event week & $8.00$ & $-83.3\%$ & $21.71$ & $-73.1\%$ \\
+Post-event final week & $1.00$ & $-97.9\%$ & $25.29$ & $-68.6\%$ \\
+\bottomrule
+\end{tabular}
+\caption{AIS cross-validation at three event-time milestones.
+PortWatch reports daily tanker transit counts at the Strait of Hormuz
+gate-line \citep{portwatch_methodology_page}; Global Fishing Watch
+reports daily unique-MMSI counts (cargo-only) within a 50 nm Hormuz
+polygon (26.20--27.00$^\circ$N, 56.05--56.95$^\circ$E) under the
+4Wings v3 vessel-presence API \citep{global_fishing_watch_2026}.
+The two measurements are methodologically independent: PortWatch
+requires gate crossing; GFW captures any AIS-broadcasting vessel
+within the polygon, including vessels at anchor.
+In the post-event final week, the PortWatch drop is $-97.9\%$
+while the GFW drop is $-68.6\%$ --- a 29pp gap that
+reflects vessels present in the polygon but no longer crossing the
+gate, the trapped-vessel signature also visible in GFW SAR detections.
+GFW data licensed CC BY 4.0; attribution to Global Fishing Watch.}
+\label{tab:ais_cross_validation}
+\end{table}

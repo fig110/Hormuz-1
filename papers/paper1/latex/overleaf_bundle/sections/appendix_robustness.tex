@@ -155,6 +155,32 @@ The short-horizon subset ($h \in \{0, 1, 3, 5\}$) appears in
 \input{tables/tab1_lp_iv_family_b_hormuz.tex}
 
 %%─────────────────────────────────────────────────────────────────────
+\subsection{Independent AIS Cross-Validation of the Transit Collapse}\label{app:robust:ais}
+
+The headline transit-collapse magnitude is identified from PortWatch's
+daily gate-line counts at the Strait of Hormuz
+\citep{portwatch_methodology_page}.
+%
+To confirm the post-event drop is not an artifact of PortWatch's
+specific gate methodology, we cross-validate against the Global Fishing
+Watch 4Wings v3 AIS vessel-presence dataset
+\citep{global_fishing_watch_2026}, an independent measurement that
+counts unique AIS-broadcasting vessel MMSIs within a 50 nm polygon
+around the strait (26.20--27.00$^\circ$N, 56.05--56.95$^\circ$E).
+%
+The two measurements differ methodologically: PortWatch requires
+gate-line crossing, while GFW captures any AIS-broadcasting vessel
+within the polygon (including anchored vessels). Table~\ref{tab:ais_cross_validation}
+reports both series at three event-time milestones; the
+$-97.9\%$ PortWatch drop in the post-event final week is corroborated
+by a $-68.6\%$ GFW unique-MMSI drop, with the 29-percentage-point
+gap reflecting vessels present in the polygon but no longer crossing
+the gate --- the trapped-vessel signature also visible in GFW SAR
+detections \claimref{gfw_portwatch_cross_validation_consistent}.
+
+\input{tables/tab7_ais_cross_validation.tex}
+
+%%─────────────────────────────────────────────────────────────────────
 \subsection{Multiple-Testing Correction (BH-FDR Companion)}\label{app:robust:bhfdr}
 
 The companion to Table~\ref{tab:lp_short} reporting Benjamini-Hochberg
