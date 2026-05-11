@@ -1,0 +1,14 @@
+artifact_id: exp11_stacked_wald_joint_sign
+produced_at: '2026-05-11T08:41:04Z'
+produced_by:
+  script_path: code/07_readiness/exp11_stacked_wald.py
+  git_sha: b1c305b356c19fb29ebf05712ccac2390c7caa9c
+inputs:
+- source: this_repo_dataset_id:daily_lp_iv_panel
+  sha256: see data/processed/daily_lp_iv_panel.parquet.lineage.yaml
+  role: Hormuz event-window panel (regmat input)
+- source: upstream_artifact_id:daily_lp_iv_estimates_hormuz_family_b
+  sha256: see results/exploratory/daily_lp_iv/hormuz_results_family_b.parquet.lineage.yaml
+  role: Cross-reference for per-outcome full-sample β̂ at h=1
+pap_version: exploratory
+seed: null
