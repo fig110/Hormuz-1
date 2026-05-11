@@ -1,0 +1,11 @@
+artifact_id: tab9_pooled_cross_event
+produced_at: '2026-05-11T08:37:27Z'
+produced_by:
+  script_path: code/06_tables/tab09_pooled_cross_event.py
+  git_sha: a6a4eb0e8972000edccec0f71d91d9b32bee4796
+inputs:
+- source: upstream_artifact_id:exp10_pooled_cross_event
+  sha256: see results/exploratory/readiness/exp10_pooled_cross_event.parquet.lineage.yaml
+  role: Pooled cross-event β̂, wild-cluster SE, DK SE, n_pooled at h=1
+pap_version: exploratory
+seed: null

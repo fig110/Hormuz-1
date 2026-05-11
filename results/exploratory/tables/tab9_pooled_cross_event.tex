@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Outcome & $\hat{\beta}_{\text{pooled}}$ & SE$_{\text{wild}}$ & SE$_{\text{DK}}$ & $n_{\text{pooled}}$ \\
+        &                 & (Webb, $B$=1000)   & ($h+1$)        &              \\
+\midrule
+Brent (\%) & $+1.092$ & $0.370$ & $0.285$** & $769$ \\
+OVX (pts) & $+0.750$ & $0.359$ & $0.351$** & $768$ \\
+VIX (pts) & $+0.242$ & $0.240$ & $0.192$ & $780$ \\
+MOVE (pts) & $+0.670$ & $0.445$ & $0.442$ & $764$ \\
+STOXX 600 (\%) & $-0.083$ & $0.155$ & $0.101$ & $771$ \\
+EUR/USD (\%) & $-0.024$ & $0.053$ & $0.051$ & $785$ \\
+\bottomrule
+\end{tabular}
+\caption{Pooled cross-event Family~B regression at $h = 1$.
+Per-outcome rows pool the four chokepoint event panels (Hormuz~2026,
+Suez~2021, Bab-el-Mandeb~2024, Russia-Ukraine~2022) with event fixed
+effects (Hormuz baseline; Suez/BAM/RU-UA as FE dummies). Stars on the
+$\hat{\beta}$ column reflect the primary inference (wild-cluster
+bootstrap); stars on SE$_{\text{DK}}$ reflect the secondary inference.
+Primary inference: wild-cluster bootstrap with Webb~(2014) six-point
+weights \citep{webb_2023}, 1{,}000 replicates, Cameron-Gelbach-Miller
+\citep{cameron_gelbach_miller_2008} bootstrap-t $p$-value. Secondary
+inference: Driscoll-Kraay HAC SE \citep{driscoll_kraay_1998} with
+bandwidth $h+1$. With only $G = 4$ clusters, both methods carry
+small-cluster caveats; we report both to allow readers to evaluate
+robustness to the inference choice. Per-event coefficients are reported
+in Table~\ref{tab:crossevent}; the pooled specification complements that
+decomposition by providing a single-coefficient summary. ** $p<0.05$, * $p<0.10$.}
+\label{tab:pooled_cross_event}
+\end{table}
