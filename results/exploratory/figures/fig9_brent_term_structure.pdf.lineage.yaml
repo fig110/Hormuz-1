@@ -1,0 +1,11 @@
+artifact_id: fig9_brent_term_structure
+produced_at: '2026-05-11T00:46:39Z'
+produced_by:
+  script_path: code/05_figures/fig09_brent_term_structure.py
+  git_sha: 6ba21534185a28fba2434ee6a586ff24e42cb01f
+inputs:
+- source: this_repo_dataset_id:brent_term_structure_daily
+  sha256: see data/raw/brent_term_structure_daily.parquet.lineage.yaml
+  role: Daily M1/M3/M6 Brent futures closes and spreads
+pap_version: exploratory
+seed: null
