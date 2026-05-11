@@ -205,3 +205,52 @@ in expected direction), EUR/USD (3/4 in expected direction)
     Source: artifact \texttt{fig3\_cross\_event\_brent\_h1}.}
   \label{fig:crossevent}
 \end{figure}
+
+%%─────────────────────────────────────────────────────────────────────
+\subsection{Term-Structure Direction}\label{sec:results:termstructure}
+
+We additionally acquire Brent crude futures daily closes at front-month
+($\text{BZ{=}F}$, continuous) and at two dated deferred maturities
+($\text{BZN26.NYM}$, July 2026 delivery; $\text{BZX26.NYM}$, November
+2026 delivery) from Yahoo Finance via the \texttt{yfinance} library
+\citep{yahoo_finance_brent_futures}; redistribution constraints
+identical to those documented in Appendix~A §A.6 for STOXX~600 apply.
+%
+Across 105 trading days in the window 2025-12-01 to 2026-05-04, the
+deferred-minus-front spread (BZN26 $-$ BZ$=$F) averaged
+$-\$1.66$/bbl in the pre-event sample (2026-01-15 to 2026-02-27),
+moved to $-\$6.16$/bbl in the event week (2026-02-28 to 2026-03-06),
+and remained at $-\$4.92$/bbl in the post-event final week
+(2026-04-25 to 2026-05-04).
+%
+Figure~\ref{fig:termstructure} plots the three contracts and the
+spread.
+%
+The pre-event curve was already in mild backwardation; backwardation
+deepened by approximately $\$4.50$/bbl in the event week and remained
+roughly $\$3.30$/bbl deeper than pre-event through the post-event
+sample.
+%
+This direction is consistent with a supply-shock interpretation in
+which immediate physical availability becomes scarcer relative to
+deferred delivery; structural decomposition between supply-shock and
+risk-premium channels is reserved for forthcoming work
+\claimref{brent_term_structure_supply_shock_consistent}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{../../../results/exploratory/figures/fig9_brent_term_structure.pdf}
+  \caption{Brent crude futures term structure, 2025-12-01 to
+    2026-05-04.
+    Top panel: daily closes (USD/bbl) for $\text{BZ{=}F}$
+    (front-month continuous), $\text{BZN26.NYM}$ (July 2026
+    deferred contract), and $\text{BZX26.NYM}$ (November 2026
+    deferred contract). Vertical dotted line at the
+    2026-02-28 event date.
+    Bottom panel: deferred-minus-front spread
+    (negative $=$ backwardation, positive $=$ contango).
+    Source: artifact \texttt{fig9\_brent\_term\_structure};
+    data via yfinance gratis-not-libre, Appendix~A §A.6 caveat
+    applies.}
+  \label{fig:termstructure}
+\end{figure}
