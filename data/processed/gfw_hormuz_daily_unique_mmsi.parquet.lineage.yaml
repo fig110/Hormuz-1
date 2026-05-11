@@ -1,0 +1,11 @@
+artifact_id: gfw_hormuz_daily_unique_mmsi
+produced_at: '2026-05-10T23:56:58Z'
+produced_by:
+  script_path: code/01_acquire/filter_gfw_hormuz_daily.py
+  git_sha: 75c9a7dc827fb2cca94e9afa80a002e4e2f1c04d
+inputs:
+- source: parent_dataset_id:gfw_ais_presence_hormuz_hourly
+  sha256: see ../../Data/manifest.json gfw_ais_presence_hormuz_hourly entry
+  role: Global Fishing Watch 4Wings v3 vessel-presence in Hormuz polygon, hourly
+pap_version: exploratory
+seed: null
