@@ -76,3 +76,22 @@ files:
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - hicp_panel_extended
+- dataset_id: brent_term_structure_daily
+  path: data/raw/brent_term_structure_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance daily; tickers BZ=F front-month
+    + BZN26.NYM July 2026 deferred + BZX26.NYM November 2026 deferred)
+  fetch_date: '2026-05-11T00:42:19Z'
+  sha256: 2a8c673bae3245da5d8ace4c6cadbc4244a3bcbbb55d1d8634f9629d6674bbb8
+  intended_use: Brent crude futures term-structure (front-month vs deferred-contract
+    closes) for Item 5 descriptive paragraph on backwardation deepening around the
+    2026-02-28 Hormuz event; 105 trading days over 2025-12-01 → 2026-05-04. The
+    prompt's primary M3 candidate BZM26.NYM (June 2026 Brent) returned HTTP 404 at
+    fetch time; the script's documented BZM26/BZN26/BZU26 fallback list selected
+    BZN26 (July 2026) by best event-window coverage (95.5%).
+  license_note: Yahoo Finance / yfinance gratis-not-libre; redistribution constraint
+    extends the Appendix A §A.6 STOXX 600 caveat to cover these Brent futures
+    symbols (no new license posture introduced — replicators must re-fetch from
+    Yahoo Finance themselves).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by:
+  - fig_brent_term_structure
