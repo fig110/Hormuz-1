@@ -6,29 +6,29 @@
 \section{Introduction}\label{sec:intro}
 
 \paragraph{Motivation and context.}
-Major maritime chokepoint disruptions are rare events that test economic
-models of supply-chain transmission, but academic study has been gated by
-reliance on proprietary daily vessel data available only through commercial
-maritime intelligence subscriptions.
+Economic study of maritime chokepoint disruptions has been gated by
+reliance on proprietary daily vessel data available only through
+commercial maritime intelligence subscriptions, leaving the high-
+frequency causal-inference toolkit of the modern macroeconomics
+literature largely inapplicable to one of the most physically
+concrete forms of global supply-chain bottleneck.
 %
-On February~28, 2026, Iranian strikes on commercial shipping initiated the
-most severe disruption to Strait of Hormuz transit since the 1980s Tanker
-War.
+This paper develops a transferable identification framework for
+shocks at maritime chokepoints --- combining freely-accessible daily
+satellite AIS data from the IMF PortWatch initiative
+\claimref{xt_definition} with a contemporaneous eight-chokepoint
+placebo as instrument validation --- and applies it to the
+February~28, 2026 closure of the Strait of Hormuz.
 %
-Within days, daily tanker transits through the strait collapsed from a
-pre-event baseline of 42.98 vessels per day to near zero, a 96\% reduction
-\claimref{D1}.
+Following Iranian strikes on commercial shipping, daily tanker
+transits through the strait collapsed from a pre-event baseline of
+42.98 vessels per day to near zero, a 96\% reduction \claimref{D1}.
 %
-Over the following weeks, Brent crude closed at \$138.21 per barrel on
-April~7, 2026 --- the highest nominal level since the \$133.18 peak on
-March~8, 2022 during the Russia--Ukraine invasion shock
-\claimref{brent_historical_peak_comparison} --- while European equity
-markets and the euro depreciated sharply \claimref{D4}.
-%
-This paper estimates the causal financial-market response to the transit
-collapse using daily high-frequency data from the IMF PortWatch initiative,
-which provides freely-accessible satellite AIS transit counts at 28 global
-chokepoints \claimref{xt_definition}.
+Over the following weeks, Brent crude closed at \$138.21 per barrel
+on April~7, 2026 --- the highest nominal level since the \$133.18
+peak on March~8, 2022 during the Russia--Ukraine invasion shock
+\claimref{brent_historical_peak_comparison} --- while European
+equity markets and the euro depreciated sharply \claimref{D4}.
 
 \paragraph{Approach.}
 We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$ from PortWatch vessel counts and estimate impulse responses by Local Projection \citep{jorda2005estimation} on an event window beginning 60 trading days before the escalation.
