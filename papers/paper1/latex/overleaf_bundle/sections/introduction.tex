@@ -72,10 +72,11 @@ one trading day, reversing at fifteen to twenty-five days --- as an
 empirical regularity present across four independent chokepoint disruption
 events, motivating future structural decomposition \claimref{RB7}.
 
-Fourth, the paper's ten-amendment audit trail --- with all seeds, fetch
-dates, and SHA256 hashes committed to a public repository --- provides a
-reproducibility template for event-study econometrics under dynamic data
-arrival.
+Fourth, we provide a fully-documented reproducibility template for
+event-study econometrics under dynamic data arrival, with all seeds,
+fetch dates, and SHA256 hashes committed to a public repository and
+every prose claim resolved through a traceable provenance chain to its
+supporting artifact.
 
 \paragraph{Related literature.}
 This paper relates to three strands of literature.
@@ -137,6 +138,29 @@ The use of satellite AIS data for trade measurement is documented in
 \citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp};
 the GFW SAR methodology for vessel detection is described in
 \citet{paolo_2024_nature}.
+
+\textit{Network bottlenecks and aggregate propagation.}
+A related literature studies aggregate fluctuations originating in
+network bottlenecks at the firm and sector level.
+\citet{carvalho_2021_qje} document high-frequency upstream and
+downstream supply-chain propagation following the 2011 Tohoku
+earthquake;
+\citet{baqaee_farhi_2019_ecma} provide a nonlinear characterization
+of how microeconomic shocks scale to macroeconomic outcomes via
+input-output linkages;
+\citet{acemoglu_2012_ecma} show that network structure determines
+the rate at which aggregate volatility decays as the economy
+disaggregates, with idiosyncratic sector-level shocks propagating
+through chains of downstream customers.
+%
+Maritime chokepoints are network bottlenecks of a different kind ---
+physical, geographically concentrated, and substitutable only through
+long-detour routing --- but the identification logic transfers: a
+shock to a single chokepoint propagates through the global goods
+market via transit-cost and risk-premium channels.
+%
+See also \citet{grossman_helpman_lhuillier_2023} on optimal
+supply-chain resilience policy under disruption risk.
 
 \paragraph{Paper structure.}
 Section~\ref{sec:data} describes the data, including the PortWatch transit
