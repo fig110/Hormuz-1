@@ -1,6 +1,7 @@
 \begin{table}[htbp]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Outcome & $h=0$ & $h=1$ & $h=3$ & $h=5$ & $h=10$ & $h=15$ & $h=20$ & $h=25$ \\
@@ -12,7 +13,8 @@ MOVE (pts) & -1.033 (0.970) & +1.463** (0.707) & -0.131 (0.857) & -1.431* (0.736
 STOXX 600 (\%) & +0.060 (0.333) & -0.486** (0.226) & -0.170 (0.148) & -0.007 (0.272) & +0.120 (0.118) & +0.237 (0.194) & +0.291** (0.100) & +0.897** (0.123) \\
 EUR/USD (\%) & +0.036 (0.100) & -0.137** (0.068) & -0.013 (0.091) & -0.107 (0.075) & +0.022 (0.027) & +0.118** (0.036) & -0.044 (0.030) & +0.256** (0.050) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Family B Local Projection coefficients $\hat{\beta}_h$ (HAC standard errors) across
 horizons. X$_t$ = PortWatch tanker transit collapse intensity, Hormuz 2026.
 Sample: 2025-12-04 to latest. Lagged controls: OVX$_{t-1}$, VIX$_{t-1}$, MOVE$_{t-1}$.

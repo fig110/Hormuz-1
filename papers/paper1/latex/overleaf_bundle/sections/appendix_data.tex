@@ -20,28 +20,28 @@ Table~\ref{tab:datasources} summarizes the primary series.
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
 \begin{threeparttable}
-\begin{tabular}{p{3.2cm}p{3.6cm}lp{3.2cm}}
+\begin{tabular}{p{3.0cm}p{3.4cm}lp{4.3cm}}
 \toprule
 Series & Source & Freq. & Parent dataset ID \\
 \midrule
 Brent crude (USD/bbl) & FRED \texttt{DCOILBRENTEU} & Daily &
-  \texttt{fred\_brent\_dcoilbrenteu} \\
+  \texttt{\seqsplit{fred\_brent\_dcoilbrenteu}} \\
 OVX & CBOE & Daily &
-  \texttt{cboe\_ovx\_daily} \\
+  \texttt{\seqsplit{cboe\_ovx\_daily}} \\
 VIX & CBOE & Daily &
-  \texttt{cboe\_vix\_daily} \\
+  \texttt{\seqsplit{cboe\_vix\_daily}} \\
 MOVE & ICE BofA & Daily &
-  \texttt{ice\_move\_close} \\
+  \texttt{\seqsplit{ice\_move\_close}} \\
 STOXX~600 & Yahoo Finance (\texttt{\^{}STOXX})$^{\dagger}$ & Daily &
-  \texttt{stoxx600\_close} \\
+  \texttt{\seqsplit{stoxx600\_close}} \\
 EUR/USD & ECB / FRED & Daily &
-  \texttt{ecb\_eurusd\_daily} \\
+  \texttt{\seqsplit{ecb\_eurusd\_daily}} \\
 PortWatch chokepoints & IMF PortWatch & Daily &
-  \texttt{imf\_portwatch\_chokepoints\_daily} \\
+  \texttt{\seqsplit{imf\_portwatch\_chokepoints\_daily}} \\
 GFW SAR detections & Global Fishing Watch & Irregular &
-  \texttt{gfw\_sar\_hormuz} \\
+  \texttt{\seqsplit{gfw\_sar\_hormuz}} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
