@@ -48,6 +48,16 @@
 % triggering math-mode subscript.
 \newcommand{\claimref}[1]{\textcolor{blue!60!black}{\small[claim: \texttt{\detokenize{#1}}]}}
 
+% Submission rendering: hide \claimref{} markers in compiled PDF.
+% Source still carries them; \claimref renders to nothing for the
+% submission version. The audit trail persists in source; remove
+% this \renewcommand for internal verification builds.
+\renewcommand{\claimref}[1]{}
+
+% Same for \flagpi{} (defensive — should be empty in v3 manuscript
+% sections, but the macro must render to nothing in submission).
+\renewcommand{\flagpi}[1]{}
+
 \doublespacing
 
 \title{\textbf{Chokepoint Shocks and Financial Markets:\\
