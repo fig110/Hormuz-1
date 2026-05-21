@@ -13,7 +13,7 @@ $X_t$, and lagged risk controls) for each of the six outcomes.
 The window is 2024-09-01 to 2024-11-30 ($N \approx 65$ trading days
 after lag removal), fourteen months before any transit deterioration.
 %
-No slope is statistically significant at the 5\% level \claimref{exp1b_pretrends_clean}.
+No slope is significant at the 5\% level \claimref{exp1b_pretrends_clean}.
 
 \begin{figure}[htbp]
   \centering
@@ -38,14 +38,14 @@ block lengths.
 The point estimate $\hat{\beta}$ is identical across all rows by
 construction; only the standard error and 95\% CI columns change.
 %
-The baseline parametric $BW = h+1$ delivers the most conservative
-HAC standard error \claimref{RB3}.
+The baseline parametric $BW = h+1$ gives the most conservative HAC
+standard error \claimref{RB3}.
 %
 The block-bootstrap rows resample blocks of post-feature-construction
-regression-matrix rows \citep{politis_white_2004} with 1{,}000 replicates
-per block length; the reported SE is the standard deviation of
-$\hat{\beta}_b$ across replicates and the 95\% CI is the percentile
-interval $[\hat{\beta}_b^{2.5\%},\hat{\beta}_b^{97.5\%}]$
+regression-matrix rows \citep{politis_white_2004} with 1{,}000
+replicates per block length. The reported SE is the standard deviation
+of $\hat{\beta}_b$ across replicates, and the 95\% CI is the
+percentile interval $[\hat{\beta}_b^{2.5\%},\hat{\beta}_b^{97.5\%}]$
 \claimref{tab6_block_bootstrap_se}.
 
 \input{tables/tab6_hac_bandwidth.tex}
@@ -53,8 +53,8 @@ interval $[\hat{\beta}_b^{2.5\%},\hat{\beta}_b^{97.5\%}]$
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Event Window Length Sensitivity}\label{app:robust:window}
 
-Table~\ref{tab:window_sensitivity} reports the Brent $h=1$ coefficient across five
-pre-event window lengths.
+Table~\ref{tab:window_sensitivity} reports the Brent $h=1$ coefficient
+across five pre-event window lengths.
 %
 The baseline 60-trading-day window is indicated by $\dagger$.
 %
@@ -65,8 +65,8 @@ All five specifications are significant at the 5\% level \claimref{RB4}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Alternative Shock Measures}\label{app:robust:altx}
 
-Table~\ref{tab:alt_xt} reports $\hat{\beta}_{h=1}$ for all six outcomes
-under $X_t^{\text{tanker}}$ (baseline) and $X_t^{\text{total}}$.
+Table~\ref{tab:alt_xt} reports $\hat{\beta}_{h=1}$ for all six
+outcomes under $X_t^{\text{tanker}}$ (baseline) and $X_t^{\text{total}}$.
 %
 All six outcomes preserve sign under both measures \claimref{RB5}.
 
@@ -75,9 +75,9 @@ All six outcomes preserve sign under both measures \claimref{RB5}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Family A vs Family B: Full Comparison}\label{app:robust:families}
 
-Table~\ref{tab:family_ab_comparison} (Section~\ref{sec:robust:families}) reports the
-full Family~A vs Family~B comparison for Brent and three other
-outcome--horizon combinations \claimref{RB2}.
+Table~\ref{tab:family_ab_comparison} (Section~\ref{sec:robust:families})
+reports the full Family~A vs Family~B comparison for Brent and three
+other outcome--horizon combinations \claimref{RB2}.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pooled Cross-Event Regression}\label{app:robust:pooled}
@@ -91,8 +91,8 @@ Primary inference is the wild-cluster bootstrap with Webb's six-point
 weights \citep{webb_2023,cameron_gelbach_miller_2008}; the
 Driscoll-Kraay HAC SE \citep{driscoll_kraay_1998} is reported as a
 secondary reference. With only $G = 4$ event clusters, both methods
-carry small-cluster caveats; reporting both allows readers to evaluate
-robustness of the inference \claimref{pooled_cross_event_brent_h1}.
+carry small-cluster caveats; reporting both lets readers evaluate
+inference robustness \claimref{pooled_cross_event_brent_h1}.
 
 \input{tables/tab9_pooled_cross_event.tex}
 
@@ -103,8 +103,8 @@ Figure~\ref{fig:placebo_full} shows the full 18-chokepoint ranking
 with all chokepoint labels, including those excluded from the main
 text figure for space.
 %
-Hormuz's $X_t = 3.12$ exceeds all others by at least a factor of
-23.6 \claimref{D2}.
+Hormuz's $X_t = 3.12$ exceeds all others by at least a factor of 23.6
+\claimref{D2}.
 
 \begin{figure}[htbp]
   \centering
@@ -119,8 +119,8 @@ Hormuz's $X_t = 3.12$ exceeds all others by at least a factor of
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Full Local Projection Coefficient Matrix}\label{app:robust:lpfull}
 
-Table~\ref{tab:lp_full} reports the full coefficient matrix for all six
-outcomes across the eight horizons in the Family~B specification's
+Table~\ref{tab:lp_full} reports the full coefficient matrix for all
+six outcomes across the eight horizons in the Family~B specification's
 extended set ($h \in \{0, 1, 3, 5, 10, 15, 20, 25\}$).
 %
 The short-horizon subset ($h \in \{0, 1, 3, 5\}$) appears in
@@ -131,25 +131,26 @@ The short-horizon subset ($h \in \{0, 1, 3, 5\}$) appears in
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Independent AIS Cross-Validation of the Transit Collapse}\label{app:robust:ais}
 
-The headline transit-collapse magnitude is identified from PortWatch's
-daily gate-line counts at the Strait of Hormuz
+The headline transit-collapse magnitude comes from PortWatch's daily
+gate-line counts at the Strait of Hormuz
 \citep{portwatch_methodology_page}.
 %
 To confirm the post-event drop is not an artifact of PortWatch's
-specific gate methodology, we cross-validate against the Global Fishing
-Watch 4Wings v3 AIS vessel-presence dataset
+specific gate methodology, we cross-validate against the Global
+Fishing Watch 4Wings v3 AIS vessel-presence dataset
 \citep{global_fishing_watch_2026}, an independent measurement that
 counts unique AIS-broadcasting vessel MMSIs within a 50 nm polygon
 around the strait (26.20--27.00$^\circ$N, 56.05--56.95$^\circ$E).
 %
 The two measurements differ methodologically: PortWatch requires
 gate-line crossing, while GFW captures any AIS-broadcasting vessel
-within the polygon (including anchored vessels). Table~\ref{tab:ais_cross_validation}
-reports both series at three event-time milestones; the
-$-97.9\%$ PortWatch drop in the post-event final week is corroborated
-by a $-68.6\%$ GFW unique-MMSI drop, with the 29-percentage-point
-gap reflecting vessels present in the polygon but no longer crossing
-the gate --- the trapped-vessel signature also visible in GFW SAR
-detections \claimref{gfw_portwatch_cross_validation_consistent}.
+within the polygon (including anchored vessels).
+Table~\ref{tab:ais_cross_validation} reports both series at three
+event-time milestones. The $-97.9\%$ PortWatch drop in the post-event
+final week is corroborated by a $-68.6\%$ GFW unique-MMSI drop, with
+the 29-percentage-point gap reflecting vessels present in the polygon
+but no longer crossing the gate (the trapped-vessel signature also
+visible in GFW SAR detections)
+\claimref{gfw_portwatch_cross_validation_consistent}.
 
 \input{tables/tab7_ais_cross_validation.tex}

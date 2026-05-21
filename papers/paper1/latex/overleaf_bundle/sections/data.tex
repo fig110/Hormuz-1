@@ -7,7 +7,7 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Treatment Data: PortWatch Chokepoint Transit Counts}\label{sec:data:portwatch}
 
-The primary shock measure is derived from IMF PortWatch
+The primary shock measure comes from IMF PortWatch
 \citep{portwatch_methodology_page}, a joint initiative of the
 International Monetary Fund and the Oxford Martin School.
 %
@@ -17,38 +17,38 @@ bulk, container, and total), using Automatic Identification System
 (AIS) transponder signals processed in near real time
 \citep{cerdeiro_2020_imf_wp}.
 %
-The Strait of Hormuz is identified in the PortWatch system as a named
-gate; we use the \texttt{n\_tanker} daily count series.
+The Strait of Hormuz is a named gate in the PortWatch system. We use
+the \texttt{n\_tanker} daily count series.
 
 \paragraph{Data coverage.}
 PortWatch provides daily vessel counts from 2019-01-01 onwards, with
 coverage through the current date.
 %
-We use the period 2024-01-01 to 2026-05-04 in the LP panel and the
-sub-period 2025-11-01 to 2026-02-27 to compute the pre-event baseline.
+We use 2024-01-01 to 2026-05-04 in the LP panel, and the sub-period
+2025-11-01 to 2026-02-27 to compute the pre-event baseline.
 
 \paragraph{AIS-darkness caveat.}
-AIS coverage is incomplete: vessels may disable transponders for
+AIS coverage is incomplete. Vessels may disable transponders for
 operational or security reasons, and satellite pass cadence introduces
 latency \citep{portwatch_methodology_page}.
 %
-In the context of the Hormuz closure, AIS-darkness means that vessels
-physically present in or near the strait may not contribute to the
-transit count, so $n_{\text{tanker},t}$ during the closure is a
-\emph{lower bound} on true transit activity.
+For the Hormuz closure, AIS-darkness means that vessels physically
+present in or near the strait may not contribute to the transit count.
+So $n_{\text{tanker},t}$ during the closure is a \emph{lower bound} on
+true transit activity.
 %
-This biases the Local Projection regression downward (the measured
-$X_t$ understates the true disruption intensity), making our
+This biases the Local Projection regression downward: the measured
+$X_t$ understates the true disruption intensity, making our
 $\hat{\beta}_h$ estimates conservative relative to the true causal
 effect.
 %
 \claimref{D1}
 
 \paragraph{Baseline and event windows.}
-The pre-event baseline is computed as the arithmetic mean of daily
-tanker counts over November 1, 2025 through February 27, 2026 (89
-calendar days; 61 trading days), yielding
-$\bar{n}_{\text{tanker}} = 42.98$ tankers per day.
+The pre-event baseline is the arithmetic mean of daily tanker counts
+over November 1, 2025 through February 27, 2026 (89 calendar days; 61
+trading days), yielding $\bar{n}_{\text{tanker}} = 42.98$ tankers per
+day.
 %
 The transit collapse intensity is
 \begin{equation*}
@@ -63,8 +63,8 @@ Figure~\ref{fig:ais} plots the daily transit count through the event
 window.
 %
 Transits began collapsing on February~28, 2026; by March 2026 the
-daily count was near zero, consistent with a 96\% reduction relative
-to the baseline \claimref{D1}.
+daily count was near zero, a 96\% reduction relative to the baseline
+\claimref{D1}.
 
 \begin{figure}[htbp]
   \centering
@@ -80,7 +80,7 @@ to the baseline \claimref{D1}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Financial Market Outcomes}\label{sec:data:outcomes}
 
-We use six daily financial outcome series:
+We use six daily financial outcome series.
 
 \paragraph{Brent crude (log-difference).}
 Daily spot price of Brent crude oil in USD per barrel from the
@@ -88,24 +88,20 @@ Federal Reserve Economic Data (FRED) database, series
 \texttt{DCOILBRENTEU} \citep{fred_brent_documentation}.
 %
 We apply the log-difference transformation $y_t^{\text{Brent}} =
-100\cdot(\log P_t - \log P_{t-1})$ so that $\hat{\beta}_h$ is
-interpretable as a cumulative percentage-point response.
+100\cdot(\log P_t - \log P_{t-1})$ so that $\hat{\beta}_h$ is read as
+a cumulative percentage-point response.
 
 \paragraph{OVX.}
-CBOE Crude Oil Volatility Index, measuring the implied volatility of
-at-the-money 1-month Brent options (index points).
-%
-Used in level differences.
+CBOE Crude Oil Volatility Index, the implied volatility of at-the-money
+1-month Brent options (index points). Used in level differences.
 
 \paragraph{VIX.}
-CBOE Volatility Index, measuring S\&P~500 implied volatility
-(index points). Used in level differences.
+CBOE Volatility Index, S\&P~500 implied volatility (index points). Used
+in level differences.
 
 \paragraph{MOVE.}
-ICE BofA MOVE Index, measuring implied volatility of 1-month US
-Treasury options across maturities (index points).
-%
-Used in level differences.
+ICE BofA MOVE Index, implied volatility of 1-month US Treasury options
+across maturities (index points). Used in level differences.
 
 \paragraph{STOXX~600 (log-difference).}
 EURO STOXX~600 daily close (pan-European all-share equity index),
@@ -114,8 +110,8 @@ log-difference transformation.
 \paragraph{EUR/USD (log-difference).}
 Euro--US dollar exchange rate (USD per EUR), log-difference.
 
-All six series are sourced from the parent data repository and
-documented in Appendix~\ref{app:data}.
+All six series come from the parent data repository and are documented
+in Appendix~\ref{app:data}.
 %
 Pre-event coverage runs from 2024-01-01 to 2026-02-27
 ($N=789$ trading days); event-window coverage from 2026-02-28 to
@@ -125,26 +121,26 @@ Pre-event coverage runs from 2024-01-01 to 2026-02-27
 \subsection{Auxiliary Data}\label{sec:data:auxiliary}
 
 \paragraph{Global Fishing Watch SAR vessel detections.}
-To construct the trapped-vessel index (Section~\ref{sec:results},
+For the trapped-vessel index (Section~\ref{sec:results},
 Figure~\ref{fig:trapped}), we use Global Fishing Watch synthetic
 aperture radar (SAR) vessel detection records for the Hormuz region,
 accessed via the GFW API.
 %
 SAR detections are independent of AIS signals and measure physical
-vessel presence irrespective of transponder status
+vessel presence regardless of transponder status
 \citep{paolo_2024_nature}.
 %
-The SAR series is irregular (approximately every 3--4 calendar days,
+The SAR series is irregular (roughly every 3--4 calendar days,
 reflecting satellite pass cadence).
 
 \paragraph{Monthly energy-flow data.}
-JODI Oil World Database monthly exports for the seven
-Hormuz-bordering countries are part of the data architecture documented
-in the parent repository but are not used quantitatively in this paper.
+JODI Oil World Database monthly exports for the seven Hormuz-bordering
+countries are part of the data architecture documented in the parent
+repository but are not used quantitatively in this paper.
 %
-Their integration into a structural model of the chokepoint transmission
-channel is reserved for forthcoming work that estimates monthly
-macroeconomic outcomes (Paper~2 of this series).
+Their integration into a structural model of the chokepoint
+transmission channel is reserved for forthcoming work that estimates
+monthly macroeconomic outcomes (Paper~2 of this series).
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Summary Statistics}\label{sec:data:summary}
@@ -154,7 +150,7 @@ split by pre-event and event window.
 %
 In the event window (2026-02-28 to 2026-05-04), the transit collapse
 intensity $X_t^{\text{tanker}}$ has a mean of $+3.044$ (SD $0.834$),
-compared with a pre-event mean of $-0.220$ (SD $0.213$).
+versus a pre-event mean of $-0.220$ (SD $0.213$).
 %
 Brent's event-window mean daily return is $+1.244\%$ with substantially
 elevated volatility (SD $6.442\%$) relative to pre-event ($+0.038\%$,
@@ -172,8 +168,8 @@ retaining 18 chokepoints.
 %
 Figure~\ref{fig:placebo} plots the event-window mean.
 %
-Hormuz exhibits a mean $X_t = 3.12$; the runner-up (Malacca Strait)
-registers $X_t = 0.13$, a separation of 23.6$\times$ \claimref{D2}.
+Hormuz shows a mean $X_t = 3.12$; the runner-up (Malacca Strait) shows
+$X_t = 0.13$, a separation of 23.6$\times$ \claimref{D2}.
 %
 The remaining 16 chokepoints are near zero.
 %
@@ -181,7 +177,7 @@ This pattern confirms that the transit collapse is geographically
 specific to Hormuz and is not an artefact of a global AIS data gap or
 a system-wide PortWatch recording issue.
 %
-The identification interpretation of this placebo is discussed in
+The identification interpretation of this placebo appears in
 Section~\ref{sec:id:evidence}.
 
 \begin{figure}[htbp]
@@ -197,8 +193,8 @@ Section~\ref{sec:id:evidence}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Event Timeline}\label{sec:data:timeline}
 
-Figure~\ref{fig:timeline} plots daily Brent alongside the key
-Hormuz crisis events.
+Figure~\ref{fig:timeline} plots daily Brent alongside the key Hormuz
+crisis events.
 %
 The peak of \$138.21 per barrel was reached on April~7, 2026
 \claimref{D4}.
@@ -219,10 +215,10 @@ break in the upward price trend \claimref{M1}.
 
 \subsection{Trapped Vessel Index}\label{sec:data:trapped}
 
-As an auxiliary validation, Figure~\ref{fig:trapped} plots the
-GFW SAR detection count against $X_t$.
+As an auxiliary validation, Figure~\ref{fig:trapped} plots the GFW SAR
+detection count against $X_t$.
 %
-While gate-crossing transits collapsed 96\%, SAR vessel detections
+Gate-crossing transits collapsed 96\%, but SAR vessel detections
 (which include physically present vessels not transiting) fell by only
 57\% from the pre-event good-pass median of 114 per day to 49 per day
 \claimref{D3}.

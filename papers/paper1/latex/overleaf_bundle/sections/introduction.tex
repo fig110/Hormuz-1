@@ -6,137 +6,138 @@
 \section{Introduction}\label{sec:intro}
 
 \paragraph{Motivation and context.}
-Economic study of maritime chokepoint disruptions has been gated by
-reliance on proprietary daily vessel data available only through
-commercial maritime intelligence subscriptions, leaving the high-
-frequency causal-inference toolkit of the modern macroeconomics
-literature largely inapplicable to one of the most physically
-concrete forms of global supply-chain bottleneck.
+Empirical work on maritime chokepoint disruptions has relied on
+proprietary daily vessel data sold through commercial subscriptions.
+That cost barrier has kept the high-frequency causal-inference toolkit
+of modern macroeconomics away from one of the most physically concrete
+forms of supply-chain bottleneck.
 %
-This paper develops a transferable identification framework for
-shocks at maritime chokepoints --- combining freely-accessible daily
-satellite AIS data from the IMF PortWatch initiative
-\claimref{xt_definition} with a contemporaneous eight-chokepoint
-placebo as instrument validation --- and applies it to the
-February~28, 2026 closure of the Strait of Hormuz.
+This paper builds a transferable identification framework for
+chokepoint shocks. It combines freely-accessible daily satellite AIS
+data from the IMF PortWatch initiative \claimref{xt_definition} with a
+contemporaneous eight-chokepoint placebo that validates the instrument,
+and applies the framework to the February~28, 2026 closure of the
+Strait of Hormuz.
 %
 Following Iranian strikes on commercial shipping, daily tanker
-transits through the strait collapsed from a pre-event baseline of
-42.98 vessels per day to near zero, a 96\% reduction \claimref{D1}.
+transits through the strait fell from a pre-event baseline of 42.98
+vessels per day to near zero, a 96\% reduction \claimref{D1}.
 %
-Over the following weeks, Brent crude closed at \$138.21 per barrel
-on April~7, 2026 --- the highest nominal level since the \$133.18
-peak on March~8, 2022 during the Russia--Ukraine invasion shock
-\claimref{brent_historical_peak_comparison} --- while European
-equity markets and the euro depreciated sharply \claimref{D4}.
+Brent crude closed at \$138.21 per barrel on April~7, 2026, the
+highest nominal level since the \$133.18 peak on March~8, 2022 during
+the Russia--Ukraine invasion shock
+\claimref{brent_historical_peak_comparison}. European equity markets
+and the euro depreciated sharply over the same weeks \claimref{D4}.
 
 \paragraph{Approach.}
 We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$ from PortWatch vessel counts and estimate impulse responses by Local Projection \citep{jorda2005estimation} on an event window beginning 60 trading days before the escalation.
 %
-Identification rests on the geographic specificity of the disruption:
+Identification rests on the geographic specificity of the disruption.
 Figure~\ref{fig:placebo} shows that Hormuz's event-window mean collapse
 intensity of $X_t = 3.12$ exceeds the runner-up chokepoint (Malacca
 Strait, $X_t = 0.13$) by a factor of $23.6\times$ across 18 comparable
 shipping lanes \claimref{D2}.
 %
-This contemporaneous placebo provides data-driven evidence that $X_t$
-identifies chokepoint-specific stress rather than a global maritime risk
+The contemporaneous placebo gives data-driven evidence that $X_t$
+identifies chokepoint-specific stress, not a global maritime risk
 factor.
 
 \paragraph{Contributions.}
 This paper makes four contributions \claimref{contribution_framing_pillars}.
 
-First, we provide a freely-accessible public-data architecture for daily
-chokepoint econometrics, demonstrating that the IMF PortWatch satellite
-AIS data is sufficient to construct a daily LP shock instrument without
-proprietary maritime data feeds \citep{cerdeiro_2020_imf_wp,
+First, we provide a freely-accessible public-data architecture for
+daily chokepoint econometrics. The IMF PortWatch satellite AIS data
+is sufficient to construct a daily LP shock instrument without any
+proprietary maritime data feed \citep{cerdeiro_2020_imf_wp,
 arslanalp_2025_imf_wp}.\footnote{All data sources are freely accessible
-without subscription; one source (STOXX Europe 600 daily closes) requires
-the replicator to perform the acquisition themselves under Yahoo Finance's
-terms of use rather than receiving the data directly from this paper's
-replication package. Detail in Appendix~\ref{app:data:availability}.}
+without subscription. One source (STOXX Europe 600 daily closes)
+requires the replicator to run the acquisition themselves under
+Yahoo Finance's terms of use rather than receiving the data directly
+from this paper's replication package. Detail in
+Appendix~\ref{app:data:availability}.}
 
 Second, we introduce the eight-chokepoint contemporaneous placebo as a
-transferable instrument-validation tool, providing data-driven evidence of
-geographic specificity without ex-ante route-substitution assumptions.
+transferable instrument-validation tool. The placebo gives data-driven
+evidence of geographic specificity without ex-ante route-substitution
+assumptions.
 %
-Combined with a four-event cross-event consistency check that applies
+Together with a four-event cross-event consistency check that applies
 the same Family~B specification to three additional historical
 chokepoint disruptions (Section~\ref{sec:id:exclusion}), the placebo
-and the cross-event replication jointly constitute the paper's
+and the cross-event replication constitute the paper's
 instrument-validation methodology
 \claimref{cross_event_consistency_family_b}.
 
-Third, we document a two-period impulse response structure --- positive at
-one trading day, reversing at fifteen to twenty-five days --- as an
-empirical regularity present across four independent chokepoint disruption
-events, motivating future structural decomposition \claimref{RB7}.
+Third, we document a two-period impulse response structure: positive
+at one trading day, reversing at fifteen to twenty-five days. The
+pattern is present across four independent chokepoint disruption
+events, and it motivates future structural decomposition \claimref{RB7}.
 
 Fourth, we provide a fully-documented reproducibility template for
-event-study econometrics under dynamic data arrival, with all seeds,
-fetch dates, and SHA256 hashes committed to a public repository and
-every prose claim resolved through a traceable provenance chain to its
+event-study econometrics under dynamic data arrival. All seeds, fetch
+dates, and SHA256 hashes are committed to a public repository, and
+every prose claim resolves through a traceable provenance chain to its
 supporting artifact.
 
 \paragraph{Related literature.}
-This paper relates to three strands of literature.
+The paper relates to three strands of literature.
 
 \textit{Local projection methods.}
-The LP identification strategy follows \citet{jorda2005estimation}, with
-HAC standard errors per \citet{neweywest1987} and event-window discipline
-per \citet{stock_watson_2018}.
+The LP identification strategy follows \citet{jorda2005estimation},
+with HAC standard errors per \citet{neweywest1987} and event-window
+discipline per \citet{stock_watson_2018}.
 %
 The lagged-control Family~B specification follows the lag-augmentation
 robustness arguments of \citet{montieloleaplagborg2021}.
 
 \textit{Oil supply shocks and financial markets.}
-The macroeconomic literature on oil supply shocks identifies
+The macroeconomic literature on oil supply shocks documents
 price-response heterogeneity across shock types and time horizons.
 \citet{hamilton_1983_jpe} established the core empirical relationship
 between oil price shocks and U.S. macroeconomic outcomes;
-\citet{kilian_2009_aer} demonstrated that supply, aggregate-demand, and
+\citet{kilian_2009_aer} showed that supply, aggregate-demand, and
 oil-specific demand shocks have meaningfully different macroeconomic
 responses, motivating a generation of structural VAR work that
 distinguishes among them.
-\citet{baumeister_hamilton_2019_aer} extended this identification
+\citet{baumeister_hamilton_2019_aer} extended the identification
 framework with Bayesian techniques that handle incomplete identification,
 while \citet{kanzig_2021_aer} used OPEC announcements as exogenous
 variation to identify oil supply news shocks.
 This literature has been built primarily on monthly or quarterly data
 and on aggregate or producer-level identification.
-The chokepoint disruption studied in this paper provides a different
-identifying variation: a geographically-localized, daily-frequency
-capacity shock to a specific transit corridor that does not require
-disentangling demand from supply because the disruption is observable
-directly in transit data.
-The methodology developed here therefore complements the structural VAR
-tradition; it enables identification at higher frequency and finer
-geographic resolution at the cost of being event-specific rather than
+The chokepoint disruption studied here offers a different identifying
+variation: a geographically-localized, daily-frequency capacity shock
+to a specific transit corridor that does not require disentangling
+demand from supply, because the disruption is observable directly in
+transit data.
+The methodology developed here complements the structural VAR
+tradition. It enables identification at higher frequency and finer
+geographic resolution, at the cost of being event-specific rather than
 aggregate
 \claimref{chokepoint_variation_distinct_from_aggregate}.
 
 \textit{Maritime disruption event studies.}
 A growing maritime econometrics literature uses Automatic Identification
 System data to study trade and shipping dynamics.
-\citet{cerdeiro_2020_imf_wp_ais} demonstrated that AIS-based nowcasts can
-reconstruct seaborne trade in real time, and \citet{komaromi_2022_imf_wp}
-extended this approach to study port congestion globally.
+\citet{cerdeiro_2020_imf_wp_ais} showed that AIS-based nowcasts can
+reconstruct seaborne trade in real time, and
+\citet{komaromi_2022_imf_wp} extended the approach to study port
+congestion globally.
 %
-These contributions establish that AIS-derived public data can support
+These contributions show that AIS-derived public data can support
 real-time econometric analysis of seaborne trade and port operations,
 but to our knowledge no published work has applied the framework to
 chokepoint disruption identification at the daily Local Projection level.
 %
-Relative to this literature, the present paper contributes a Local
-Projection identification strategy with a transferable
-instrument-validation tool (the eight-chokepoint contemporaneous placebo)
-and demonstrates that the chokepoint econometric pipeline runs entirely
-on freely-accessible public data sources, lowering the cost of entry for
-academic chokepoint research.
+Relative to this literature, we contribute a Local Projection
+identification strategy with a transferable instrument-validation tool
+(the eight-chokepoint contemporaneous placebo) and we show that the
+chokepoint econometric pipeline runs entirely on freely-accessible
+public data, lowering the cost of entry for academic chokepoint research.
 %
 The use of satellite AIS data for trade measurement is documented in
-\citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp};
-the GFW SAR methodology for vessel detection is described in
+\citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp}; the
+GFW SAR methodology for vessel detection is described in
 \citet{paolo_2024_nature}.
 
 \textit{Network bottlenecks and aggregate propagation.}
@@ -145,27 +146,27 @@ network bottlenecks at the firm and sector level.
 \citet{carvalho_2021_qje} document high-frequency upstream and
 downstream supply-chain propagation following the 2011 Tohoku
 earthquake;
-\citet{baqaee_farhi_2019_ecma} provide a nonlinear characterization
-of how microeconomic shocks scale to macroeconomic outcomes via
+\citet{baqaee_farhi_2019_ecma} provide a nonlinear characterization of
+how microeconomic shocks scale to macroeconomic outcomes via
 input-output linkages;
-\citet{acemoglu_2012_ecma} show that network structure determines
-the rate at which aggregate volatility decays as the economy
-disaggregates, with idiosyncratic sector-level shocks propagating
-through chains of downstream customers.
+\citet{acemoglu_2012_ecma} show that network structure determines the
+rate at which aggregate volatility decays as the economy disaggregates,
+with idiosyncratic sector-level shocks propagating through chains of
+downstream customers.
 %
-Maritime chokepoints are network bottlenecks of a different kind ---
+Maritime chokepoints are network bottlenecks of a different kind:
 physical, geographically concentrated, and substitutable only through
-long-detour routing --- but the identification logic transfers: a
-shock to a single chokepoint propagates through the global goods
+long-detour routing. The identification logic transfers nonetheless.
+A shock to a single chokepoint propagates through the global goods
 market via transit-cost and risk-premium channels.
 %
 See also \citet{grossman_helpman_lhuillier_2023} on optimal
 supply-chain resilience policy under disruption risk.
 
 \paragraph{Paper structure.}
-Section~\ref{sec:data} describes the data, including the PortWatch transit
-series, financial market outcomes, and the eight-chokepoint placebo
-validation.
+Section~\ref{sec:data} describes the data, including the PortWatch
+transit series, financial market outcomes, and the eight-chokepoint
+placebo validation.
 %
 Section~\ref{sec:id} presents the identification strategy: the LP-OLS
 specification, the three pieces of identification evidence (chokepoint
