@@ -7,7 +7,7 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Family A vs Family B Specification}\label{sec:robust:families}
 
-Table~\ref{tab:familyab} compares the event-window Family~B specification
+Table~\ref{tab:family_ab_comparison} compares the event-window Family~B specification
 (our headline) to Family~A, which uses the full panel from
 2024-01-01 with contemporaneous (same-day) first-difference risk
 controls.
@@ -28,16 +28,6 @@ Both specifications produce a positive significant Brent response at
 $h=1$; the correction sharpens but does not manufacture the result.
 
 \input{../../../results/exploratory/tables/tab3_family_a_vs_b.tex}
-\addtocounter{table}{-1}
-\renewcommand{\tablename}{Table}
-\begin{table}[htbp]
-  \caption{Family A (full-panel 2024-01-01+, same-day controls) vs
-    Family B (event-window 2025-12-04+, lagged controls) LP
-    coefficients for four outcome--horizon combinations.
-    n/a$^*$: $h=3$ not in Family~A's PAP horizon set.
-    Source: artifact \texttt{tab3\_family\_a\_vs\_b}.}
-  \label{tab:familyab}
-\end{table}
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Permutation Test}\label{sec:robust:permutation}
@@ -148,7 +138,7 @@ points across a factor-of-four variation in pre-window length
 %
 All five specifications are significant at the 5\% level.
 
-Table~\ref{tab:winsens} (Appendix~\ref{app:robust}) reports the
+Table~\ref{tab:window_sensitivity} (Appendix~\ref{app:robust}) reports the
 full window-sensitivity results.
 
 %%─────────────────────────────────────────────────────────────────────
@@ -169,7 +159,7 @@ only affects standard errors \claimref{RB3}:
 The baseline delivers the most conservative standard error among the
 three rules; significance holds under all three.
 %
-Table~\ref{tab:hacbw} (Appendix~\ref{app:robust}) reports full details.
+Table~\ref{tab:hac_bw} (Appendix~\ref{app:robust}) reports full details.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Alternative Shock Measure}\label{sec:robust:altx}
@@ -188,7 +178,7 @@ The tanker-specific measure is 3.5$\times$ stronger for Brent,
 consistent with crude oil markets responding to tanker disruption
 specifically rather than to general shipping activity.
 %
-Table~\ref{tab:altxt} (Appendix~\ref{app:robust}) reports the
+Table~\ref{tab:alt_xt} (Appendix~\ref{app:robust}) reports the
 full comparison.
 
 %%─────────────────────────────────────────────────────────────────────
