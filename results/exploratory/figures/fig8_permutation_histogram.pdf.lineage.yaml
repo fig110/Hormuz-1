@@ -1,5 +1,5 @@
 artifact_id: fig8_permutation_histogram
-produced_at: 2026-05-06T14:15:09.393031+00:00
+produced_at: 2026-05-21T11:07:15.896635+00:00
 produced_by:
   script_path: code/05_figures/fig08_permutation_histogram.py
   git_sha: "see git log"

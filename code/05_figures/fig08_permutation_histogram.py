@@ -48,15 +48,16 @@ def main():
         ax.hist(tail_vals, bins=30, color="#d6604d", alpha=0.35, edgecolor="white",
                 linewidth=0.4)
 
-    # Annotation box
+    # Annotation box — positioned upper-left to avoid overlap with the
+    # right-tail real-β line and tail-shading bars.
     ann = (
         f"Parametric: $t={REAL_T}$, $p={REAL_P_PAR}$\n"
         f"Permutation: {REAL_PCT:.1f}th pct, $p={REAL_P_PERM}$\n"
         f"Null: mean ${NULL_MEAN:+.3f}$, SD ${NULL_STD:.3f}$"
     )
-    ax.annotate(ann, xy=(0.97, 0.96), xycoords="axes fraction",
-                fontsize=8.5, va="top", ha="right",
-                bbox=dict(boxstyle="round,pad=0.3", fc="white", alpha=0.85))
+    ax.annotate(ann, xy=(0.03, 0.72), xycoords="axes fraction",
+                fontsize=8.5, va="top", ha="left",
+                bbox=dict(boxstyle="round,pad=0.3", fc="white", alpha=0.92))
 
     ax.set_xlabel(r"Placebo $\hat{\beta}_{h=1}$ (Brent, % per unit $X_t$)", fontsize=9)
     ax.set_ylabel("Count", fontsize=9)
