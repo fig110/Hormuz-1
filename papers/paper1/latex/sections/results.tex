@@ -7,8 +7,8 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Headline: Brent Response at \texorpdfstring{$h=1$}{h=1}}\label{sec:results:headline}
 
-The estimated Brent crude response to the transit collapse intensity at
-the one-day horizon is
+The estimated Brent crude response to the transit collapse intensity
+at the one-day horizon is
 \begin{equation}\label{eq:headline}
   \hat{\beta}_{h=1}^{\text{Brent}} \;=\; +2.067\%,
   \quad
@@ -21,24 +21,24 @@ the one-day horizon is
 significant at the 5\% level under the baseline Newey--West bandwidth
 ($BW = h+1$) \claimref{R1}.
 %
-The implied price response at the event-window mean $\bar{X} = 3.04$ is
-approximately $2.07 \times 3.04 \approx 6.3\%$ per day over the
-disruption period.
+The implied price response at the event-window mean $\bar{X} = 3.04$
+is $2.07 \times 3.04 \approx 6.3\%$ per day over the disruption
+period.
 
-A permutation test using 400 placebo event dates (seed 20260501) places
-the real $\hat{\beta}_{h=1}$ at the 92.8th percentile of the null
-distribution (null mean $+0.224$, SD $1.437$), corresponding to a
-one-sided permutation $p = 0.073$ \claimref{RB6}.
+A permutation test using 400 placebo event dates (seed 20260501)
+places the real $\hat{\beta}_{h=1}$ at the 92.8th percentile of the
+null distribution (null mean $+0.224$, SD $1.437$), giving a one-sided
+permutation $p = 0.073$ \claimref{RB6}.
 %
 The parametric HAC $p$-value is $0.015$ (two-sided).
 %
-Both inference methods are reported; the parametric test is the primary
-inferential device per the PAP. The discrepancy reflects finite-sample
-behaviour with $T \approx 76$ post-event observations and is expected
-to narrow mechanically as the event window extends; small-sample
-divergence between parametric and permutation inference under LP
-specifications is a documented phenomenon \citep{montieloleaplagborg2021}
-(see Section~\ref{sec:robust:permutation}).
+Both inference methods are reported; the parametric test is the
+primary inferential device per the PAP. The discrepancy reflects
+finite-sample behaviour with $T \approx 76$ post-event observations
+and is expected to narrow mechanically as the event window extends.
+Small-sample divergence between parametric and permutation inference
+under LP specifications is a documented phenomenon
+\citep{montieloleaplagborg2021} (see Section~\ref{sec:robust:permutation}).
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Six-Outcome Impulse Response Set}\label{sec:results:irfs}
@@ -62,17 +62,17 @@ At $h = 1$, the estimates are:
     (SE $0.07$; 95\% CI $[-0.27, -0.01]$) \claimref{R6}
 \end{itemize}
 
-All six outcomes are statistically significant at the 5\% level and
-signed in the direction predicted by the pre-analysis plan: energy
-prices and volatility measures rise, while European equities and the
-euro depreciate \claimref{R7}.
+All six outcomes are significant at the 5\% level and signed in the
+direction predicted by the pre-analysis plan: energy prices and
+volatility measures rise, while European equities and the euro
+depreciate \claimref{R7}.
 %
 A stacked Wald test on the six-outcome coefficient vector at $h = 1$,
 accounting for cross-outcome residual correlation, rejects the
 joint-zero null at $W = 33.24$ ($\chi^2_6$ $p < 0.001$)
 \claimref{joint_sign_stacked_wald_h1}.
 
-Brent and OVX --- the two energy-market outcomes --- show the largest
+Brent and OVX, the two energy-market outcomes, show the largest
 magnitudes and tightest confidence intervals, consistent with the
 disruption operating primarily through the oil-supply channel.
 %
@@ -113,51 +113,50 @@ conclusions at $\alpha = 0.05$
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Horizon Dynamics and the Policy-Response Window}\label{sec:results:horizons}
 
-Across the four chokepoint events tested, the impulse responses exhibit
-a consistent $h=5$ trading-day break point: coefficients at $h=0$--$3$
-differ in sign from coefficients at $h=10$--$25$, with the transition
-concentrated around $h=5$ (Figure~\ref{fig:irfs}, vertical dashed line)
-\claimref{h5_break_documented}.
+Across the four chokepoint events tested, the impulse responses
+exhibit a consistent $h=5$ trading-day break point: coefficients at
+$h=0$--$3$ differ in sign from coefficients at $h=10$--$25$, with the
+transition concentrated around $h=5$ (Figure~\ref{fig:irfs}, vertical
+dashed line) \claimref{h5_break_documented}.
 
 For Brent, the significant positive response at $h=1$ attenuates to
-statistically insignificant estimates at $h=2$, $h=3$, and $h=5$.
+insignificant estimates at $h=2$, $h=3$, and $h=5$.
 %
 The pre-registered PAP horizon set $\{0,1,2,5,10\}$ would not have
 detected any significant dynamics beyond $h=1$.
 
 The extended horizon set (Amendment~8: $h \in \{0,\ldots,30\}$)
-reveals a subsequent phase of statistically significant \emph{negative}
+reveals a subsequent phase of significant \emph{negative}
 coefficients \claimref{pap_horizon_justification}:
 \begin{itemize}
   \item $\hat{\beta}_{15} = -2.24$** (SE $0.66$, $t = -3.39$)
   \item $\hat{\beta}_{25} = -3.02$** (SE $0.50$, $t = -6.04$)
 \end{itemize}
 
-This two-period structure --- positive shock at $h \approx 1$, reversal at
-$h \approx 15$--$25$ --- is documented here as an empirical regularity.
+The two-period structure (positive shock at $h \approx 1$, reversal at
+$h \approx 15$--$25$) is documented here as an empirical regularity.
 %
-The two-period response structure --- positive responses at $h=0$--$3$
-and statistically significant negative reversals at $h=15$
-($\hat{\beta}=-2.24$) and $h=25$ ($\hat{\beta}=-3.02$) --- is consistent
-with multiple distinct economic channels operating within the disruption
-window.
+Positive responses at $h=0$--$3$ and significant negative reversals at
+$h=15$ ($\hat{\beta}=-2.24$) and $h=25$ ($\hat{\beta}=-3.02$) are
+consistent with multiple distinct economic channels operating within
+the disruption window.
 %
-The shock window at short horizons captures the immediate price response
-to chokepoint capacity collapse.
+The short-horizon window captures the immediate price response to
+chokepoint capacity collapse.
 %
 The medium-horizon reversals occur within the temporal window of the
 March~11, 2026 SPR/IEA release announcement and subsequent vessel
 seizure events documented in the event timeline
-(Figure~\ref{fig:timeline}), but structural decomposition of these
-channels --- distinguishing policy-response effects from demand
-destruction, financial mean reversion, or other mechanisms --- requires
+(Figure~\ref{fig:timeline}). Structural decomposition of these
+channels (distinguishing policy-response effects from demand
+destruction, financial mean reversion, or other mechanisms) requires
 the counterfactual machinery developed in companion structural work
 \claimref{two_period_response_documented_regularity}.
 
 Structural interpretation of the reversal and its relationship to
 observed policy responses (SPR/IEA releases, OPEC+ signalling) is
-deferred to future work that will embed these Local Projection responses in a
-production-network model (Paper~3 of this series).
+deferred to future work that will embed these Local Projection
+responses in a production-network model (Paper~3 of this series).
 %
 A PAP specification restricted to $\{0,1,2,5,10\}$ would not detect
 these medium-horizon dynamics; this motivated Amendment~8's extension
@@ -195,8 +194,8 @@ reflecting the greater statistical power of the longer Hormuz event
 window relative to the shorter OOS episodes.
 
 Across all six outcomes at $h=1$, the cross-event sign consistency is:
-Brent (4/4), OVX (3/4), VIX (3/4), MOVE (3/4), STOXX~600 (3/4
-in expected direction), EUR/USD (3/4 in expected direction)
+Brent (4/4), OVX (3/4), VIX (3/4), MOVE (3/4), STOXX~600 (3/4 in
+expected direction), EUR/USD (3/4 in expected direction)
 \claimref{cross_event_consistency_family_b}.
 
 \input{../../../results/exploratory/tables/tab2_cross_event_h1.tex}
@@ -233,13 +232,13 @@ Figure~\ref{fig:termstructure} plots the three contracts and the
 spread.
 %
 The pre-event curve was already in mild backwardation; backwardation
-deepened by approximately $\$4.50$/bbl in the event week and remained
+deepened by roughly $\$4.50$/bbl in the event week and remained
 roughly $\$3.30$/bbl deeper than pre-event through the post-event
 sample.
 %
 This direction is consistent with a supply-shock interpretation in
 which immediate physical availability becomes scarcer relative to
-deferred delivery; structural decomposition between supply-shock and
+deferred delivery. Structural decomposition between supply-shock and
 risk-premium channels is reserved for forthcoming work
 \claimref{brent_term_structure_supply_shock_consistent}.
 
