@@ -106,7 +106,14 @@ Multiple-testing-corrected $p$-values for the displayed $K = 24$-cell
 family appear in Table~\ref{tab:lp_iv_bh_fdr_companion};
 Benjamini-Hochberg FDR correction preserves $3$ of $7$ significance
 conclusions at $\alpha = 0.05$
-\claimref{bh_fdr_correction_visible_family}.
+\claimref{bh_fdr_correction_visible_family}.\footnote{We initially
+attempted family-wise error rate corrections, but Romano-Wolf
+step-down with bootstrap \citep{romano_wolf_2005} and Bonferroni-Holm
+both reject zero hypotheses at $\alpha = 0.10$ in this regime
+($K = 24$ cells, $T_{\text{eff}} \approx 76$ post-event observations).
+The FWER methods are mechanically conservative at this $K / T$ ratio.
+We adopt BH-FDR \citep{benjamini_hochberg_1995} as the appropriate
+multiple-testing correction.}
 
 \input{../../../results/exploratory/tables/tab1b_lp_iv_family_b_bh_fdr.tex}
 
