@@ -13,16 +13,15 @@ of modern macroeconomics away from one of the most physically concrete
 forms of supply-chain bottleneck.
 %
 This paper develops an identification approach that transfers across
-chokepoint disruption events. It combines freely-accessible daily
+chokepoint disruption events. We combine freely-accessible daily
 satellite AIS data from the IMF PortWatch initiative
 \claimref{xt_definition} with a contemporaneous eight-chokepoint
-placebo that validates the instrument, and applies the approach to the
+placebo that validates the instrument, and apply the approach to the
 February~28, 2026 closure of the Strait of Hormuz.
 %
 Following Iranian strikes on commercial shipping, daily tanker
 transits through the strait fell from a pre-event baseline of 42.98
-vessels per day to near zero, a 96\% reduction \claimref{D1}.
-%
+vessels per day to near zero --- a 96\% reduction \claimref{D1}.
 Brent crude closed at \$138.21 per barrel on April~7, 2026, the
 highest nominal level since the \$133.18 peak on March~8, 2022 during
 the Russia--Ukraine invasion shock
@@ -30,25 +29,15 @@ the Russia--Ukraine invasion shock
 and the euro depreciated sharply over the same weeks \claimref{D4}.
 
 \paragraph{Approach.}
-We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$ from PortWatch vessel counts and estimate impulse responses by Local Projection \citep{jorda2005estimation} on an event window beginning 60 trading days before the escalation.
-%
-Identification rests on the geographic specificity of the disruption.
-Figure~\ref{fig:placebo} shows that Hormuz's event-window mean collapse
-intensity of $X_t = 3.12$ exceeds the runner-up chokepoint (Malacca
-Strait, $X_t = 0.13$) by more than an order of magnitude across 18
-comparable shipping lanes \claimref{D2}.
-%
-The contemporaneous placebo gives data-driven evidence that $X_t$
-identifies chokepoint-specific stress, not a global maritime risk
-factor.
+We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t} / \bar{n}_{\text{tanker}})$ from PortWatch vessel counts and estimate impulse responses by Local Projection \citep{jorda2005estimation} on an event window beginning 60 trading days before the escalation. Identification rests on the geographic specificity of the disruption: Figure~\ref{fig:placebo} shows that Hormuz's event-window mean collapse intensity of $X_t = 3.12$ exceeds the runner-up chokepoint (Malacca Strait, $X_t = 0.13$) by more than an order of magnitude across 18 comparable shipping lanes \claimref{D2}. The contemporaneous placebo gives evidence that $X_t$ identifies chokepoint-specific stress, not a global maritime risk factor.
 
 \paragraph{Contributions.}
-This paper makes four contributions \claimref{contribution_framing_pillars}.
+The paper contributes along four dimensions \claimref{contribution_framing_pillars}.
 
-First, we show that daily chokepoint econometrics is feasible
-entirely on freely-accessible public data. The IMF PortWatch satellite
-AIS data is sufficient to construct a daily LP shock instrument
-without any proprietary maritime data feed \citep{cerdeiro_2020_imf_wp,
+First, daily chokepoint econometrics is feasible entirely on
+freely-accessible public data. IMF PortWatch satellite AIS data is
+sufficient to construct a daily LP shock instrument without any
+proprietary maritime feed \citep{cerdeiro_2020_imf_wp,
 arslanalp_2025_imf_wp}.\footnote{All data sources are freely accessible
 without subscription. One source (STOXX Europe 600 daily closes)
 requires the replicator to run the acquisition themselves under
@@ -58,30 +47,28 @@ Appendix~\ref{app:data:availability}.}
 
 Second, we introduce the eight-chokepoint contemporaneous placebo as
 an instrument-validation procedure that ports to other chokepoint
-settings. The placebo gives data-driven evidence of geographic
-specificity without ex-ante route-substitution assumptions.
-%
-Together with a four-event cross-event consistency check that applies
-the same Family~B specification to three additional historical
-chokepoint disruptions (Section~\ref{sec:id:exclusion}), the placebo
-and the cross-event replication constitute the paper's
-instrument-validation methodology
-\claimref{cross_event_consistency_family_b}.
+settings. The placebo gives data-driven evidence of specificity
+without ex-ante route-substitution assumptions. A four-event
+cross-event consistency check applies the same lagged-control
+specification to three additional historical chokepoint disruptions
+(Section~\ref{sec:id:exclusion}); together the placebo and the
+cross-event replication constitute the paper's instrument-validation
+methodology \claimref{cross_event_consistency_family_b}.
 
-Third, we document a two-period impulse response structure: positive
+Third, the impulse response shows a two-period structure: positive
 at one trading day, reversing at fifteen to twenty-five days. The
-pattern is present across four independent chokepoint disruption
-events, and it motivates future structural decomposition \claimref{RB7}.
+pattern recurs across four independent chokepoint disruption
+events and motivates future structural decomposition \claimref{RB7}.
 
-Fourth, we provide a fully-documented reproducibility template for
-event-study econometrics under dynamic data arrival. All seeds, fetch
-dates, and SHA256 hashes are committed to a public repository, and
-every prose claim resolves through a traceable provenance chain to its
-supporting artifact.
+Fourth, we provide a reproducibility template for event-study
+econometrics under dynamic data arrival. All seeds, fetch dates, and
+SHA256 hashes are committed to a public repository; every prose
+claim resolves through a traceable provenance chain to its supporting
+artifact.
 
 \paragraph{Identification limitations.}
-We acknowledge a within-event identification limitation. The
-clean-window pre-trend test produces a Brent coefficient of $+2.897$
+A within-event identification limitation deserves up-front acknowledgement.
+The clean-window pre-trend test produces a Brent coefficient of $+2.897$
 ($t = +1.73$) --- larger than the event-window response of $+2.07$ ---
 that does not cross conventional significance but indicates the LP
 design is not fully discriminating between event-induced and
@@ -91,10 +78,10 @@ pre-existing oil-market dynamics around Hormuz
 The four-event cross-event consistency check
 (Section~\ref{sec:id:evidence}) partially addresses this by showing
 that the same LP specification produces same-sign Brent coefficients
-across geographically and structurally distinct chokepoint episodes,
-with the pooled point estimate $\hat{\beta}_{\text{pooled}} = +1.09$
-positive but not significant at $G = 4$ clusters
-($p_{\text{wild}} = 0.118$; Table~\ref{tab:pooled_cross_event})
+across geographically distinct chokepoint episodes, with the pooled
+point estimate $\hat{\beta}_{\text{pooled}} = +1.09$ positive but not
+significant at $G = 4$ clusters ($p_{\text{wild}} = 0.118$;
+Table~\ref{tab:pooled_cross_event})
 \claimref{pooled_cross_event_brent_h1}.
 %
 We therefore frame the Hormuz response estimate as suggestive evidence
@@ -144,18 +131,15 @@ System data to study trade and shipping dynamics.
 \citet{cerdeiro_2020_imf_wp_ais} showed that AIS-based nowcasts can
 reconstruct seaborne trade in real time, and
 \citet{komaromi_2022_imf_wp} extended the approach to study port
-congestion globally.
-%
-These contributions show that AIS-derived public data can support
-real-time econometric analysis of seaborne trade and port operations,
-but to our knowledge no published work has applied the framework to
-chokepoint disruption identification at the daily Local Projection level.
-%
-Relative to this literature, we contribute a Local Projection
+congestion globally. AIS-derived public data thus supports real-time
+econometric analysis of seaborne trade and port operations, but to
+our knowledge no published work has applied the framework to
+chokepoint disruption identification at the daily Local Projection
+level. Relative to this literature, we contribute a Local Projection
 identification strategy paired with a chokepoint-placebo validation
-check (the eight-chokepoint contemporaneous placebo) and we show that
-the chokepoint econometric pipeline runs entirely on freely-accessible
-public data, lowering the cost of entry for academic chokepoint research.
+check, and show that the chokepoint econometric pipeline runs entirely
+on freely-accessible public data --- lowering the cost of entry for
+academic chokepoint research.
 %
 The use of satellite AIS data for trade measurement is documented in
 \citet{cerdeiro_2020_imf_wp} and \citet{arslanalp_2025_imf_wp}; the
