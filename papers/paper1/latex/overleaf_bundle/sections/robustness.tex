@@ -1,4 +1,4 @@
-%% Robustness section — Session 7.4
+%% Robustness section
 %% Mechanical prose: fully agent-writable per CLAUDE.md §2
 %% Numbers confirmed against results/exploratory/readiness/ parquets
 
@@ -22,7 +22,7 @@ that restricting the LP sample to an event window reduces pre-event
 noise dilution.
 %
 The diagnostic motivation for the Family~B correction is documented in
-Amendment~8 to the PAP (Session~4.13).
+the project's analytical record.
 %
 Both specifications produce a positive significant Brent response at
 $h=1$. The correction sharpens but does not manufacture the result.
@@ -47,7 +47,7 @@ a one-sided permutation $p = 0.073$.
 %
 The parametric HAC $t$-statistic is $+2.44$ ($p = 0.015$ two-sided).
 
-Both inference methods are reported as planned in the PAP.
+Both inference methods are reported as planned.
 %
 The parametric test is the primary inferential device.
 %
@@ -126,15 +126,14 @@ constraint on the causal interpretation of the Hormuz response and
 defer the chronic-versus-acute decomposition to future structural
 work \claimref{pooled_cross_event_brent_h1}.
 
-The initial pre-trend experiment (Session~7.1) used the window
-2025-12-04 to 2026-02-27, during which the transit collapse was
-already underway. The elevated $t$-statistics for OVX and EUR/USD in
-that window ($t = 2.07$ and $t = 2.75$, respectively) reflect the
-transit-collapse channel responding to actual disruption, not
-anticipation bias.
-%
-The correct pre-trend test uses the clean window reported here, which
-predates any transit deterioration.
+An initial pre-trend test used a 60-trading-day window starting
+2025-12-04 (matching the event-window estimation length). During that
+period the transit collapse had already begun, and the elevated OVX
+($t = 2.07$) and EUR/USD ($t = 2.75$) coefficients reflect actual
+disruption response rather than anticipation bias. The clean
+pre-shock window reported in
+Table~\ref{tab:pretrend_clean_window} predates any transit
+deterioration and is the correct pre-trend test.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Event Window Length Sensitivity}\label{sec:robust:window}
@@ -197,13 +196,14 @@ comparison.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Registered vs Extended Horizon Set}\label{sec:robust:horizons}
 
-The PAP pre-registered horizon set $\{0,1,2,5,10\}$ produces the same
+The pre-registered horizon set $\{0,1,2,5,10\}$ produces the same
 headline result: only $h=1$ is significant for Brent
-($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with all other PAP horizons
-insignificant \claimref{RB7}.
+($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with all other pre-registered
+horizons insignificant \claimref{RB7}.
 %
-The extension to $\{0,1,2,3,5,7,10,15,20,25,30\}$ (Amendment~8)
-reveals the $h=15$ and $h=25$ reversals documented in
+The extension to $\{0,1,2,3,5,7,10,15,20,25,30\}$ (the extended
+horizon set used in the headline specification) reveals the $h=15$
+and $h=25$ reversals documented in
 Section~\ref{sec:results:horizons}.
 %
 The headline result is identical under both horizon sets; the
