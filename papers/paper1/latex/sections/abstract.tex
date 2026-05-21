@@ -2,45 +2,41 @@
 %% Numerical content agent-writable per CLAUDE.md §2
 %% Framing sentences flagged for PI per §2 and instructions
 
-We build a transferable identification framework for shocks at global
-maritime chokepoints. The framework combines freely-accessible daily
-satellite AIS data with a contemporaneous eight-chokepoint placebo
-that validates the instrument.
-%
-Applied to the February~28, 2026 closure of the Strait of Hormuz with
-a local projection specification
-\claimref{paper_1_scope_definition}, the placebo separates Hormuz from
-all comparator chokepoints by a factor of $23.6\times$
-(Figure~\ref{fig:placebo}; \claimref{D2}).
-%
-For the Hormuz application, a unit increase in the transit collapse
-index is associated with a Brent response of $\hat{\beta}_{h=1} = +2.07\%$
-at the one-day horizon
-(95\% CI: $[+0.40, +3.73]$; parametric $p = 0.015$; permutation
-92.8th percentile, $p = 0.073$; \claimref{R1}, \claimref{permutation_pvalue}).
-Implied oil-market volatility (OVX) rises by $+1.99$ points
-\claimref{R2}, and all six blueprint financial outcomes move in their
-expected direction at the one-day horizon (stacked Wald $\chi^2_6$
-$p < 0.001$; \claimref{R7}, \claimref{joint_sign_stacked_wald_h1}).
-%
-A clean-window pre-trend coefficient of $+2.897$ for Brent
-($t = +1.73$) --- larger than the event-window response and discussed
-in Section~\ref{sec:id:evidence} --- indicates that the within-event
-LP evidence is suggestive rather than dispositive
-\claimref{brent_clean_window_marginal}.
-%
-The same Family~B specification yields positive Brent coefficients on
-three additional historical chokepoint disruptions (Suez~2021,
-Bab~el-Mandeb~2024, Russia--Ukraine~2022), providing supplementary
-identification support \claimref{RB1}.
-%
-Structural interpretation of the observed medium-run price reversal
-($h = 15$--$25$) is deferred to future work
-\claimref{paper_3_forward_pointer}.
+We build a transferable identification framework for shocks at
+global maritime chokepoints. The framework combines freely-accessible
+daily satellite AIS data with a contemporaneous eight-chokepoint
+placebo that validates the instrument. Applied to the February~28,
+2026 closure of the Strait of Hormuz with a local projection
+specification \claimref{paper_1_scope_definition}, the placebo
+separates Hormuz from all comparator chokepoints by a factor of
+$23.6\times$ (Figure~\ref{fig:placebo}; \claimref{D2}).
 
-We contribute a freely-accessible public-data architecture for daily
-chokepoint econometrics, an eight-chokepoint contemporaneous placebo
-as a transferable instrument-validation tool, and a fully-documented
+For the Hormuz application, a unit increase in the transit collapse
+index is associated with a Brent response of
+$\hat{\beta}_{h=1} = +2.07\%$ at the one-day horizon
+(95\% CI: $[+0.40, +3.73]$; parametric $p = 0.015$; permutation
+92.8th percentile, $p = 0.073$;
+\claimref{R1}, \claimref{permutation_pvalue}). Implied oil-market
+volatility (OVX) rises by $+1.99$ points \claimref{R2}, and all six
+blueprint financial outcomes move in their expected direction at
+$h=1$ (stacked Wald $\chi^2_6$ $p < 0.001$;
+\claimref{R7}, \claimref{joint_sign_stacked_wald_h1}). A
+clean-window pre-trend coefficient of $+2.897$ for Brent
+($t = +1.73$) --- larger than the event-window response, discussed
+in Section~\ref{sec:id:evidence} --- indicates the within-event LP
+evidence is suggestive rather than dispositive
+\claimref{brent_clean_window_marginal}. The same lagged-control
+specification yields positive Brent coefficients on three additional
+historical chokepoint disruptions (Suez~2021, Bab~el-Mandeb~2024,
+Russia--Ukraine~2022), providing supplementary identification
+support \claimref{RB1}. Structural interpretation of the observed
+medium-run price reversal ($h = 15$--$25$) is deferred to future
+work \claimref{paper_3_forward_pointer}.
+
+The paper's methodological contributions are three: a
+freely-accessible public-data architecture for daily chokepoint
+econometrics; an eight-chokepoint contemporaneous placebo as a
+transferable instrument-validation tool; and a documented
 reproducibility template with all seeds, fetch dates, and SHA256
 hashes committed to a public repository
 \claimref{contribution_framing_pillars}.
