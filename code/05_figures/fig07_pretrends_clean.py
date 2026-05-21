@@ -61,6 +61,11 @@ def partial_out(X_full: np.ndarray, y: np.ndarray) -> tuple:
 def build_xy(panel: pd.DataFrame, y_name: str, y_kind: str) -> tuple:
     """Return (x_resid, y_resid, n) after partialling out controls, for h=1."""
     df = panel.copy()
+    # Match shared.py::fit_lp behaviour: drop NaN outcome rows first, then
+    # ffill the X and risk-control columns. Without the outcome dropna,
+    # log_diff outcomes (brent, stoxx, eurusd) propagate NaN through the
+    # diff() and shift() chain and the figure renders empty panels.
+    df = df.dropna(subset=[y_name]).reset_index(drop=True)
     fill_cols = [X_VARIANT, "ovx", "vix", "move_close"]
     df[fill_cols] = df[fill_cols].ffill().bfill()
     df["y_t"] = transform_outcome(df[y_name], y_kind)
