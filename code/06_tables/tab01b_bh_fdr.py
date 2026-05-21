@@ -99,22 +99,17 @@ def main() -> int:
 
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
-    lines.append(r"\caption{Multiple-testing-corrected $p$-values for the displayed Family~B")
-    lines.append(r"coefficients of Table~\ref{tab:lp_short}. Each cell shows the parametric")
-    lines.append(r"two-sided $p$-value (unadjusted, left) and the Benjamini-Hochberg FDR-adjusted")
-    lines.append(r"$p$-value (right) for the family of $K = 24$ cells (six outcomes $\times$ four")
-    lines.append(r"displayed horizons $h \in \{0,1,3,5\}$).")
+    lines.append(r"\caption{Multiple-testing correction via Benjamini-Hochberg FDR")
+    lines.append(r"\citep{benjamini_hochberg_1995} for the displayed Family~B coefficients of")
+    lines.append(r"Table~\ref{tab:lp_short}. Each cell shows the parametric two-sided $p$-value")
+    lines.append(r"(unadjusted, left) and the BH-FDR-adjusted $p$-value (right) for the family")
+    lines.append(r"of $K = 24$ cells (six outcomes $\times$ four displayed horizons")
+    lines.append(r"$h \in \{0,1,3,5\}$).")
     lines.append(rf"At $\alpha = 0.05$, BH-FDR rejects {n_bh_05} of {n_total} cells "
                  rf"(versus {n_unadj_05} unadjusted); at $\alpha = 0.10$, "
                  rf"{n_bh_10} of {n_total} (versus {n_unadj_10}).")
     lines.append(rf"Cells where the BH-FDR $\alpha = 0.05$ conclusion differs from the unadjusted")
-    lines.append(rf"parametric conclusion are bolded.")
-    lines.append(r"Family-wise error rate corrections (Romano-Wolf step-down with bootstrap, "
-                 r"see \citet{romano_wolf_2005}; Bonferroni-Holm) reject zero hypotheses at "
-                 rf"$\alpha = 0.10$ in this sample regime ({n_holm_10}/{n_total} for Holm; "
-                 r"see Sessions~2.5--2.6 methodological record); we report BH-FDR adjusted "
-                 r"$p$-values \citep{benjamini_hochberg_1995} as the most informative")
-    lines.append(r"multiple-testing correction available.}")
+    lines.append(rf"parametric conclusion are bolded.}}")
     lines.append(r"\label{tab:lp_iv_bh_fdr_companion}")
     lines.append(r"\end{table}")
 
