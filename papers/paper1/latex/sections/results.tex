@@ -27,18 +27,16 @@ period.
 
 A permutation test using 400 placebo event dates (seed 20260501)
 places the real $\hat{\beta}_{h=1}$ at the 92.8th percentile of the
-null distribution (null mean $+0.224$, SD $1.437$), giving a one-sided
-permutation $p = 0.073$ \claimref{RB6}.
-%
-The parametric HAC $p$-value is $0.015$ (two-sided).
-%
-Both inference methods are reported; the parametric test is the
-primary inferential device as planned. The discrepancy reflects
-finite-sample behaviour with $T \approx 76$ post-event observations
-and is expected to narrow mechanically as the event window extends.
-Small-sample divergence between parametric and permutation inference
-under LP specifications is a documented phenomenon
-\citep{montieloleaplagborg2021} (see Section~\ref{sec:robust:permutation}).
+null distribution (null mean $+0.224$, SD $1.437$), giving a
+one-sided permutation $p = 0.073$ \claimref{RB6}. The parametric HAC
+$p$-value is $0.015$ (two-sided). We report both; the parametric
+test is the primary inferential device as planned. The discrepancy
+reflects finite-sample behaviour with $T \approx 76$ post-event
+observations and is expected to narrow mechanically as the event
+window extends. Small-sample divergence between parametric and
+permutation inference under LP specifications is a documented
+phenomenon \citep{montieloleaplagborg2021} (see
+Section~\ref{sec:robust:permutation}).
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Six-Outcome Impulse Response Set}\label{sec:results:irfs}
@@ -63,25 +61,21 @@ At $h = 1$, the estimates are:
 \end{itemize}
 
 All six outcomes are significant at the 5\% level and signed in the
-direction predicted ex ante: energy prices and
-volatility measures rise, while European equities and the euro
-depreciate \claimref{R7}.
-%
+direction predicted ex ante: energy prices and volatility measures
+rise, while European equities and the euro depreciate \claimref{R7}.
 A stacked Wald test on the six-outcome coefficient vector at $h = 1$,
 accounting for cross-outcome residual correlation, rejects the
 joint-zero null at $W = 33.24$ ($\chi^2_6$ $p < 0.001$)
 \claimref{joint_sign_stacked_wald_h1}.
 
-Brent and OVX, the two energy-market outcomes, show the largest
-magnitudes and tightest confidence intervals, consistent with the
-disruption operating primarily through the oil-supply channel.
-%
-VIX and MOVE responses are positive and significant, indicating
-cross-market financial stress spillover.
-%
-STOXX~600 and EUR/USD responses are smaller in absolute terms but
-carry the predicted sign, suggesting that energy-import region
-risk-off pressure is present but attenuated.
+Brent and OVX --- the two energy-market outcomes --- show the
+largest magnitudes and tightest confidence intervals, consistent
+with the disruption operating primarily through the oil-supply
+channel. VIX and MOVE respond positively and significantly,
+indicating cross-market financial stress spillover. STOXX~600 and
+EUR/USD responses are smaller in absolute terms but carry the
+predicted sign --- energy-import region risk-off pressure is present
+but attenuated.
 
 \begin{figure}[htbp]
   \centering
@@ -127,10 +121,9 @@ transition concentrated around $h=5$ (Figure~\ref{fig:irfs}, vertical
 dashed line) \claimref{h5_break_documented}.
 
 For Brent, the significant positive response at $h=1$ attenuates to
-insignificant estimates at $h=2$, $h=3$, and $h=5$.
-%
-The pre-registered horizon set $\{0,1,2,5,10\}$ would not have
-detected any significant dynamics beyond $h=1$.
+insignificant estimates at $h=2$, $h=3$, and $h=5$. The horizon set
+we pre-specified --- $\{0,1,2,5,10\}$ --- would not have detected
+any significant dynamics beyond $h=1$.
 
 The extended horizon set ($h \in \{0,\ldots,30\}$)
 reveals a subsequent phase of significant \emph{negative}
@@ -140,42 +133,38 @@ coefficients \claimref{pap_horizon_justification}:
   \item $\hat{\beta}_{25} = -3.02$** (SE $0.50$, $t = -6.04$)
 \end{itemize}
 
-The two-period structure (positive shock at $h \approx 1$, reversal at
-$h \approx 15$--$25$) is documented here as an empirical regularity.
-%
-Positive responses at $h=0$--$3$ and significant negative reversals at
-$h=15$ ($\hat{\beta}=-2.24$) and $h=25$ ($\hat{\beta}=-3.02$) are
-consistent with multiple distinct economic channels operating within
-the disruption window.
-%
-The short-horizon window captures the immediate price response to
-chokepoint capacity collapse.
-%
-The medium-horizon reversals occur within the temporal window of the
-March~11, 2026 SPR/IEA release announcement and subsequent vessel
-seizure events documented in the event timeline
+The two-period structure --- positive shock at $h \approx 1$,
+reversal at $h \approx 15$--$25$ --- is documented here as an
+empirical regularity. Positive responses at $h=0$--$3$ alongside
+significant negative reversals at $h=15$ ($\hat{\beta}=-2.24$) and
+$h=25$ ($\hat{\beta}=-3.02$) suggest multiple distinct economic
+channels operate within the disruption window. The short-horizon
+window captures the immediate price response to chokepoint capacity
+collapse. The medium-horizon reversals fall within the temporal
+window of the March~11, 2026 SPR/IEA release announcement and
+subsequent vessel seizure events documented in the event timeline
 (Figure~\ref{fig:timeline}). Structural decomposition of these
-channels (distinguishing policy-response effects from demand
-destruction, financial mean reversion, or other mechanisms) requires
-the counterfactual machinery developed in subsequent structural work
+channels --- distinguishing policy-response effects from demand
+destruction, financial mean reversion, or other mechanisms ---
+requires the counterfactual machinery developed in subsequent
+structural work
 \claimref{two_period_response_documented_regularity}.
 
 Structural interpretation of the reversal and its relationship to
 observed policy responses (SPR/IEA releases, OPEC+ signalling) is
-deferred to future structural work that will embed these Local
-Projection responses in a production-network model.
-%
-A specification restricted to $\{0,1,2,5,10\}$ would not detect
-these medium-horizon dynamics; this motivated the extension of the
-horizon set.
+deferred to future work that embeds these Local Projection responses
+in a production-network model. A specification restricted to
+$\{0,1,2,5,10\}$ would not detect these medium-horizon dynamics, and
+the extension of the horizon set is justified ex post by them.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Cross-Event Consistency}\label{sec:results:crossevent}
 
 As a second-stage validation, Table~\ref{tab:crossevent} and
-Figure~\ref{fig:crossevent} report the $\hat{\beta}_{h=1}$ coefficient
-for all six outcomes replicated on three additional historical
-chokepoint disruption episodes using the same Family~B LP specification.
+Figure~\ref{fig:crossevent} report the $\hat{\beta}_{h=1}$
+coefficient for all six outcomes replicated on three additional
+historical chokepoint disruption episodes using the same
+lagged-control LP specification.
 
 For Brent at $h=1$, all four events produce positive coefficients
 \claimref{RB1}:
@@ -194,11 +183,10 @@ Russia--Ukraine 2022 & $+0.26$ & (n.s.) \\
 \end{center}
 
 Sign unanimity across four independent episodes supports the
-directional finding beyond the single-event identification.
-%
-Only the Hormuz coefficient achieves conventional significance,
-reflecting the greater statistical power of the longer Hormuz event
-window relative to the shorter OOS episodes.
+directional finding beyond the single-event identification. Only the
+Hormuz coefficient achieves conventional significance, reflecting
+the greater statistical power of the longer Hormuz event window
+relative to the shorter out-of-sample episodes.
 
 Across all six outcomes at $h=1$, the cross-event sign consistency is:
 Brent (4/4), OVX (3/4), VIX (3/4), MOVE (3/4), STOXX~600 (3/4 in
@@ -221,32 +209,26 @@ expected direction), EUR/USD (3/4 in expected direction)
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Term-Structure Direction}\label{sec:results:termstructure}
 
-We additionally acquire Brent crude futures daily closes at front-month
+Brent crude futures daily closes are acquired at front-month
 ($\text{BZ{=}F}$, continuous) and at two dated deferred maturities
 ($\text{BZN26.NYM}$, July 2026 delivery; $\text{BZX26.NYM}$, November
 2026 delivery) from Yahoo Finance via the \texttt{yfinance} library
-\citep{yahoo_finance_brent_futures}; redistribution constraints
-identical to those documented in Appendix~A §A.6 for STOXX~600 apply.
-%
-Across 105 trading days in the window 2025-12-01 to 2026-05-04, the
-deferred-minus-front spread (BZN26 $-$ BZ$=$F) averaged
-$-\$1.66$/bbl in the pre-event sample (2026-01-15 to 2026-02-27),
-moved to $-\$6.16$/bbl in the event week (2026-02-28 to 2026-03-06),
-and remained at $-\$4.92$/bbl in the post-event final week
-(2026-04-25 to 2026-05-04).
-%
-Figure~\ref{fig:termstructure} plots the three contracts and the
-spread.
-%
-The pre-event curve was already in mild backwardation; backwardation
-deepened by roughly $\$4.50$/bbl in the event week and remained
-roughly $\$3.30$/bbl deeper than pre-event through the post-event
-sample.
-%
-This direction is consistent with a supply-shock interpretation in
-which immediate physical availability becomes scarcer relative to
-deferred delivery. Structural decomposition between supply-shock and
-risk-premium channels is reserved for forthcoming work
+\citep{yahoo_finance_brent_futures}; the redistribution constraints
+documented in Appendix~A §A.6 for STOXX~600 also apply. Across 105
+trading days in the window 2025-12-01 to 2026-05-04, the
+deferred-minus-front spread (BZN26 $-$ BZ$=$F) averaged $-\$1.66$/bbl
+in the pre-event sample (2026-01-15 to 2026-02-27), moved to
+$-\$6.16$/bbl in the event week (2026-02-28 to 2026-03-06), and
+remained at $-\$4.92$/bbl in the post-event final week (2026-04-25
+to 2026-05-04). Figure~\ref{fig:termstructure} plots the three
+contracts and the spread. The pre-event curve was already in mild
+backwardation; backwardation deepened by roughly $\$4.50$/bbl in the
+event week and remained roughly $\$3.30$/bbl deeper than pre-event
+through the post-event sample. The direction is consistent with a
+supply-shock interpretation in which immediate physical availability
+becomes scarcer relative to deferred delivery. Structural
+decomposition between supply-shock and risk-premium channels is
+reserved for forthcoming work
 \claimref{brent_term_structure_supply_shock_consistent}.
 
 \begin{figure}[htbp]
