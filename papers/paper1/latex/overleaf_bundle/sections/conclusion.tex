@@ -112,11 +112,26 @@ structural question reserved for companion work
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Limitations}\label{sec:discuss:limits}
 
-\paragraph{Brent pre-trend marginal.}
-The clean-window pre-trend test produces a Brent $t = +1.73$, positive
-and approaching the one-sided threshold, suggesting a larger pre-event
-sample would tighten evidence on the absence of a long-run Hormuz risk
-premium \claimref{brent_clean_window_marginal}.
+\paragraph{Within-event identification limitation for Brent.}
+The clean-window pre-trend test produces a Brent coefficient of
+$+2.897$ ($t = +1.73$) that exceeds the event-window response of
+$+2.067$ in absolute magnitude. The coefficient does not reach
+conventional significance, but its size means we cannot rule out that
+a portion of the Brent event-window response captures the marginal
+response of a pre-existing Hormuz risk premium rather than the full
+causal effect of the transit disruption
+\claimref{brent_clean_window_marginal}.
+%
+We address this concern through the cross-event consistency check
+(Section~\ref{sec:id:evidence}), which is partial: the four-event
+pooled coefficient is positive but not significant at $G = 4$
+clusters (Table~\ref{tab:pooled_cross_event})
+\claimref{pooled_cross_event_brent_h1}.
+%
+The within-Hormuz LP evidence for Brent should therefore be read as
+suggestive rather than dispositive; the methodological contributions
+(the eight-chokepoint placebo and the freely-accessible data
+architecture) are the paper's primary deliverables.
 
 \paragraph{Parametric--permutation gap.}
 The parametric HAC $p = 0.015$ and permutation $p = 0.073$ diverge by

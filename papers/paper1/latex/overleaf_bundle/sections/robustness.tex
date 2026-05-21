@@ -73,45 +73,58 @@ coefficient marked.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Event Trend Test}\label{sec:robust:pretrends}
 
-If $X_t$ correlated with financial outcomes before the transit
-disruption, the LP estimates would reflect a pre-existing relationship
-rather than a causal effect of the disruption.
+The pre-trend test addresses one potential source of confounding: that
+$X_t$ might correlate with financial outcomes before the transit
+disruption, in which case the LP estimates would reflect pre-existing
+relationships rather than the causal effect of the disruption itself.
 %
-We test this by re-estimating the $h=1$ specification on the clean
-pre-shock window 2024-09-01 to 2024-11-30, fourteen months before any
-transit deterioration.
-
-All six pre-trend coefficients are insignificant at the 5\% level
-under two-sided testing. The Brent point estimate is positive and
-approaches the one-sided threshold ($t = +1.73$); we discuss this as a
-caveat below \claimref{exp1b_pretrends_clean}.
-\begin{center}
-\small
-\begin{tabular}{lrr}
-\toprule
-Outcome & $\hat{\beta}_1$ & $t$-statistic \\
-\midrule
-Brent & $+2.897$ & $+1.73$ \\
-OVX   & $-0.358$ & $-0.54$ \\
-VIX   & $+0.371$ & $+1.28$ \\
-MOVE  & $-1.109$ & $-1.27$ \\
-STOXX~600 & $-0.073$ & $-0.24$ \\
-EUR/USD & $+0.006$ & $+0.23$ \\
-\bottomrule
-\end{tabular}
-\end{center}
+We re-estimate the $h=1$ specification on a clean pre-shock window
+(2024-09-01 to 2024-11-30, fourteen months before any transit
+deterioration) and report the results in
+Table~\ref{tab:pretrend_clean_window}.
+%
+The findings are clean for five of six outcomes: OVX, VIX, MOVE,
+STOXX~600, and EUR/USD all produce non-significant clean-window
+coefficients ($|t| < 1.5$ for each). Brent is a partial exception,
+with a clean-window coefficient of $+2.897$ ($t = +1.73$), larger in
+absolute magnitude than the event-window headline of $+2.067$. We
+discuss the Brent finding directly below
+\claimref{exp1b_pretrends_clean}.
+\input{tables/tab_pretrend_clean_window.tex}
 
 Figure~\ref{fig:pretrends} (Appendix~\ref{app:robust}) shows the
 scatter of $X_t$ against $y_{t+1}$ residuals for each outcome.
 
-The Brent caveat \claimref{brent_clean_window_marginal} reflects the
-positive sign and the proximity to the one-sided threshold.
+\paragraph{The Brent pre-trend: discussion.}
+The Brent clean-window coefficient of $+2.897$ is the load-bearing
+limitation of the within-event identification. The coefficient does
+not reach conventional significance, but its magnitude --- exceeding
+the event-window response of $+2.067$ --- indicates that the LP
+design is not fully discriminating between event-induced and
+pre-existing variation in Brent that correlates with $X_t$ during the
+clean window \claimref{brent_clean_window_marginal}.
 %
-A larger pre-period sample would tighten the evidence on the absence
-of a long-run Hormuz risk premium.
+One candidate reading is that Hormuz carries a chronic risk premium
+reflecting baseline geopolitical tensions, and that the $+2.067$
+event-window coefficient captures the marginal response of this
+premium to the acute disruption rather than the full causal effect.
+Under this reading, the pre-trend is not a defect but a feature: the
+LP coefficient estimates the disruption-specific response on top of a
+pre-existing risk premium.
 %
-For the five remaining outcomes, the pre-trend test provides clean
-support for the identification assumption.
+We do not pursue this reading quantitatively because separating
+chronic from acute components requires structural machinery beyond
+the scope of this paper. We instead address the concern through the
+cross-event consistency check: a chronic Hormuz-specific premium
+would not predict positive Brent coefficients at Suez, Bab-el-Mandeb,
+or Russia-Ukraine, but the same specification produces positive Brent
+coefficients at all three (Section~\ref{sec:id:evidence}).
+%
+The cross-event evidence is suggestive but not dispositive given the
+$G = 4$ cluster limitation. We treat the pre-trend as a known
+constraint on the causal interpretation of the Hormuz response and
+defer the chronic-versus-acute decomposition to future structural
+work \claimref{pooled_cross_event_brent_h1}.
 
 The initial pre-trend experiment (Session~7.1) used the window
 2025-12-04 to 2026-02-27, during which the transit collapse was

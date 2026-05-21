@@ -113,7 +113,14 @@ is the OLS coefficient on $X_t$ in equation~\eqref{eq:lp}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Identification Evidence}\label{sec:id:evidence}
 
-Three pieces of empirical evidence support identification.
+Identification of the Hormuz response relies on three pieces of
+empirical evidence. The eight-chokepoint contemporaneous placebo and
+the four-event cross-event consistency check are the load-bearing
+identification arguments; the within-Hormuz pre-trend test provides
+corroboration but, as discussed in
+Section~\ref{sec:robust:pretrends}, exhibits a clean-window Brent
+coefficient of $+2.897$ that limits its standalone evidential weight
+\claimref{brent_clean_window_marginal}.
 
 \paragraph{Chokepoint placebo.}
 The transit collapse at Hormuz is physically specific to a single
@@ -131,48 +138,66 @@ is geographically specific and not a global maritime disruption
 co-factor.
 
 \paragraph{Cross-event replication.}
-We replicate the Family~B LP on three additional historical chokepoint
-episodes (Suez~2021 Ever~Given grounding, Bab~el-Mandeb Houthi attacks
-2024, Russia--Ukraine pipeline disruption 2022).
+Cross-event replication does most of the identification work for the
+Brent response. Applying the same Family~B LP specification to three
+additional chokepoint disruption episodes with different geographies,
+geopolitical contexts, and time periods produces positive Brent
+$\hat{\beta}_{h=1}$ coefficients in all three: Suez~2021 Ever~Given
+grounding ($+0.81$), Bab~el-Mandeb Houthi attacks 2024 ($+0.16$), and
+Russia--Ukraine pipeline disruption 2022 ($+0.26$), alongside the
+Hormuz headline of $+2.07$**. Sign unanimity holds across the four
+independent episodes \claimref{cross_event_consistency_family_b}.
 %
-The Brent $\hat{\beta}_{h=1}$ coefficient is positive for all four
-events: Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$, RU-UA $+0.26$.
-Sign unanimity holds across the independent episodes
-\claimref{cross_event_consistency_family_b}.
-%
-As a complement to the per-event decomposition, we estimate a pooled
-Family~B regression on the four-event stacked panel with event fixed
-effects (Hormuz baseline; Table~\ref{tab:pooled_cross_event}). For
-Brent at $h=1$, the pooled slope is
+None of the three out-of-sample events is individually significant at
+conventional levels. The pooled Family~B regression on the four-event
+stacked panel with event fixed effects (Hormuz baseline;
+Table~\ref{tab:pooled_cross_event}) gives a Brent slope of
 $\hat{\beta}_{\text{pooled}} = +1.09$ with wild-cluster-bootstrap
 SE 0.37 \citep{cameron_gelbach_miller_2008,webb_2023} and
 Driscoll-Kraay HAC SE 0.29 \citep{driscoll_kraay_1998}. The two
-inference methods bracket the four-cluster small-sample range
+inference methods bracket the small-sample range
 ($p_{\text{wild}} = 0.118$, $p_{\text{DK}} < 0.001$).
 %
-The cross-event evidence is therefore directional rather than
-co-headline quantitative. The pooled coefficient is positive but not
-significant at the 5\% level under wild-cluster-bootstrap inference
-with $G=4$ clusters, and we treat it as supporting rather than
-independently validating evidence
+The cross-event evidence is directional rather than co-headline
+quantitative: same-sign coefficients across four geographically
+distinct events are suggestive of a transferable underlying mechanism,
+but the small number of clusters ($G = 4$) and the non-significance of
+the pooled coefficient mean we cannot rule out that the magnitude
+differs materially across events
 \claimref{pooled_cross_event_brent_h1}.
 
 \paragraph{Pre-trend test.}
-We run equation~\eqref{eq:lp} on the clean pre-shock window 2024-09-01
-to 2024-11-30, fourteen months before any transit deterioration.
+The pre-trend test runs equation~\eqref{eq:lp} on the clean pre-shock
+window 2024-09-01 to 2024-11-30, fourteen months before any transit
+deterioration. If $X_t$ had predictive power for financial outcomes
+before the disruption sequence, that would indicate confounding by a
+common factor.
 %
-If $X_t$ had predictive power for financial outcomes before the
-disruption sequence, that would indicate confounding by a common
-factor.
+Five of the six outcomes show non-significant clean-window
+coefficients: OVX $t = -0.54$, VIX $t = +1.28$, MOVE $t = -1.27$,
+STOXX $t = -0.24$, EUR/USD $t = +0.23$ (all $|t| < 1.5$), supporting
+the no-anticipation reading for those outcomes
+\claimref{exp1b_pretrends_clean}.
+%
+Brent is a partial exception: the clean-window coefficient is
+$\hat{\beta}_1 = +2.897$ ($t = +1.73$), larger in absolute magnitude
+than the event-window headline of $+2.067$, which limits the
+standalone evidential weight of the pre-trend test for Brent
+\claimref{brent_clean_window_marginal}.
+%
+We address this concern through the cross-event replication above: if
+the Brent pre-trend reflected a chronic Hormuz-specific risk premium,
+the same LP specification applied to geographically and structurally
+distinct chokepoint disruptions would not produce same-sign Brent
+coefficients. It does --- across Suez~2021, Bab~el-Mandeb~2024, and
+Russia--Ukraine~2022, all three additional events produce positive
+Brent coefficients, with the pooled estimate at $+1.09$
+($p_{\text{wild}} = 0.118$ at $G = 4$ clusters;
+Table~\ref{tab:pooled_cross_event}).
 %
 Figure~\ref{fig:pretrends} (Appendix~\ref{app:robust:pretrends}) plots
 the scatter of $X_t$ against $y_{t+1}$ residuals (after partialling
 out lag structure) for each outcome.
-%
-No slope is significant at the 5\% level:
-Brent $t = +1.73$, OVX $t = -0.54$, VIX $t = +1.28$,
-MOVE $t = -1.27$, STOXX $t = -0.24$, EUR/USD $t = +0.23$
-\claimref{exp1b_pretrends_clean}.
 
 A permutation test using 400 placebo event dates (2024-03-20 to
 2025-12-01, seed 20260501) places the real Brent
