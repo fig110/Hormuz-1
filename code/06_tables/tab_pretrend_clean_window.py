@@ -52,9 +52,10 @@ def main() -> int:
     lines.append(r"\caption{Clean-window pre-trend test, $h=1$. Sample: 2024-09-01")
     lines.append(r"to 2024-11-30 (approximately 14 months before any transit")
     lines.append(r"deterioration). LP specification matches the Family~B headline")
-    lines.append(r"(lagged-level risk controls, 4 own-$y$ lags, 2 own-$X$ lags). All")
-    lines.append(r"six coefficients are non-significant at the 5\% level under")
-    lines.append(r"two-sided testing.}")
+    lines.append(r"(lagged-level risk controls, 4 own-$y$ lags, 2 own-$X$ lags).")
+    lines.append(r"Five of six outcomes are non-significant at the 5\% level;")
+    lines.append(r"Brent is a partial exception with $t = +1.73$, discussed in")
+    lines.append(r"\S\ref{sec:robust:pretrends}.}")
     lines.append(r"\label{tab:pretrend_clean_window}")
     lines.append(r"\end{table}")
 
