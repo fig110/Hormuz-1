@@ -23,9 +23,9 @@ Hormuz and $\bar{n}_{\text{tanker}}$ is the pre-event baseline.
 The negative sign ensures that a transit collapse (fewer transits)
 produces a positive $X_t$ \claimref{xt_definition}.
 
-The baseline $\bar{n}_{\text{tanker}} = 42.98$ tankers/day is
-computed as the arithmetic mean over the 89-calendar-day window
-November 1, 2025 through February 27, 2026.
+The baseline $\bar{n}_{\text{tanker}} = 42.98$ tankers/day is the
+arithmetic mean over the 89-calendar-day window November 1, 2025
+through February 27, 2026.
 %
 Days with $n_t = 0$ are floored at 0.001 before taking logs.
 %
@@ -85,18 +85,18 @@ Standard errors are Newey--West HAC with bandwidth $h+1$
 %
 Under all three alternative bandwidth rules tested ($h+1$, $h+2$,
 $\lceil 2\sqrt{T}\rceil = 25$), $\hat{\beta}_h$ is mechanically
-identical and the baseline $h+1$ is the most conservative
-(Appendix Table~\ref{tab:hac_bw}) \claimref{hac_bw_robust}.
+identical and the baseline $h+1$ delivers the most conservative
+inference (Appendix Table~\ref{tab:hac_bw}) \claimref{hac_bw_robust}.
 
-The event-window sample begins 2025-12-04 ($\approx$60 pre-event
-trading days before the 2026-02-28 escalation onset), following
+The event-window sample begins 2025-12-04, roughly 60 pre-event
+trading days before the 2026-02-28 escalation onset, following
 \citet{stock_watson_2018}.
 %
-This Family~B specification incorporates three corrections motivated
-by Session 4.13 diagnostics (Amendment~8 to the PAP):
-(1)~event-window restriction,
-(2)~lagged rather than contemporaneous risk controls, and
-(3)~extended horizon set to capture medium-run dynamics
+The Family~B specification incorporates three corrections motivated by
+Session 4.13 diagnostics (Amendment~8 to the PAP):
+(1) event-window restriction,
+(2) lagged rather than contemporaneous risk controls, and
+(3) extended horizon set to capture medium-run dynamics
 \claimref{family_b_rationale}.
 %
 Family~A (full-panel 2024-01-01+, same-day controls, PAP horizons
@@ -104,7 +104,7 @@ $\{0,1,2,5,10\}$) is retained as a robustness baseline
 (Appendix Table~\ref{tab:family_ab_comparison}) \claimref{tab3_family_a_vs_b}.
 
 Per Amendment~3 to the PAP, $Z_t = X_t$: the instrument equals the
-treatment since the PortWatch transit collapse is itself the supply
+treatment because the PortWatch transit collapse is itself the supply
 shock.
 %
 The specification therefore collapses to LP-OLS, and $\hat{\beta}_h$
@@ -119,74 +119,72 @@ Three pieces of empirical evidence support identification.
 The transit collapse at Hormuz is physically specific to a single
 waterway.
 %
-Figure~\ref{fig:placebo} plots the event-window mean $X_t$ for all
-18 chokepoints satisfying a stable-baseline filter (2024 median
+Figure~\ref{fig:placebo} plots the event-window mean $X_t$ for all 18
+chokepoints satisfying a stable-baseline filter (2024 median
 $n_{\text{tanker}} \geq 5$/day).
 %
 Hormuz shows $X_t = +3.12$; the runner-up (Malacca Strait) shows
-$+0.13$ --- a 23.6$\times$ separation \claimref{fig1_eight_chokepoint_placebo}.
+$+0.13$, a 23.6$\times$ separation \claimref{fig1_eight_chokepoint_placebo}.
 %
 The remaining 16 chokepoints are near zero, confirming that the shock
 is geographically specific and not a global maritime disruption
 co-factor.
 
 \paragraph{Cross-event replication.}
-We replicate the Family~B LP on three additional historical
-chokepoint episodes (Suez~2021 Ever~Given grounding, Bab~el-Mandeb
-Houthi attacks 2024, Russia--Ukraine pipeline disruption 2022).
+We replicate the Family~B LP on three additional historical chokepoint
+episodes (Suez~2021 Ever~Given grounding, Bab~el-Mandeb Houthi attacks
+2024, Russia--Ukraine pipeline disruption 2022).
 %
 The Brent $\hat{\beta}_{h=1}$ coefficient is positive for all four
-events --- Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$,
-RU-UA $+0.26$ --- achieving sign unanimity across independent
-episodes \claimref{cross_event_consistency_family_b}.
+events: Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$, RU-UA $+0.26$.
+Sign unanimity holds across the independent episodes
+\claimref{cross_event_consistency_family_b}.
 %
-As a complement to the per-event decomposition, we estimate a
-pooled Family~B regression on the four-event stacked panel with
-event fixed effects (Hormuz baseline; Table~\ref{tab:pooled_cross_event});
-for Brent at $h=1$, the pooled slope is
+As a complement to the per-event decomposition, we estimate a pooled
+Family~B regression on the four-event stacked panel with event fixed
+effects (Hormuz baseline; Table~\ref{tab:pooled_cross_event}). For
+Brent at $h=1$, the pooled slope is
 $\hat{\beta}_{\text{pooled}} = +1.09$ with wild-cluster-bootstrap
 SE 0.37 \citep{cameron_gelbach_miller_2008,webb_2023} and
-Driscoll-Kraay HAC SE 0.29 \citep{driscoll_kraay_1998}, the two
-inference methods bracketing the four-cluster small-sample range
+Driscoll-Kraay HAC SE 0.29 \citep{driscoll_kraay_1998}. The two
+inference methods bracket the four-cluster small-sample range
 ($p_{\text{wild}} = 0.118$, $p_{\text{DK}} < 0.001$).
 %
 The cross-event evidence is therefore directional rather than
-co-headline quantitative: the pooled coefficient is positive but
-not significant at the 5\% level under wild-cluster-bootstrap
-inference with $G=4$ clusters, and we treat it as supporting
-rather than independently validating evidence
+co-headline quantitative. The pooled coefficient is positive but not
+significant at the 5\% level under wild-cluster-bootstrap inference
+with $G=4$ clusters, and we treat it as supporting rather than
+independently validating evidence
 \claimref{pooled_cross_event_brent_h1}.
 
 \paragraph{Pre-trend test.}
-We run equation~\eqref{eq:lp} on the clean pre-shock window
-2024-09-01 to 2024-11-30, fourteen months before any transit
-deterioration.
+We run equation~\eqref{eq:lp} on the clean pre-shock window 2024-09-01
+to 2024-11-30, fourteen months before any transit deterioration.
 %
 If $X_t$ had predictive power for financial outcomes before the
-disruption sequence, this would indicate confounding by a common
+disruption sequence, that would indicate confounding by a common
 factor.
 %
-Figure~\ref{fig:pretrends} (Appendix~\ref{app:robust:pretrends})
-plots the scatter of $X_t$ against $y_{t+1}$ residuals (after
-partialling out lag structure) for each outcome.
+Figure~\ref{fig:pretrends} (Appendix~\ref{app:robust:pretrends}) plots
+the scatter of $X_t$ against $y_{t+1}$ residuals (after partialling
+out lag structure) for each outcome.
 %
-No slope is statistically significant at the 5\% level:
+No slope is significant at the 5\% level:
 Brent $t = +1.73$, OVX $t = -0.54$, VIX $t = +1.28$,
 MOVE $t = -1.27$, STOXX $t = -0.24$, EUR/USD $t = +0.23$
 \claimref{exp1b_pretrends_clean}.
 
-Additionally, a permutation test using 400 placebo event dates
-(2024-03-20 to 2025-12-01, seed 20260501) places the real Brent
+A permutation test using 400 placebo event dates (2024-03-20 to
+2025-12-01, seed 20260501) places the real Brent
 $\hat{\beta}_{h=1} = +2.067$ at the 92.8th percentile of the placebo
 null distribution (mean $+0.22$, std $1.44$).
 %
 The parametric HAC $t$-statistic is $+2.44$ ($p \approx 0.015$);
 the one-sided permutation $p$-value is $0.073$ \claimref{permutation_pvalue}.
 %
-Both inference methods are reported; the parametric test is the
-primary inferential device per the PAP, with the permutation result
-as a supplementary check
-(\S\ref{sec:robust:permutation}).
+Both inference methods are reported. The parametric test is the
+primary inferential device per the PAP, with the permutation result as
+a supplementary check (\S\ref{sec:robust:permutation}).
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Exclusion Restriction}\label{sec:id:exclusion}
@@ -194,38 +192,39 @@ as a supplementary check
 %% Session 7.5 Stage 6 — exclusion restriction first draft from three-defense structure.
 %% Agent-authored per CLAUDE.md §2. PI revises interpretive strength claims.
 
-The exclusion restriction requires that $X_t$ affects the financial outcomes
-$y_{t+h}$ only through the transit-disruption channel --- that is, the
-transit collapse intensity is exogenous to financial market outcomes
-conditional on the lagged risk controls $W_{t-1}$.
+The exclusion restriction requires that $X_t$ affects the financial
+outcomes $y_{t+h}$ only through the transit-disruption channel. The
+transit collapse intensity must be exogenous to financial market
+outcomes conditional on the lagged risk controls $W_{t-1}$.
 %
 Three empirical defenses support this assumption.
 
 \paragraph{Defense 1: Cross-sectional heterogeneity consistent with
   an oil-supply channel.}
 If $X_t$ operates through a crude-oil supply channel rather than a
-generic geopolitical risk channel, outcomes more directly tied to the oil
-market should respond more strongly.
+generic geopolitical risk channel, outcomes more directly tied to the
+oil market should respond more strongly.
 %
 Table~\ref{tab:alt_xt} (Appendix~\ref{app:robust}) shows that the
 tanker-specific measure $X_t^{\text{tanker}}$ produces a Brent response
-approximately 3.5$\times$ larger than the all-vessel measure
+roughly 3.5$\times$ larger than the all-vessel measure
 $X_t^{\text{total}}$ ($+2.07$ vs $+0.60$), while OVX, VIX, and MOVE
 respond more uniformly across the two variants
 \claimref{alt_xt_sign_preserved}.
 %
 The differential magnitude is consistent with crude-oil-specific
-transmission: tankers carry crude, so tanker-specific disruption intensity
-predicts oil prices more precisely than general shipping intensity.
+transmission: tankers carry crude, so tanker-specific disruption
+intensity predicts oil prices more precisely than general shipping
+intensity.
 %
-A generic geopolitical risk channel would not produce this cross-sectional
-differential.
+A generic geopolitical risk channel would not produce this
+cross-sectional differential.
 
 \paragraph{Defense 2: Predetermined risk controls absorb co-movement.}
-A common concern in high-frequency Local Projection regressions is that daily risk-factor
-co-movement --- driven by global geopolitical sentiment rather than the
-specific transit channel --- could induce a spurious correlation between
-$X_t$ and the outcomes.
+A common concern in high-frequency Local Projection regressions is
+that daily risk-factor co-movement, driven by global geopolitical
+sentiment rather than the specific transit channel, could induce
+a spurious correlation between $X_t$ and the outcomes.
 %
 The Family~B specification uses \emph{lagged-level} risk controls
 $W_{t-1} = (\text{OVX}_{t-1}, \text{VIX}_{t-1}, \text{MOVE}_{t-1})$,
@@ -233,13 +232,13 @@ which are predetermined with respect to day-$t$ $X_t$
 \claimref{family_b_rationale}.
 %
 This follows the lag-augmentation recommendation of
-\citealt{montieloleaplagborg2021}, which establishes that predetermined
-controls produce more robust LP inference under persistent covariates than
-contemporaneous controls that absorb shock-induced variance.
+\citealt{montieloleaplagborg2021}, which shows that predetermined
+controls produce more robust LP inference under persistent covariates
+than contemporaneous controls that absorb shock-induced variance.
 %
-The improvement in the Brent coefficient from Family~A (contemporaneous
-controls, $\hat{\beta} = +1.61$**) to Family~B (lagged controls,
-$\hat{\beta} = +2.07$**) is consistent with contemporaneous controls
+The Brent coefficient moves from Family~A (contemporaneous controls,
+$\hat{\beta} = +1.61$**) to Family~B (lagged controls,
+$\hat{\beta} = +2.07$**), consistent with contemporaneous controls
 absorbing some of the shock signal \claimref{RB2}.
 %
 As a supplementary check on concurrent confounds, we verified the
@@ -247,22 +246,22 @@ Federal Open Market Committee meeting calendar
 \citep{fomc_calendar_2026} and the OPEC and OPEC+ ministerial meeting
 schedule \citep{opec_meetings_2026} for the window
 $[\text{Feb}~20, \text{Mar}~7, 2026]$ and confirmed no concurrent
-monetary or oil-policy announcement occurred on or near the event
-date \claimref{fomc_opec_calendar_clear}.
+monetary or oil-policy announcement occurred on or near the event date
+\claimref{fomc_opec_calendar_clear}.
 
 \paragraph{Defense 3: Cross-event consistency rules out Hormuz-specific
   confounds.}
-If the observed LP coefficient reflects a Hormuz-specific confound ---
-for example, an Iranian geopolitical risk premium unrelated to the physical
-transit disruption --- the same LP specification applied to other
-chokepoint events with different geographies and geopolitical contexts
-should produce different (possibly negative) Brent signs.
+If the observed LP coefficient reflects a Hormuz-specific confound,
+such as an Iranian geopolitical risk premium unrelated to the
+physical transit disruption, the same LP specification applied to
+other chokepoint events with different geographies and geopolitical
+contexts should produce different (possibly negative) Brent signs.
 %
 Table~\ref{tab:crossevent} shows that all four chokepoint disruption
 events in our replication set produce positive Brent $\hat{\beta}_{h=1}$
 coefficients (Hormuz $+2.07$**, Suez $+0.81$, BAM $+0.16$,
-RU-UA $+0.26$), achieving sign unanimity across four geographically
-and geopolitically distinct episodes \claimref{cross_event_consistency_family_b}.
+RU-UA $+0.26$), with sign unanimity across four geographically and
+geopolitically distinct episodes \claimref{cross_event_consistency_family_b}.
 %
 A Hormuz-specific confound would require implausibly similar confounds
 across four independent settings.
@@ -270,18 +269,18 @@ across four independent settings.
 \paragraph{Caveat.}
 The exclusion restriction is not directly testable.
 %
-The three defenses above reduce the plausibility of the main alternative
-explanations but are not collectively sufficient to establish strict
-exogeneity.
+The three defenses above reduce the plausibility of the main
+alternative explanations but are not collectively sufficient to
+establish strict exogeneity.
 %
-In particular, the pre-trend test \claimref{exp1b_pretrends_clean}
-provides evidence against anticipation effects, and the chokepoint placebo
+The pre-trend test \claimref{exp1b_pretrends_clean} provides evidence
+against anticipation effects, and the chokepoint placebo
 \claimref{D2} provides evidence against global-maritime-risk confounds,
-but neither test addresses the possibility of a Hormuz-specific risk factor
-that is contemporaneous with the transit collapse.
+but neither test addresses the possibility of a Hormuz-specific risk
+factor that is contemporaneous with the transit collapse.
 %
-The structural interpretation of any such factor --- and its relationship
-to the observed $h=15$--$25$ sign reversals --- is left for future work
+The structural interpretation of any such factor, and its relationship
+to the observed $h=15$--$25$ sign reversals, is left for future work
 that can deploy appropriate counterfactual machinery.
 
 %%─────────────────────────────────────────────────────────────────────
@@ -290,8 +289,8 @@ that can deploy appropriate counterfactual machinery.
 A remark on the definition of the ``event.''
 %
 The identifying variation in $X_t$ is the continuous evolution of the
-transit-collapse process from 2025-12-04 onwards, not a single
-binary treatment at the 2026-02-28 escalation date.
+transit-collapse process from 2025-12-04 onwards, not a single binary
+treatment at the 2026-02-28 escalation date.
 %
 The escalation is the event that drove $X_t$ to extreme values; the
 LP~\eqref{eq:lp} identifies the financial response to the resulting
@@ -303,18 +302,18 @@ First, the pre-trends test in \S\ref{sec:id:evidence} correctly uses
 the pre-escalation period, where $X_t \approx 0$, as the clean
 baseline.
 %
-Second, the ``treatment effect'' $\hat{\beta}_h$ should be interpreted
-as the financial market response per unit increase in $X_t$, not as
-the total effect of the escalation event itself.
+Second, the ``treatment effect'' $\hat{\beta}_h$ is the financial
+market response per unit increase in $X_t$, not the total effect of
+the escalation event itself.
 
 \paragraph{Caveats.}
 Brent's clean-window coefficient ($\hat{\beta}_1 = +2.897$,
-$t = +1.73$) is positive and approaching the one-sided threshold,
+$t = +1.73$) is positive and approaches the one-sided threshold,
 suggesting that a larger pre-period sample would tighten evidence on
 the absence of a long-run Hormuz risk premium
 \claimref{brent_clean_window_marginal}.
 %
 The parametric--permutation $p$-value gap ($0.015$ vs $0.073$)
-reflects finite-sample behaviour with approximately 76 post-event
+reflects finite-sample behaviour with roughly 76 post-event
 observations; both values are reported and the discrepancy is expected
 to narrow as the event window grows \claimref{permutation_pvalue}.
