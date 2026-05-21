@@ -8,14 +8,10 @@
 \subsection{Data Sources and Provenance}\label{app:data:sources}
 
 All data come from freely-accessible public providers.
-%
 Parent-repository datasets are tracked in
 \texttt{../../Data/manifest.json} (authoritative provenance with
-SHA256 hashes and fetch dates).
-%
-This-repository acquisitions are tracked in
-\texttt{data/raw/manifest.yaml}.
-%
+SHA256 hashes and fetch dates); this-repository acquisitions are
+tracked in \texttt{data/raw/manifest.yaml}.
 Table~\ref{tab:datasources} summarizes the primary series.
 
 \begin{table}[htbp]
@@ -60,27 +56,22 @@ GFW SAR detections & Global Fishing Watch & Irregular &
 \subsection{Transit Collapse Intensity Construction}\label{app:data:xt}
 
 The transit collapse intensity $X_t$ is built from the PortWatch
-daily tanker count series at the Strait of Hormuz.
-%
-The baseline $\bar{n}_{\text{tanker}} = 42.98$ tankers per day is the
-arithmetic mean of daily counts over November~1, 2025 through
-February~27, 2026 (89 calendar days; 61 trading days).
-%
-The log-ratio $X_t = -\log(n_t / \bar{n})$ is applied to all days
-from December~4, 2025 (event window start) through May~4, 2026.
-%
-Days with $n_t = 0$ are floored at 0.001 before taking logs to avoid
+daily tanker count series at the Strait of Hormuz. The baseline
+$\bar{n}_{\text{tanker}} = 42.98$ tankers per day is the arithmetic
+mean of daily counts over November~1, 2025 through February~27,
+2026 (89 calendar days; 61 trading days). The log-ratio
+$X_t = -\log(n_t / \bar{n})$ is applied to all days from
+December~4, 2025 (event window start) through May~4, 2026. Days
+with $n_t = 0$ are floored at 0.001 before taking logs to avoid
 numerical issues (see Section~\ref{sec:id:xt} for the formal
-definition and motivation).
-%
-Construction code: \texttt{code/02\_build/build\_transit\_intensity.py}.
+definition and motivation). Construction code:
+\texttt{code/02\_build/build\_transit\_intensity.py}.
 
 Baseline choice: the November~2025 to February~2026 window was
-selected as the most recent pre-escalation period with stable traffic.
-%
-The tanker-only variant ($X_t^{\text{tanker}}$) is the headline
-measure; the all-vessel variant ($X_t^{\text{total}}$) appears in the
-robustness check of Section~\ref{sec:robust:altx}.
+selected as the most recent pre-escalation period with stable
+traffic. The tanker-only variant ($X_t^{\text{tanker}}$) is the
+headline measure; the all-vessel variant ($X_t^{\text{total}}$)
+appears in the robustness check of Section~\ref{sec:robust:altx}.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Financial Data Transformations}\label{app:data:transforms}
@@ -136,30 +127,22 @@ Panel construction code: \texttt{code/02\_build/build\_lp\_panel.py}.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Data and Code Availability}\label{app:data:availability}
 
-All primary data series used in this paper are freely accessible from
-public sources at zero cost.
-%
-The PortWatch transit data are available at
-\url{https://portwatch.imf.org/} (IMF PortWatch).
-%
-The Brent crude price series is available from FRED at
-\url{https://fred.stlouisfed.org/series/DCOILBRENTEU}.
-%
-All other financial series are available from their respective
-providers (CBOE, ICE, ECB/FRED) at no cost.
-%
-The Global Fishing Watch SAR data are available via the GFW API at
-\url{https://globalfishingwatch.org/} subject to a research data
-agreement.
-%
-The full replication package, including raw data acquisition scripts,
+All primary data series used in this paper are freely accessible
+from public sources at zero cost. The PortWatch transit data are
+available at \url{https://portwatch.imf.org/} (IMF PortWatch); the
+Brent crude price series from FRED at
+\url{https://fred.stlouisfed.org/series/DCOILBRENTEU}; the other
+financial series from their respective providers (CBOE, ICE,
+ECB/FRED) at no cost; and the Global Fishing Watch SAR data via the
+GFW API at \url{https://globalfishingwatch.org/} subject to a
+research data agreement.
+
+The full replication package --- raw data acquisition scripts,
 processing pipeline, estimation code, and all figure and table
-generation scripts, is available at
+generation scripts --- is available at
 \texttt{[REPLICATION\_PACKAGE\_URL\_TBD]}, to be replaced with the
-Zenodo DOI upon submission.
-%
-All data are re-acquirable from the sources listed in
-Table~\ref{tab:datasources}.
+Zenodo DOI upon submission. All data are re-acquirable from the
+sources listed in Table~\ref{tab:datasources}.
 
 \paragraph{STOXX Europe 600 — redistribution exception.}
 The STOXX Europe 600 daily closing price series comes from Yahoo
