@@ -7,12 +7,12 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Family A vs Family B Specification}\label{sec:robust:families}
 
-Table~\ref{tab:family_ab_comparison} compares the event-window Family~B specification
-(our headline) to Family~A, which uses the full panel from
-2024-01-01 with contemporaneous (same-day) first-difference risk
+Table~\ref{tab:family_ab_comparison} compares the event-window Family~B
+specification (our headline) to Family~A, which uses the full panel
+from 2024-01-01 with contemporaneous (same-day) first-difference risk
 controls.
 %
-For Brent at $h=1$, Family~B ($\hat{\beta} = +2.07$**) represents a
+For Brent at $h=1$, Family~B ($\hat{\beta} = +2.07$**) is a
 1.28$\times$ magnitude improvement over Family~A
 ($\hat{\beta} = +1.61$**), with both confidence intervals excluding
 zero \claimref{RB2}.
@@ -25,7 +25,7 @@ The diagnostic motivation for the Family~B correction is documented in
 Amendment~8 to the PAP (Session~4.13).
 %
 Both specifications produce a positive significant Brent response at
-$h=1$; the correction sharpens but does not manufacture the result.
+$h=1$. The correction sharpens but does not manufacture the result.
 
 \input{../../../results/exploratory/tables/tab3_family_a_vs_b.tex}
 
@@ -33,8 +33,8 @@ $h=1$; the correction sharpens but does not manufacture the result.
 \subsection{Permutation Test}\label{sec:robust:permutation}
 
 We assess statistical significance against a permutation null by
-drawing 400 placebo event dates uniformly at random from
-2024-03-20 to 2025-12-01 (seed 20260501).
+drawing 400 placebo event dates uniformly at random from 2024-03-20 to
+2025-12-01 (seed 20260501).
 %
 For each placebo date, we construct an event panel using the same
 60-trading-day pre-window and 64-trading-day post-window, re-estimate
@@ -43,7 +43,7 @@ the Family~B LP, and record the Brent $h=1$ coefficient \claimref{RB6}.
 The placebo null distribution has mean $+0.224$ and SD $1.437$.
 %
 The real $\hat{\beta}_{h=1} = +2.067$ falls at the 92.8th percentile,
-corresponding to a one-sided permutation $p = 0.073$.
+a one-sided permutation $p = 0.073$.
 %
 The parametric HAC $t$-statistic is $+2.44$ ($p = 0.015$ two-sided).
 
@@ -52,7 +52,7 @@ Both inference methods are reported as planned in the PAP.
 The parametric test is the primary inferential device.
 %
 The permutation $p$-value is larger than the parametric value,
-reflecting finite-sample behaviour with approximately 76 post-event
+reflecting finite-sample behaviour with roughly 76 post-event
 observations; the discrepancy is expected to narrow as the event
 window extends \claimref{permutation_pvalue}.
 
@@ -81,9 +81,9 @@ We test this by re-estimating the $h=1$ specification on the clean
 pre-shock window 2024-09-01 to 2024-11-30, fourteen months before any
 transit deterioration.
 
-All six pre-trend coefficients are statistically insignificant at the
-5\% level under two-sided testing; the Brent point estimate is positive
-and approaches the one-sided threshold ($t = +1.73$), discussed as a
+All six pre-trend coefficients are insignificant at the 5\% level
+under two-sided testing. The Brent point estimate is positive and
+approaches the one-sided threshold ($t = +1.73$); we discuss this as a
 caveat below \claimref{exp1b_pretrends_clean}.
 \begin{center}
 \small
@@ -107,14 +107,14 @@ scatter of $X_t$ against $y_{t+1}$ residuals for each outcome.
 The Brent caveat \claimref{brent_clean_window_marginal} reflects the
 positive sign and the proximity to the one-sided threshold.
 %
-A larger pre-period sample would tighten the evidence on the absence of
-a long-run Hormuz risk premium.
+A larger pre-period sample would tighten the evidence on the absence
+of a long-run Hormuz risk premium.
 %
 For the five remaining outcomes, the pre-trend test provides clean
 support for the identification assumption.
 
-Note that the initial pre-trend experiment (Session~7.1) used the
-window 2025-12-04 to 2026-02-27, during which the transit collapse was
+The initial pre-trend experiment (Session~7.1) used the window
+2025-12-04 to 2026-02-27, during which the transit collapse was
 already underway. The elevated $t$-statistics for OVX and EUR/USD in
 that window ($t = 2.07$ and $t = 2.75$, respectively) reflect the
 transit-collapse channel responding to actual disruption, not
@@ -138,8 +138,8 @@ points across a factor-of-four variation in pre-window length
 %
 All five specifications are significant at the 5\% level.
 
-Table~\ref{tab:window_sensitivity} (Appendix~\ref{app:robust}) reports the
-full window-sensitivity results.
+Table~\ref{tab:window_sensitivity} (Appendix~\ref{app:robust}) reports
+the full window-sensitivity results.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{HAC Bandwidth Sensitivity}\label{sec:robust:hac}
@@ -148,15 +148,15 @@ The headline specification uses bandwidth $BW = h+1$.
 %
 We verify robustness to $BW = h+2$ and $BW = \lceil 2\sqrt{T}\rceil = 25$.
 %
-The point estimate is mechanically identical across all rules since HAC
-only affects standard errors \claimref{RB3}:
+The point estimate is mechanically identical across all rules because
+HAC only affects standard errors \claimref{RB3}:
 \begin{itemize}
   \item $BW = h+1$ (baseline): $\hat{\beta} = +2.066$**, SE $= 0.848$
   \item $BW = h+2$: $\hat{\beta} = +2.066$**, SE $= 0.769$
   \item $BW = \lceil 2\sqrt{T}\rceil = 25$:
     $\hat{\beta} = +2.066$**, SE $= 0.362$
 \end{itemize}
-The baseline delivers the most conservative standard error among the
+The baseline gives the most conservative standard error among the
 three rules; significance holds under all three.
 %
 Table~\ref{tab:hac_bw} (Appendix~\ref{app:robust}) reports full details.
@@ -178,20 +178,21 @@ The tanker-specific measure is 3.5$\times$ stronger for Brent,
 consistent with crude oil markets responding to tanker disruption
 specifically rather than to general shipping activity.
 %
-Table~\ref{tab:alt_xt} (Appendix~\ref{app:robust}) reports the
-full comparison.
+Table~\ref{tab:alt_xt} (Appendix~\ref{app:robust}) reports the full
+comparison.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Registered vs Extended Horizon Set}\label{sec:robust:horizons}
 
-The PAP pre-registered horizon set $\{0,1,2,5,10\}$ produces the
-same headline result: only $h=1$ is statistically significant for
-Brent ($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with all other PAP
-horizons insignificant \claimref{RB7}.
+The PAP pre-registered horizon set $\{0,1,2,5,10\}$ produces the same
+headline result: only $h=1$ is significant for Brent
+($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with all other PAP horizons
+insignificant \claimref{RB7}.
 %
 The extension to $\{0,1,2,3,5,7,10,15,20,25,30\}$ (Amendment~8)
 reveals the $h=15$ and $h=25$ reversals documented in
 Section~\ref{sec:results:horizons}.
 %
-The headline result is identical under both horizon sets; the extension
-provides additional empirical information about medium-run dynamics.
+The headline result is identical under both horizon sets; the
+extension provides additional empirical information about medium-run
+dynamics.
