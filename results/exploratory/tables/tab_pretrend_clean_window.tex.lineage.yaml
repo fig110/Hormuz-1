@@ -1,0 +1,11 @@
+artifact_id: tab_pretrend_clean_window
+produced_at: '2026-05-21T12:23:20Z'
+produced_by:
+  script_path: code/06_tables/tab_pretrend_clean_window.py
+  git_sha: 29b84b38bf730dc57189fcb395a161b102b87950
+inputs:
+- source: upstream_artifact_id:exp1b_pretrends_clean_window
+  sha256: see_lineage_sidecar
+  role: Six-outcome h=1 LP coefficients on clean pre-shock window
+pap_version: exploratory
+seed: null
