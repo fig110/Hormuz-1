@@ -7,25 +7,20 @@
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Family A vs Family B Specification}\label{sec:robust:families}
 
-Table~\ref{tab:family_ab_comparison} compares the event-window Family~B
-specification (our headline) to Family~A, which uses the full panel
-from 2024-01-01 with contemporaneous (same-day) first-difference risk
-controls.
-%
-For Brent at $h=1$, Family~B ($\hat{\beta} = +2.07$**) is a
+Table~\ref{tab:family_ab_comparison} compares the event-window
+headline specification (Family~B) to Family~A, which uses the full
+panel from 2024-01-01 with contemporaneous (same-day)
+first-difference risk controls. For Brent at $h=1$, the
+event-window specification ($\hat{\beta} = +2.07$**) is a
 1.28$\times$ magnitude improvement over Family~A
 ($\hat{\beta} = +1.61$**), with both confidence intervals excluding
-zero \claimref{RB2}.
-%
-The improvement is consistent with \citet{stock_watson_2018}'s argument
-that restricting the LP sample to an event window reduces pre-event
-noise dilution.
-%
-The diagnostic motivation for the Family~B correction is documented in
-the project's analytical record.
-%
-Both specifications produce a positive significant Brent response at
-$h=1$. The correction sharpens but does not manufacture the result.
+zero \claimref{RB2}. The improvement is consistent with
+\citet{stock_watson_2018}'s argument that restricting the LP sample
+to an event window reduces pre-event noise dilution. The diagnostic
+motivation for the Family~B correction is documented in the
+project's analytical record. Both specifications produce a positive
+significant Brent response at $h=1$; the correction sharpens but
+does not manufacture the result.
 
 \input{tables/tab3_family_a_vs_b.tex}
 
@@ -33,25 +28,18 @@ $h=1$. The correction sharpens but does not manufacture the result.
 \subsection{Permutation Test}\label{sec:robust:permutation}
 
 We assess statistical significance against a permutation null by
-drawing 400 placebo event dates uniformly at random from 2024-03-20 to
-2025-12-01 (seed 20260501).
-%
-For each placebo date, we construct an event panel using the same
-60-trading-day pre-window and 64-trading-day post-window, re-estimate
-the Family~B LP, and record the Brent $h=1$ coefficient \claimref{RB6}.
+drawing 400 placebo event dates uniformly at random from 2024-03-20
+to 2025-12-01 (seed 20260501). For each placebo date, we construct
+an event panel using the same 60-trading-day pre-window and
+64-trading-day post-window, re-estimate the Family~B LP, and record
+the Brent $h=1$ coefficient \claimref{RB6}.
 
-The placebo null distribution has mean $+0.224$ and SD $1.437$.
-%
-The real $\hat{\beta}_{h=1} = +2.067$ falls at the 92.8th percentile,
-a one-sided permutation $p = 0.073$.
-%
-The parametric HAC $t$-statistic is $+2.44$ ($p = 0.015$ two-sided).
-
-Both inference methods are reported as planned.
-%
-The parametric test is the primary inferential device.
-%
-The permutation $p$-value is larger than the parametric value,
+The placebo null distribution has mean $+0.224$ and SD $1.437$. The
+real $\hat{\beta}_{h=1} = +2.067$ falls at the 92.8th percentile, a
+one-sided permutation $p = 0.073$; the parametric HAC $t$-statistic
+is $+2.44$ ($p = 0.015$ two-sided). We report both as planned, with
+the parametric test as the primary inferential device. The
+permutation $p$-value is larger than the parametric value,
 reflecting finite-sample behaviour with roughly 76 post-event
 observations; the discrepancy is expected to narrow as the event
 window extends \claimref{permutation_pvalue}.
@@ -97,61 +85,55 @@ scatter of $X_t$ against $y_{t+1}$ residuals for each outcome.
 
 \paragraph{The Brent pre-trend: discussion.}
 The Brent clean-window coefficient of $+2.897$ is the load-bearing
-limitation of the within-event identification. The coefficient does
-not reach conventional significance, but its magnitude --- exceeding
-the event-window response of $+2.067$ --- indicates that the LP
-design is not fully discriminating between event-induced and
-pre-existing variation in Brent that correlates with $X_t$ during the
-clean window \claimref{brent_clean_window_marginal}.
-%
+limitation of the within-event identification. It does not reach
+conventional significance, but its magnitude --- exceeding the
+event-window response of $+2.067$ --- indicates that the LP design
+does not fully discriminate between event-induced and pre-existing
+variation in Brent that correlates with $X_t$ during the clean
+window \claimref{brent_clean_window_marginal}.
+
 One candidate reading is that Hormuz carries a chronic risk premium
-reflecting baseline geopolitical tensions, and that the $+2.067$
+reflecting baseline geopolitical tensions, and the $+2.067$
 event-window coefficient captures the marginal response of this
 premium to the acute disruption rather than the full causal effect.
-Under this reading, the pre-trend is not a defect but a feature: the
-LP coefficient estimates the disruption-specific response on top of a
-pre-existing risk premium.
-%
-We do not pursue this reading quantitatively because separating
-chronic from acute components requires structural machinery beyond
-the scope of this paper. We instead address the concern through the
-cross-event consistency check: a chronic Hormuz-specific premium
-would not predict positive Brent coefficients at Suez, Bab-el-Mandeb,
-or Russia-Ukraine, but the same specification produces positive Brent
-coefficients at all three (Section~\ref{sec:id:evidence}).
-%
-The cross-event evidence is suggestive but not dispositive given the
-$G = 4$ cluster limitation. We treat the pre-trend as a known
-constraint on the causal interpretation of the Hormuz response and
-defer the chronic-versus-acute decomposition to future structural
-work \claimref{pooled_cross_event_brent_h1}.
+Under this reading the pre-trend is not a defect but a feature: the
+LP coefficient estimates the disruption-specific response on top of
+a pre-existing risk premium. We do not pursue this reading
+quantitatively because separating chronic from acute components
+requires structural machinery beyond the scope of this paper.
+
+We address the concern instead through the cross-event consistency
+check: a chronic Hormuz-specific premium would not predict positive
+Brent coefficients at Suez, Bab-el-Mandeb, or Russia-Ukraine, but
+the same specification produces positive Brent coefficients at all
+three (Section~\ref{sec:id:evidence}). The cross-event evidence is
+suggestive but not dispositive given the $G = 4$ cluster limitation.
+We treat the pre-trend as a known constraint on the causal
+interpretation of the Hormuz response and defer the
+chronic-versus-acute decomposition to future structural work
+\claimref{pooled_cross_event_brent_h1}.
 
 An initial pre-trend test used a 60-trading-day window starting
-2025-12-04 (matching the event-window estimation length). During that
-period the transit collapse had already begun, and the elevated OVX
+2025-12-04 (matching the event-window estimation length). The
+transit collapse had already begun by then, and the elevated OVX
 ($t = 2.07$) and EUR/USD ($t = 2.75$) coefficients reflect actual
 disruption response rather than anticipation bias. The clean
-pre-shock window reported in
-Table~\ref{tab:pretrend_clean_window} predates any transit
-deterioration and is the correct pre-trend test.
+pre-shock window reported in Table~\ref{tab:pretrend_clean_window}
+predates any transit deterioration and is the correct pre-trend
+test.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Event Window Length Sensitivity}\label{sec:robust:window}
 
-The Family~B sample begins 60 trading days before the event.
-%
-To verify this choice does not drive results, we re-estimate with
-pre-event windows of 30, 45, 60, 90, and 120 trading days.
-%
-The Brent $h=1$ point estimate ranges from $+2.010$ (120-day window)
-to $+2.118$ (30-day window), a total variation of 0.11 percentage
+The headline sample begins 60 trading days before the event. To
+verify this choice does not drive results, we re-estimate with
+pre-event windows of 30, 45, 60, 90, and 120 trading days. The
+Brent $h=1$ point estimate ranges from $+2.010$ (120-day window) to
+$+2.118$ (30-day window) --- a total variation of 0.11 percentage
 points across a factor-of-four variation in pre-window length
-\claimref{RB4}.
-%
-All five specifications are significant at the 5\% level.
-
-Table~\ref{tab:window_sensitivity} (Appendix~\ref{app:robust}) reports
-the full window-sensitivity results.
+\claimref{RB4}. All five specifications are significant at the 5\%
+level. Table~\ref{tab:window_sensitivity} (Appendix~\ref{app:robust})
+reports the full window-sensitivity results.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{HAC Bandwidth Sensitivity}\label{sec:robust:hac}
@@ -176,36 +158,27 @@ Table~\ref{tab:hac_bw} (Appendix~\ref{app:robust}) reports full details.
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Alternative Shock Measure}\label{sec:robust:altx}
 
-The headline $X_t^{\text{tanker}}$ uses PortWatch tanker counts.
-%
-We compare to $X_t^{\text{total}}$, which counts all vessel types
-(tankers, dry bulk, container, and other).
-%
-All six outcomes preserve sign at $h=1$ \claimref{RB5}:
-Brent ($+2.07$ vs $+0.60$), OVX ($+1.99$ vs $+0.62$),
-VIX ($+0.67$ vs $+0.40$), MOVE ($+1.46$ vs $+0.95$),
-STOXX~600 ($-0.49$ vs $-0.40$), EUR/USD ($-0.14$ vs $-0.10$).
-%
-The tanker-specific measure is 3.5$\times$ stronger for Brent,
-consistent with crude oil markets responding to tanker disruption
-specifically rather than to general shipping activity.
-%
+The headline $X_t^{\text{tanker}}$ uses PortWatch tanker counts. We
+compare it to $X_t^{\text{total}}$, which counts all vessel types
+(tankers, dry bulk, container, and other). All six outcomes
+preserve sign at $h=1$ \claimref{RB5}: Brent ($+2.07$ vs $+0.60$),
+OVX ($+1.99$ vs $+0.62$), VIX ($+0.67$ vs $+0.40$), MOVE ($+1.46$
+vs $+0.95$), STOXX~600 ($-0.49$ vs $-0.40$), EUR/USD ($-0.14$ vs
+$-0.10$). The tanker-specific measure is 3.5$\times$ stronger for
+Brent, consistent with crude oil markets responding to tanker
+disruption specifically rather than to general shipping activity.
 Table~\ref{tab:alt_xt} (Appendix~\ref{app:robust}) reports the full
 comparison.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Pre-Registered vs Extended Horizon Set}\label{sec:robust:horizons}
 
-The pre-registered horizon set $\{0,1,2,5,10\}$ produces the same
+The pre-specified horizon set $\{0,1,2,5,10\}$ produces the same
 headline result: only $h=1$ is significant for Brent
-($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with all other pre-registered
-horizons insignificant \claimref{RB7}.
-%
-The extension to $\{0,1,2,3,5,7,10,15,20,25,30\}$ (the extended
-horizon set used in the headline specification) reveals the $h=15$
-and $h=25$ reversals documented in
-Section~\ref{sec:results:horizons}.
-%
-The headline result is identical under both horizon sets; the
-extension provides additional empirical information about medium-run
-dynamics.
+($\hat{\beta}_1 = +2.07$**, $t = 2.44$), with the other horizons in
+the pre-specified set insignificant \claimref{RB7}. The extension to
+$\{0,1,2,3,5,7,10,15,20,25,30\}$ (the extended horizon set used in
+the headline specification) reveals the $h=15$ and $h=25$ reversals
+documented in Section~\ref{sec:results:horizons}. The headline
+result is identical under both horizon sets; the extension provides
+additional empirical information about medium-run dynamics.

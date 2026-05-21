@@ -30,19 +30,13 @@ We use 2024-01-01 to 2026-05-04 in the LP panel, and the sub-period
 \paragraph{AIS-darkness caveat.}
 AIS coverage is incomplete. Vessels may disable transponders for
 operational or security reasons, and satellite pass cadence introduces
-latency \citep{portwatch_methodology_page}.
-%
-For the Hormuz closure, AIS-darkness means that vessels physically
-present in or near the strait may not contribute to the transit count.
-So $n_{\text{tanker},t}$ during the closure is a \emph{lower bound} on
-true transit activity.
-%
-This biases the Local Projection regression downward: the measured
-$X_t$ understates the true disruption intensity, making our
-$\hat{\beta}_h$ estimates conservative relative to the true causal
-effect.
-%
-\claimref{D1}
+latency \citep{portwatch_methodology_page}. For the Hormuz closure,
+vessels physically present in or near the strait may not contribute
+to the transit count, so $n_{\text{tanker},t}$ during the closure is
+a \emph{lower bound} on true transit activity. The Local Projection
+regression therefore biases downward: measured $X_t$ understates the
+true disruption intensity, and $\hat{\beta}_h$ estimates are
+conservative relative to the true causal effect \claimref{D1}.
 
 \paragraph{Baseline and event windows.}
 The pre-event baseline is the arithmetic mean of daily tanker counts
@@ -135,12 +129,10 @@ reflecting satellite pass cadence).
 
 \paragraph{Monthly energy-flow data.}
 JODI Oil World Database monthly exports for the seven Hormuz-bordering
-countries are part of the data architecture documented in the parent
-repository but are not used quantitatively in this paper.
-%
-Their integration into a structural model of the chokepoint
-transmission channel is reserved for forthcoming work on monthly
-macroeconomic outcomes.
+countries belong to the parent repository's data architecture but are
+not used quantitatively in this paper. Their integration into a
+structural model of the chokepoint transmission channel is reserved
+for forthcoming work on monthly macroeconomic outcomes.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Summary Statistics}\label{sec:data:summary}
@@ -164,20 +156,13 @@ SD $1.830\%$) \claimref{summary_stats_tab4}.
 As a data-quality check, we compute $X_t$ for all 28 PortWatch
 chokepoints over the March 2026 event window and apply a
 stable-baseline filter (2024 median tanker traffic $\geq 5$/day),
-retaining 18 chokepoints.
-%
-Figure~\ref{fig:placebo} plots the event-window mean.
-%
-Hormuz shows a mean $X_t = 3.12$; the runner-up (Malacca Strait) shows
-$X_t = 0.13$, a separation of roughly 24-fold \claimref{D2}.
-%
-The remaining 16 chokepoints are near zero.
-%
-This pattern confirms that the transit collapse is geographically
-specific to Hormuz and is not an artefact of a global AIS data gap or
-a system-wide PortWatch recording issue.
-%
-The identification interpretation of this placebo appears in
+retaining 18 chokepoints. Figure~\ref{fig:placebo} plots the
+event-window mean. Hormuz shows a mean $X_t = 3.12$; the runner-up
+(Malacca Strait) shows $X_t = 0.13$, a separation of roughly 24-fold
+\claimref{D2}. The remaining 16 chokepoints sit near zero. The
+transit collapse is specific to Hormuz, not an artefact of a global
+AIS data gap or a system-wide PortWatch recording issue. The
+identification interpretation of this placebo appears in
 Section~\ref{sec:id:evidence}.
 
 \begin{figure}[htbp]
