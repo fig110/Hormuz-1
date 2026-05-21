@@ -85,21 +85,7 @@ All six pre-trend coefficients are insignificant at the 5\% level
 under two-sided testing. The Brent point estimate is positive and
 approaches the one-sided threshold ($t = +1.73$); we discuss this as a
 caveat below \claimref{exp1b_pretrends_clean}.
-\begin{center}
-\small
-\begin{tabular}{lrr}
-\toprule
-Outcome & $\hat{\beta}_1$ & $t$-statistic \\
-\midrule
-Brent & $+2.897$ & $+1.73$ \\
-OVX   & $-0.358$ & $-0.54$ \\
-VIX   & $+0.371$ & $+1.28$ \\
-MOVE  & $-1.109$ & $-1.27$ \\
-STOXX~600 & $-0.073$ & $-0.24$ \\
-EUR/USD & $+0.006$ & $+0.23$ \\
-\bottomrule
-\end{tabular}
-\end{center}
+\input{../../../results/exploratory/tables/tab_pretrend_clean_window.tex}
 
 Figure~\ref{fig:pretrends} (Appendix~\ref{app:robust}) shows the
 scatter of $X_t$ against $y_{t+1}$ residuals for each outcome.
