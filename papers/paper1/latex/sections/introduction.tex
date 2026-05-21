@@ -12,12 +12,12 @@ That cost barrier has kept the high-frequency causal-inference toolkit
 of modern macroeconomics away from one of the most physically concrete
 forms of supply-chain bottleneck.
 %
-This paper builds a transferable identification framework for
-chokepoint shocks. It combines freely-accessible daily satellite AIS
-data from the IMF PortWatch initiative \claimref{xt_definition} with a
-contemporaneous eight-chokepoint placebo that validates the instrument,
-and applies the framework to the February~28, 2026 closure of the
-Strait of Hormuz.
+This paper develops an identification approach that transfers across
+chokepoint disruption events. It combines freely-accessible daily
+satellite AIS data from the IMF PortWatch initiative
+\claimref{xt_definition} with a contemporaneous eight-chokepoint
+placebo that validates the instrument, and applies the approach to the
+February~28, 2026 closure of the Strait of Hormuz.
 %
 Following Iranian strikes on commercial shipping, daily tanker
 transits through the strait fell from a pre-event baseline of 42.98
@@ -35,8 +35,8 @@ We construct a daily transit collapse intensity $X_t = -\log(n_{\text{tanker},t}
 Identification rests on the geographic specificity of the disruption.
 Figure~\ref{fig:placebo} shows that Hormuz's event-window mean collapse
 intensity of $X_t = 3.12$ exceeds the runner-up chokepoint (Malacca
-Strait, $X_t = 0.13$) by a factor of $23.6\times$ across 18 comparable
-shipping lanes \claimref{D2}.
+Strait, $X_t = 0.13$) by more than an order of magnitude across 18
+comparable shipping lanes \claimref{D2}.
 %
 The contemporaneous placebo gives data-driven evidence that $X_t$
 identifies chokepoint-specific stress, not a global maritime risk
@@ -45,10 +45,10 @@ factor.
 \paragraph{Contributions.}
 This paper makes four contributions \claimref{contribution_framing_pillars}.
 
-First, we provide a freely-accessible public-data architecture for
-daily chokepoint econometrics. The IMF PortWatch satellite AIS data
-is sufficient to construct a daily LP shock instrument without any
-proprietary maritime data feed \citep{cerdeiro_2020_imf_wp,
+First, we show that daily chokepoint econometrics is feasible
+entirely on freely-accessible public data. The IMF PortWatch satellite
+AIS data is sufficient to construct a daily LP shock instrument
+without any proprietary maritime data feed \citep{cerdeiro_2020_imf_wp,
 arslanalp_2025_imf_wp}.\footnote{All data sources are freely accessible
 without subscription. One source (STOXX Europe 600 daily closes)
 requires the replicator to run the acquisition themselves under
@@ -56,10 +56,10 @@ Yahoo Finance's terms of use rather than receiving the data directly
 from this paper's replication package. Detail in
 Appendix~\ref{app:data:availability}.}
 
-Second, we introduce the eight-chokepoint contemporaneous placebo as a
-transferable instrument-validation tool. The placebo gives data-driven
-evidence of geographic specificity without ex-ante route-substitution
-assumptions.
+Second, we introduce the eight-chokepoint contemporaneous placebo as
+an instrument-validation procedure that ports to other chokepoint
+settings. The placebo gives data-driven evidence of geographic
+specificity without ex-ante route-substitution assumptions.
 %
 Together with a four-event cross-event consistency check that applies
 the same Family~B specification to three additional historical
@@ -152,9 +152,9 @@ but to our knowledge no published work has applied the framework to
 chokepoint disruption identification at the daily Local Projection level.
 %
 Relative to this literature, we contribute a Local Projection
-identification strategy with a transferable instrument-validation tool
-(the eight-chokepoint contemporaneous placebo) and we show that the
-chokepoint econometric pipeline runs entirely on freely-accessible
+identification strategy paired with a chokepoint-placebo validation
+check (the eight-chokepoint contemporaneous placebo) and we show that
+the chokepoint econometric pipeline runs entirely on freely-accessible
 public data, lowering the cost of entry for academic chokepoint research.
 %
 The use of satellite AIS data for trade measurement is documented in
