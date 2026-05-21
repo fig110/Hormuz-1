@@ -9,54 +9,47 @@
 
 This paper develops a replicable pipeline for converting public
 satellite AIS transit data into a daily Local Projection shock
-instrument.
-%
-Three methodological elements are documented and released as part of
-the replication package.
-%
-First, the PortWatch transit collapse intensity $X_t$ converts raw
-vessel counts into a unit-free shock measure with a natural zero (no
-disruption) and a well-defined baseline, enabling quantitative
-comparison across events and chokepoints.
-%
-Second, the eight-chokepoint contemporaneous placebo, which compares
-Hormuz to 17 other stable chokepoints over the same event window,
-provides a data-driven instrument validation that does not require
-untested exclusion restriction arguments.
-%
-Third, the full provenance chain from raw API calls through estimation
-to typeset tables runs through a fully-documented chain, with all seed
-values, fetch dates, and SHA256 hashes committed to the repository.
+instrument. Three methodological elements are documented and
+released as part of the replication package. First, the PortWatch
+transit collapse intensity $X_t$ converts raw vessel counts into a
+unit-free shock measure with a natural zero (no disruption) and a
+well-defined baseline, enabling quantitative comparison across
+events and chokepoints. Second, the eight-chokepoint contemporaneous
+placebo compares Hormuz to 17 other stable chokepoints over the same
+event window --- providing data-driven instrument validation that
+does not require untested exclusion restriction arguments. Third,
+the full provenance chain from raw API calls through estimation to
+typeset tables is documented end to end, with all seed values, fetch
+dates, and SHA256 hashes committed to the repository.
 
-The empirical results above support the methodological contributions
+The empirical results support the methodological contributions
 outlined in Section~\ref{sec:intro}
-\claimref{contribution_framing_pillars}.
-%
-The freely-accessible PortWatch architecture delivered daily-frequency
-identification without proprietary inputs (scope qualifier in
+\claimref{contribution_framing_pillars}. The freely-accessible
+PortWatch architecture delivers daily-frequency identification
+without proprietary inputs (scope qualifier in
 Appendix~\ref{app:data:availability}); the eight-chokepoint
-contemporaneous placebo separated Hormuz from comparators by more
+contemporaneous placebo separates Hormuz from comparators by more
 than an order of magnitude \claimref{D2}; the extended horizon set
-surfaced the
-two-period response structure at $h=1$ and $h=15$--$25$ that the
-pre-registered horizon set could not have detected \claimref{RB7};
-and the documented provenance chain enables end-to-end verification of
-every reported claim against its supporting artifact.
+surfaces the two-period response structure at $h=1$ and $h=15$--$25$
+that the pre-specified horizon set could not have detected
+\claimref{RB7}; and the documented provenance chain enables
+end-to-end verification of every reported claim against its
+supporting artifact.
 
 %%─────────────────────────────────────────────────────────────────────
 \subsection{Empirical Findings}\label{sec:discuss:findings}
 
-We document two empirical regularities.
+Two empirical regularities emerge from the analysis.
 
 \paragraph{Short-run response.}
-A unit increase in the transit collapse intensity $X_t$ raises Brent
-crude by roughly $+2.07\%$ within one trading day, with all six
-blueprint financial outcomes responding in their expected direction
-simultaneously \claimref{R7}.
-%
-This response is stable across four independent historical chokepoint
-episodes (sign unanimity) and across a range of specification choices
-(window length, HAC bandwidth, shock measure) \claimref{RB1}.
+A unit increase in the transit collapse intensity $X_t$ is
+associated with a Brent response of roughly $+2.07\%$ within one
+trading day, with all six blueprint financial outcomes responding
+in their expected direction simultaneously \claimref{R7}. The
+response is stable across four independent historical chokepoint
+episodes (sign unanimity) and across a range of specification
+choices --- window length, HAC bandwidth, shock measure
+\claimref{RB1}.
 
 \paragraph{Medium-run reversal.}
 At $h \approx 15$--$25$ trading days, the Brent coefficient reverses
@@ -66,35 +59,30 @@ sign and is significant at $-2.24$** and $-3.02$**, respectively
 This two-period structure is documented as an empirical regularity;
 structural interpretation is deferred to future work.
 
-The two-period IRF structure (positive at $h=1$, reversing at
-$h \approx 15$--$25$) is consistent with multiple distinct economic
-mechanisms operating within the disruption window: a supply-shock
-channel at short horizons followed by additional channels at medium
-horizons whose structural decomposition is reserved for future work
-\claimref{pap_horizon_justification}.
-%
-Positive Brent response at $h=1$ across four geographically and
-structurally distinct chokepoint events indicates that the empirical
-regularity is not specific to the 2026 Hormuz crisis
-\claimref{cross_event_consistency_family_b}.
-%
-The cross-event consistency of the short-horizon-positive,
-medium-horizon-reversal pattern across four geographically and
-structurally distinct chokepoint events
-suggests that the $h=5$ break and the medium-horizon reversals are
-general features of commodity supply disruption dynamics rather than
-artifacts of the Hormuz 2026 event specifically.
-%
-The temporal coincidence of the $h=10$--$25$ reversal window with the
-March~11, 2026 SPR/IEA release announcement and subsequent policy
-responses is suggestive but does not constitute structural
-identification: the same data are consistent with policy-response
-interpretations, demand-destruction interpretations, and
-financial-market interpretations.
-%
-Distinguishing among these channels is the analytical contribution of
-the structural model in companion work; this paper documents the
-regularity, not its mechanism
+The two-period IRF structure --- positive at $h=1$, reversing at
+$h \approx 15$--$25$ --- is consistent with multiple distinct
+economic mechanisms operating within the disruption window: a
+supply-shock channel at short horizons followed by additional
+channels at medium horizons whose structural decomposition is
+reserved for future work \claimref{pap_horizon_justification}.
+A positive Brent response at $h=1$ across four geographically
+distinct chokepoint events indicates the regularity is not specific
+to the 2026 Hormuz crisis
+\claimref{cross_event_consistency_family_b}. Cross-event consistency
+of the short-horizon-positive, medium-horizon-reversal pattern
+across four geographically distinct chokepoint events suggests the
+$h=5$ break and the medium-horizon reversals are general features
+of commodity supply disruption dynamics rather than artifacts of
+the Hormuz 2026 event.
+
+The temporal coincidence of the $h=10$--$25$ reversal window with
+the March~11, 2026 SPR/IEA release announcement and subsequent
+policy responses is suggestive but does not constitute structural
+identification: the same data are consistent with policy-response,
+demand-destruction, and financial-market interpretations.
+Distinguishing among these channels is the analytical contribution
+of the structural model in companion work. We document the
+regularity here; characterizing its mechanism is left to that work
 \claimref{cross_event_consistency_family_b}.
 
 \paragraph{Crude inventory build and SPR drawdown.}
@@ -118,40 +106,35 @@ structural question reserved for companion work
 The clean-window pre-trend test produces a Brent coefficient of
 $+2.897$ ($t = +1.73$) that exceeds the event-window response of
 $+2.067$ in absolute magnitude. The coefficient does not reach
-conventional significance, but its size means we cannot rule out that
-a portion of the Brent event-window response captures the marginal
-response of a pre-existing Hormuz risk premium rather than the full
-causal effect of the transit disruption
-\claimref{brent_clean_window_marginal}.
-%
-We address this concern through the cross-event consistency check
+conventional significance, but its size means we cannot rule out
+that a portion of the Brent event-window response captures the
+marginal response of a pre-existing Hormuz risk premium rather than
+the full causal effect of the transit disruption
+\claimref{brent_clean_window_marginal}. We address this concern
+through the cross-event consistency check
 (Section~\ref{sec:id:evidence}), which is partial: the four-event
 pooled coefficient is positive but not significant at $G = 4$
 clusters (Table~\ref{tab:pooled_cross_event})
-\claimref{pooled_cross_event_brent_h1}.
-%
-The within-Hormuz LP evidence for Brent should therefore be read as
-suggestive rather than dispositive; the methodological contributions
-(the eight-chokepoint placebo and the freely-accessible data
-architecture) are the paper's primary deliverables.
+\claimref{pooled_cross_event_brent_h1}. The within-Hormuz LP
+evidence for Brent is therefore suggestive rather than dispositive;
+the methodological contributions --- the eight-chokepoint placebo
+and the freely-accessible data architecture --- are the paper's
+primary deliverables.
 
 \paragraph{Parametric--permutation gap.}
-The parametric HAC $p = 0.015$ and permutation $p = 0.073$ diverge by
-roughly 5 percentage points, reflecting finite-sample behaviour with
-$T \approx 76$ post-event observations \claimref{permutation_pvalue}.
-%
-The gap is expected to narrow as the event window extends.
+The parametric HAC $p = 0.015$ and permutation $p = 0.073$ diverge
+by roughly 5 percentage points, reflecting finite-sample behaviour
+with $T \approx 76$ post-event observations
+\claimref{permutation_pvalue}. The gap is expected to narrow as the
+event window extends.
 
 \paragraph{Small post-event sample.}
-The event window contains roughly 64 trading days as of 2026-05-04
-(the data cutoff for this paper).
-%
-Re-estimation with an extended post-event window is planned as
-additional post-event data accumulate.
+The event window contains roughly 64 trading days as of 2026-05-04,
+the data cutoff for this paper. Re-estimation with an extended
+post-event window is planned as additional data accumulate.
 
 \paragraph{Single-event primary identification.}
 The headline identification exploits a single event (Hormuz 2026).
-%
 Cross-event sign unanimity \claimref{RB1} is supportive but is a
 necessary, not sufficient, condition for the causal claim.
 
@@ -162,81 +145,65 @@ Structural interpretation of the chokepoint multiplier and welfare
 decomposition are deferred to future structural work, which will
 embed the Local Projection responses in a production-network model
 capable of identifying competing mechanisms for the medium-run
-reversal.
-%
-Cross-method monthly evidence on macroeconomic outcomes will be
-reported as additional post-event data accumulate.
-%
-The instrument construction methodology (converting public PortWatch
+reversal. Cross-method monthly evidence on macroeconomic outcomes
+will be reported as additional post-event data accumulate. The
+instrument construction methodology --- converting public PortWatch
 AIS data into a daily Local Projection shock measure with a
-chokepoint-placebo validation) is intended as a reproducible template
-for future studies of disruptions at other maritime passages.
+chokepoint-placebo validation --- is intended as a reproducible
+template for future studies of disruptions at other maritime
+passages.
 
 %%─────────────────────────────────────────────────────────────────────
 \section{Conclusion}\label{sec:conclusion}
 
 We estimate the daily financial-market response to the February~28,
-2026 Strait of Hormuz closure using LP-OLS with the PortWatch transit
-collapse intensity as the shock measure.
-%
-Identification rests on the near-total specificity of the transit
-collapse to Hormuz: an order-of-magnitude separation from the
-runner-up chokepoint in an 18-chokepoint contemporaneous placebo
-\claimref{D2}.
-%
-At the one-day horizon, Brent crude rises $+2.07\%$, oil-market
-implied volatility (OVX) rises $+1.99$ points, and all six blueprint
-outcomes respond in their expected direction \claimref{R7}.
-%
-These responses are robust to specification choice and replicate in
-sign across four independent chokepoint disruption episodes
-\claimref{RB1}.
-%
-A two-period impulse response structure (positive at $h=1$, reversing
-at $h=15$--$25$) is documented as an empirical regularity whose
-structural interpretation is deferred to future work.
+2026 Strait of Hormuz closure using LP-OLS with the PortWatch
+transit collapse intensity as the shock measure. Identification
+rests on the near-total specificity of the transit collapse to
+Hormuz: an order-of-magnitude separation from the runner-up
+chokepoint in an 18-chokepoint contemporaneous placebo
+\claimref{D2}. At the one-day horizon, Brent shows a response of
+$+2.07\%$, oil-market implied volatility (OVX) rises $+1.99$
+points, and all six blueprint outcomes respond in their expected
+direction \claimref{R7}. These responses are robust to specification
+choice and replicate in sign across four independent chokepoint
+disruption episodes \claimref{RB1}. A two-period impulse response
+structure (positive at $h=1$, reversing at $h=15$--$25$) is
+documented as an empirical regularity whose structural
+interpretation is deferred to future work.
 
 The methodology developed in this paper enables several classes of
-policy analysis that have previously been gated by data accessibility.
-%
-Counterfactual evaluation of strategic petroleum reserve releases,
-valuation of infrastructure resilience investments such as alternative
-pipeline routing, and stress-testing of supply chains against
-chokepoint disruptions all require the kind of high-frequency,
-vessel-typed transit data that this paper assembles from
-freely-accessible public sources.
-%
-We do not advance specific policy recommendations here. The
-reduced-form evidence presented documents the empirical regularities a
-policy-relevant structural model must rationalize, and that
-rationalization is the subject of forthcoming work
+policy analysis previously gated by data accessibility:
+counterfactual evaluation of strategic petroleum reserve releases,
+valuation of infrastructure resilience investments such as
+alternative pipeline routing, and stress-testing of supply chains
+against chokepoint disruptions. Each requires the kind of
+high-frequency, vessel-typed transit data this paper assembles from
+freely-accessible public sources. We do not advance specific policy
+recommendations. The reduced-form evidence documents the empirical
+regularities a policy-relevant structural model must rationalize;
+that rationalization is the subject of forthcoming work
 \claimref{methodology_enables_policy_analysis}.
 
-This paper contributes to three literatures.
-%
-To the macroeconomic oil-supply literature exemplified by
-\citet{hamilton_1983_jpe}, \citet{kilian_2009_aer}, and
-\citet{kanzig_2021_aer}, it adds a daily-frequency,
-geographically-localized identification strategy that complements
-quarterly VAR-based approaches and OPEC-announcement event studies.
-The chokepoint disruption is a different kind of identifying variation
-than aggregate supply shocks or news shocks, and our methodology is
-tailored to that variation.
-%
-To the maritime econometrics literature exemplified by
-\citet{cerdeiro_2020_imf_wp_ais} and \citet{komaromi_2022_imf_wp}, it
-adds a Local Projection identification framework with a transferable
-instrument-validation tool (the eight-chokepoint placebo) and shows
-that public-data sources are sufficient for the chokepoint
-econometric pipeline.
-%
-To the broader event-study methodology literature, it offers a
-transparency template (a fully-documented provenance chain from raw
-data to typeset tables) that we hope will become more common in
-empirical macroeconomics.
-%
-The paper deliberately stops at reduced-form. Structural decomposition
-of the two-period response, calibration of the chokepoint multiplier
-as a structural object, and welfare counterfactuals are the subject
-of forthcoming structural work
+The paper contributes to three literatures. To the macroeconomic
+oil-supply literature exemplified by \citet{hamilton_1983_jpe},
+\citet{kilian_2009_aer}, and \citet{kanzig_2021_aer}, it adds a
+daily-frequency, geographically-localized identification strategy
+that complements quarterly VAR-based approaches and OPEC-announcement
+event studies. The chokepoint disruption is a different kind of
+identifying variation from aggregate supply shocks or news shocks,
+and our methodology is tailored to that variation. To the maritime
+econometrics literature exemplified by \citet{cerdeiro_2020_imf_wp_ais}
+and \citet{komaromi_2022_imf_wp}, it adds a Local Projection
+identification framework with a transferable instrument-validation
+tool (the eight-chokepoint placebo) and shows that public-data
+sources are sufficient for the chokepoint econometric pipeline. To
+the broader event-study methodology literature, it offers a
+transparency template --- a documented provenance chain from raw
+data to typeset tables --- that we hope will become more common in
+empirical macroeconomics. The paper deliberately stops at
+reduced-form. Structural decomposition of the two-period response,
+calibration of the chokepoint multiplier as a structural object,
+and welfare counterfactuals are the subject of forthcoming
+structural work
 \claimref{three_literature_contribution_positioning}.
