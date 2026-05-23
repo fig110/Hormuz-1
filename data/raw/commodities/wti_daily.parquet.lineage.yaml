@@ -1,0 +1,11 @@
+artifact_id: wti_daily_fred
+produced_at: '2026-05-23T23:06:17Z'
+produced_by:
+  script_path: code/01_acquire/commodities/wti.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: fred:DCOILWTICO
+  sha256: n/a (live FRED endpoint)
+  role: WTI daily spot, $/bbl
+pap_version: exploratory
+seed: null

@@ -1,0 +1,11 @@
+artifact_id: jkm_daily_proxy
+produced_at: '2026-05-23T23:07:04Z'
+produced_by:
+  script_path: code/01_acquire/commodities/jkm.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: yfinance:JKM=F
+  sha256: n/a (live endpoint)
+  role: JKM LNG futures settlement (proxy for Platts JKM assessment)
+pap_version: exploratory
+seed: null

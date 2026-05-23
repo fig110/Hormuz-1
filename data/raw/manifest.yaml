@@ -1,3 +1,19 @@
+# data/raw/manifest.yaml — provenance registry for data this repo fetches
+#
+# Schema per entry:
+#   dataset_id:                    short snake_case identifier (replaces legacy "tag" field)
+#   path:                          relative path from repo root
+#   source_url:                    direct URL used for download
+#   fetch_date:                    ISO 8601 datetime of download
+#   sha256:                        hex digest of file on disk; recompute with sha256sum
+#   intended_use:                  one-sentence description of how this file feeds the analysis
+#   license_note:                  terms of use / redistribution restrictions
+#   parent_repo_equivalent_id_if_any: dataset_id in ../../Data/manifest.json if an equivalent
+#                                     inherited dataset exists (null otherwise)
+#
+# Authoritative provenance for INHERITED data is ../../Data/manifest.json.
+# Only files fetched by THIS repo appear here.
+
 files:
 - dataset_id: brent_intraday_5m
   path: data/raw/A/brent_intraday_5m.csv
@@ -44,10 +60,10 @@ files:
   license_note: Yahoo Finance data (^STOXX ticker, fetched 2026-05-04T18:31:20Z).
     File is frozen — yfinance ^STOXX subsequently returned 0 rows (ticker delisted).
     Stooq.com alternative blocked by CAPTCHA-gated API key requirement (validated
-    2026-05-06; see code/01_acquire/validate_stoxx_stooq.py). Academic use of
-    Yahoo Finance daily closing prices is standard in JFE, RFS, JoF; the
-    restriction refers to commercial bulk redistribution. Replication package
-    will document this file and instruct users to re-download from Yahoo Finance.
+    2026-05-06; see code/01_acquire/validate_stoxx_stooq.py). Academic use of Yahoo
+    Finance daily closing prices is standard in JFE, RFS, JoF; the restriction refers
+    to commercial bulk redistribution. Replication package will document this file
+    and instruct users to re-download from Yahoo Finance.
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - daily_lp_iv_panel
@@ -84,14 +100,146 @@ files:
   sha256: 2a8c673bae3245da5d8ace4c6cadbc4244a3bcbbb55d1d8634f9629d6674bbb8
   intended_use: Brent crude futures term-structure (front-month vs deferred-contract
     closes) for Item 5 descriptive paragraph on backwardation deepening around the
-    2026-02-28 Hormuz event; 105 trading days over 2025-12-01 → 2026-05-04. The
-    prompt's primary M3 candidate BZM26.NYM (June 2026 Brent) returned HTTP 404 at
-    fetch time; the script's documented BZM26/BZN26/BZU26 fallback list selected
-    BZN26 (July 2026) by best event-window coverage (95.5%).
+    2026-02-28 Hormuz event; 105 trading days over 2025-12-01 → 2026-05-04. The prompt's
+    primary M3 candidate BZM26.NYM (June 2026 Brent) returned HTTP 404 at fetch time;
+    the script's documented BZM26/BZN26/BZU26 fallback list selected BZN26 (July 2026)
+    by best event-window coverage (95.5%).
   license_note: Yahoo Finance / yfinance gratis-not-libre; redistribution constraint
-    extends the Appendix A §A.6 STOXX 600 caveat to cover these Brent futures
-    symbols (no new license posture introduced — replicators must re-fetch from
-    Yahoo Finance themselves).
+    extends the Appendix A §A.6 STOXX 600 caveat to cover these Brent futures symbols
+    (no new license posture introduced — replicators must re-fetch from Yahoo Finance
+    themselves).
   parent_repo_equivalent_id_if_any: null
   consumed_by:
   - fig_brent_term_structure
+- dataset_id: brent_daily_fred
+  path: data/raw/commodities/brent_daily.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU
+  fetch_date: '2026-05-23T23:06:12Z'
+  sha256: 638da9efdbe66ba18951de33f366f5d56e72872127edef9cb76ac76793d5824a
+  intended_use: Daily Brent crude spot (FRED DCOILBRENTEU); outcome y_c,t for the
+    cross-sectional dose-response design (flagship Phase 3); crude reference commodity
+    for the gas placebo (Phase 3 within-commodity geographic placebos).
+  license_note: U.S. government data, public domain (EIA via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: wti_daily_fred
+  path: data/raw/commodities/wti_daily.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO
+  fetch_date: '2026-05-23T23:06:17Z'
+  sha256: bfee1797cf2a57dd1ab3d6c3d0c9f08bbc7e851d68c90c372cbc2cb7d5c040a9
+  intended_use: Daily WTI crude spot (FRED DCOILWTICO); paired with Brent for the
+    Brent-WTI spread test (Phase 0 Claim 9) and the within-crude geographic placebo
+    (Phase 3).
+  license_note: U.S. government data, public domain (EIA via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: henry_hub_daily_fred
+  path: data/raw/commodities/henry_hub_daily.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP
+  fetch_date: '2026-05-23T23:06:19Z'
+  sha256: e42e0cc7959b10c682dccbd0dc25d7b8585d9c1f9ff668013e88d51a16b326b0
+  intended_use: Daily Henry Hub natural gas spot (FRED DHHNGSP); the U.S. domestic
+    leg of the within-commodity gas placebo (Henry Hub vs JKM vs TTF, Phase 3); Phase
+    0 Claim 2 backing dataset.
+  license_note: U.S. government data, public domain (EIA via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: diesel_daily_fred
+  path: data/raw/commodities/diesel_daily.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DDFUELNYH
+  fetch_date: '2026-05-23T23:06:22Z'
+  sha256: 48abc3d3fbf562e4e8c82f1c4f183da3d394ba8a50483a9d5ecf15021135d497
+  intended_use: Daily ULSD No.2 Diesel NY Harbor spot (FRED DDFUELNYH); downstream
+    refined-product outcome for the cross-sectional dose-response (Phase 3).
+  license_note: U.S. government data, public domain (EIA via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: ttf_daily_yfinance
+  path: data/raw/commodities/ttf_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance TTF=F, interval=1d)
+  fetch_date: '2026-05-23T23:06:55Z'
+  sha256: 8ad266589b06441ce9a300fe27cc8312ac4154a355851f4b018c62ce204c5ffa
+  intended_use: Daily ICE Dutch TTF natural gas front-month (Yahoo TTF=F); European
+    leg of the within-commodity gas placebo (Phase 3); Phase 0 Claim 4 backing dataset.
+  license_note: Yahoo Finance gratis-not-libre; replication-package note extends the
+    Appendix A §A.6 STOXX 600 caveat to TTF=F.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: cbot_wheat_daily_yfinance
+  path: data/raw/commodities/cbot_wheat_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance ZW=F, interval=1d)
+  fetch_date: '2026-05-23T23:07:00Z'
+  sha256: 7ec488f792d89391bbc48ec64de85df27e6f46a3d71f15ec4876c43e9ed30bba
+  intended_use: Daily CBOT wheat front-month (Yahoo ZW=F); food-grain outcome for
+    the cross-sectional dose-response (Phase 3). Wheat's Hormuz transit share is low
+    so its β should be modest, anchoring the low end of the cross-sectional curve.
+  license_note: Yahoo Finance gratis-not-libre; replication-package note extends the
+    Appendix A §A.6 STOXX 600 caveat to ZW=F.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: jkm_daily_proxy
+  path: data/raw/commodities/jkm_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance JKM=F, interval=1d)
+  fetch_date: '2026-05-23T23:07:04Z'
+  sha256: aac83cf9d7a0662ec0fee4d3c959954629b16c8784369b70846fc85cdc4e8260
+  intended_use: Daily JKM LNG futures settlement, proxy for paywalled S&P Global Platts
+    JKM assessment; Asian leg of the gas placebo (Phase 3); Phase 0 Claim 3 backing
+    dataset. Proxy decision ratified in PI direction (Phase 0 reply, Decision B).
+  license_note: Yahoo Finance / stooq gratis-not-libre. The underlying Platts JKM
+    assessment is paywalled and not redistributable; the CME-listed futures settlement
+    to that assessment is publicly available and is used as the daily proxy.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: gold_daily_comex
+  path: data/raw/commodities/gold_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance GC=F, interval=1d)
+  fetch_date: '2026-05-23T23:14:22Z'
+  sha256: 99af164706398fae8b91f70ade17033fc9ef851146e0862cd45b88f24d27ff71
+  intended_use: 'Daily COMEX gold futures continuous front-month (yfinance GC=F).
+    Pivot from Phase 0 plan: FRED GOLDAMGBD228NLBM is discontinued. CME gold settlement
+    is publicly available and is used as the daily proxy. Phase 3 cross-sectional
+    outcome — gold β anchors the low-Hormuz-exposure end of the design.'
+  license_note: Yahoo Finance gratis-not-libre; the underlying COMEX settlement is
+    publicly listed by CME. Proxy use ratified per Phase 0 Decision B.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: iron_ore_daily_proxy
+  path: data/raw/commodities/iron_ore_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance TIO=F, interval=1d)
+  fetch_date: '2026-05-23T23:14:26Z'
+  sha256: 0cd99e0481f4e8122cb48aa3735760ed399481a853d68ccf461d30f01299c8ee
+  intended_use: Daily NYMEX TSI Iron Ore 62% Fe CFR China futures (yfinance TIO=F).
+    Pivot from Phase 0 plan SGX FEF (which returned 0 rows from yfinance and stooq
+    in this environment). Both contracts price the same underlying physical assessment
+    (62% Fe CFR China); the CME-cleared TIO is the working free proxy. Low-Hormuz-exposure
+    industrial outcome for the Phase 3 cross-section.
+  license_note: Yahoo Finance gratis-not-libre; underlying CME-cleared settlement
+    is publicly listed. Proxy use ratified per Phase 0 Decision B.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: iea_omr_march_2026_pdf
+  path: data/raw/F/iea_omr_march_2026.pdf
+  source_url: https://iea.blob.core.windows.net/assets/a25ddf53-cd6c-4910-ac90-16bfd28399e7/-12MAR2026_OilMarketReport.pdf
+  fetch_date: '2026-05-23T23:16:48Z'
+  sha256: 938c2749df0d07e737714f39adcdb1c00f4807982c698731ec6680e33b818218
+  intended_use: IEA Oil Market Report 12 March 2026, primary source for Phase 0 Claim
+    8 verbatim "largest supply disruption in the history of the global oil market"
+    and Phase 0 Claim 7 corroboration of the 400 mb release.
+  license_note: IEA publications — citation required; redistribution restricted per
+    IEA terms.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: iea_gmr_q2_2026_pdf
+  path: data/raw/F/iea_gmr_q2_2026.pdf
+  source_url: https://iea.blob.core.windows.net/assets/8a1b93f9-d096-4dcd-b29a-77613f201ecc/GasMarketReport,Q2-2026.pdf
+  fetch_date: '2026-05-23T23:16:48Z'
+  sha256: 4b9002bb6ee31a6b0235cc8609273bb3aee51c0e2fedeb97322094debb8705a9
+  intended_use: 'IEA Gas Market Report Q2-2026, primary source for Phase 0 Claim 3
+    (JKM ~$21/MMBtu March average) and Claim 4 (TTF monthly level partial verification).
+    Closes Phase 0 open item C: PDF SHA-256 captured on direct fetch from iea.blob.core.windows.net
+    (HTTP 200) after the iea.org/reports landing page returned 403 in both Phase 0
+    and Phase 1 re-fetch attempts.'
+  license_note: IEA publications — citation required; redistribution restricted per
+    IEA terms.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []

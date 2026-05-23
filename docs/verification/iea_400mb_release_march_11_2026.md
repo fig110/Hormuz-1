@@ -21,3 +21,13 @@ news page itself returned HTTP 403 on direct WebFetch from the agent's
 endpoint at fetch time, so the corroborating evidence is the IEA OMR PDF
 page 3 verbatim + multiple secondary press reports (Bloomberg, USNews,
 Reuters, RTÉ) that cite the IEA 11 March announcement.
+
+**Phase 1 retry (2026-05-24):** The iea.org/news/ landing page still returned
+HTTP 403 on plain curl re-fetch (persistent block on iea.org/news/ from this
+environment). Status remains: primary-of-record is the IEA OMR 12 March 2026
+PDF (`data/raw/F/iea_omr_march_2026.pdf`, SHA-256
+`938c2749df0d07e737714f39adcdb1c00f4807982c698731ec6680e33b818218`, manifest
+entry `iea_omr_march_2026_pdf`) page 3 verbatim plus multiple consistent
+secondary reports. PI flag: the 11 March news landing page is functionally
+inaccessible from this environment despite being public; the OMR PDF carries
+the underlying fact at primary status, so no further escalation is needed.

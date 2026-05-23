@@ -1,0 +1,11 @@
+artifact_id: iron_ore_daily_proxy
+produced_at: '2026-05-23T23:14:26Z'
+produced_by:
+  script_path: code/01_acquire/commodities/iron_ore.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: yfinance:TIO=F
+  sha256: n/a (live endpoint)
+  role: NYMEX TSI Iron Ore 62% Fe CFR China futures daily
+pap_version: exploratory
+seed: null

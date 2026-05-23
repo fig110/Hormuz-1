@@ -1,0 +1,11 @@
+artifact_id: gold_daily_comex
+produced_at: '2026-05-23T23:14:22Z'
+produced_by:
+  script_path: code/01_acquire/commodities/gold.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: yfinance:GC=F
+  sha256: n/a (live endpoint)
+  role: COMEX gold front-month futures daily, USD/oz
+pap_version: exploratory
+seed: null

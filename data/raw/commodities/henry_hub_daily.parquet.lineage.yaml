@@ -1,0 +1,11 @@
+artifact_id: henry_hub_daily_fred
+produced_at: '2026-05-23T23:06:19Z'
+produced_by:
+  script_path: code/01_acquire/commodities/henry_hub.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: fred:DHHNGSP
+  sha256: n/a (live FRED endpoint)
+  role: Henry Hub daily spot, $/MMBtu
+pap_version: exploratory
+seed: null

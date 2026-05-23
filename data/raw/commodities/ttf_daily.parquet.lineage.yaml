@@ -1,0 +1,11 @@
+artifact_id: ttf_daily_yfinance
+produced_at: '2026-05-23T23:06:55Z'
+produced_by:
+  script_path: code/01_acquire/commodities/ttf.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: yfinance:TTF=F
+  sha256: n/a (live Yahoo endpoint)
+  role: ICE Dutch TTF natural gas front-month, €/MWh
+pap_version: exploratory
+seed: null

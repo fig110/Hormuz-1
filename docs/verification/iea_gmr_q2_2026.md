@@ -19,6 +19,17 @@ price-level component of kill-list Claim 3. The "+76% first week TTF" and
 "+34% YoY monthly" framing in Claim 4 is NOT directly supported by the
 IEA primary; the IEA documents the directionally consistent +1-2 month
 spike to ~$18/MMBtu (a partial verification). Direct fetch of the IEA
-report page returned HTTP 403 from the agent's endpoint at fetch time;
+report landing page returned HTTP 403 from the agent's endpoint at fetch time;
 the figures here are corroborated against multiple secondary outlets that
 attribute them verbatim to the IEA Q2-2026 GMR.
+
+**Phase 1 upgrade (2026-05-24):** Closes Phase 0 open item C. The IEA Q2-2026
+GMR PDF was directly downloaded from `iea.blob.core.windows.net` (HTTP 200)
+into `data/raw/F/iea_gmr_q2_2026.pdf`; SHA-256 =
+`4b9002bb6ee31a6b0235cc8609273bb3aee51c0e2fedeb97322094debb8705a9`. Manifest
+entry `iea_gmr_q2_2026_pdf`. The Phase 1 re-fetch of the
+`iea.org/reports/gas-market-report-q2-2026` landing page still returned HTTP
+403 in this environment (persistent Cloudflare-style block on iea.org/reports/
+and iea.org/news/, but the blob asset endpoints respond 200 normally). This
+upgrades the Phase 0 access status from secondary-corroborated to
+**true-primary** for the figures cited.

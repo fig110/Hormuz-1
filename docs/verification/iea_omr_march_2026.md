@@ -24,5 +24,13 @@ outside the Middle East, but roughly 35% of global seaborne crude trade";
 "refined product flows of 3.3 mb/d and LPG flows of 1.5 mb/d"; LPG and
 naphtha export volume impact of 1.5 mb/d and 1.2 mb/d respectively. Licence:
 IEA publications, redistribution under IEA terms (citation required, full
-reproduction restricted). The PDF SHA-256 will be computed if Phase 1
-ingests the file into `data/raw/`.
+reproduction restricted).
+
+**Phase 1 upgrade (2026-05-24):** PDF directly downloaded from
+`iea.blob.core.windows.net` (HTTP 200) into `data/raw/F/iea_omr_march_2026.pdf`;
+SHA-256 = `938c2749df0d07e737714f39adcdb1c00f4807982c698731ec6680e33b818218`.
+Manifest entry `iea_omr_march_2026_pdf`. This upgrades the Phase 0 access
+status from secondary-corroborated (the iea.org/reports landing page returned
+403 in both Phase 0 and Phase 1 re-fetch) to **true-primary** — the blob
+endpoint serves the same PDF the landing page would have linked to, with the
+file hash now committed for replication.

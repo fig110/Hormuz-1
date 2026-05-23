@@ -1,0 +1,11 @@
+artifact_id: cbot_wheat_daily_yfinance
+produced_at: '2026-05-23T23:07:00Z'
+produced_by:
+  script_path: code/01_acquire/commodities/cbot_wheat.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: yfinance:ZW=F
+  sha256: n/a (live Yahoo endpoint)
+  role: CBOT wheat front-month daily, cents/bu
+pap_version: exploratory
+seed: null

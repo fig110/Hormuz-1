@@ -1,0 +1,11 @@
+artifact_id: diesel_daily_fred
+produced_at: '2026-05-23T23:06:22Z'
+produced_by:
+  script_path: code/01_acquire/commodities/diesel.py
+  git_sha: 5f5185c60bf2b5d06d166acfaee9b1ed4bd17089
+inputs:
+- source: fred:DDFUELNYH
+  sha256: n/a (live FRED endpoint)
+  role: ULSD NY Harbor daily spot, $/gal
+pap_version: exploratory
+seed: null
