@@ -240,3 +240,55 @@ The verifier-agent Check #6 (frozen artifact metadata) is extended to require th
 The catalog is forward-looking plumbing — it records *planned* claims for human authorship per CLAUDE.md §2 (the agent does not write paper claims, only their structural mapping). Phase 9 manuscript assembly walks the catalog forward to draft each section against the locked / promoted artifacts.
 
 This rule was added in Session 4.12 to prevent reverse-engineering of provenance during manuscript assembly.
+
+## §15 — Flagship Fork Protocol
+
+### §15.1 Purpose
+
+The project has pivoted from a three-paper series to a single flagship paper (cross-commodity dose-response identification of a maritime-chokepoint supply shock), targeting AEJ:Macroeconomics. The original time-series Local Projection paper ("Paper 1") is frozen and folded into the flagship as the motivating single-asset case. This section defines the scope partition, the read-only rule, the catalog scope field, and the verification-first data gate that keep the repository — and therefore the replication package — clean.
+
+### §15.2 Scope partition
+
+Every path in the repository belongs to exactly one scope. The catalog (`docs/paper_use_catalog.md`) records the scope of every artifact via a `scope` field.
+
+| Scope | Paths (non-exhaustive) | Mutability |
+|---|---|---|
+| `shared` | `code/01_acquire`, `code/02_build`, `shared.py`, HAC / wild-cluster-bootstrap utilities | Extend additively. Do not destructively alter logic the frozen paper depends on. |
+| `paper1-frozen` | `papers/paper1/`, `code/03_estimate/` | **READ-ONLY.** Copy from, never edit in place. |
+| `flagship` | `papers/flagship/`, `code/08_cross_commodity/` | Active development. |
+| `archived` | Romano-Wolf / FWER apparatus, kitchen-sink robustness battery | Retained for audit trail; marked `status: archived`; not used in the flagship and not deleted. |
+
+### §15.3 Read-only rule (frozen scope)
+
+`papers/paper1/` and `code/03_estimate/` are frozen at git tag `paper1-frozen-v6` (recovery branch `paper1-archive`). To reuse their content in the flagship, **copy** the relevant file or fragment into the `flagship` scope and adapt the copy. **Editing a frozen path in place is a surface-and-stop condition** — stop and surface for direction rather than proceeding.
+
+Rationale: the frozen paper must remain a legible, citeable artifact, and the replication package must show a clean separation between the superseded single-asset analysis and the flagship cross-sectional analysis.
+
+### §15.4 Catalog scope field
+
+Every catalog row carries `scope ∈ {shared, paper1-frozen, flagship, archived}`. Existing rows are tagged during the pivot. Every new flagship artifact is born tagged `flagship`. A reviewer (or any agent) can filter the catalog by scope to see exactly what is load-bearing for the submission.
+
+### §15.5 Verification-first data gate (Phase 0)
+
+No external factual claim or data series enters the flagship as a usable input until it has a **primary-source provenance file** under `docs/verification/`. This applies with particular force to figures originating from AI-generated research summaries, which may be confabulated.
+
+Each load-bearing external claim is classified:
+- **CONFIRMED** — primary source located; provenance file created (bibkey, source URL, fetch date, ≤15-word verbatim snippet, cited_by).
+- **KILLED** — primary source contradicts the claim or cannot be located.
+- **UNVERIFIABLE** — no accessible primary source exists.
+
+A data series must additionally be **reproducibly acquirable** through a documented, accessible source (the standard set by PortWatch and FRED) to anchor identification. A real-but-unacquirable series is flagged and may not silently enter the analysis.
+
+KILLED or UNVERIFIABLE load-bearing claims are surfaced for PI direction before the dependent analysis proceeds.
+
+### §15.6 Verifier extension
+
+The pre-commit verifier is extended for `flagship`-scope commits to enforce §15.5: a commit introducing a new data series or external figure must reference a corresponding provenance file. Existing pre-commit checks (forbidden content, citation provenance, lineage integrity, AI-governance claimref resolution) continue to apply unchanged.
+
+### §15.7 AI-use disclosure
+
+The paper is heavily AI-assisted in drafting and analysis orchestration. The resolution is disclosure per the target journal's policy, not detector evasion. Before submission, confirm the current AEA / AEJ:Macroeconomics AI-use disclosure requirement and prepare compliant disclosure language. Prose quality is pursued for its own sake (clear economics writing), not to defeat detection.
+
+### §15.8 Superseded roadmap
+
+`papers/SERIES_PLAN.md` (the original three-paper roadmap) is superseded by the single-flagship plan and is rewritten as part of the pivot. Until rewritten, it is non-authoritative; the flagship onboarding brief and this addendum govern.
