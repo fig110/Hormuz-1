@@ -15,20 +15,74 @@ nine landed cleanly; three returned data-access constraints worth surfacing.
 
 ## 1. Acquired series (9/12)
 
-| # | Commodity | Source | Manifest dataset_id | Rows | Event-window coverage | Sanity-check |
-|---|---|---|---|---|---|---|
-| 1 | Brent | FRED `DCOILBRENTEU` | `brent_daily_fred` | 9,893 | 63/66 (95.5%) | pre $69.94 → ev-week $85.28 |
-| 2 | WTI | FRED `DCOILWTICO` | `wti_daily_fred` | 10,163 | 64/66 | pre $63.31 → ev-week $78.37 |
-| 3 | Henry Hub | FRED `DHHNGSP` | `henry_hub_daily_fred` | 7,373 | 64/66 | pre $6.40 → ev-week $2.99 (post-winter-spike fall consistent with Phase 0 Claim 2) |
-| 4 | Diesel | FRED `DDFUELNYH` | `diesel_daily_fred` | 5,000 | 64/66 | pre $2.44 → ev-week $3.36 |
-| 5 | Gold | Yahoo `GC=F` (COMEX) | `gold_daily_comex` | 1,103 | 64/66 (97.0%) | pre $4,979 → ev-week $5,147 |
-| 6 | TTF | Yahoo `TTF=F` | `ttf_daily_yfinance` | 1,103 | 64/66 | pre €34.56 → ev-week €50.34 |
-| 7 | CBOT Wheat | Yahoo `ZW=F` | `cbot_wheat_daily_yfinance` | 1,102 | 64/66 | pre 539¢ → ev-week 581¢ |
-| 8 | JKM | Yahoo `JKM=F` | `jkm_daily_proxy` | 1,102 | 64/66 | pre $10.93 → ev-week $15.09 |
-| 9 | Iron Ore | Yahoo `TIO=F` (NYMEX TSI) | `iron_ore_daily_proxy` | 1,102 | 64/66 | pre $102.47 → ev-week $100.45 |
+### 1.1 Inventory + coverage
 
-All nine pass sanity-check against Phase 0 verification: signs, magnitudes,
-and direction match expectations.
+| # | Commodity | Source | Manifest dataset_id | Rows | Coverage span | Event-window (2026-02-01 → 2026-05-04) |
+|---|---|---|---|---|---|---|
+| 1 | Brent | FRED `DCOILBRENTEU` | `brent_daily_fred` | 9,893 | 1987-05-20 → 2026-05-18 | 63/66 (95.5%) |
+| 2 | WTI | FRED `DCOILWTICO` | `wti_daily_fred` | 10,163 | 1986-01-02 → 2026-05-18 | 64/66 |
+| 3 | Henry Hub | FRED `DHHNGSP` | `henry_hub_daily_fred` | 7,373 | 1997-01-07 → 2026-05-18 | 64/66 |
+| 4 | Diesel | FRED `DDFUELNYH` | `diesel_daily_fred` | 5,000 | 2006-06-14 → 2026-05-18 | 64/66 |
+| 5 | Gold | Yahoo `GC=F` (COMEX front-month) | `gold_daily_comex` | 1,103 | 2022-01-03 → 2026-05-22 | 64/66 (97.0%) |
+| 6 | TTF | Yahoo `TTF=F` (ICE Dutch TTF) | `ttf_daily_yfinance` | 1,103 | 2022-01-03 → 2026-05-22 | 64/66 |
+| 7 | CBOT Wheat | Yahoo `ZW=F` | `cbot_wheat_daily_yfinance` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
+| 8 | JKM | Yahoo `JKM=F` (NYMEX-listed) | `jkm_daily_proxy` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
+| 9 | Iron Ore | Yahoo `TIO=F` (NYMEX TSI 62% Fe) | `iron_ore_daily_proxy` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
+
+### 1.2 Sanity-check (corrected — single explicit basis)
+
+Window basis: **pre-anchor** = last close on or before 2026-02-27;
+**event level** = mean close over the first 5 trading sessions from 2026-03-02
+(i.e. 2026-03-02 → 2026-03-06, n=5). Percent change is event-level vs
+pre-anchor.
+
+| # | Commodity | Unit | Pre-anchor (2026-02-27) | Event level (2026-03-02 → 2026-03-06 mean, n=5) | % change |
+|---|---|---|---|---|---|
+| 1 | Brent | $/bbl | 71.32 | 85.28 | **+19.58%** |
+| 2 | WTI | $/bbl | 66.96 | 78.37 | **+17.04%** |
+| 3 | Henry Hub | $/MMBtu | 2.990 | 2.992 | +0.07% |
+| 4 | Diesel | $/gal | 2.686 | 3.361 | **+25.13%** |
+| 5 | Gold (COMEX GC=F) | USD/oz | 5,230.50 | 5,146.68 | −1.60% |
+| 6 | TTF | EUR/MWh | 31.96 | 50.34 | **+57.50%** |
+| 7 | CBOT Wheat | cents/bu | 591.25 | 581.50 | −1.65% |
+| 8 | JKM | USD/MMBtu | 10.725 | 15.089 | **+40.69%** |
+| 9 | Iron Ore (TIO=F) | USD/t | 99.06 | 100.45 | +1.40% |
+
+Bold = primary-direction Phase 0 prediction reproduces sharply. All
+nine series are directionally and magnitudinally consistent with the
+Phase 0 verification once the basis is made explicit. The two negatives
+(gold −1.60%, wheat −1.65%) are first-week-only readings — the load-
+bearing gold finding (−13% across all of March) plays out over the
+full month, not the first 5 sessions; wheat similarly remains near-
+flat in the early window before drifting modestly higher. Both
+patterns are consistent with the low-Hormuz-exposure prediction.
+
+### 1.3 Henry Hub Feb-28-anchored check vs Phase 0 −9% (EIA TIE id=67604)
+
+The prior session's sanity column for Henry Hub ($6.40 → $2.99,
+"−53%, consistent with −9%") compared a *winter-peak pre-event mean*
+to a spring-trough event-week mean — not the basis EIA used. The
+correct check anchors on the last pre-event close and runs forward to
+the EIA reference week:
+
+- Pre-anchor (last close ≤ 2026-02-27): **$2.990/MMBtu** on 2026-02-27.
+- Week ending 2026-04-24 (EIA TIE id=67604 reference week) mean:
+  **$2.702/MMBtu** (n=5 trading days).
+- Cumulative change: **−9.63%** against the 2026-02-27 anchor.
+
+This reproduces the EIA "decreased 9% since February 28" figure to
+within 0.6 percentage points (essentially exact given the
+weekly-versus-end-of-week comparison). Phase 0 Claim 2 status:
+**CONFIRMED reproduced** on the corrected basis. Daily path through
+the period: HH was approximately flat (+0% to +7%) in the first 4
+weeks, then drifted down from late March, reaching −9.3% at 2026-04-17
+and −15.1% at 2026-04-24 (single-day reads; the −9.63% EIA-week mean
+sits between).
+
+The prior session's "consistent with −9%" annotation was wrong about
+the basis — the *winter-spike-vs-spring-trough* difference (−53%) is
+much larger than EIA's actual figure (−9%). The correct anchored basis
+reproduces EIA cleanly.
 
 **Phase 0 → Phase 1 acquisition pivots (both ratified per Phase 0 Decision B
 on settlement-proxy use):**
@@ -46,11 +100,73 @@ on settlement-proxy use):**
 
 ## 2. Surface-and-stops (3/12) — PI direction required
 
+### 2.1 Direct-exchange retry outcome (Phase 1 completion session, 2026-05-24)
+
+The Phase 1 completion session was directed to retry urea + ammonia from
+the **direct CME/SGX exchange settlement** sources rather than the Yahoo
+proxies used in the initial Phase 1 acquisition pass. The full endpoint
+inventory probed and the responses received:
+
+**CME — all endpoints HTTP 403 from this environment** (same Cloudflare-style
+block observed on `iea.org/reports/` and `iea.org/news/`):
+
+| Endpoint | HTTP | Bytes |
+|---|---|---|
+| `https://www.cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-egypt.settlements.html` | 403 | 602 |
+| `https://www.cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-egypt.quotes.html` | 403 | 602 |
+| `https://www.cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-egypt.html` | 403 | 602 |
+| `https://www.cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-middle-east.settlements.html` | 403 | 602 |
+| `https://www.cmegroup.com/markets/agriculture/fertilizer/ammonia-fob-middle-east.settlements.html` | 403 | 602 |
+| `https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/8847/FUT` (UFE product code 8847) | 403 | 602 |
+| `https://www.cmegroup.com/CmeWS/mvc/Quotes/Future/8847/G` | 403 | 602 |
+| `https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/SettlementsBeforeDate/8847/FUT/20260322` | 403 | 602 |
+
+**SGX — product landing pages reachable, data endpoints return "No Record Found"**:
+
+| Endpoint | HTTP | Outcome |
+|---|---|---|
+| `https://www.sgx.com/derivatives/products/sgxargusfobammoniamiddleeast` | 200 | JS-rendered shell; no inline data |
+| `https://www.sgx.com/derivatives/products/ammonia?cc=AMMF` | 200 | JS-rendered shell |
+| `https://links.sgx.com/1.0.0/derivatives-historical/AMMF` | 200 (2 KB) | "No Record Found" HTML |
+| `https://links.sgx.com/1.0.0/derivatives-historical/5840/AMMF` | 200 (2 KB) | "No Record Found" HTML |
+| `https://links.sgx.com/1.0.0/derivatives-daily/2026-05-22/AMMF.csv` | 404 | not at this path |
+| `https://links.sgx.com/1.0.0/derivatives-daily/2026-05-22/WEBPXTICK_DT.zip` | 200 (2 KB) | HTML error page disguised as zip (".zip" extension; actual content is `text/html` "No Record Found") |
+| `https://api2.sgx.com/sites/default/files/2026-05/EOD_AMMF.csv` | 404 | not at this path |
+
+**Third-party proxies probed for completeness** (these are *not* the direct
+exchange settlement — they're another redistribution tier the prompt asked
+not to chase, but recorded here for inventory):
+
+| Endpoint | HTTP | Bytes |
+|---|---|---|
+| `https://www.investing.com/commodities/urea-granular-fob-egypt-futures` | 404 | 204 KB (404 page) |
+| `https://www.investing.com/commodities/urea-granular-fob-egypt-futures-historical-data` | 404 | 204 KB (404 page) |
+| `https://www.investing.com/commodities/urea-granular-fob-middle-east-futures` | 200 | 1 MB (JS-rendered page; not the Egypt-FOB contract anyway) |
+| `https://api.investing.com/v1/instruments/historical/CME%3AUFE` | 404 | 48 bytes |
+
+**Conclusion**: the **direct CME settlement endpoints are entirely 403** from
+this environment (Cloudflare-style block on the whole `cmegroup.com`
+domain, mirroring the `iea.org/reports/` and `iea.org/news/` blocks
+documented in Phase 0). The **SGX product pages render with JavaScript
+only** — the data is JS-loaded from authenticated endpoints, and the
+legacy `links.sgx.com/1.0.0/derivatives-historical/` endpoints respond 200
+but with "No Record Found" HTML payloads (they appear to require either
+a different path structure or session authentication that is not
+documented publicly). No daily series for CME UFE or SGX/CME AMMF was
+obtainable as a free, exchange-direct settlement file.
+
+Per the prompt's explicit instruction, **no series was built from the
+two Argus anchor points and no interpolation was applied.** Both
+commodities remain surface-and-stopped, now with a confirmed two-pass
+record (Yahoo proxy stale + direct exchange blocked).
+
+### 2.2 Surface-and-stop status table
+
 | # | Commodity | Issue | PI options |
 |---|---|---|---|
-| 10 | Urea FOB Egypt | yfinance UFE=F has a stale cache: 0/66 event-window obs (last available date in fetched series 2025-11-26). Public Yahoo coverage of CME UFE has effectively stopped updating. No free CME UFE settlement bulk-download endpoint. | (a) approve a paid CME Direct-Exchange feed; (b) substitute weekly Argus-anchor-point series using the Phase 0 anchors ($482.50 on 27 Feb → $720 on 17 Mar per `docs/verification/argus_urea_egypt_feb27_mar17_2026.md`) and align the urea row of the cross-section to weekly cadence; (c) drop urea from the daily Phase 3 cross-section and use the Argus anchor-points only for a cross-event illustration. **Recommendation: (b)** — weekly-anchored urea preserves the highest-Hormuz-exposure point in the cross-section without paid data, at the cost of a one-row mixed-frequency alignment that the design can accommodate. |
-| 11 | Ammonia FOB Middle East | No free SGX AMMF / CME AMM daily proxy reachable from this environment (yfinance `AMMF=F` 404; yfinance `AMM=F` 404; stooq `ammf.f` 0 bytes). | Same three options as urea: (a) paid SGX/CME feed; (b) weekly Argus-anchor ($495 on 27 Feb → $600 on 18 Mar per `docs/verification/argus_ammonia_me_feb27_mar18_2026.md`); (c) drop ammonia. **Recommendation: (b)** — same reasoning as urea. Ammonia is the *highest-Hormuz-exposure* commodity in the cross-section after urea (IFPRI 29% / AFBF 30% Gulf export share); losing it would meaningfully reduce the cross-section's discriminating power. |
-| 12 | Naphtha | EIA Open Data v2 endpoint returned HTTP 403 for `RNAPHQS_NUS_DPG` (US Gulf Coast naphtha weekly spot) from this environment. yfinance `NAH=F` / `NA=F` both empty/404. stooq `nap.f` 0 bytes. **No interpolation was applied** per the prompt's hard rule. | (a) different EIA spot series ID — `EER_EPNAP_PF4_RGC_DPG` is the more recent EIA naming, or registering for an EIA API key (the v2 endpoint may require it from non-US ASNs); (b) accept weekly cadence for naphtha row of the cross-section; (c) drop naphtha. **Recommendation: (a) then (b)** — the EIA series exists publicly; the 403 is a network-position issue not a paywall. The PI's environment will likely retrieve it cleanly. If still 403, the IEA OMR PDF documents naphtha as one of the two largest LPG/naphtha export-volume hits (1.2 mb/d) so it is load-bearing for the design's interpretation. |
+| 10 | Urea FOB Egypt | (1st pass) yfinance UFE=F cache stale (0/66 event-window obs, last 2025-11-26). (2nd pass, this session) direct CME UFE settlement endpoints all HTTP 403 from this environment (entire `cmegroup.com` domain blocked); SGX UFE not listed (Urea Granular FOB Egypt is a CME-only contract). | (a) PI environment may bypass the CME Cloudflare block — re-run `code/01_acquire/commodities/urea_egypt.py` from PI's network position (Investing.com / Barchart third-party proxies also remain options but are not exchange-direct); (b) approve a paid CME Direct-Exchange feed; (c) weekly Argus-anchor series ($482.50 on 27 Feb → $720 on 17 Mar) with the urea row aligned to weekly cadence in the cross-section; (d) drop urea from Phase 3. **Recommendation: (a) first — the CME 403 mirrors the iea.org 403 pattern that the PI's environment may bypass.** If still 403, fall to (c). |
+| 11 | Ammonia FOB Middle East | (1st pass) yfinance AMMF=F / AMM=F both 404 / 0-byte stooq. (2nd pass, this session) SGX AMMF endpoints reachable (HTTP 200) but return "No Record Found" payloads; CME ammonia settlement pages all HTTP 403. | (a) PI environment may bypass the CME 403 block — re-run `code/01_acquire/commodities/ammonia_me.py` from PI's position; (b) approve a paid SGX/CME feed; (c) weekly Argus-anchor series ($495 on 27 Feb → $600 on 18 Mar); (d) drop ammonia. **Recommendation: (a) first.** Same reasoning: the SGX/CME-direct paths are the right primary, and the environment-specific block may not reproduce in the PI's network position. |
+| 12 | Naphtha | (1st pass) EIA Open Data v2 endpoint returned HTTP 403 for `RNAPHQS_NUS_DPG` from this environment; yfinance NAH=F / NA=F empty/404; stooq nap.f 0 bytes. No interpolation applied. (2nd pass) **NOT RE-ATTEMPTED this session** per Phase 1 completion prompt — PI is pursuing the EIA series from a different network position in parallel. | Held pending PI's parallel attempt. If the EIA series resolves from PI's environment, the existing `code/01_acquire/commodities/naphtha.py` will work unchanged. If not: (b) accept weekly cadence for naphtha row, (c) drop. |
 
 ---
 
@@ -154,50 +270,84 @@ all `scope: flagship`.
 
 ---
 
-## 6. PI judgment items (3 — all surface-and-stop resolutions)
+## 6. PI judgment items (updated after Phase 1 completion session)
+
+The two-pass record now strongly suggests the structural pattern: the
+underlying data is real and public; the daily-frequency exchange-direct
+endpoints (CME, SGX, EIA v2 from non-US ASN) implement Cloudflare-style
+blocks against unauthenticated automated clients that the PI's environment
+may not encounter.
 
 1. **Urea FOB Egypt** (catalog `flagship_urea_egypt_daily`, status `pending`).
-   Recommend option (b): weekly Argus-anchor series using the existing Phase 0
-   anchor points; align the urea row of the cross-section to weekly cadence.
-   Best preserves the highest-Hormuz-exposure point in the design without
-   paid data.
+   **First recommendation: (a)** — re-run
+   `code/01_acquire/commodities/urea_egypt.py` from the PI's network
+   position. If the CME 403 reproduces, fall to **(c)**: weekly
+   Argus-anchor series ($482.50 / 27 Feb → $720 / 17 Mar) with the urea
+   row aligned to weekly cadence in the Phase 3 cross-section. The
+   highest-Hormuz-exposure point is too load-bearing to drop on a
+   network-position constraint alone.
 
-2. **Ammonia FOB Middle East** (catalog `flagship_ammonia_me_daily`, status
-   `pending`). Recommend option (b): weekly Argus-anchor series. Same
-   reasoning as urea — ammonia is the second-highest Hormuz-exposure
-   commodity in the cross-section and dropping it materially reduces the
-   design's discriminating power.
+2. **Ammonia FOB Middle East** (catalog `flagship_ammonia_me_daily`,
+   status `pending`). Same recommendation chain: **(a)** PI environment
+   retry first, then **(c)** weekly Argus anchors ($495 / 27 Feb → $600 /
+   18 Mar). The SGX/CME-direct outcome from this environment (Cloudflare
+   block on CME + JS-only SGX pages + "No Record Found" SGX historical
+   endpoints) is a network-environment artifact rather than a true
+   data-availability gap.
 
-3. **Naphtha** (catalog `flagship_naphtha`, status `pending`). Recommend
-   option (a) first: the PI's environment will likely retrieve `RNAPHQS_NUS_DPG`
-   from EIA cleanly (the 403 here is network-position, not paywall). If
-   still 403, fall through to option (b): accept weekly cadence for the
-   naphtha row of the cross-section.
+3. **Naphtha** (catalog `flagship_naphtha`, status `pending`). **HELD**
+   per Phase 1 completion prompt — PI is pursuing the EIA series in
+   parallel. Not re-attempted this session.
 
-The three surface-and-stops share a structural pattern: the underlying
-data is real and public, but the *free daily endpoint* is not retrievable
-from this environment. The PI's environment may behave differently.
+4. **Henry Hub Phase 0 reproduction**. Confirming for the record:
+   the Feb-28-anchored, week-ending-2026-04-24 mean is **−9.63%**,
+   reproducing EIA TIE id=67604's "−9% since February 28" to within
+   0.6 pp. No surface-and-stop fired on this check; the prior session's
+   "consistent with −9%" annotation was on the wrong basis but the
+   underlying claim is correct on the right basis. No PI action needed
+   beyond noting the corrected sanity table in §1.2 / §1.3 of this report.
 
 ---
 
 ## 7. Surface-and-stop events fired
 
-Three (all documented in §2 above and as `pending` catalog rows). One
-explicit re-fetch retry (§3.1) — partial closure: blob assets accessible,
+Initial Phase 1 pass: three commodity surface-and-stops (urea, ammonia,
+naphtha) — all documented in §2 above and as `pending` catalog rows; one
+IEA re-fetch retry (§3.1) with partial closure: blob assets accessible,
 landing pages still 403.
+
+**Phase 1 completion pass (this session)**: two additional surface-and-
+stops fired on the direct-CME/SGX retry for urea and ammonia (§2.1
+above) — full endpoint inventory recorded; no series built from anchor
+points; no interpolation applied. Naphtha not re-attempted per prompt.
 
 ---
 
 ## 8. Bundle / state status
 
-Phase 1 deliverable is one scope-clean flagship commit. No edits to
-`papers/paper1/` (frozen), `code/03_estimate/` (frozen), or the existing
-contents of `code/01_acquire/` (shared — additive subdirectory only). The
-existing `papers/flagship/PI_ONBOARDING_SUPPLEMENT.md` is untracked and
-not touched this session; surfaced per CLAUDE.md §14.
+Phase 1 initial-pass deliverable (commit `abf1f13`, 2026-05-24): one
+scope-clean flagship commit; 9 acquired series + 3 surface-and-stops + 2
+IEA PDFs + provenance/catalog updates.
 
-Phase 2 (exposure-share construction) is gated on PI direction for the
-three surface-and-stopped series — particularly urea and ammonia, the
-highest-Hormuz-exposure commodities in the cross-section.
+Phase 1 completion-pass deliverable (this session, 2026-05-24):
+**no new acquired series** (urea/ammonia direct-exchange retry produced
+surface-and-stops on both); this report updated in place with (i) the
+corrected sanity table on the explicit pre-anchor / first-5-session basis
+(§1.2), (ii) the Henry Hub Feb-28-anchored reproduction of EIA's −9%
+target (§1.3), (iii) the full direct-exchange endpoint inventory and
+two-pass surface-and-stop record (§2.1), (iv) updated PI judgment items
+(§6).
+
+No edits to `papers/paper1/` (frozen), `code/03_estimate/` (frozen), or
+the existing contents of `code/01_acquire/` (shared — additive
+subdirectory only). The catalog's pre-§15.4 unscoped-rows retro-tagging
+is **explicitly out of scope** this session per the Phase 1 completion
+prompt and is held for a separate dedicated migration.
+
+Phase 2 (exposure-share construction) remains gated on PI direction for
+urea and ammonia. The PI's environment retry of `urea_egypt.py` /
+`ammonia_me.py` is the next-best step; if the CME 403 / SGX
+"No Record Found" pattern reproduces in the PI's environment, the
+fallback is the weekly Argus-anchor approach.
 
 End of Phase 1 acquisition report.
