@@ -283,6 +283,25 @@ completeness, not for paper use.
 
 ---
 
+## Flagship Phase 2+3 — PRELIMINARY cross-sectional dose-response (Session 2026-05-24)
+
+First-look results on the nine clean series. **All rows below are
+PRELIMINARY** — they cannot become the headline estimate. The real
+Phase 3 will use wild-cluster-bootstrap inference, multi-definition
+exposure-share construction, and the full panel including urea/
+ammonia/naphtha once acquired.
+
+| scope | claim_id | planned_claim | paper_section | display | display_id | supporting_artifact_id | artifact_path | status | last_updated | notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| flagship | flagship_preliminary_exposure_shares | PRELIMINARY single-definition s_c table per commodity (primary + alternative). | §4 Cross-sectional design (preliminary) | table | inline_data | flagship_preliminary_exposure_shares | code/08_cross_commodity/outputs/exposure_shares_preliminary.csv | exploratory | 2026-05-24 | Built by code/08_cross_commodity/exposure_shares.py. 5 FLAGs (WTI, Diesel, wheat, iron ore, gold) — defensible-by-construction; zero-commodities don't swing β; non-zero flagged covered by alternative sensitivity. |
+| flagship | flagship_preliminary_cross_section_table | PRELIMINARY per-commodity Δlog and s·X regressors for 9 series. | §4 Cross-sectional design (preliminary) | table | inline_data | flagship_preliminary_cross_section_table | code/08_cross_commodity/outputs/table_preliminary_cross_section.csv | exploratory | 2026-05-24 | X_t event-window mean (X_PortWatch_tanker) = 3.4834 from data/processed/transit_collapse_intensity_daily.parquet (READ-ONLY). |
+| flagship | flagship_preliminary_regression_primary | PRELIMINARY OLS Δlog ~ α + β(s·X) under PRIMARY share definition: β=+0.4074, HC1 SE 0.0778, t=+5.24, R²=0.806, N=9. | §4.1 Reduced-form results (preliminary) | regression dump | inline | flagship_preliminary_regression_primary | code/08_cross_commodity/outputs/regression_preliminary_primary.txt | exploratory | 2026-05-24 | HC1 only. Wild-cluster bootstrap deferred to real Phase 3. STRONG verdict per pre-set threshold (t>2, R²>0.7 in both definitions). |
+| flagship | flagship_preliminary_regression_alternative | PRELIMINARY OLS under ALTERNATIVE share definition: β=+0.2719, HC1 SE 0.0840, t=+3.24, R²=0.706, N=9. | §4.1 Reduced-form results (sensitivity) | regression dump | inline | flagship_preliminary_regression_alternative | code/08_cross_commodity/outputs/regression_preliminary_alternative.txt | exploratory | 2026-05-24 | Seaborne/upper-bracket share definition. Sign- and significance-consistent with primary. |
+| flagship | flagship_preliminary_gas_placebo_table | PRELIMINARY gas-placebo three-way Δlog: HH +0.07%, TTF +41.6%, JKM +34.1%; TTF−HH +41.5pp, JKM−HH +34.1pp. | §4.2 Within-commodity placebo (preliminary) | table | tab_pl1 | flagship_preliminary_gas_placebo_table | code/08_cross_commodity/outputs/gas_placebo_preliminary.csv | exploratory | 2026-05-24 | The spine holds STRONGLY. TTF uses roll-clean Jun-26 fixed contract; JKM ROLL-UNVERIFIED caveat per §9.4. |
+| flagship | flagship_preliminary_doseresponse_figure | PRELIMINARY scatter rendered from real data: s·X on x-axis, event-window Δlog on y-axis, 9 commodities labeled, OLS fit line. | §4.1 Reduced-form results (preliminary figure) | figure | fig_pl1 | flagship_preliminary_doseresponse_figure | code/08_cross_commodity/outputs/fig_preliminary_doseresponse.pdf | exploratory | 2026-05-24 | Rendered from data/raw/commodities/* + data/processed/transit_collapse_intensity_daily.parquet. PRELIMINARY label in title. |
+
+---
+
 ## Flagship Phase 1 — commodity price acquisition (Session 2026-05-24)
 
 Twelve daily commodity price series acquired (or surface-and-stopped) per

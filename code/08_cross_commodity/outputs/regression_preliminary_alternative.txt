@@ -1,0 +1,39 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.706
+Model:                            OLS   Adj. R-squared:                  0.664
+Method:                 Least Squares   F-statistic:                     10.46
+Date:                Sun, 24 May 2026   Prob (F-statistic):             0.0144
+Time:                        11:45:52   Log-Likelihood:                 9.6651
+No. Observations:                   9   AIC:                            -15.33
+Df Residuals:                       7   BIC:                            -14.94
+Df Model:                           1                                         
+Covariance Type:                  HC1                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0181      0.019      0.928      0.354      -0.020       0.056
+x1             0.2719      0.084      3.235      0.001       0.107       0.437
+==============================================================================
+Omnibus:                        2.429   Durbin-Watson:                   1.532
+Prob(Omnibus):                  0.297   Jarque-Bera (JB):                0.184
+Skew:                          -0.148   Prob(JB):                        0.912
+Kurtosis:                       3.635   Cond. No.                         2.68
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC1)
+
+PRELIMINARY — alternative (seaborne-share) definition.
+
+panel:
+ commodity                dataset_id  pre_anchor  event_mean      dlog  s_primary  s_alternative  reg_primary  reg_alternative
+     brent          brent_daily_fred   71.320000   85.282000  0.178787       0.20           0.35     0.696684         1.219196
+       wti            wti_daily_fred   66.960000   78.368000  0.157320       0.05           0.10     0.174171         0.348342
+ henry_hub      henry_hub_daily_fred    2.990000    2.992000  0.000669       0.00           0.00     0.000000         0.000000
+    diesel         diesel_daily_fred    2.686000    3.361000  0.224185       0.10           0.20     0.348342         0.696684
+ ttf_jun26  ttf_jun26_daily_analysis   31.226999   47.320399  0.415658       0.20           0.25     0.696684         0.870855
+       jkm           jkm_daily_proxy   10.725000   15.089000  0.341388       0.25           0.30     0.870855         1.045026
+cbot_wheat cbot_wheat_daily_yfinance  591.250000  581.500000 -0.016628       0.00           0.00     0.000000         0.000000
+  iron_ore      iron_ore_daily_proxy   99.059998  100.448000  0.013914       0.00           0.00     0.000000         0.000000
+      gold          gold_daily_comex 5230.500000 5146.679980 -0.016155       0.00           0.00     0.000000         0.000000

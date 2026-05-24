@@ -1,0 +1,38 @@
+artifact_id: flagship_preliminary_gas_placebo_table
+produced_at: '2026-05-24T08:16:40Z'
+produced_by:
+  script_path: code/08_cross_commodity/estimate_preliminary.py
+  git_sha: edddf1cdd782864b1ee8a9f27c3eff420b384084
+inputs:
+- source: this_repo_dataset_id:brent_daily_fred
+  sha256: see manifest
+  role: Brent event-window Δlog
+- source: this_repo_dataset_id:wti_daily_fred
+  sha256: see manifest
+  role: WTI event-window Δlog
+- source: this_repo_dataset_id:henry_hub_daily_fred
+  sha256: see manifest
+  role: Henry Hub event-window Δlog
+- source: this_repo_dataset_id:diesel_daily_fred
+  sha256: see manifest
+  role: Diesel event-window Δlog
+- source: this_repo_dataset_id:ttf_jun26_daily_analysis
+  sha256: see manifest
+  role: TTF (roll-clean) event-window Δlog
+- source: this_repo_dataset_id:jkm_daily_proxy
+  sha256: see manifest
+  role: JKM (ROLL-UNVERIFIED) event-window Δlog
+- source: this_repo_dataset_id:cbot_wheat_daily_yfinance
+  sha256: see manifest
+  role: CBOT wheat event-window Δlog
+- source: this_repo_dataset_id:iron_ore_daily_proxy
+  sha256: see manifest
+  role: Iron-ore event-window Δlog
+- source: this_repo_dataset_id:gold_daily_comex
+  sha256: see manifest
+  role: Gold event-window Δlog
+- source: upstream_artifact_id:transit_collapse_intensity_daily
+  sha256: see parent manifest
+  role: X_t shock (X_PortWatch_tanker, event-window mean) READ-ONLY
+pap_version: exploratory
+seed: null

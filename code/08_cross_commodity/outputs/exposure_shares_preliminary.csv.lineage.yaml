@@ -1,0 +1,14 @@
+artifact_id: flagship_preliminary_exposure_shares
+produced_at: '2026-05-24T08:17:04Z'
+produced_by:
+  script_path: code/08_cross_commodity/exposure_shares.py
+  git_sha: edddf1cdd782864b1ee8a9f27c3eff420b384084
+inputs:
+- source: docs/verification/iea_omr_march_2026.md + ifpri_hormuz_fertilizer_shares_2026.md
+    + kiel_policy_brief_206_hormuz_2026.md + eia_brent_wti_q1_2026.md + eia_henry_hub_jkm_ttf_2026.md
+    + morgan_stanley_gower_gold_2026.md
+  sha256: see provenance files
+  role: Phase 0 verified shares (primary + alternative definitions) plus defensible-by-construction
+    zeros for non-Hormuz-transited commodities (flagged in basis column)
+pap_version: exploratory
+seed: null
