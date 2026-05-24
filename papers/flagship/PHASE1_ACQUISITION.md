@@ -24,7 +24,8 @@ nine landed cleanly; three returned data-access constraints worth surfacing.
 | 3 | Henry Hub | FRED `DHHNGSP` | `henry_hub_daily_fred` | 7,373 | 1997-01-07 → 2026-05-18 | 64/66 |
 | 4 | Diesel | FRED `DDFUELNYH` | `diesel_daily_fred` | 5,000 | 2006-06-14 → 2026-05-18 | 64/66 |
 | 5 | Gold | Yahoo `GC=F` (COMEX front-month) | `gold_daily_comex` | 1,103 | 2022-01-03 → 2026-05-22 | 64/66 (97.0%) |
-| 6 | TTF | Yahoo `TTF=F` (ICE Dutch TTF) | `ttf_daily_yfinance` | 1,103 | 2022-01-03 → 2026-05-22 | 64/66 |
+| 6 | TTF (reference cont.) | Yahoo `TTF=F` (ICE Dutch TTF, continuous front-month) | `ttf_daily_yfinance` | 1,103 | 2022-01-03 → 2026-05-22 | 64/66 |
+| 6′ | **TTF (analysis, Jun-26 fixed)** | **Yahoo `TTFM26.NYM` (ICE Dutch TTF Jun-2026, fixed contract — roll-clean)** | **`ttf_jun26_daily_analysis`** | **183** | **2025-09-02 → 2026-05-22** | **64/66 (97.0%)** |
 | 7 | CBOT Wheat | Yahoo `ZW=F` | `cbot_wheat_daily_yfinance` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
 | 8 | JKM | Yahoo `JKM=F` (NYMEX-listed) | `jkm_daily_proxy` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
 | 9 | Iron Ore | Yahoo `TIO=F` (NYMEX TSI 62% Fe) | `iron_ore_daily_proxy` | 1,102 | 2022-01-03 → 2026-05-22 | 64/66 |
@@ -43,7 +44,8 @@ pre-anchor.
 | 3 | Henry Hub | $/MMBtu | 2.990 | 2.992 | +0.07% |
 | 4 | Diesel | $/gal | 2.686 | 3.361 | **+25.13%** |
 | 5 | Gold (COMEX GC=F) | USD/oz | 5,230.50 | 5,146.68 | −1.60% |
-| 6 | TTF | EUR/MWh | 31.96 | 50.34 | **+57.50%** |
+| 6 | TTF (reference: `TTF=F` continuous) | EUR/MWh | 31.96 | 50.34 | +57.50% [REFERENCE — contains roll injection] |
+| 6′ | **TTF (analysis: `TTFM26` Jun-26 fixed)** | EUR/MWh | **31.227** | **47.320** | **+51.54% (Δlog +41.57%)** [ANALYSIS PRIMITIVE — roll-clean] |
 | 7 | CBOT Wheat | cents/bu | 591.25 | 581.50 | −1.65% |
 | 8 | JKM | USD/MMBtu | 10.725 | 15.089 | **+40.69%** |
 | 9 | Iron Ore (TIO=F) | USD/t | 99.06 | 100.45 | +1.40% |
@@ -378,15 +380,15 @@ symbology probed across a wide set of candidates.
 
 ### 9.2 Per-series findings
 
-| Series | Naive Δlog (event) | Fixed contract | Fixed Δlog | Diff (pp) | Surface? |
+| Series | Naive Δlog (event) | Fixed contract | Fixed Δlog | Diff (pp) | Verdict |
 |---|---|---|---|---|---|
-| TTF (`TTF=F`) | **+45.43%** | `TTFM26.NYM` (Jun 2026) | **+41.57%** | **−3.86 pp** | **YES — exceeds 2 pp threshold** |
-| JKM (`JKM=F`) | +34.14% | none available — wide probe of `JKMM26.NYM`, `JKMK26.NYM`, `JKMU26.NYM`, `JKMZ26.NYM`, `JKMM6`, `LNGM26.NYM`, `PMK26.NYM` all returned HTTP 404 / 0 rows from Yahoo | — | — | Partial — no cross-check possible from free public data this environment |
-| CBOT Wheat (`ZW=F`) | −1.66% | `ZWN26.CBT` (Jul 2026) | −0.96% | +0.70 pp | No (below 2 pp threshold) |
-| Iron Ore (`TIO=F`) | +1.39% | none available — `TIOM26.NYM`, `TIOK26.NYM`, `TIOU26.NYM`, `TIOZ26.NYM`, `TIOH26.NYM`, `FEFM26.SGX`, `FEFK26.SGX` all 0 rows | — | — | Partial — small absolute Δlog bounds contamination |
-| Gold (`GC=F`) | −1.62% | `GCM26.CMX` (Jun 2026) and `GCQ26.CMX` (Aug 2026) — both 183/98 rows respectively | −1.66% / −1.66% | −0.05 / −0.04 pp | No (clean) |
+| TTF (`TTF=F` continuous) | **+45.43%** | `TTFM26.NYM` (Jun 2026) | **+41.57%** | **−3.86 pp** | **SURFACE-AND-STOP (RESOLVED 2026-05-24)** — exceeded 2 pp threshold; PI ratified Option A; new analysis primitive `ttf_jun26_daily_analysis` acquired. See §9.3 below. |
+| JKM (`JKM=F`) | +34.14% | none available — wide probe of `JKMM26.NYM`, `JKMK26.NYM`, `JKMU26.NYM`, `JKMZ26.NYM`, `JKMM6`, `LNGM26.NYM`, `PMK26.NYM` all returned HTTP 404 / 0 rows from Yahoo | — | — | **ROLL-UNVERIFIED** — no free fixed contract obtainable; naive-vs-adjusted not computable. Structurally analogous to TTF (+34% naive), so a similar ~3-5 pp roll bias is plausible but unconfirmed. Flagged for PI vendor probe. |
+| CBOT Wheat (`ZW=F`) | −1.66% | `ZWN26.CBT` (Jul 2026) | −0.96% | +0.70 pp | No surface — below 2 pp threshold |
+| Iron Ore (`TIO=F`) | +1.39% | none available — `TIOM26.NYM`, `TIOK26.NYM`, `TIOU26.NYM`, `TIOZ26.NYM`, `TIOH26.NYM`, `FEFM26.SGX`, `FEFK26.SGX` all 0 rows | — | — | **ROLL-UNVERIFIED** — no free fixed contract obtainable. Low-dose control: \|Δlog\| ≈ 1.4% bounds any roll bias to tenths of a pp; immaterial for cross-section. |
+| Gold (`GC=F`) | −1.62% | `GCM26.CMX` (Jun 2026) and `GCQ26.CMX` (Aug 2026) — both 183/98 rows respectively | −1.66% / −1.66% | −0.05 / −0.04 pp | No surface — clean |
 
-### 9.3 TTF — surface-and-stop fires
+### 9.3 TTF — surface-and-stop RESOLVED (PI Option A applied 2026-05-24)
 
 The TTF=F naive event-window Δlog (+45.43%) over-states the Hormuz
 response by **−3.86 pp** relative to the single-contract Jun-2026 series
@@ -439,29 +441,103 @@ fixed-contract Δlog is the cleanest econometric primitive. A second
 benefit of (A): gold can adopt the same pattern for symmetry, even
 though gold's roll diff is negligible (−0.05 pp).
 
-### 9.4 JKM and Iron Ore — no fixed-contract cross-check available
+**RESOLUTION — Option A applied 2026-05-24 per PI direction.**
+
+**Contract selection.** Enumerated ICE TTF monthly contracts and tested
+each against the criterion "covers the dose-response window 2026-02-20
+→ 2026-04-30 *without* an in-window expiry":
+
+| Symbol | Delivery | Expiry | In-window? | Yahoo coverage |
+|---|---|---|---|---|
+| TTFH26.NYM | Mar-2026 | 2026-02-26 | YES — at pre-anchor | not on Yahoo (0 rows) |
+| TTFJ26.NYM | Apr-2026 | 2026-03-27 | YES — mid-window | not on Yahoo (0 rows) |
+| TTFK26.NYM | May-2026 | 2026-04-28 | YES — 2 days before window end | not on Yahoo (0 rows) |
+| **TTFM26.NYM** | **Jun-2026** | **2026-05-27** | **NO — first qualifying** | **183 rows** |
+| TTFN26.NYM | Jul-2026 | 2026-06-29 | NO | 183 rows |
+| TTFQ26.NYM | Aug-2026 | 2026-07-30 | NO | 183 rows |
+
+Among contracts that (a) clear the dose-response window AND (b) are
+retrievable from Yahoo free public data, **Jun-2026 (M26) is the
+closest-to-front qualifying contract** — M3 at the event date. The
+front-three months (H26, J26, K26) all roll inside the window and
+cannot serve as roll-clean analysis primitives.
+
+**Deferred-contract sanity check** (cross-confirms the +41.57% is not
+a contract-choice artifact):
+
+| Contract | Maturity at event | Event-window Δlog |
+|---|---|---|
+| **TTFM26 (Jun) — CHOSEN** | M3 | **+41.57%** |
+| TTFN26 (Jul) | M4 | +39.07% |
+| TTFQ26 (Aug) | M5 | +36.28% |
+
+Δlog declines smoothly with maturity (~−2.5 pp per month out) — the
+expected pattern for a front-loaded supply shock priced more into
+near-dated contracts. The M3 selection is therefore representative of
+the front-month dynamic up to a known maturity-premium offset bounded
+at ~+5–6 pp (the gap to a hypothetical extrapolated M1).
+
+**Roll-clean analysis Δlog vs §9.2 diagnostic figure**: +41.57% in
+both — the acquired analysis series reproduces the §9.2 diagnostic
+result exactly (no drift; |diff| = 0 pp, well below the 2 pp
+surface-and-stop threshold).
+
+**Artifacts added (single commit):**
+- Fetcher: `code/01_acquire/commodities/ttf_jun26.py` (sibling to
+  `ttf.py`; existing `ttf.py` untouched).
+- Parquet + sidecar: `data/raw/commodities/ttf_jun26_daily.parquet` +
+  `.lineage.yaml`. 183 obs (2025-09-02 → 2026-05-22); event-window
+  64/66 (97.0%).
+- Manifest entry: `ttf_jun26_daily_analysis`.
+- Provenance file: `docs/verification/yfinance_ttf_jun26_analysis_2026.md`.
+- Catalog row: `flagship_ttf_jun26_daily_analysis` (scope: flagship;
+  status: exploratory; labeled **ANALYSIS PRIMITIVE**).
+- The existing `flagship_ttf_daily` catalog row is **relabeled
+  `flagship_ttf_daily_reference`** with "REFERENCE ONLY" prefix; it
+  remains in `data/raw/commodities/ttf_daily.parquet` (existing
+  parquet untouched per "do NOT delete or overwrite") for contextual
+  / curve-shape illustration only and is explicitly **excluded from
+  Phase 3 estimation**.
+
+**Phase 3 implication**: the TTF row of the cross-sectional
+dose-response uses `ttf_jun26_daily_analysis` (Δlog +41.57%) rather
+than `ttf_daily_yfinance` (Δlog +45.43%). This reduces the TTF
+coefficient β_TTF / s_TTF by approximately 3.86/(1 + s_TTF · X_t)
+multiplicatively at the event horizon — order-of-magnitude
+neutral but tightens the within-gas-placebo comparison (Henry Hub
+vs JKM vs TTF) by removing one source of measurement bias.
+
+### 9.4 JKM and Iron Ore — ROLL-UNVERIFIED
 
 Yahoo does not serve fixed-month JKM or iron-ore contracts that this
 environment could resolve (wide symbol probe in §9.2). The naive
-continuous series for JKM=F and TIO=F are the only available daily
-public series. Implications:
+continuous series for `JKM=F` and `TIO=F` are the only available daily
+public series, and naive-vs-adjusted Δlog cannot be computed.
 
-  - **JKM** (+34.14% naive Δlog): the analogous TTF analysis suggests
-    that a 3-5 pp roll contamination is plausible. The roll near Mar 13
-    (|Δlog| = 0.1747 on Mar 16, z=+6.47, within 3 sessions of the
-    expected JKM monthly expiry) is suspect. **No surface-and-stop
-    fires** under the prompt's strict criterion (we cannot compute
-    naive-vs-adjusted), but the integrity is unverified.
-  - **Iron Ore** (+1.39% naive Δlog): the absolute magnitude is small;
-    even a 30%-relative roll injection would be bounded at ~0.4 pp
-    absolute. No flagged single-day moves near roll dates (largest near
-    Feb 27 roll = 0.0075, z=1.43). Series likely clean.
+- **JKM** (+34.14% naive Δlog) — **ROLL-UNVERIFIED — no free fixed
+  contract obtainable; naive-vs-adjusted not computable.**
+  Structurally analogous to TTF (+34% naive), so a similar ~3-5 pp
+  roll bias is plausible but unconfirmed; flagged for PI vendor
+  probe (Stooq / Investing.com / Quandl free / Platts paid).
+  Diagnostic-only observation: the Mar-16 |Δlog| = 0.1747 (z=+6.47,
+  within 3 sessions of the expected JKM monthly expiry) and the
+  Apr-16 |Δlog| = 0.1741 (z=−6.44) are consistent with roll
+  injections at the JKM monthly contract boundaries, but cannot be
+  cleanly separated from real news without a fixed-contract reference.
 
-  *Recommended PI handling for JKM:* (i) attempt JKM fixed-contract
-  tickers from the PI's environment / a different data vendor (Stooq,
-  Investing.com, Quandl free); (ii) accept the naive series with the
-  unverified-roll caveat documented in the paper; (iii) if PI later
-  approves Platts JKM assessment access, replace with that.
+- **Iron Ore** (+1.39% naive Δlog) — **ROLL-UNVERIFIED — no free
+  fixed contract obtainable; naive-vs-adjusted not computable.**
+  Low-dose control: \|Δlog\| ≈ 1.4% bounds any roll bias to tenths
+  of a pp; immaterial for the cross-section. No flagged single-day
+  moves near roll dates (largest near Feb-27 roll = 0.0075, z=1.43).
+
+*Recommended PI handling for JKM:* (i) attempt JKM fixed-contract
+tickers from the PI's environment / a different data vendor; (ii) if
+unavailable everywhere, accept the naive series with the
+ROLL-UNVERIFIED caveat documented in the paper; (iii) if PI later
+approves Platts JKM assessment access, replace with that. Iron-ore
+requires no PI action — the verdict is "immaterial" regardless of
+unverified roll status.
 
 ### 9.5 CBOT Wheat — cross-check passes
 
@@ -520,20 +596,23 @@ the small adjustment imply roll contamination is not load-bearing.
 
 ### 9.7 Surface-and-stop status
 
-1. **TTF naive-vs-fixed Δlog differ by −3.86 pp** (>2 pp threshold). PI
-   direction required on Options A / B / C in §9.3 before Phase 3 uses
-   the TTF row. Recommended A.
+1. **TTF naive-vs-fixed Δlog differ by −3.86 pp** (>2 pp threshold).
+   **RESOLVED 2026-05-24** via PI direction (Option A): roll-clean
+   `ttf_jun26_daily_analysis` acquired and labeled as the analysis
+   primitive; continuous `ttf_daily_yfinance` relabeled to reference-
+   only. The acquired analysis series's event-window Δlog matches the
+   §9.2 diagnostic figure (+41.57%) exactly — no surface-and-stop
+   fires on the analysis-vs-diagnostic comparison.
 
-2. **JKM and Iron Ore have no fixed-contract cross-check** retrievable
-   from this environment's free public data. Not a surface-and-stop
-   under the strict prompt criterion (cannot compute naive-vs-adjusted)
-   but the integrity is unverified. PI direction recommended in §9.4.
+2. **JKM and Iron Ore have no fixed-contract cross-check**
+   retrievable from this environment's free public data. Verdict
+   updated to **ROLL-UNVERIFIED** (§9.4). JKM remains a PI vendor-
+   probe item; iron-ore requires no PI action (immaterial).
 
-3. **No parquet edits** were made this session. The TTFM26.NYM
-   fixed-contract series was probed (not acquired); if PI selects
-   Option A, the existing `code/01_acquire/commodities/ttf.py` would be
-   extended (or a new `ttf_jun26.py` added) to fetch and register it,
-   under the full acquisition discipline. Surfacing first; no
-   auto-correction.
+3. **Parquet additions this session**: `data/raw/commodities/ttf_jun26_daily.parquet`
+   acquired into the raw store under the full discipline. The existing
+   `ttf_daily.parquet` was NOT modified or deleted; it remains in
+   place as a reference series per the prompt's "do NOT delete or
+   overwrite" instruction.
 
 End of Phase 1 integrity closeout.

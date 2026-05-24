@@ -243,3 +243,18 @@ files:
     IEA terms.
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: ttf_jun26_daily_analysis
+  path: data/raw/commodities/ttf_jun26_daily.parquet
+  source_url: https://finance.yahoo.com (via yfinance TTFM26.NYM, interval=1d)
+  fetch_date: '2026-05-24T07:43:34Z'
+  sha256: e3710a3e875b74936d97472f2e60f0fe67b5deed0e08e35479b705ab8345b16b
+  intended_use: Roll-clean ICE TTF Jun-2026 fixed-contract daily; used as the TTF
+    row of the Phase 3 cross-sectional dose-response design. The continuous TTF=F
+    (ttf_daily_fred / ttf_daily_yfinance) is retained as a reference series; this
+    M26 fixed-contract series is the load-bearing analysis primitive per PI direction
+    in response to the §9 integrity diagnostic (naive TTF=F over-states event-window
+    Δlog by 3.86 pp due to the Mar/Apr-26 contract boundary at the pre-anchor date).
+  license_note: Yahoo Finance gratis-not-libre; underlying ICE TTF settlement is publicly
+    listed by ICE. Proxy use ratified per Phase 0 Decision B and Phase 1 §9 PI direction.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []

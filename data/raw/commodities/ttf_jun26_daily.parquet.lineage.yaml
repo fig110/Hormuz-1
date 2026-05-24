@@ -1,0 +1,13 @@
+artifact_id: ttf_jun26_daily_analysis
+produced_at: '2026-05-24T07:43:34Z'
+produced_by:
+  script_path: code/01_acquire/commodities/ttf_jun26.py
+  git_sha: 551d3d618e27f5f3996183e91964ed73ebea054d
+inputs:
+- source: yfinance:TTFM26.NYM
+  sha256: n/a (live endpoint)
+  role: ICE Dutch TTF Natural Gas, Jun-2026 fixed contract; expires 2026-05-27; M3
+    at event date; roll-clean analysis primitive — does not roll within dose-response
+    window 2026-02-20 → 2026-04-30
+pap_version: exploratory
+seed: null
