@@ -499,13 +499,7 @@ surface-and-stop threshold).
   / curve-shape illustration only and is explicitly **excluded from
   Phase 3 estimation**.
 
-**Phase 3 implication**: the TTF row of the cross-sectional
-dose-response uses `ttf_jun26_daily_analysis` (Δlog +41.57%) rather
-than `ttf_daily_yfinance` (Δlog +45.43%). This reduces the TTF
-coefficient β_TTF / s_TTF by approximately 3.86/(1 + s_TTF · X_t)
-multiplicatively at the event horizon — order-of-magnitude
-neutral but tightens the within-gas-placebo comparison (Henry Hub
-vs JKM vs TTF) by removing one source of measurement bias.
+The roll-clean series carries the corrected TTF response into Phase 3.
 
 ### 9.4 JKM and Iron Ore — ROLL-UNVERIFIED
 
