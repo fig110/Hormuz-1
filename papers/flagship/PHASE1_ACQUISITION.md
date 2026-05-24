@@ -351,3 +351,189 @@ urea and ammonia. The PI's environment retry of `urea_egypt.py` /
 fallback is the weekly Argus-anchor approach.
 
 End of Phase 1 acquisition report.
+
+---
+
+## 9. Integrity closeout — futures-roll + gold-units diagnostic (Session 2026-05-24)
+
+### 9.1 Scope of the check
+
+The 4 FRED series (Brent `DCOILBRENTEU`, WTI `DCOILWTICO`, Henry Hub
+`DHHNGSP`, ULSD diesel `DDFUELNYH`) are spot/index series with no
+contract roll and are excluded from this diagnostic. The 5 Yahoo `=F`
+series are continuous front-month futures and were checked for roll
+injection inside 2026-02-20 → 2026-04-30. For each, we computed (a) the
+naive event-window Δlog from the acquired continuous series, (b) a
+fixed-contract Δlog where a Yahoo-listed single-contract spanning the
+window without rolling could be retrieved, (c) the per-pp difference,
+(d) flags on large in-window single-day moves that coincide with
+expected roll dates. Diagnostic script: `code/scripts/phase1_roll_diagnostic.py`.
+
+Method: baseline σ(Δlog) computed over 60 sessions 2025-11-01 → 2026-01-31
+for each series. Expected roll dates derived from CME / ICE / SGX contract
+specs (ICE TTF: monthly, expires last business day before delivery month;
+CBOT wheat: H/K/N/U/Z cycle; COMEX gold: G/J/M/Q/V/Z active months;
+NYMEX TSI iron ore: monthly; NYMEX JKM: monthly). Fixed-contract Yahoo
+symbology probed across a wide set of candidates.
+
+### 9.2 Per-series findings
+
+| Series | Naive Δlog (event) | Fixed contract | Fixed Δlog | Diff (pp) | Surface? |
+|---|---|---|---|---|---|
+| TTF (`TTF=F`) | **+45.43%** | `TTFM26.NYM` (Jun 2026) | **+41.57%** | **−3.86 pp** | **YES — exceeds 2 pp threshold** |
+| JKM (`JKM=F`) | +34.14% | none available — wide probe of `JKMM26.NYM`, `JKMK26.NYM`, `JKMU26.NYM`, `JKMZ26.NYM`, `JKMM6`, `LNGM26.NYM`, `PMK26.NYM` all returned HTTP 404 / 0 rows from Yahoo | — | — | Partial — no cross-check possible from free public data this environment |
+| CBOT Wheat (`ZW=F`) | −1.66% | `ZWN26.CBT` (Jul 2026) | −0.96% | +0.70 pp | No (below 2 pp threshold) |
+| Iron Ore (`TIO=F`) | +1.39% | none available — `TIOM26.NYM`, `TIOK26.NYM`, `TIOU26.NYM`, `TIOZ26.NYM`, `TIOH26.NYM`, `FEFM26.SGX`, `FEFK26.SGX` all 0 rows | — | — | Partial — small absolute Δlog bounds contamination |
+| Gold (`GC=F`) | −1.62% | `GCM26.CMX` (Jun 2026) and `GCQ26.CMX` (Aug 2026) — both 183/98 rows respectively | −1.66% / −1.66% | −0.05 / −0.04 pp | No (clean) |
+
+### 9.3 TTF — surface-and-stop fires
+
+The TTF=F naive event-window Δlog (+45.43%) over-states the Hormuz
+response by **−3.86 pp** relative to the single-contract Jun-2026 series
+(+41.57%). The two series sit on top of each other pre-event (Feb 20-27
+spread −0.7 to −1.5 €/MWh) but diverge sharply on the post-event week
+(Mar 2-6 spread widens to −2.2 to −3.6 €/MWh):
+
+| Date | TTF=F (front) | TTFM26.NYM (Jun) | TTFM26 − TTF=F |
+|---|---|---|---|
+| 2026-02-20 | 32.03 | 30.52 | −1.51 |
+| 2026-02-27 | 31.96 | 31.23 | −0.73 |
+| 2026-03-02 | 44.51 | 41.96 | −2.54 |
+| 2026-03-03 | 54.29 | 51.02 | −3.27 |
+| 2026-03-06 | 53.39 | 51.14 | −2.24 |
+
+The mechanism is that the TTF Mar-2026 contract was the front through
+2026-02-27 close (last delivery-month roll day); the Apr-2026 contract
+became the front from 2026-03-02 onwards. The Mar-Apr spread itself was
+non-trivial pre-event (~0.7-1.5 €/MWh backwardation in the curve), and
+the front-month rose faster than the deferred contract in the shock
+(front +39.2% on the day vs Jun +34.4%). The naive continuous series
+chains the Mar-26 last close to the Apr-26 first close without
+adjustment, injecting the Mar-Apr spread + the front-vs-deferred
+convexity premium into the Δlog.
+
+**Recommended PI handling** (do not unilaterally apply — this is a
+methodological choice with downstream effect on Phase 3 dose-response
+elasticities):
+
+  *Option A (recommended):* Add `data/raw/commodities/ttf_jun26_daily.parquet`
+  built from `TTFM26.NYM` (the Jun-2026 fixed contract, spanning 2025-09 →
+  expiry in May 2026, n=183, no roll within the dose-response horizon).
+  Use this in place of the naive continuous TTF=F for the Phase 3
+  cross-sectional regression. The trade-off is a slight loss of curve-
+  representativeness (Jun-26 is M3-M4 not M1) in exchange for clean
+  within-contract returns. The flagship's design uses a single Δlog per
+  commodity, so M3-M4 is acceptable.
+
+  *Option B:* Build a roll-adjusted (Panama / ratio-back-adjusted)
+  TTF continuous series chaining single-contract returns within each
+  delivery month. More representative of front-month dynamics but more
+  fragile code. Reproducibility burden higher.
+
+  *Option C:* Use the naive TTF=F continuous series and report the
+  −3.86 pp roll-injection bias as a known limitation in the paper.
+  Cleanest for replication but weakens the headline TTF coefficient.
+
+The recommendation is **(A)** — minimal code, maximum transparency,
+fixed-contract Δlog is the cleanest econometric primitive. A second
+benefit of (A): gold can adopt the same pattern for symmetry, even
+though gold's roll diff is negligible (−0.05 pp).
+
+### 9.4 JKM and Iron Ore — no fixed-contract cross-check available
+
+Yahoo does not serve fixed-month JKM or iron-ore contracts that this
+environment could resolve (wide symbol probe in §9.2). The naive
+continuous series for JKM=F and TIO=F are the only available daily
+public series. Implications:
+
+  - **JKM** (+34.14% naive Δlog): the analogous TTF analysis suggests
+    that a 3-5 pp roll contamination is plausible. The roll near Mar 13
+    (|Δlog| = 0.1747 on Mar 16, z=+6.47, within 3 sessions of the
+    expected JKM monthly expiry) is suspect. **No surface-and-stop
+    fires** under the prompt's strict criterion (we cannot compute
+    naive-vs-adjusted), but the integrity is unverified.
+  - **Iron Ore** (+1.39% naive Δlog): the absolute magnitude is small;
+    even a 30%-relative roll injection would be bounded at ~0.4 pp
+    absolute. No flagged single-day moves near roll dates (largest near
+    Feb 27 roll = 0.0075, z=1.43). Series likely clean.
+
+  *Recommended PI handling for JKM:* (i) attempt JKM fixed-contract
+  tickers from the PI's environment / a different data vendor (Stooq,
+  Investing.com, Quandl free); (ii) accept the naive series with the
+  unverified-roll caveat documented in the paper; (iii) if PI later
+  approves Platts JKM assessment access, replace with that.
+
+### 9.5 CBOT Wheat — cross-check passes
+
+Naive Δlog −1.66%, fixed-contract `ZWN26.CBT` (Jul 2026) −0.96%,
+difference +0.70 pp. **Below the 2 pp surface-and-stop threshold.** The
+naive series's Feb-27 flagged roll move (z=2.69 on the Mar/May contract
+transition) and the Mar-13 expiry-window move are real but the
+roll-adjusted alternative is close enough to the naive that the
+methodological choice doesn't drive the Phase 3 estimate. Wheat is a
+low-Hormuz-exposure outcome regardless; the small absolute Δlog and
+the small adjustment imply roll contamination is not load-bearing.
+
+### 9.6 Gold — units / continuity confirmation
+
+- **Units**: confirmed COMEX gold front-month, USD per troy ounce. The
+  daily levels match the Morgan Stanley research context documented in
+  Phase 0 (MS forecast of $5,200/oz for H2-2026; April 22 reference level
+  cited at ~$4,770) and the broader narrative of $4,500-$5,500 range in
+  early-mid 2026.
+
+- **Level trajectory** (`GC=F` close):
+  - 2025-12-01: $4,239.30
+  - 2026-01-15: $4,616.30
+  - 2026-02-13: $5,022.00
+  - 2026-02-27: $5,230.50 (pre-anchor)
+  - 2026-03-06: $5,146.10 (end of event 5-day window)
+  - 2026-04-15: $4,800.00
+  - 2026-05-15: $4,555.80
+
+  Monotonic up through Feb 27, modest pullback through Mar 6, deeper
+  decline through Apr-May — matches the public narrative of the gold
+  "safe-haven repricing during energy supply shock" (Morgan Stanley /
+  Amy Gower). No scaling break.
+
+- **Continuity vs FRED-LBMA pivot**: the only splice in the gold
+  acquisition path is the source pivot (discontinued FRED
+  `GOLDAMGBD228NLBM` → Yahoo `GC=F`), and both reference different but
+  consistent gold benchmarks (LBMA AM fixing vs COMEX front-month, same
+  underlying physical commodity, differ by < $20/oz typically). The
+  acquired parquet is a single source (Yahoo `GC=F`) with no internal
+  splice. **No continuity break.**
+
+- **Fixed-contract cross-checks**: `GCM26.CMX` (Jun 2026) gives event-
+  window Δlog −1.66% (diff −0.05 pp from naive); `GCQ26.CMX` (Aug 2026)
+  gives −1.66% (diff −0.04 pp). Both essentially equal to the naive
+  series — gold's continuous chain is roll-clean over the event window.
+
+- **One non-event-window note**: the largest |Δlog| in calendar-2026 for
+  `GC=F` is 12.07% on 2026-01-30 (level → $4,713.90). This is **outside
+  the dose-response window** so it does not affect the Phase 3
+  cross-section, but it is a single very large move worth a Phase 2 +
+  flag: if it is a roll/contract-switch artifact (COMEX gold's Feb 2026
+  contract roll is not expected on Jan 30) or a real market event will
+  need a quick confirmation when gold is used in any pre-event placebo.
+  Not blocking.
+
+### 9.7 Surface-and-stop status
+
+1. **TTF naive-vs-fixed Δlog differ by −3.86 pp** (>2 pp threshold). PI
+   direction required on Options A / B / C in §9.3 before Phase 3 uses
+   the TTF row. Recommended A.
+
+2. **JKM and Iron Ore have no fixed-contract cross-check** retrievable
+   from this environment's free public data. Not a surface-and-stop
+   under the strict prompt criterion (cannot compute naive-vs-adjusted)
+   but the integrity is unverified. PI direction recommended in §9.4.
+
+3. **No parquet edits** were made this session. The TTFM26.NYM
+   fixed-contract series was probed (not acquired); if PI selects
+   Option A, the existing `code/01_acquire/commodities/ttf.py` would be
+   extended (or a new `ttf_jun26.py` added) to fetch and register it,
+   under the full acquisition discipline. Surfacing first; no
+   auto-correction.
+
+End of Phase 1 integrity closeout.
