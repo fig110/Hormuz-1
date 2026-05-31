@@ -1,0 +1,15 @@
+artifact_id: flagship_preliminary_audit_perturb_flagged_alternative
+produced_at: '2026-05-31T11:45:00Z'
+produced_by:
+  script_path: code/scripts/phase3_preliminary_audit.py
+  args: --share alternative
+  git_sha: 892fa58
+inputs:
+- source: upstream_artifact_id:flagship_preliminary_cross_section_table
+  sha256: see manifest (committed in 493192f)
+  role: panel — input to ±50% perturbation refits under ALTERNATIVE; flagged commodities = WTI, Diesel, wheat, iron-ore, gold; worst-case = WTI=0 AND Diesel=0
+- source: upstream_artifact_id:transit_collapse_intensity_daily
+  sha256: see parent manifest
+  role: X_t (X_PortWatch_tanker, event-window mean) READ-ONLY
+pap_version: exploratory
+seed: null

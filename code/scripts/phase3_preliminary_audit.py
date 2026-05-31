@@ -3,16 +3,21 @@ Phase 3 PRELIMINARY audit — A2 robustness battery (read-only).
 
 Two checks on the existing preliminary specification (no new shares
 constructed; no specification search):
-  (i)  drop-one-at-a-time LOO: re-estimate β nine times under PRIMARY
-       definition (and re-record SE/R²/sign per drop).
+  (i)  drop-one-at-a-time LOO: re-estimate β nine times under the
+       chosen share definition (and re-record SE/R²/sign per drop).
   (ii) flagged-only ±50% perturbation: WTI, Diesel, wheat, iron-ore,
-       gold get their PRIMARY s_c shifted by ±50% one at a time and
+       gold get their s_c shifted by ±50% one at a time and
        all-flagged-jointly; refit each time and report β.
 
+Usage:
+  python3 code/scripts/phase3_preliminary_audit.py [--share primary|alternative]
+
 Outputs (under code/08_cross_commodity/outputs/, all label PRELIMINARY):
-  audit_loo_primary.csv
-  audit_perturb_flagged.csv
-  audit_summary.txt
+  audit_loo_{share}.csv
+  audit_perturb_flagged_{share}.csv
+  audit_summary_{share}.txt
+(Backward-compatible filenames retained for `primary`: audit_loo_primary.csv,
+audit_perturb_flagged.csv, audit_summary.txt.)
 
 This is part of the Part-A audit; does not modify the existing
 estimation artifacts. Reads `exposure_shares_preliminary.csv`,
@@ -20,6 +25,7 @@ estimation artifacts. Reads `exposure_shares_preliminary.csv`,
 estimation uses.
 """
 from __future__ import annotations
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -59,24 +65,39 @@ def load_X_t_event_mean() -> float:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--share", choices=["primary", "alternative"], default="primary")
+    args = parser.parse_args()
+    s_col = "s_primary" if args.share == "primary" else "s_alternative"
+    label = args.share.upper()
+    # Backward-compatible filenames for `primary`; explicit suffix for `alternative`.
+    suffix = "primary" if args.share == "primary" else "alternative"
+    loo_path = CC_OUT / f"audit_loo_{suffix}.csv"
+    perturb_path = (CC_OUT / "audit_perturb_flagged.csv"
+                      if args.share == "primary"
+                      else CC_OUT / "audit_perturb_flagged_alternative.csv")
+    summary_path = (CC_OUT / "audit_summary.txt"
+                      if args.share == "primary"
+                      else CC_OUT / "audit_summary_alternative.txt")
+
     panel = pd.read_csv(PANEL_PATH)
     X_t = load_X_t_event_mean()
     print(f"X_t (event-window mean, X_PortWatch_tanker) = {X_t:.4f}")
     print(f"Panel N = {len(panel)}; commodities: {panel['commodity'].tolist()}")
+    print(f"Share definition: {label}  (column = {s_col})")
 
-    # Baseline (primary)
     base = fit_ols(
-        (panel["s_primary"] * X_t).values,
+        (panel[s_col] * X_t).values,
         panel["dlog"].values,
     )
-    print(f"\nBaseline PRIMARY: β={base['beta']:+.4f}  SE={base['se']:.4f}  "
+    print(f"\nBaseline {label}: β={base['beta']:+.4f}  SE={base['se']:.4f}  "
           f"t={base['t']:+.3f}  R²={base['r2']:.3f}  N={base['n']}")
 
     # === A2 (i) Leave-one-out ===
     rows = []
     for i in range(len(panel)):
         sub = panel.drop(panel.index[i]).reset_index(drop=True)
-        fit = fit_ols((sub["s_primary"] * X_t).values, sub["dlog"].values)
+        fit = fit_ols((sub[s_col] * X_t).values, sub["dlog"].values)
         dropped = panel.iloc[i]["commodity"]
         d_beta_pct = (fit["beta"] - base["beta"]) / base["beta"] * 100.0
         rows.append({
@@ -91,24 +112,24 @@ def main() -> int:
             "sign_flipped": np.sign(fit["beta"]) != np.sign(base["beta"]),
         })
     loo = pd.DataFrame(rows)
-    print("\n=== LOO (PRIMARY) ===")
+    print(f"\n=== LOO ({label}) ===")
     print(loo.to_string(index=False, float_format=lambda x: f"{x:+.4f}"))
-    loo.to_csv(CC_OUT / "audit_loo_primary.csv", index=False)
+    loo.to_csv(loo_path, index=False)
 
     # === A2 (ii) ±50% perturbation of flagged s_c ===
-    base_s_primary = {row["commodity"]: row["s_primary"] for _, row in panel.iterrows()}
+    base_s = {row["commodity"]: row[s_col] for _, row in panel.iterrows()}
 
     def perturb_and_fit(perturb_map: dict[str, float]) -> dict:
-        s = np.array(panel["s_primary"].tolist(), dtype=float)
+        s = np.array(panel[s_col].tolist(), dtype=float)
         for c, factor in perturb_map.items():
             idx = panel.index[panel["commodity"] == c][0]
-            s[idx] = base_s_primary[c] * factor
+            s[idx] = base_s[c] * factor
         fit = fit_ols(s * X_t, panel["dlog"].values)
         return fit
 
     perturb_rows = []
     for c in FLAGGED:
-        s_base = base_s_primary[c]
+        s_base = base_s[c]
         for label, factor in [("-50%", 0.5), ("+50%", 1.5)]:
             fit = perturb_and_fit({c: factor})
             note = ""
@@ -165,9 +186,9 @@ def main() -> int:
     })
 
     perturb = pd.DataFrame(perturb_rows)
-    print("\n=== FLAGGED ±50% PERTURBATION (PRIMARY) ===")
+    print(f"\n=== FLAGGED ±50% PERTURBATION ({label}) ===")
     print(perturb.to_string(index=False, float_format=lambda x: f"{x:+.4f}"))
-    perturb.to_csv(CC_OUT / "audit_perturb_flagged.csv", index=False)
+    perturb.to_csv(perturb_path, index=False)
 
     # === Summary report ===
     sign_flips_loo = int(loo["sign_flipped"].sum())
@@ -176,11 +197,11 @@ def main() -> int:
     beta_range_loo = (loo["beta"].min(), loo["beta"].max())
     beta_range_perturb = (perturb["beta"].min(), perturb["beta"].max())
 
-    with open(CC_OUT / "audit_summary.txt", "w") as f:
-        f.write("PRELIMINARY Phase 3 — A2 robustness audit\n")
+    with open(summary_path, "w") as f:
+        f.write(f"PRELIMINARY Phase 3 — A2 robustness audit ({label} share definition)\n")
         f.write("=" * 60 + "\n\n")
         f.write(f"X_t (event-window mean, X_PortWatch_tanker) = {X_t:.4f}\n")
-        f.write(f"Baseline PRIMARY: β = {base['beta']:+.4f}  HC1 SE = {base['se']:.4f}  "
+        f.write(f"Baseline {label}: β = {base['beta']:+.4f}  HC1 SE = {base['se']:.4f}  "
                   f"t = {base['t']:+.3f}  R² = {base['r2']:.3f}  N = {base['n']}\n\n")
         f.write("--- A2(i) leave-one-out ---\n")
         f.write(f"β range across 9 LOO fits: [{beta_range_loo[0]:+.4f}, {beta_range_loo[1]:+.4f}]\n")
@@ -209,7 +230,7 @@ def main() -> int:
         f.write(f"  Sign survives all perturbations: {survives_sign}\n")
         f.write(f"  β stays > 0.5 × baseline in all perturbations: {survives_magnitude}\n")
 
-    print(f"\nWrote audit_loo_primary.csv, audit_perturb_flagged.csv, audit_summary.txt")
+    print(f"\nWrote {loo_path.name}, {perturb_path.name}, {summary_path.name}")
     print(f"  → LOO β range: [{beta_range_loo[0]:+.4f}, {beta_range_loo[1]:+.4f}]; sign flips: {sign_flips_loo}/9")
     print(f"  → Perturbation β range: [{beta_range_perturb[0]:+.4f}, {beta_range_perturb[1]:+.4f}]; sign flips: {sign_flips_perturb}/{len(perturb)}")
     return 0

@@ -162,6 +162,74 @@ two Argus anchor points and no interpolation was applied.** Both
 commodities remain surface-and-stopped, now with a confirmed two-pass
 record (Yahoo proxy stale + direct exchange blocked).
 
+### 2.1b Hardened-endpoint retry (set-locking pass, 2026-05-31)
+
+Third agent-side attempt with hardened endpoints (Chrome User-Agent header,
+direct settlement HTML pages rather than the CmeWS API, FRED naphtha
+proxies, EEX/ICE/Barchart/Nasdaq probes for JKM fixed-month). Recorded
+to establish that the set is locked from the agent side; the remaining
+paths are PI-side (institutional network / paid feeds).
+
+**T2a CME UFE + AMMF (settlement HTML pages with Chrome UA):**
+
+| Endpoint | HTTP | Notes |
+|---|---|---|
+| `cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-egypt-platts.settlements.html` | 403 | Akamai IP-level block; UA-independent |
+| `cmegroup.com/markets/agriculture/fertilizer/urea-granular-fob-egypt.settlements.html` | 403 | same |
+| `cmegroup.com/markets/agriculture/fertilizer/ammonia-fob-middle-east.settlements.html` | 403 | same |
+| `cmegroup.com/markets/agriculture/fertilizer/anhydrous-ammonia.settlements.html` | 403 | same |
+| `cmegroup.com/markets/agriculture/fertilizer.html` (root) | 403 | same |
+
+Status: **SURFACE-AND-STOP** per series. The block is IP-level, not
+UA-filter — a Chrome User-Agent did not change the response.
+
+**T2b EIA naphtha (dnav + API v2 + FRED naphtha proxies):**
+
+| Endpoint | HTTP | Notes |
+|---|---|---|
+| `eia.gov/dnav/pet/hist/eer_epnna_pf4_rgc_dpgD.htm` | curl 52 (empty reply) after 19s | dnav unreachable, intermittent |
+| `api.eia.gov/v2/petroleum/pri/spt/data/...&facets[product][]=EPNN` | 403 + `API_KEY_MISSING` | reachable but key-gated; PI must provision |
+| FRED `WPULEUS3` (US naphtha producer price) — 3 attempts | timeouts + empty replies | this network position blocked from FRED's CSV endpoint for these series |
+| FRED `DRBPGBNYH` (RBOB Gulf Coast) — 3 attempts | empty replies | same |
+| FRED `DCOILBRENTEU` (control, known-good) | also empty in this run | FRED globally intermittent for this network this session |
+
+Status: **SURFACE-AND-STOP**. The EIA API v2 is the right primary path
+(`api.eia.gov/v2/petroleum/pri/spt/data/?facets[product][]=EPNN`) and
+returned an unambiguous `API_KEY_MISSING` 403; this is a PI-side
+provisioning step (register at `eia.gov/opendata/register.php`). FRED
+fallbacks were intermittent for this entire network position this session.
+
+**T2c JKM fixed-month (ICE Endex + Barchart + EEX + Nasdaq + Yahoo + Stooq):**
+
+| Source | Result | Notes |
+|---|---|---|
+| Yahoo `JKMM26.NYM` / `JKMN26.NYM` / `JKMQ26.NYM` / `JKMK26.NYM` | 404 ("possibly delisted; no timezone found") | None of the TTFM26-pattern symbols exist on Yahoo for JKM |
+| Yahoo `J6M26.NYM` / `J6N26.NYM` / `LNG=F` | 404 / no data | CME-style JKM tickers not on Yahoo |
+| Stooq `j.f` / `jkm.f` (prior session) | 302 → 0-byte CSV | Tickers not in Stooq's free index |
+| Stooq `ttfm26.nym` (control) | 200 but API-key-gated for CSV | Stooq CSV form requires captcha-gated key |
+| ICE Endex public market data (`theice.com/marketdata/reports/180`) | 403 | IP-level block |
+| ICE product page (`theice.com/products/27996665/LNG-JKM-Platts-Future`) | 403 | same |
+| Barchart `J6M26` quote page | 200 (453 KB) | Quote page loads; historical CSV is auth-gated |
+| Barchart historical CSV API (`/proxies/timeseries/historical/queryeod.ashx?symbol=J6M26`) | 401 | "Barchart Excel / OnDemand" subscription required |
+| Barchart `historical-data/download` | 404 | not exposed without account |
+| EEX (`eex.com/.../natural-gas/futures`) | 200 (193 KB) | Page has "historical data" + "download" tokens but EEX downloads gate behind sign-in |
+| Nasdaq Data Link / Quandl (`data.nasdaq.com/api/v3/datasets/CHRIS/CME_JKM1`) | 403 (no api key) | PI must provision key; free-tier `CHRIS/` continuous chain not the same as a fixed-month contract |
+| TradingEconomics (`tradingeconomics.com/commodity/lng-japan-korea-marker-platts`) | 200 (326 KB) | Spot-page loads; historical data requires TE Streaming / Excel client |
+
+Status: **SURFACE-AND-STOP**. **No free fixed-month JKM contract series is
+obtainable from any of the probed public sources.** The ROLL-UNVERIFIED
+naive JKM continuous (`jkm_daily_proxy` from Yahoo `JKM=F`) stands as the
+JKM input pending PI institutional access (Bloomberg / Refinitiv / paid
+ICE direct). The audit in PHASE3_PRELIMINARY.md §12.2 shows the
+preliminary β survives the naive JKM (LOO drop moves β by only +7.4%).
+
+**Agent-side set-locking conclusion**: three Task 2 sub-tasks tried with
+hardened endpoints; all three independent of User-Agent or HTTP version
+(the blocks are IP-level Akamai or auth-key-gated upstream-of-CSV). The
+preliminary nine-series spine therefore stands as the acquisition set
+the agent can produce. Further additions require PI institutional access
+or PI-side network positioning.
+
 ### 2.2 Surface-and-stop status table
 
 | # | Commodity | Issue | PI options |

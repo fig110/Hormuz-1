@@ -1,8 +1,8 @@
-PRELIMINARY Phase 3 — A2 robustness audit
+PRELIMINARY Phase 3 — A2 robustness audit (ALL-FLAGGED +50% share definition)
 ============================================================
 
 X_t (event-window mean, X_PortWatch_tanker) = 3.4834
-Baseline PRIMARY: β = +0.4074  HC1 SE = 0.0778  t = +5.237  R² = 0.806  N = 9
+Baseline ALL-FLAGGED +50%: β = +0.4074  HC1 SE = 0.0778  t = +5.237  R² = 0.806  N = 9
 
 --- A2(i) leave-one-out ---
 β range across 9 LOO fits: [+0.3491, +0.4705]
