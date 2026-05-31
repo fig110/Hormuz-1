@@ -320,3 +320,208 @@ the first preliminary pass. The flagship's identification design is
 viable.**
 
 End of Phase 2+3 preliminary report.
+
+---
+
+## 12. Audit appendix — Part A read-only audit (2026-05-31)
+
+Triggered by Part A of the audit + conditional-acquisition prompt.
+Produced by `code/scripts/phase3_preliminary_audit.py` (read-only — no
+edits to the preliminary estimation artifacts).
+
+### 12.1 A1 — X_t identity (PASS)
+
+The X_t used by the preliminary cross-section
+(`code/08_cross_commodity/estimate_preliminary.py::load_X_t_event_mean`)
+is **the same shock construction the frozen Paper 1 LP-IV consumes**:
+
+| Anchor | Path | Column |
+|---|---|---|
+| Flagship preliminary cross-section | `data/processed/transit_collapse_intensity_daily.parquet` | `X_PortWatch_tanker` |
+| Frozen LP-IV (`code/03_estimate/daily_lp_iv/MODEL.md` L24-25) | same | same |
+| Frozen LP-IV panel prep (`prepare_daily_panel.py` L38, L150) | same | same |
+| Frozen MIDAS (`method_a_midas/run_method_a.py` L43, L157) | same | same |
+| `papers/paper1/readiness.md` L19 | same | (referenced as X_t) |
+| `papers/paper1/dashboard.html` L104, L145 | same | (referenced as X_t) |
+
+The artifact is produced by `code/02_impute/transit_intensity/construct_X.py`
+(producer recorded in
+`data/processed/transit_collapse_intensity_daily.parquet.lineage.yaml`,
+git_sha `fbd16da42...`). The Phase 2+3 preliminary prompt referenced
+"`code/02_build`" but the actual path in this repo is
+`code/02_impute/transit_intensity/`; the two refer to the same artifact
+— this is a documentation-path drift, not an identity drift.
+
+**Event-window value used.** Mean over 2026-03-02 → 2026-03-06 of
+`X_PortWatch_tanker` = **3.4834**. Units: dimensionless log-intensity,
+defined as `X_t = −log(n_{tanker,t} / n̄_{tanker})` with
+`n̄_{tanker} = 42.98/day` (arithmetic mean of daily tanker transits
+2025-11-01 → 2026-02-27 baseline; documented in catalog row
+`xt_definition` and the frozen MODEL.md).
+
+**Read-only confirmed.** The flagship import path
+(`estimate_preliminary.py::load_X_t_event_mean`) calls `pd.read_parquet`
+on the artifact and reads `X_PortWatch_tanker` only — no `to_parquet`,
+no overwrite, no module-level side effects. The artifact's
+`produced_at` timestamp (`2026-05-05T11:45:58Z`) precedes the
+flagship's first read (`2026-05-24`) and has not changed since.
+
+**Identity recording in the repo.** The identity is recorded in three
+places:
+1. The figure sidecar
+   `code/08_cross_commodity/outputs/fig_preliminary_doseresponse.pdf.lineage.yaml`
+   names `upstream_artifact_id:transit_collapse_intensity_daily` as the
+   X_t input.
+2. The catalog row `flagship_preliminary_cross_section_table` (line 297)
+   names `data/processed/transit_collapse_intensity_daily.parquet
+   (READ-ONLY)` and the event-window mean (3.4834).
+3. `docs/lineage/parent_consumers.yaml` shows the artifact's parent
+   inputs (IMF PortWatch, GFW AIS, GFW SAR) — common to both the
+   flagship and the frozen LP downstream.
+
+No new identity-recording action required this audit.
+
+### 12.2 A2 — β robustness battery (PASS)
+
+Baseline (PRIMARY definition, N=9): β = +0.4074, HC1 SE = 0.0778,
+t = +5.24, R² = 0.806.
+
+**A2(i) Leave-one-out** (drop each commodity in turn, re-estimate):
+
+| Dropped | β | HC1 SE | t | R² | Δβ vs baseline | >25%? | Sign flip? |
+|---|---:|---:|---:|---:|---:|:---:|:---:|
+| brent | +0.4705 | 0.0846 | +5.56 | 0.904 | +15.5% | NO | NO |
+| wti | +0.4178 | 0.0751 | +5.56 | 0.832 | +2.6% | NO | NO |
+| henry_hub | +0.4007 | 0.0819 | +4.89 | 0.784 | −1.6% | NO | NO |
+| diesel | +0.4046 | 0.0780 | +5.18 | 0.822 | −0.7% | NO | NO |
+| **ttf_jun26** | +0.3491 | 0.0568 | +6.15 | 0.817 | **−14.3%** | NO | NO |
+| jkm | +0.4374 | 0.1376 | +3.18 | 0.766 | +7.4% | NO | NO |
+| cbot_wheat | +0.3940 | 0.0811 | +4.86 | 0.784 | −3.3% | NO | NO |
+| iron_ore | +0.4057 | 0.0819 | +4.95 | 0.787 | −0.4% | NO | NO |
+| gold | +0.3942 | 0.0812 | +4.86 | 0.784 | −3.2% | NO | NO |
+
+β range across the 9 LOO fits: **[+0.3491, +0.4705]**.
+Sign flips: **0 / 9**. Drops moving β by >25%: **none**.
+TTF and Brent carry the most weight (≈ ±15%) — both expected (these
+are the two highest-Δlog points with non-zero s); JKM matters less for
+β but its drop nearly halves the t-stat (high HC1 SE).
+
+**A2(ii) Flagged ±50% perturbation** (one at a time, all-jointly, and
+worst-case zero-out for the two non-zero flagged):
+
+| Scenario | s_base | s_new | β | HC1 SE | t | R² | Δβ | Sign flip? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| wti −50% | 0.05 | 0.025 | +0.3945 | 0.0803 | +4.91 | 0.779 | −3.2% | NO |
+| wti +50% | 0.05 | 0.075 | +0.4154 | 0.0759 | +5.47 | 0.824 | +2.0% | NO |
+| diesel −50% | 0.10 | 0.050 | +0.3886 | 0.0828 | +4.70 | 0.743 | −4.6% | NO |
+| diesel +50% | 0.10 | 0.150 | +0.4049 | 0.0699 | +5.79 | 0.828 | −0.6% | NO |
+| cbot_wheat ±50% | 0.00 | 0.00 | +0.4074 | 0.0778 | +5.24 | 0.806 | 0.0% | NO |
+| iron_ore ±50% | 0.00 | 0.00 | +0.4074 | 0.0778 | +5.24 | 0.806 | 0.0% | NO |
+| gold ±50% | 0.00 | 0.00 | +0.4074 | 0.0778 | +5.24 | 0.806 | 0.0% | NO |
+| ALL-FLAGGED −50% | — | — | +0.3776 | 0.0841 | +4.49 | 0.720 | −7.3% | NO |
+| ALL-FLAGGED +50% | — | — | +0.4139 | 0.0680 | +6.09 | 0.849 | +1.6% | NO |
+| **WTI=0 AND Diesel=0** (worst case) | — | 0.00 | **+0.3317** | **0.0928** | **+3.58** | **0.609** | **−18.6%** | NO |
+
+β range across perturbations (incl. worst-case): **[+0.3317, +0.4154]**.
+Sign flips: **0 / 13**.
+
+**Note on s=0 perturbation.** Wheat, iron-ore, and gold are all
+zero-by-construction, so ±50% multiplicative scaling leaves them at 0
+(0 is a fixed point of multiplicative perturbation). The LOO check
+above covers their drop-out — each leaves β within ~3% of baseline.
+The honest combined test of all five flags' influence is the worst-case
+WTI=0 AND Diesel=0 specification (the two non-zero flags zeroed out);
+β still survives at +0.3317 with t = +3.58, R² = 0.609.
+
+**Verdict on robustness.**
+
+- Sign of β survives **all** 22 perturbations (9 LOO + 13
+  share-perturbation).
+- β stays > 0.5 × baseline (above +0.2037) in all perturbations.
+- t-statistic stays > 3 in all 22 perturbations.
+- R² stays > 0.60 in all 22 perturbations; > 0.70 in 21 of 22 (only the
+  worst-case WTI=0 AND Diesel=0 drops R² to 0.609).
+
+The headline STRONG verdict is **not** carried by a single commodity or
+a single share assignment. β is sharp because all three high-exposure
+commodities (Brent, TTF, JKM) sit far above the four zero-exposure
+anchors (HH, wheat, iron-ore, gold), and that geometry is preserved
+under every perturbation tested.
+
+### 12.3 A3 — Figure provenance (PASS)
+
+`fig_preliminary_doseresponse.pdf` is produced by
+`code/08_cross_commodity/estimate_preliminary.py` (script committed in
+`493192f`), which reads:
+
+- Each commodity parquet from `data/raw/commodities/` (9 series, all
+  committed in `8b39cd4` and prior Phase-1 commits)
+- The X_t artifact from `data/processed/transit_collapse_intensity_daily.parquet`
+  (committed in inherited / Phase-1 state)
+- The shares table built in-process by
+  `exposure_shares.py::build_shares` (deterministic; the materialized
+  CSV at `outputs/exposure_shares_preliminary.csv` matches by
+  construction)
+
+The sidecar
+`outputs/fig_preliminary_doseresponse.pdf.lineage.yaml` lists all nine
+`this_repo_dataset_id:` commodity inputs plus
+`upstream_artifact_id:transit_collapse_intensity_daily` and names
+`estimate_preliminary.py` as the producer. No in-memory state used.
+The figure is reproducible from a clean checkout by running the
+script.
+
+### 12.4 A4 — Soft checks (report, do not gate)
+
+**HC1 with N=9.** The reported t-statistics (+5.2 primary; +3.2
+alternative; +3.6 worst-case) rest on an HC1 sandwich with 7 residual
+degrees of freedom. This is suggestive — not finalized. The real Phase
+3 should use **wild-cluster bootstrap over commodities** (J = 9 to
+J ≈ 12 once the held urea/ammonia/naphtha resolve), which is the
+standard small-J cross-sectional inference (Cameron-Gelbach-Miller
+2008; MacKinnon-Webb 2018). This audit does not run it; it confirms
+the HC1 result is robust enough to greenlight that work.
+
+**Henry Hub +0.07% (event window) vs −9.63% (Phase-1 §9 sanity).**
+Reconciliation: different horizons, same data.
+
+- Phase-1 §9 used a 2026-02-27 anchor against the **week ending
+  2026-04-24** mean ($2.702/MMBtu) → cumulative −9.63%, reproducing
+  EIA TIE id=67604.
+- Preliminary cross-section uses the **first 5 trading sessions**
+  2026-03-02 → 2026-03-06 ($2.992/MMBtu) → +0.07% (essentially flat).
+
+The U.S. domestic gas market did not price the Hormuz shock in the
+first week (consistent with the gas-placebo story: HH is the
+no-exposure anchor). The cumulative decline over the next ~8 weeks
+reflects U.S. supply backing up as global LNG demand displaced — a
+slower secondary mechanism, not the Hormuz shock itself. Both numbers
+are correct on their own horizons; the +0.07% is the right input for
+a 5-session event-window cross-section.
+
+### 12.5 A→B GATE decision
+
+- **A1 X_t identity: PASS** (same artifact, same column, READ-ONLY,
+  identity already recorded in figure sidecar + catalog).
+- **A2 β robustness: PASS** (sign survives all 22 perturbations;
+  magnitude stays in [+0.33, +0.47]; t > 3 everywhere; gas-placebo is
+  fact-of-the-data, unaffected).
+- **A3 Figure provenance: PASS** (script + sidecar + committed data;
+  reproducible).
+
+All three checks pass. **Part B (acquisition resume) is authorized to
+execute in the same session.**
+
+### 12.6 Audit artifacts
+
+| Path | Description |
+|---|---|
+| `code/scripts/phase3_preliminary_audit.py` | Audit driver (read-only) |
+| `code/08_cross_commodity/outputs/audit_loo_primary.csv` | LOO table |
+| `code/08_cross_commodity/outputs/audit_perturb_flagged.csv` | Perturbation table |
+| `code/08_cross_commodity/outputs/audit_summary.txt` | Human-readable summary |
+
+Each new audit output carries a `.lineage.yaml` sidecar referencing
+the source tables and the audit script.
+
+End of Part A audit appendix.

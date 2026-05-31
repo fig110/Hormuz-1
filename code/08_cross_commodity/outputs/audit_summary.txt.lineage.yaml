@@ -1,0 +1,14 @@
+artifact_id: flagship_preliminary_audit_summary
+produced_at: '2026-05-31T11:13:00Z'
+produced_by:
+  script_path: code/scripts/phase3_preliminary_audit.py
+  git_sha: 493192f186aa17d655dc05b03282fc9a5fc544ed
+inputs:
+- source: upstream_artifact_id:flagship_preliminary_audit_loo_primary
+  sha256: n/a (produced same run)
+  role: LOO table summarized
+- source: upstream_artifact_id:flagship_preliminary_audit_perturb_flagged
+  sha256: n/a (produced same run)
+  role: perturbation table summarized
+pap_version: exploratory
+seed: null

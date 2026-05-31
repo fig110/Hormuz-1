@@ -1,0 +1,23 @@
+PRELIMINARY Phase 3 — A2 robustness audit
+============================================================
+
+X_t (event-window mean, X_PortWatch_tanker) = 3.4834
+Baseline PRIMARY: β = +0.4074  HC1 SE = 0.0778  t = +5.237  R² = 0.806  N = 9
+
+--- A2(i) leave-one-out ---
+β range across 9 LOO fits: [+0.3491, +0.4705]
+Sign flips: 0 / 9
+Drops moving β by >25% of baseline:
+  (none)
+
+--- A2(ii) flagged ±50% perturbation ---
+β range across perturbations (incl. worst-case zero-out): [+0.3317, +0.4154]
+Sign flips: 0 / 13
+
+Worst-case WTI=0 AND Diesel=0:
+  β = +0.3317  HC1 SE = 0.0928  t = +3.576  R² = 0.609
+  → Δβ = -18.58% of baseline
+
+--- Verdict on robustness ---
+  Sign survives all perturbations: True
+  β stays > 0.5 × baseline in all perturbations: True
