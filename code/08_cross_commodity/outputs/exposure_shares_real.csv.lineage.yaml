@@ -1,0 +1,26 @@
+artifact_id: flagship_exposure_shares_real
+produced_at: '2026-06-01T18:17:27Z'
+produced_by:
+  script_path: code/08_cross_commodity/exposure_shares_real.py
+  git_sha: dab6cfd2a8c17d3664d0a8dadb5d454f37eab6f3
+inputs:
+- source: docs/verification/iea_omr_march_2026.md
+  sha256: see docs/verification/
+  role: crude consumption + seaborne shares (Brent 20%/35%)
+- source: docs/verification/kiel_policy_brief_206_hormuz_2026.md
+  sha256: see docs/verification/
+  role: LNG share ~25% (seaborne); ~21% consumption
+- source: docs/verification/ifpri_hormuz_fertilizer_shares_2026.md
+  sha256: see docs/verification/
+  role: LNG share ~20% (consumption)
+- source: docs/verification/eia_henry_hub_jkm_ttf_2026.md
+  sha256: see docs/verification/
+  role: HH −9% confirms US-domestic disconnection
+- source: docs/verification/eia_brent_wti_q1_2026.md
+  sha256: see docs/verification/
+  role: Brent–WTI spread $4→$25 anchors low WTI Hormuz share
+- source: docs/verification/morgan_stanley_gower_gold_2026.md
+  sha256: see docs/verification/
+  role: 'Gold mechanism: monetary-policy-driven not Hormuz-flow-driven'
+pap_version: exploratory
+seed: null
