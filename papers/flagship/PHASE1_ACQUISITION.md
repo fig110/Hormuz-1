@@ -230,13 +230,45 @@ preliminary nine-series spine therefore stands as the acquisition set
 the agent can produce. Further additions require PI institutional access
 or PI-side network positioning.
 
+### 2.1c EIA naphtha follow-up (closing session, 2026-06-01) — SURFACE-AND-STOP
+
+The PI provided an EIA Open Data v2 API key, stored in `.env` (gitignored)
+and surfaced via `code/utils/env_loader.py:require_env("EIA_API_KEY")`.
+The key authenticates correctly (probe at
+`code/scripts/probe_eia_naphtha.py`). However, an exhaustive inventory of
+the EIA v2 catalog confirms that **EIA does not publish naphtha spot
+prices in any frequency** on the open data API:
+
+- `petroleum/pri/spt/facet/product` returns nine products: Carb Diesel,
+  UK Brent, ULSD, WTI, No.2 Fuel Oil/Heating Oil, Reformulated &
+  Conventional Regular Gasoline, Jet Fuel, Propane. No naphtha.
+- The literal `facets[product][]=EPNN&frequency=daily` query that the
+  closing-session prompt cited returns zero rows (EPNN is not a valid
+  product code in `pri/spt`).
+- `petroleum/sum/snd` does carry two naphtha series — `EPPNS` Special
+  Naphthas and `EPPPN` Naphtha for Petrochemical Feedstock Use — but
+  they are monthly **volume / import** series, not prices, and so are
+  not substitutable for a daily spot in the cross-sectional dose-response.
+- Legacy seriesid endpoints (`PET.RNAPHQS_NUS_DPG.W`, `EPNN`,
+  `PET.WPRNAUS3.W`) all return 404 Not Found.
+
+Conclusion: EIA discontinued its US Gulf Coast naphtha weekly spot before
+the v2 API migration. Daily naphtha spot prices are paid-feed-only (ICE,
+S&P Platts, Argus). No artifact produced; the existing weekly naphtha
+record in `data/raw/commodities/naphtha_weekly.parquet` is not used by
+the cross-section (no interpolation; CLAUDE.md §15.5).
+
+**Naphtha set-locking outcome**: drop from the cross-section panel,
+unless the PI later approves a paid feed or a manually-acquired Platts
+series. The locked panel remains the nine clean Phase-1 series.
+
 ### 2.2 Surface-and-stop status table
 
 | # | Commodity | Issue | PI options |
 |---|---|---|---|
 | 10 | Urea FOB Egypt | (1st pass) yfinance UFE=F cache stale (0/66 event-window obs, last 2025-11-26). (2nd pass, this session) direct CME UFE settlement endpoints all HTTP 403 from this environment (entire `cmegroup.com` domain blocked); SGX UFE not listed (Urea Granular FOB Egypt is a CME-only contract). | (a) PI environment may bypass the CME Cloudflare block — re-run `code/01_acquire/commodities/urea_egypt.py` from PI's network position (Investing.com / Barchart third-party proxies also remain options but are not exchange-direct); (b) approve a paid CME Direct-Exchange feed; (c) weekly Argus-anchor series ($482.50 on 27 Feb → $720 on 17 Mar) with the urea row aligned to weekly cadence in the cross-section; (d) drop urea from Phase 3. **Recommendation: (a) first — the CME 403 mirrors the iea.org 403 pattern that the PI's environment may bypass.** If still 403, fall to (c). |
 | 11 | Ammonia FOB Middle East | (1st pass) yfinance AMMF=F / AMM=F both 404 / 0-byte stooq. (2nd pass, this session) SGX AMMF endpoints reachable (HTTP 200) but return "No Record Found" payloads; CME ammonia settlement pages all HTTP 403. | (a) PI environment may bypass the CME 403 block — re-run `code/01_acquire/commodities/ammonia_me.py` from PI's position; (b) approve a paid SGX/CME feed; (c) weekly Argus-anchor series ($495 on 27 Feb → $600 on 18 Mar); (d) drop ammonia. **Recommendation: (a) first.** Same reasoning: the SGX/CME-direct paths are the right primary, and the environment-specific block may not reproduce in the PI's network position. |
-| 12 | Naphtha | (1st pass) EIA Open Data v2 endpoint returned HTTP 403 for `RNAPHQS_NUS_DPG` from this environment; yfinance NAH=F / NA=F empty/404; stooq nap.f 0 bytes. No interpolation applied. (2nd pass) **NOT RE-ATTEMPTED this session** per Phase 1 completion prompt — PI is pursuing the EIA series from a different network position in parallel. | Held pending PI's parallel attempt. If the EIA series resolves from PI's environment, the existing `code/01_acquire/commodities/naphtha.py` will work unchanged. If not: (b) accept weekly cadence for naphtha row, (c) drop. |
+| 12 | Naphtha | (1st pass) EIA Open Data v2 endpoint returned HTTP 403 for `RNAPHQS_NUS_DPG` from this environment; yfinance NAH=F / NA=F empty/404; stooq nap.f 0 bytes. No interpolation applied. (2nd pass) Not re-attempted; PI pursuing in parallel. (3rd pass, this session, with PI's EIA API key) **EIA does not carry naphtha spot prices in the v2 catalog at any frequency** — `pri/spt` lists 9 products (none naphtha); the prompt's `EPNN` code is not a valid product; only monthly volume series (EPPNS, EPPPN) exist. Probe documented at `code/scripts/probe_eia_naphtha.py`. | The EIA path is closed. Options: (a) accept the cross-section without naphtha (the locked panel stays at the nine clean series); (b) PI manually acquires a paid Platts/Argus/ICE naphtha feed; (c) align the naphtha row to the existing weekly EIA-US-Gulf-Coast record at the cost of frequency mismatch (requires PI direction on cross-section alignment). **Recommendation: (a)** — naphtha was never in the preliminary panel; the locked nine-series panel is unaffected. |
 
 ---
 
