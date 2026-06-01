@@ -1,0 +1,11 @@
+artifact_id: flagship_audit_wild_cluster_null_sim
+produced_at: '2026-06-01T19:36:59Z'
+produced_by:
+  script_path: code/scripts/audit_wild_cluster.py
+  git_sha: 7ae25514e8a9277d4d334bf584589b47b4fcf8a3
+inputs:
+- source: upstream_artifact_id:flagship_real_cross_section_table
+  sha256: see manifest (committed caa933f)
+  role: y-mean and residual scale calibration for null DGP
+pap_version: exploratory
+seed: 20260501
