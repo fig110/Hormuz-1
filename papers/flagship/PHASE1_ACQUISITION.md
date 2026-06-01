@@ -230,6 +230,34 @@ preliminary nine-series spine therefore stands as the acquisition set
 the agent can produce. Further additions require PI institutional access
 or PI-side network positioning.
 
+### 2.1c1 CME fertilizer follow-up (closing session, 2026-06-01) — SURFACE-AND-STOP
+
+PI confirmed `cmegroup.com` loads from their network. From the agent's
+environment a fresh round of probes (Chrome + Safari User-Agents, HTTP/2,
+full `Accept-Language` + `Referer` headers, both ammonia and urea slugs,
+plus the fertilizer family page `cmegroup.com/markets/agriculture/fertilizer`):
+
+| URL | HTTP |
+|---|---|
+| `/markets/agriculture/fertilizer/ammonia-fob-middle-east.html` | 403 |
+| `/markets/agriculture/fertilizer/urea-granular-fob-egypt.html` | 403 |
+| `/markets/agriculture/fertilizer/urea-granular-egypt.html` | 403 |
+| `/markets/agriculture/fertilizer.html` | 403 |
+
+The block is IP-level (entire domain returns the Akamai 403 reference
+page; the 602-byte payload is identical across slugs and User-Agents).
+It is consistent with §2.1b's prior finding that the agent's network
+position cannot reach Akamai-fronted cmegroup.com pages, even when those
+same pages serve cleanly from the PI's institutional network. The
+correct urea slug therefore cannot be discovered from this environment;
+the existing `urea_egypt.py` and `ammonia_me.py` stubs remain Yahoo-stubs.
+
+**Fertilizer set-locking outcome**: SURFACE-AND-STOP. PI must download
+the settlement series manually (one CSV per contract month for ammonia
+AMMF and urea UFE over the event window) and the agent will then
+construct the roll-clean fixed-month series under full discipline.
+Until then, fertilizer is not in the cross-section.
+
 ### 2.1c EIA naphtha follow-up (closing session, 2026-06-01) — SURFACE-AND-STOP
 
 The PI provided an EIA Open Data v2 API key, stored in `.env` (gitignored)
