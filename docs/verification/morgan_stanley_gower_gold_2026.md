@@ -1,27 +1,31 @@
 # Provenance: Morgan Stanley / Amy Gower — gold safe-haven repricing, March 2026
 
 - **bibkey**: `morgan_stanley_gower_gold_2026`
-- **citation**: Morgan Stanley Research / Amy Gower (2026). "Gold's Safe-Haven Status Faces a Reality Check as Prices Fall." Morgan Stanley Insights, accessed 2026-05-23.
+- **citation**: Morgan Stanley Research / Amy Gower (2026). "Gold's Safe-Haven Status Faces a Reality Check as Prices Fall." Morgan Stanley Insights, 5 May 2026.
 - **url**: https://www.morganstanley.com/insights/articles/gold-prices-safe-haven-status-reality-check-iran-conflict
-- **fetch_date**: 2026-05-23
-- **snippet**: "Amy Gower, Metals & Mining Commodity Strategist"
-- **cited_by**: papers/flagship/PHASE0_VERIFICATION.md (Claim 1 — PARTIAL; attribution real, exact figure not confirmed)
+- **publication_date**: 2026-05-05
+- **fetch_date**: 2026-06-01
+- **snippet**: "Gold's sensitivity to monetary policy has taken over as the key price driver."
+- **cited_by**: papers/flagship/PHASE0_VERIFICATION.md (Claim 1 — PARTIAL with MECHANISM CONFIRMED)
 
-The Morgan Stanley research piece is authored / featured by Amy Gower,
-Morgan Stanley Research's Metals & Mining Commodity Strategist. Her
-existence and title are independently confirmed via Bloomberg video
-(`bloomberg.com/news/videos/2026-03-27/morgan-stanley-s-amy-gower-on-gold-market-video`,
-title "Morgan Stanley's Amy Gower on Gold Market") and via Morgan Stanley
-podcast (Thoughts on the Market). The Morgan Stanley Insights URL was
-unreachable by the agent's WebFetch endpoint (HTTP 403 / timeout) at
-fetch time. Secondary sources reading the underlying MS publication
-(TheStreet 2026-04-01, AOL) report gold "dropped over 13%" in March
-2026 — *not* the −14.5% in kill-list Claim 1. A separate Reuters
-account cited in the same TheStreet article says gold lost "17%" since
-the Iran war began 28 February. The −14.5% specific figure in the
-kill-list does not directly match any primary or primary-adjacent source
-the agent could access; the closest figures are "over 13%" (March only)
-and "17%" (since 28 February). The Amy Gower attribution is real; the
-−14.5% magnitude is unconfirmed. Treat the kill-list figure as
-PARTIAL — the move direction and approximate magnitude are real but
-the specific −14.5% number is not anchored to a primary source.
+The Morgan Stanley Insights piece is the public MS publication carrying
+Amy Gower's load-bearing mechanism quote for the post-Hormuz gold-price
+behaviour. The ≤15-word snippet captures the core mechanism: gold's
+safe-haven channel was over-ridden by the policy-response channel after
+the conflict triggered an energy-supply shock that *reduced* hopes for
+U.S. rate cuts (the Fed-path response, not the safe-haven channel,
+drives the price). PI confirmed (closing session, 2026-06-01) that
+Sharif has no Bloomberg / Refinitiv / CapitalIQ access; the underlying
+MS Research note (`7275232`) is therefore not retrievable. The public
+Insights article is sufficient as the primary citation for the
+mechanism.
+
+Phase 0 Claim 1 disposition: **PARTIAL with MECHANISM CONFIRMED**. The
+attribution (Amy Gower, MS Research Metals & Mining Commodity
+Strategist) and the underlying mechanism are confirmed; the specific
+−14.5% magnitude in the kill-list does not directly match the figures
+in this Insights piece or in secondary coverage (TheStreet: "over 13%
+in March"; Reuters: "17% since 28 February"). The cross-sectional
+analysis uses the actual COMEX gold series Δlog, not the kill-list
+−14.5% figure, so the magnitude-match issue does not propagate to the
+estimation.
