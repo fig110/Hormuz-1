@@ -1,0 +1,11 @@
+artifact_id: flagship_real_gas_placebo_figure
+produced_at: '2026-06-01T18:21:10Z'
+produced_by:
+  script_path: code/08_cross_commodity/estimate_real.py
+  git_sha: bc1997435cc0539e3f7a92227f0f2846bf4159fe
+inputs:
+- source: upstream_artifact_id:flagship_real_cross_section_table
+  sha256: see manifest (this run)
+  role: Δlog per commodity for gas leg (HH/TTF/JKM)
+pap_version: exploratory
+seed: null

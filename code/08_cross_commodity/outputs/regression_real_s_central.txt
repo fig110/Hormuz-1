@@ -1,0 +1,15 @@
+REAL Phase 3 — share definition = s_central
+============================================================
+Δlog P_c ~ α + β · (s_c · X_t),   X_t = 3.4834
+J clusters (commodities) = 9;  bootstrap B = 10000;  seed = 20260501
+Weights: Webb (2014) six-point; framework: CGM (2008).
+
+β        = +0.3324
+α        = +0.0157
+SE_wild  = 0.0745
+t_wild   = +3.969
+p_wild   = 0.0000
+95%CI    = [+0.2071, +0.4585]
+SE_clust = 0.0837  (CR1 cluster-robust observed)
+R²       = 0.7607
+N        = 9

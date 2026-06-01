@@ -1,0 +1,14 @@
+artifact_id: flagship_real_regression_s_seaborne
+produced_at: '2026-06-01T18:21:10Z'
+produced_by:
+  script_path: code/08_cross_commodity/estimate_real.py
+  git_sha: bc1997435cc0539e3f7a92227f0f2846bf4159fe
+inputs:
+- source: upstream_artifact_id:flagship_real_cross_section_table
+  sha256: see manifest (this run)
+  role: panel for OLS + bootstrap
+- source: upstream_artifact_id:flagship_exposure_shares_real
+  sha256: see manifest (committed bc19974)
+  role: s_c column = s_seaborne
+pap_version: exploratory
+seed: 20260501
