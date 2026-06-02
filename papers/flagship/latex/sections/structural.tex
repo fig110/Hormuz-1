@@ -1,0 +1,118 @@
+\section{Structural Overlay}
+\label{sec:structural}
+
+\subsection{Calibrated Alquist-Kilian inventory-demand model with chokepoint constraint}
+\label{sec:struct-ak}
+
+%% TODO content:
+%%   - Borrow the AK 2010 framework: no-arbitrage / cost-of-carry
+%%     F_{c,h} - S_c = (r + c̄) h - ψ_{c,h}, with the convenience yield
+%%     ψ as the inventory-demand object.
+%%   - Augmentation (this paper):
+%%       ψ_{c,h} = ψ_base + θ · s_c · X_t + λ · 1{X_t > X̄} · s_c
+%%     The θ term is the continuous Hormuz-exposure channel; the λ
+%%     term is the binding-constraint shadow price.
+%%   - Spot equation:
+%%       Δlog S_c = (1/η_S) · (θ + λ/X_t) · s_c · X_t
+%%     so β = (θ + λ/X_t) / η_S — the reduced-form-to-structural
+%%     mapping.
+%%   - Calibration: η_S free; ψ_base = 20% annualised (Considine 1997
+%%     via AK 2010); r, c̄ from literature anchors.
+%%   - Identification: at single period, (θ + λ/X_1)/η_S is identified
+%%     by β; θ separately by the Brent peak Δspread. The θ-vs-λ split
+%%     is then under-identified at single period.
+\todo{model setup + calibration paragraph; cite \cite{alquist_kilian_2010_jae}}
+\claimref{flagship_structural_calibration_parameters}
+\claimref{flagship_structural_objects}
+\claimref{flagship_structural_spread_fit}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_structural_scatter_overlay.pdf}
+  \caption{Structural-overlay scatter (Phase 5 part 1). Empirical
+    $\Delta \log P_c$ versus $s_c \cdot X_t$ with the calibrated AK
+    single-period model overlay. The model fit line traces the OLS
+    by construction (Target 1 calibration).
+    \label{fig:struct-scatter}}
+\end{figure}
+\claimref{flagship_structural_scatter_overlay_figure}
+
+\subsection{Two-period extension: IEA-release as identifying moment}
+\label{sec:struct-twoperiod}
+
+%% TODO content:
+%%   - The IEA emergency release (2026-03-11, 400 mb) is the second
+%%     identifying moment. Empirical fact: the contemporaneous X_t was
+%%     unchanged around 2026-03-11; the release was inventory-side, not
+%%     transit-side. So identification rests on expected-future-X_t
+%%     reduction, not on contemporaneous X_t change.
+%%   - Mapping: f_restore = 400 mb / 90 days / 10 mb/d (IEA OMR
+%%     Mar-2026 documented disruption) = 44% (central headline).
+%%     X_2 = X_1 · (1 - f_restore) = 3.4834 · 0.56 = 1.95.
+%%   - Sensitivity range [0.22, 0.50] reported.
+%%   - Three-moment / three-parameter (θ, λ, η_S) just-identified system
+%%     at the central calibration: θ = +0.7138, λ = +0.0974,
+%%     η_S = +1.8206.
+\todo{two-period setup + mapping paragraph; cite \cite{iea_400mb_release_march_11_2026}}
+\claimref{flagship_structural_calibration_parameters_part2}
+
+\subsection{Decomposition: continuous vs binding-constraint channel}
+\label{sec:struct-decomp}
+
+%% TODO content:
+%%   - Headline decomposition under central calibration (f_restore = 0.44):
+%%       continuous-channel share = 96.2%
+%%       binding-constraint share = 3.8%
+%%     (commodity-invariant by model spec).
+%%   - Sensitivity over X_2 mapping range [0.22, 0.50]:
+%%       continuous-channel share ≥ 84% under any defensible mapping
+%%       binding-channel share ≤ 16% (generous) ≤ 4% (central) ≤ 0
+%%       (conservative; λ goes negative below f_restore ≈ 0.43, which
+%%       rules out the pure-binding extreme but does NOT identify a
+%%       positive λ at conservative mapping).
+%%   - Pure-binding extreme (Phase 5 part 1 sensitivity, θ=0, λ=+2.58)
+%%     is ruled out across the entire defensible mapping range.
+%%   - The cross-commodity dose-response is essentially entirely a
+%%     continuous-channel response. This is the load-bearing structural
+%%     reading.
+\todo{decomposition paragraph; lead with "96% continuous / 4% binding" + range}
+\claimref{flagship_structural_decomposition_per_commodity}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_part2_decomposition.pdf}
+  \caption{Channel decomposition of $\Delta \log P_c$. Stacked bars:
+    continuous Hormuz-exposure channel (lower, $\theta / \eta_S \cdot
+    s_c \cdot X_1$) versus binding-constraint shadow-price channel
+    (upper, $\lambda / \eta_S \cdot s_c$). Black horizontal bars
+    indicate empirical $\Delta \log P_c$ for comparison.
+    \label{fig:part2-decomp}}
+\end{figure}
+\claimref{flagship_structural_part2_decomposition_figure}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.8\textwidth]{fig_part2_sensitivity.pdf}
+  \caption{Sensitivity of $(\theta, \lambda)$ to the IEA-release
+    restoration-fraction mapping $f_{\text{restore}} \in [0.22, 0.50]$.
+    $\theta$ is robustly positive; $\lambda$ crosses zero around
+    $f_{\text{restore}} \approx 0.43$.
+    \label{fig:part2-sens}}
+\end{figure}
+\claimref{flagship_structural_part2_sensitivity_figure}
+
+\subsection{Documented limitations}
+\label{sec:struct-limits}
+
+%% TODO content:
+%%   - Commodity-invariant decomposition: 96/4 split is identical
+%%     across non-zero-exposure commodities by model spec (both
+%%     channels enter linearly in s_c). To get commodity-heterogeneous
+%%     shares the model would need a non-linear-in-s channel.
+%%     Not pursued in this paper.
+%%   - WTI Cushing-spread miss: Phase 4 WTI Δpeak $11.68 vs model
+%%     $2.11 (5.5x undershoot). US-domestic delivery-point premium
+%%     not captured.
+%%   - TTF cross-section residual: empirical +41.6% vs model +28.4%
+%%     (residual +13 pp). Single-channel model has no TTF-specific
+%%     Europe-LNG-premium term.
+%%   - λ sign-flip at conservative mappings: documented; bound the
+%%     binding-channel share at ≤ 16% (generous), ≈ 0 (conservative).
+\todo{limitations paragraph; reference Phase 5 part 1 §5 and part 2 §4-§5}

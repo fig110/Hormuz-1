@@ -1,0 +1,80 @@
+\section{Setting and Data}
+\label{sec:data}
+
+\subsection{The Hormuz closure: event chronology}
+\label{sec:data-chronology}
+
+%% TODO content:
+%%   - 2026-02-28: closure date. Reference IEA OMR Mar-2026 institutional
+%%     framing ("largest supply disruption in the history of the global
+%%     oil market").
+%%   - 2026-03-11: IEA emergency stock release (400 mb).
+%%   - 5-session event window 2026-03-02 → 2026-03-06 as the post-event
+%%     reference (the dose-response basis).
+%%   - Pre-anchor: last close on or before 2026-02-27.
+\todo{event chronology paragraph; cite \cite{iea_omr_march_2026} and \cite{iea_400mb_release_march_11_2026}}
+
+\subsection{AIS transit-collapse intensity \texorpdfstring{$X_t$}{X\_t}}
+\label{sec:data-xt}
+
+%% TODO content:
+%%   - Define X_t = -log(n_tanker_t / n_baseline) per the inherited Paper-1
+%%     construction (shared X_t artifact).
+%%   - Baseline period: 2025-11-01 to 2026-02-27; baseline mean 42.98
+%%     tankers/day.
+%%   - Event-window mean X_t = +3.4834 (5 sessions, 2026-03-02 → 2026-03-06).
+%%   - Read-only on data/processed/transit_collapse_intensity_daily.parquet,
+%%     produced by code/02_impute/transit_intensity/construct_X.py (inherited
+%%     from the parent repo).
+\todo{X_t definition paragraph, baseline, event-window value}
+\claimref{xt_definition}
+\claimref{headline_chokepoint_collapse_quantification}
+
+\subsection{Commodity panel: nine series}
+\label{sec:data-panel}
+
+%% TODO content:
+%%   - Nine commodities locked: Brent, WTI, Diesel (NY Harbor ULSD),
+%%     Henry Hub, TTF (Jun-2026 roll-clean), JKM (naive continuous;
+%%     ROLL-UNVERIFIED), CBOT wheat, iron ore, COMEX gold.
+%%   - Frequency: daily; pre-anchor cutoff ≤ 2026-02-27;
+%%     event-window 2026-03-02 → 2026-03-06.
+%%   - Out-of-panel for cause: fertilizer (urea, ammonia) — CME Akamai
+%%     IP-blocked from agent network; naphtha — EIA v2 does not carry
+%%     a spot series.
+%%   - Provenance: each row of the panel has a documented data source and
+%%     license; see Appendix B.
+\todo{panel paragraph (one row per commodity) + an inline summary table; refer Appendix B for full provenance}
+\claimref{flagship_brent_daily}
+\claimref{flagship_wti_daily}
+\claimref{flagship_diesel_daily}
+\claimref{flagship_henryhub_daily}
+\claimref{flagship_ttf_jun26_daily_analysis}
+\claimref{flagship_jkm_daily}
+\claimref{flagship_cbot_wheat_daily}
+\claimref{flagship_iron_ore_daily}
+\claimref{flagship_gold_daily}
+
+\subsection{Hormuz exposure shares \texorpdfstring{$s_c$}{s\_c}}
+\label{sec:data-shares}
+
+%% TODO content:
+%%   - Three primary-sourced definitions of Hormuz exposure share s_c per
+%%     commodity:
+%%       * s_consumption (PRIMARY headline): Hormuz share of global
+%%         consumption of the priced underlying. IEA OMR Mar-2026 anchors
+%%         crude at 20%, IFPRI / Kiel PB 206 anchors LNG at 20-25%.
+%%       * s_seaborne: Hormuz share of global seaborne / cross-region
+%%         trade. IEA OMR anchors crude at 35%.
+%%       * s_central: midpoint of the two above.
+%%   - Six of nine rows are FLAGGED defensible-by-construction (WTI,
+%%     diesel, JKM, wheat, iron-ore, gold) — values chosen to reflect
+%%     primary-source framing where no commodity-specific quantitative
+%%     anchor exists.
+\todo{shares definition paragraph; reference \cite{iea_omr_march_2026,kiel_policy_brief_206_hormuz_2026,ifpri_hormuz_fertilizer_shares_2026}}
+\claimref{flagship_exposure_shares_real}
+
+\tableplaceholder{code/08\_cross\_commodity/outputs/exposure\_shares\_real.csv}{%
+  Phase 2 exposure shares $s_c$ under three primary-sourced definitions.
+  Each row cites the corresponding provenance file in \texttt{docs/verification/}.
+  Six FLAGGED defensible-by-construction values noted explicitly.}

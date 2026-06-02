@@ -1,0 +1,79 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The chokepoint as continuous dial, not regime-shifting binding constraint}
+\label{sec:disc-dial}
+
+%% TODO content:
+%%   - The structural decomposition (≥84% continuous channel) frames the
+%%     Hormuz event not as a discrete regime switch but as a continuous
+%%     scaling of pre-existing exposure shares by the transit-collapse
+%%     intensity X_t.
+%%   - Empirical implication: the cross-section is essentially a
+%%     scaled-by-exposure response to a single global shock, and the
+%%     dose-response slope (β) measures the inventory-channel
+%%     sensitivity to the chokepoint dial.
+%%   - Conceptual contrast with "regime-shifting" framings (binding-
+%%     constraint shadow-price interpretations) which are ruled out
+%%     by the IEA-release moment.
+\todo{continuous-dial framing paragraph}
+
+\subsection{Methodology contribution: AIS-shift Bartik beyond Hormuz}
+\label{sec:disc-method}
+
+%% TODO content:
+%%   - The AIS-shift Bartik design is generalisable: any future
+%%     maritime-chokepoint event with AIS coverage admits the same
+%%     identification (exposure × shock-intensity interaction).
+%%   - Reusability: data pipeline (Phase 1) + lineage framework
+%%     (CLAUDE.md §13) + inference machinery (wild_cluster.py,
+%%     additive sibling of exp10 paper-1 logic) all generalise to
+%%     other chokepoints (Bab-el-Mandeb, Suez, Panama, Taiwan, Luzon).
+%%   - Connection to the eight-chokepoint placebo from Paper 1:
+%%     the cross-CHOKEPOINT comparison disciplined Paper 1's
+%%     identification; the cross-COMMODITY comparison disciplines
+%%     this paper's identification. The methodologies are
+%%     complementary.
+\todo{methodology paragraph}
+
+\subsection{Limitations}
+\label{sec:disc-limits}
+
+%% TODO content:
+%%   - Single event: only Hormuz 2026 has the within-period AIS
+%%     coverage + cross-commodity panel coverage needed for this
+%%     specific design. Generalisability rests on transferring the
+%%     methodology, not on multi-event identification within this
+%%     paper.
+%%   - Locked panel of nine series: fertilizer (urea, ammonia) and
+%%     naphtha are out-of-panel for documented cause (CME Akamai
+%%     IP-block + EIA v2 not carrying naphtha). The 9-series panel
+%%     suffices for STRONG identification under all three share
+%%     definitions, but a larger panel would tighten the wild-cluster
+%%     SE.
+%%   - JKM ROLL-UNVERIFIED: naive continuous series stands per
+%%     PHASE1_ACQUISITION §9.4; LOO impact ≤ 7.4% on β. A roll-clean
+%%     JKM would be a refinement; not blocking.
+%%   - WTI Cushing premium not in the structural model: documented
+%%     in §5.4; not pursued (out of scope for this submission cycle).
+%%   - Convenience-yield magnitude (+72 pp at Brent peak) is model-
+%%     implied with no external estimate to corroborate: this is the
+%%     model's structural output, not an independently-validated
+%%     number.
+\todo{limitations paragraph (collect from documented PHASE-* limitation lists)}
+
+\subsection{Open questions and future work}
+\label{sec:disc-future}
+
+%% TODO content:
+%%   - The FX-leg (a separately-acquirable additional pillar; e.g.
+%%     EUR/USD intraday at the closure) is in the R&R inventory,
+%%     NOT in this submission. Light forward pointer only.
+%%   - The Cushing-WTI channel and Europe-LNG-premium term are
+%%     candidate extensions that would address the documented
+%%     model-spec limitations.
+%%   - Multi-period dynamics (full impulse-response over h horizons)
+%%     would extend the structural overlay beyond the snapshot design.
+%%   - Application to non-Hormuz chokepoints (the eight-chokepoint
+%%     methodology generalisation).
+\todo{open-questions paragraph (light; do NOT promise FX leg here)}

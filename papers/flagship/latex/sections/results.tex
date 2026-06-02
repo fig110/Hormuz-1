@@ -1,0 +1,141 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-sectional dose-response}
+\label{sec:res-cross}
+
+%% TODO content:
+%%   - Headline number under s_consumption: β = +0.4074, SE_wild 0.0692,
+%%     t_wild = +5.24, 95% CI [+0.282, +0.534], WCR p = 0.0070.
+%%   - Robustness across three share definitions: β ∈ [+0.272, +0.407];
+%%     sign-consistent; CI excludes zero in every definition.
+%%   - Flagged-LOO grid: 0/18 sign flips, max |Δβ%| = 7.4% (JKM under
+%%     s_consumption). No surface-and-stop fires.
+%%   - Cross-section dominated by Brent / TTF / JKM contributions; the
+%%     zero-share anchors (HH, wheat, iron-ore, gold) at ≈ 0 are
+%%     consistent with the identification.
+\todo{headline-number paragraph; sign + robustness + LOO paragraph}
+\claimref{flagship_real_regression_s_consumption}
+\claimref{flagship_real_regression_s_seaborne}
+\claimref{flagship_real_regression_s_central}
+\claimref{flagship_real_definition_sensitivity}
+\claimref{flagship_real_flagged_swing}
+\claimref{flagship_real_cross_section_table}
+
+\tableplaceholder{code/08\_cross\_commodity/outputs/table\_real\_definition\_sensitivity.csv}{%
+  Cross-sectional dose-response under three share definitions
+  (s\_consumption, s\_seaborne, s\_central). $\beta$, wild-cluster
+  bootstrap SE / $t$ / 95\% CI, $R^2$, $N$. Webb-6 WCR via
+  \texttt{wildboottest}.}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_real_doseresponse_s_consumption.pdf}
+  \caption{Cross-sectional dose-response under $s_{\text{consumption}}$
+    (headline). Each point is one commodity; horizontal axis is
+    $s_c \cdot X_t$; vertical axis is event-window $\Delta \log P_c$.
+    Fitted OLS line with wild-cluster bootstrap 95\% CI.
+    \label{fig:doseresponse-consumption}}
+\end{figure}
+\claimref{flagship_real_doseresponse_figure_s_consumption}
+
+\subsection{Within-commodity gas placebo}
+\label{sec:res-gas}
+
+%% TODO content:
+%%   - Three-number lead exhibit: HH +0.07%, TTF (roll-clean Jun-26)
+%%     +41.57%, JKM (naive continuous) +34.14%.
+%%   - TTF − HH = +41.5 pp; JKM − HH = +34.1 pp.
+%%   - Argument: HH ≈ 0 is the in-sample placebo (a global gas market
+%%     not on Hormuz). Geographic-corridor variation TTF (Europe LNG)
+%%     vs JKM (Asia LNG via Qatar→Asia, the principal Hormuz corridor)
+%%     vs HH (US-domestic gas) is the within-commodity identification
+%%     defence: a global macro factor cannot explain HH ≈ 0
+%%     simultaneously with TTF / JKM very large.
+%%   - JKM ROLL-UNVERIFIED footnote: naive continuous series stands per
+%%     PHASE1_ACQUISITION §9.4; LOO impact ≤ 7.4% on β.
+\todo{lead exhibit paragraph + geographic argument paragraph + JKM footnote}
+\claimref{flagship_real_gas_placebo_table}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.7\textwidth]{fig_real_gas_placebo.pdf}
+  \caption{Within-commodity gas placebo. Henry Hub, TTF (Jun-2026
+    roll-clean), JKM (naive continuous, ROLL-UNVERIFIED) event-window
+    $\Delta \log P$. The Henry Hub leg ($s_c \approx 0$) is the
+    in-sample placebo.
+    \label{fig:gas-placebo}}
+\end{figure}
+\claimref{flagship_real_gas_placebo_figure}
+
+\subsection{Term-structure / convenience-yield evidence}
+\label{sec:res-curve}
+
+%% TODO content:
+%%   - Brent M1−M3 peak vs pre-anchor: +$0.87/bbl pre → +$10.01 peak
+%%     (2026-03-09) → +$5.27 release-day (2026-03-11) → re-strengthens
+%%     03-12 / 03-13.
+%%   - WTI: +$0.84 pre → +$12.52 peak → +$6.21 release-day. Dollar
+%%     magnitude largest despite low s_WTI = 0.05: the Phase 4 Cushing-
+%%     spread blow-out (Phase 0 EIA TIE id=67424; Brent-WTI spread
+%%     $4 → $25 over Q1 2026). DOCUMENTED LIMITATION: a US-domestic
+%%     delivery-point premium not captured by the single-channel model.
+%%   - TTF M3−M4: +$0.22 pre → +$1.09 peak → +$0.59 release-day.
+%%     Directionally consistent at smaller absolute magnitude
+%%     (mechanically: adjacent-month spread vs M1-M3).
+%%   - Backwardation re-strengthens on 2026-03-12 / 03-13. Footnote
+%%     (no policy interpretation): consistent with markets pricing
+%%     the IEA release as temporary relief; do NOT extend to a policy
+%%     evaluation.
+\todo{event-study paragraph + WTI Cushing caveat + TTF paragraph + post-release footnote}
+\claimref{flagship_phase4_term_structure_event_study}
+\claimref{flagship_phase4_term_structure_dose_response}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.9\textwidth]{fig_phase4_term_structure.pdf}
+  \caption{Term-structure event study. Brent M1$-$M3 (front minus
+    deferred), WTI M1$-$M3, TTF M3$-$M4 daily spreads, 2025-12-02 to
+    2026-05-04. Vertical dashed line: 2026-02-28 closure;
+    vertical dotted line: 2026-03-11 IEA emergency release.
+    \label{fig:term-structure}}
+\end{figure}
+\claimref{flagship_phase4_term_structure_figure}
+
+\subsection{The gold non-result}
+\label{sec:res-gold}
+
+%% TODO content:
+%%   - Event-week Δlog COMEX gold = −1.62% (s_gold = 0 in our shares).
+%%   - March-2026 cumulative decline: secondary sources report
+%%     "over 13%" (TheStreet) / "17%" (Reuters); the Phase 3 panel
+%%     captures the 5-session event-window number directly.
+%%   - Mechanism interpretation: Morgan Stanley / Gower 2026 MS Insights
+%%     piece carries the load-bearing snippet "Gold's sensitivity to
+%%     monetary policy has taken over as the key price driver"
+%%     (≤ 15-word; primary citation per Phase 0).
+%%   - Three-channel framing (this is the substantive structural
+%%     argument the paper introduces):
+%%       (i) safe-haven channel: would predict gold UP on geopolitical
+%%           risk; observed gold DOWN — falsifies pure safe-haven story
+%%       (ii) physical-supply channel: gold not Hormuz-routed (UAE is a
+%%            trading hub but not a physical-flow chokepoint);
+%%            predicts gold ≈ 0 from Hormuz directly
+%%       (iii) real-rates-via-energy-shock channel: the closure raises
+%%            expected energy prices → higher inflation expectations →
+%%            tighter expected monetary policy → higher real rates →
+%%            gold DOWN
+%%   - Observed gold-down is consistent with (iii) dominating (ii) and
+%%     ruling out (i). This is the chain of inference for the gold
+%%     non-result.
+\todo{three-channel framing paragraph; cite \cite{morgan_stanley_gower_gold_2026}}
+\claimref{flagship_gold_daily}
+
+%% PI ITEM (skeleton wiring):
+%%   The "three-channel framing" is a SUBSTANTIVE interpretation that
+%%   currently has NO catalog claim_id row. The supporting data points
+%%   (gold Δlog event-window, MS Insights snippet) have catalog rows
+%%   and provenance files, but the channel decomposition argument
+%%   itself is a structural claim the paper introduces. Per CLAUDE.md
+%%   §15.5 and §14.1, a load-bearing argument needs a catalog row.
+%%   Surface item: add a flagship_gold_three_channel_mechanism row in
+%%   the next drafting session (post the analytical decomposition
+%%   evidence behind it).
+\todo{PI ITEM — add flagship_gold_three_channel_mechanism catalog row before §4.4 drafting}

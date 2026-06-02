@@ -1,0 +1,164 @@
+%% ============================================================
+%% Flagship paper — Chokepoint Shocks, Commodity Markets, and a
+%% Generalizable AIS-shift Bartik Identification
+%% Target venue: AEJ:Macroeconomics
+%% ============================================================
+%%
+%% SKELETON ONLY — no prose drafted in this file. Section bodies
+%% live in sections/*.tex. Each section file carries TODO comments
+%% naming the substantive content that the drafting pass fills.
+%%
+%% AEJ template note (PI item): the AEA does not bundle a custom
+%% class file for AEJ:Macro. The standard practice on submission is
+%% to use article-class with double-spacing and 12pt; the production
+%% house re-typesets in their internal style. This skeleton uses
+%% article-class as the manuscript style. On submission the PI
+%% downloads the latest aea.cls template (aeaweb.org) and substitutes
+%% the documentclass line if a current template exists.
+%%
+%% Build (when LaTeX is available locally):
+%%   cd papers/flagship/latex && pdflatex main && bibtex main &&
+%%   pdflatex main && pdflatex main
+%%
+%% Draft mode shows \claimref{...} annotations inline; submission mode
+%% renders them empty (see toggle below).
+%% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+% Search figure paths from the .tex compile directory (papers/flagship/latex/).
+% The repo root is four levels up; committed figures live under code/.../outputs/.
+\graphicspath{%
+  {../../../code/08_cross_commodity/outputs/}%
+  {../../../code/09_structural/outputs/}%
+  {figures/}%
+}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{threeparttable}
+\usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{appendix}
+\usepackage{csvsimple}
+\usepackage{etoolbox}
+
+% Provenance watermark for drafts; remove for submission.
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT --- SKELETON}
+\SetWatermarkScale{2.4}
+\SetWatermarkColor[gray]{0.93}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+% ------------------------------------------------------------
+% Manuscript-mode toggle.
+%   draft  : \claimref{...} → visible blue annotation, \todo → visible
+%   final  : \claimref{...} → empty, \todo → empty
+% Switch by uncommenting the \toggletrue line below.
+% ------------------------------------------------------------
+\newtoggle{draftmode}
+\toggletrue{draftmode}      % comment this line for submission-mode
+
+% ------------------------------------------------------------
+% \claimref{<claim_id>} — wires manuscript prose to a row in
+% docs/paper_use_catalog.md. Every empirical number that will appear
+% in prose carries a \claimref. Verification: every \claimref must
+% map to a catalog row with scope: flagship (or shared for the
+% inherited shared-scope X_t artifact).
+% \detokenize lets underscores in claim_ids render literally without
+% triggering math-mode subscript or expansion.
+% ------------------------------------------------------------
+\newcommand{\claimrefdraft}[1]{\textcolor{blue!60!black}{\small[\texttt{\detokenize{#1}}]}}
+\newcommand{\claimrefempty}[1]{}
+\iftoggle{draftmode}
+  {\let\claimref\claimrefdraft}
+  {\let\claimref\claimrefempty}
+
+% ------------------------------------------------------------
+% \todo{<one-sentence content note>} — placeholder for the drafting
+% pass. Visible in draft mode, empty in submission mode.
+% ------------------------------------------------------------
+\newcommand{\todoinline}[1]{\textcolor{orange!70!black}{\textbf{[TODO: #1]}}}
+\newcommand{\todonone}[1]{}
+\iftoggle{draftmode}
+  {\let\todo\todoinline}
+  {\let\todo\todonone}
+
+% ------------------------------------------------------------
+% \tableplaceholder{<csv-path-relative-to-repo-root>}{<caption>}
+% Renders a captioned framed box pointing at the committed CSV the
+% drafting pass will typeset properly. The CSV path is the source of
+% truth; the eventual .tex table will be auto-generated from it.
+% ------------------------------------------------------------
+\newcommand{\tableplaceholder}[2]{%
+  \begin{table}[ht]\centering
+  \fbox{\parbox{0.85\textwidth}{\centering\small
+  \textbf{[TABLE PLACEHOLDER]}\\
+  Source CSV: \texttt{\detokenize{#1}}\\
+  Drafting pass: typeset from CSV via pgfplotstable / csvsimple.}}%
+  \caption{#2}
+  \end{table}%
+}
+
+\doublespacing
+
+\title{\textbf{Chokepoint Shocks, Commodity Markets, and a Generalisable AIS-shift Bartik Identification}\\[0.5em]
+\large\normalfont\textit{Skeleton draft --- \today}}
+
+\author{
+  Mohammadreza Talimkhani\thanks{Department of Economics,
+    Islamic Azad University of Karaj.
+    Email: \texttt{mr.talimkhani@gmail.com}.}
+  \and
+  Ali Rostami\thanks{Department of Computer Engineering,
+    Sharif University of Technology.
+    Email: \texttt{ali.roustami@researcher.sharif.edu}.
+    Corresponding author.}
+  \and
+  Hamidreza Rabiee\thanks{Department of Computer Engineering,
+    Sharif University of Technology.
+    Email: \texttt{rabiee@sharif.edu}.
+    Corresponding author.}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/identification}
+\input{sections/results}
+\input{sections/structural}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{aer}
+\bibliography{references}
+
+\appendix
+\input{appendix}
+
+\end{document}
