@@ -1,0 +1,17 @@
+artifact_id: flagship_fig_event_chronology
+produced_at: '2026-06-02T16:49:07Z'
+produced_by:
+  script_path: code/05_figures/fig_event_chronology.py
+  git_sha: 856afc7c70b1160c4dc482a329b448719e6bda1c
+inputs:
+- source: upstream_artifact_id:transit_collapse_intensity_daily
+  sha256: see parent manifest
+  role: X_t daily series (X_PortWatch_tanker), READ-ONLY
+- source: this_repo_dataset_id:brent_daily_fred
+  sha256: see data/raw/manifest.yaml
+  role: Brent spot daily ($/bbl, normalised to 100 at 2026-02-27)
+- source: this_repo_dataset_id:ttf_jun26_daily_analysis
+  sha256: see data/raw/manifest.yaml
+  role: TTF Jun-2026 roll-clean daily ($/MWh, normalised to 100 at 2026-02-27)
+pap_version: exploratory
+seed: null

@@ -35,18 +35,18 @@
 %%   \claimref{headline_chokepoint_collapse_quantification} — X_t (shared)
 
 %% Figure 1 — Event chronology + X_t time series.
-%% PI ITEM: this figure does not yet have a committed generating script.
-%% Candidate components:
-%%   - X_PortWatch_tanker daily series 2026-01-01 → 2026-04-30 from
-%%     data/processed/transit_collapse_intensity_daily.parquet
-%%   - 2026-02-28 closure date marked
-%%   - 2026-03-11 IEA release date marked
-%%   - Brent and TTF spot price overlays (secondary axis)
-%% Decision deferred to a separate session (do NOT build speculatively).
-\todo{Figure 1 — event chronology + X_t; generating script TBD per PI item}
-%% \begin{figure}[ht]\centering
-%%   \includegraphics[width=0.85\textwidth]{figures/fig_event_chronology.pdf}
-%%   \caption{Hormuz transit-collapse intensity $X_t$ and the
-%%     2026-02-28 closure / 2026-03-11 IEA release event window.}
-%%   \label{fig:event-chronology}
-%% \end{figure}
+%% Generator: code/05_figures/fig_event_chronology.py (sibling-additive).
+%% Cross-checks: X_t event-window mean = 3.4834 (matches Phase 3 audit exactly).
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_event_chronology.pdf}
+  \caption{Hormuz 2026 event chronology. Top panel: transit-collapse
+    intensity $X_t$ (PortWatch tanker, daily) over 2026-01-01 to
+    2026-04-30; event-window (2026-03-02 to 2026-03-06) mean
+    $\bar{X}_t = 3.48$ in standard-deviation units. Bottom panel:
+    Brent spot ($\$$/bbl) and TTF Jun-2026 roll-clean ($\$$/MWh)
+    normalised to 100 at the pre-anchor date 2026-02-27. Vertical
+    lines mark the 2026-02-28 closure and the 2026-03-11 IEA
+    emergency-release announcement.
+    \label{fig:event-chronology}}
+\end{figure}
+\claimref{flagship_fig_event_chronology}
