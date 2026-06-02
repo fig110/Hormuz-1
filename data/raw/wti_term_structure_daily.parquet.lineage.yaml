@@ -1,0 +1,14 @@
+artifact_id: wti_term_structure_daily
+produced_at: '2026-06-02T12:56:37Z'
+produced_by:
+  script_path: code/01_acquire/fetch_phase4_term_structure.py
+  git_sha: 92af710bf0b68ba1262681b0bf84d4f66bd573cc
+inputs:
+- source: yfinance:CL=F
+  sha256: n/a (live endpoint)
+  role: M1 continuous front-month (NYMEX WTI)
+- source: yfinance:CLN26.NYM
+  sha256: n/a (live endpoint)
+  role: M3 deferred (Jul-2026 fixed contract)
+pap_version: exploratory
+seed: null

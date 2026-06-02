@@ -1,0 +1,11 @@
+artifact_id: flagship_phase4_term_structure_figure
+produced_at: '2026-06-02T13:02:02Z'
+produced_by:
+  script_path: code/08_cross_commodity/estimate_phase4_term_structure.py
+  git_sha: 92af710bf0b68ba1262681b0bf84d4f66bd573cc
+inputs:
+- source: upstream_artifact_id:flagship_phase4_term_structure_event_study
+  sha256: see manifest (this run)
+  role: spread time series for the three commodities
+pap_version: exploratory
+seed: null

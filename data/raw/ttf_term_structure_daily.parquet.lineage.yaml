@@ -1,0 +1,14 @@
+artifact_id: ttf_term_structure_daily
+produced_at: '2026-06-02T12:56:43Z'
+produced_by:
+  script_path: code/01_acquire/fetch_phase4_term_structure.py
+  git_sha: 92af710bf0b68ba1262681b0bf84d4f66bd573cc
+inputs:
+- source: this_repo_dataset_id:ttf_jun26_daily_analysis
+  sha256: see data/raw/manifest.yaml
+  role: M3 (TTFM26 = Jun-2026 ICE TTF, roll-clean analysis primitive)
+- source: yfinance:TTFN26.NYM
+  sha256: n/a (live endpoint)
+  role: M4 deferred (Jul-2026 ICE TTF fixed contract)
+pap_version: exploratory
+seed: null

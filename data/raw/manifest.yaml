@@ -258,3 +258,23 @@ files:
     listed by ICE. Proxy use ratified per Phase 0 Decision B and Phase 1 §9 PI direction.
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: wti_term_structure_daily
+  path: data/raw/wti_term_structure_daily.parquet
+  source_url: https://finance.yahoo.com (CL=F, CLN26.NYM)
+  fetch_date: '2026-06-02T12:56:37Z'
+  sha256: 892f1e396268942a60995d82f527184d86052c0705e46d22a689717a1efa39a9
+  intended_use: Phase 4 term-structure / convenience-yield test for WTI M1−M3 around
+    2026-02-28 and 2026-03-11.
+  license_note: Yahoo Finance gratis-not-libre; same posture as commodities/wti.py.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: ttf_term_structure_daily
+  path: data/raw/ttf_term_structure_daily.parquet
+  source_url: https://finance.yahoo.com (TTFM26.NYM, TTFN26.NYM)
+  fetch_date: '2026-06-02T12:56:43Z'
+  sha256: 012b75a8e61012022e9c75cbd6266ffd2f02f200c50e8fa0c16735a7a6338a52
+  intended_use: Phase 4 term-structure test for TTF M3−M4 around 2026-02-28 and 2026-03-11
+    (uses existing TTFM26 as the front leg and new TTFN26 as the deferred leg).
+  license_note: Yahoo Finance gratis-not-libre; same posture as commodities/ttf_jun26.py.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
