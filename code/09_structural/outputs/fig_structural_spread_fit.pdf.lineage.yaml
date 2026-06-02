@@ -1,0 +1,14 @@
+artifact_id: flagship_structural_spread_fit_figure
+produced_at: '2026-06-02T14:17:05Z'
+produced_by:
+  script_path: code/09_structural/model.py
+  git_sha: 5da0c637e1df5e2669fdb8fc578b941cd60e95c4
+inputs:
+- source: upstream_artifact_id:flagship_structural_objects
+  sha256: see manifest (this session)
+  role: per-commodity Δlog spot + Δψ
+- source: upstream_artifact_id:flagship_structural_spread_fit
+  sha256: see manifest (this session)
+  role: spread fit panel data
+pap_version: exploratory
+seed: null

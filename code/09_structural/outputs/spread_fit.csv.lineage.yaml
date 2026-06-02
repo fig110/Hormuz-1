@@ -1,0 +1,14 @@
+artifact_id: flagship_structural_spread_fit
+produced_at: '2026-06-02T14:17:05Z'
+produced_by:
+  script_path: code/09_structural/model.py
+  git_sha: 5da0c637e1df5e2669fdb8fc578b941cd60e95c4
+inputs:
+- source: upstream_artifact_id:flagship_calibration_inputs
+  sha256: see manifest (this session)
+  role: all empirical inputs for calibration + fit checks
+- source: this_repo_dataset_id:doc_alquist_kilian_2010_jae
+  sha256: see docs/verification/alquist_kilian_2010_jae.md
+  role: structural anchor / literature parameter priors
+pap_version: exploratory
+seed: null
