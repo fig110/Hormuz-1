@@ -4,77 +4,57 @@
 \subsection{The Hormuz closure: event chronology}
 \label{sec:data-chronology}
 
-%% TODO content:
-%%   - 2026-02-28: closure date. Reference IEA OMR Mar-2026 institutional
-%%     framing ("largest supply disruption in the history of the global
-%%     oil market").
-%%   - 2026-03-11: IEA emergency stock release (400 mb).
-%%   - 5-session event window 2026-03-02 → 2026-03-06 as the post-event
-%%     reference (the dose-response basis).
-%%   - Pre-anchor: last close on or before 2026-02-27.
-\todo{event chronology paragraph; cite \cite{iea_omr_march_2026} and \cite{iea_400mb_release_march_11_2026}}
+The Strait of Hormuz, a 21-nautical-mile passage between Iran and Oman, carries roughly 20\% of global petroleum consumption and around 25\% of seaborne LNG between the Persian Gulf and the open ocean. On 28 February 2026 the strait was effectively closed to commercial tanker traffic. The International Energy Agency framed the event in institutional terms as ``the largest supply disruption in the history of the global oil market'' \citep{iea_omr_march_2026}, with Gulf producers cutting at least 10 mb/d of output and crude-plus-product flows through Hormuz collapsing ``from around 20 mb/d before the war to a trickle.'' On 11 March 2026 the IEA announced a coordinated emergency stock release of 400 million barrels --- the largest such action since the agency's creation in 1974 \citep{iea_400mb_release_march_11_2026}. Figure~\ref{fig:event-chronology} shows the joint evolution of the underlying transit measure and two reference spot prices through the closure and release windows.
+\claimref{flagship_fig_event_chronology}
+
+This paper takes the five trading sessions immediately following the closure (2026-03-02 through 2026-03-06) as the event window, and the last close on or before 2026-02-27 as the pre-anchor reference. The window length is short by design: the cross-sectional dose-response we estimate below identifies the immediate financial-market response to a single observable shock, not the longer impulse response familiar from local-projection work on slower oil-supply shocks.
 
 \subsection{AIS transit-collapse intensity \texorpdfstring{$X_t$}{X\_t}}
 \label{sec:data-xt}
 
-%% TODO content:
-%%   - Define X_t = -log(n_tanker_t / n_baseline) per the inherited Paper-1
-%%     construction (shared X_t artifact).
-%%   - Baseline period: 2025-11-01 to 2026-02-27; baseline mean 42.98
-%%     tankers/day.
-%%   - Event-window mean X_t = +3.4834 (5 sessions, 2026-03-02 → 2026-03-06).
-%%   - Read-only on data/processed/transit_collapse_intensity_daily.parquet,
-%%     produced by code/02_impute/transit_intensity/construct_X.py (inherited
-%%     from the parent repo).
-\todo{X_t definition paragraph, baseline, event-window value}
+The chokepoint shock is measured by a daily AIS-derived transit-collapse intensity series. Let $n_{\text{tanker},t}$ denote the number of tanker transits across the Hormuz cordon on day $t$, computed from the PortWatch vessel-position feed. Let $\bar n_{\text{tanker}}$ denote the arithmetic mean of $n_{\text{tanker},t}$ over the pre-closure window 2025-11-01 through 2026-02-27. We define
+\begin{equation}
+X_t \;=\; -\log\!\bigl(n_{\text{tanker},t}\bigr/\bar n_{\text{tanker}}\bigr),
+\label{eq:xt}
+\end{equation}
+so that $X_t = 0$ when the transit count equals its pre-closure mean and $X_t > 0$ when the transit count drops below that mean. The pre-closure baseline $\bar n_{\text{tanker}}$ equals 42.98 tankers/day; the event-window mean of $X_t$ equals 3.4834, corresponding to a transit count near zero on most event-window days.\footnote{The construction is mechanical and inherited unchanged from the time-series predecessor paper. The Python implementation lives at \texttt{code/02\_impute/transit\_intensity/construct\_X.py} and is read-only for the present work; the parquet output \texttt{data/processed/transit\_collapse\_intensity\_daily.parquet} carries a SHA-256 manifest entry and a lineage sidecar.}
 \claimref{xt_definition}
 \claimref{headline_chokepoint_collapse_quantification}
 
-\subsection{Commodity panel: nine series}
+The same $X_t$ artifact backs the frozen time-series companion to this paper. Importing it without modification preserves comparability across the two designs and removes any temptation to retune the shock definition to the cross-sectional identification.
+
+\subsection{Commodity panel}
 \label{sec:data-panel}
 
-%% TODO content:
-%%   - Nine commodities locked: Brent, WTI, Diesel (NY Harbor ULSD),
-%%     Henry Hub, TTF (Jun-2026 roll-clean), JKM (naive continuous;
-%%     ROLL-UNVERIFIED), CBOT wheat, iron ore, COMEX gold.
-%%   - Frequency: daily; pre-anchor cutoff ≤ 2026-02-27;
-%%     event-window 2026-03-02 → 2026-03-06.
-%%   - Out-of-panel for cause: fertilizer (urea, ammonia) — CME Akamai
-%%     IP-blocked from agent network; naphtha — EIA v2 does not carry
-%%     a spot series.
-%%   - Provenance: each row of the panel has a documented data source and
-%%     license; see Appendix B.
-\todo{panel paragraph (one row per commodity) + an inline summary table; refer Appendix B for full provenance}
+The cross-sectional panel comprises nine daily commodity price series spanning crude, refined product, natural gas, fertilizer-adjacent grains, base metals, and precious metals. Crude oil is represented by Brent (FRED \texttt{DCOILBRENTEU}) and WTI (FRED \texttt{DCOILWTICO}); the refined-product leg by NY Harbor ultra-low-sulfur diesel (FRED \texttt{DDFUELNYH}); natural gas by Henry Hub (FRED \texttt{DHHNGSP}), TTF, and JKM; the grain leg by CBOT wheat front-month; the metals leg by NYMEX TSI iron ore 62\% Fe and COMEX gold front-month. The FRED series are public-domain U.S. government data; the futures series are sourced from Yahoo Finance under the existing project license posture for gratis-not-libre vendor feeds.
 \claimref{flagship_brent_daily}
 \claimref{flagship_wti_daily}
 \claimref{flagship_diesel_daily}
 \claimref{flagship_henryhub_daily}
-\claimref{flagship_ttf_jun26_daily_analysis}
 \claimref{flagship_jkm_daily}
 \claimref{flagship_cbot_wheat_daily}
 \claimref{flagship_iron_ore_daily}
 \claimref{flagship_gold_daily}
 
+The TTF row requires explicit treatment of contract roll. Naive continuous-front-month TTF (Yahoo \texttt{TTF=F}) rolls from the March-2026 to the April-2026 ICE Dutch TTF contract on 2026-02-27 --- the same date as our pre-anchor close --- and the resulting event-window log return is inflated by approximately 3.86 percentage points by the contract-boundary mechanic alone. We replace the naive series with the Jun-2026 fixed contract (Yahoo \texttt{TTFM26.NYM}), which qualifies as the closest-to-front-month ICE TTF contract that does not expire inside the dose-response window 2026-02-20 through 2026-04-30. The Jun-2026 contract sits as the third-deferred maturity (M3) at the event date; this is the analysis primitive used throughout the paper. The naive front-month series is retained only as a curve-shape reference.
+\claimref{flagship_ttf_jun26_daily_analysis}
+
+JKM, by contrast, does not admit a clean fixed-month substitute in any free public source. We probed Yahoo, Stooq, EEX, ICE, Barchart, and Nasdaq Data Link for JKM-equivalent CME tickers (\texttt{JKMM26.NYM}, \texttt{JKMK26.NYM}, etc.) and for OilX, EEX Endex, and ICE Asia Index proxies; none returned a daily-frequency series over the event window without a vendor subscription. We therefore retain the naive front-month JKM series from Yahoo \texttt{JKM=F} as the Asian-LNG row of the panel, with the explicit caveat that the event-window log return may contain three to five percentage points of unverified roll injection by analogy with the TTF case. Robustness work below (Section~\ref{sec:res-cross}) shows that dropping JKM moves the headline coefficient by at most 7.4\%; the JKM contribution is not load-bearing for the cross-sectional identification.
+
+Three commodities that would naturally belong to a maritime-chokepoint cross-section are absent from the panel for reasons we document honestly. Naphtha has no daily spot price in the EIA Open Data v2 catalog: the \texttt{petroleum/pri/spt} endpoint lists nine products, none naphtha, and the legacy weekly series \texttt{RNAPHQS\_NUS\_DPG} returns 404 against the v2 lookup. Urea and ammonia are listed on the CME (product codes \texttt{UFE} and \texttt{AMMF}) but their settlement pages return HTTP 403 from our network position; reverse-DNS confirms an IP-level Akamai block on \texttt{cmegroup.com} that is invariant to User-Agent, HTTP version, and request path. The PI has confirmed the pages render under institutional access, but no manual download has been completed within the analysis window; the three commodities are accordingly held out of the daily-frequency panel. We discuss in Section~\ref{sec:disc-limits} the conditions under which they would tighten inference if recovered, and in Section~\ref{sec:res-cross} we report the cross-section under the locked nine-series specification only.
+
 \subsection{Hormuz exposure shares \texorpdfstring{$s_c$}{s\_c}}
 \label{sec:data-shares}
 
-%% TODO content:
-%%   - Three primary-sourced definitions of Hormuz exposure share s_c per
-%%     commodity:
-%%       * s_consumption (PRIMARY headline): Hormuz share of global
-%%         consumption of the priced underlying. IEA OMR Mar-2026 anchors
-%%         crude at 20%, IFPRI / Kiel PB 206 anchors LNG at 20-25%.
-%%       * s_seaborne: Hormuz share of global seaborne / cross-region
-%%         trade. IEA OMR anchors crude at 35%.
-%%       * s_central: midpoint of the two above.
-%%   - Six of nine rows are FLAGGED defensible-by-construction (WTI,
-%%     diesel, JKM, wheat, iron-ore, gold) — values chosen to reflect
-%%     primary-source framing where no commodity-specific quantitative
-%%     anchor exists.
-\todo{shares definition paragraph; reference \cite{iea_omr_march_2026,kiel_policy_brief_206_hormuz_2026,ifpri_hormuz_fertilizer_shares_2026}}
+For each commodity $c$ we assign an exposure share $s_c$ measuring the fraction of the priced underlying whose physical flow transits Hormuz. We use three definitions and report the cross-section under each. The first, $s_{\text{consumption},c}$, anchors the share to the fraction of global consumption that passes the chokepoint: $0.20$ for Brent (per the IEA Oil Market Report's ``20\% of refinery use outside the Middle East'' figure), $0.20$ for TTF on the IFPRI estimate that approximately 20\% of LNG transits Hormuz, and $0.25$ for JKM reflecting the upper end of the IFPRI/Kiel bracket for the Qatar-to-Asia corridor specifically. The second, $s_{\text{seaborne},c}$, anchors to the share of global seaborne / cross-region trade --- the IEA OMR's complementary ``35\% of global seaborne crude trade'' figure for Brent, and the Kiel Policy Brief~206 figure of 25\% for LNG \citep{kiel_policy_brief_206_hormuz_2026}. The third, $s_{\text{central},c}$, is the simple midpoint of the first two. The consumption-share definition is our headline; the other two appear in the robustness table (Section~\ref{sec:res-cross}) without privilege.
 \claimref{flagship_exposure_shares_real}
 
+Five of the nine $s_c$ values --- the WTI, diesel, JKM, wheat, iron-ore, and gold rows --- are not directly anchored to a primary-source quantitative figure for the relevant commodity. WTI is U.S.-domestic Cushing-priced crude and not Hormuz-routed in the standard physical-flow sense; we set $s_{\text{consumption},\text{WTI}} = 0.05$ to reflect the small share of U.S. petroleum imports drawn from the Persian Gulf, with $s_{\text{seaborne},\text{WTI}} = 0.10$ allowing for global-price arbitrage. Diesel is treated as a refined-product midpoint between Brent and WTI. The three zero-exposure commodities --- wheat (U.S./EU/Black Sea/Australia origins, non-Hormuz routing), iron ore (Australia/Brazil-to-Asia routing), and gold (not a transit-dependent flow) --- carry $s_c = 0$ under every definition. We refer to these six values as ``defensible by construction'' rather than primary-source-anchored; the Phase 3 robustness work documents that $\pm 50\%$ perturbations of all five non-zero defensible-by-construction shares, including the worst case in which both WTI and diesel are set to zero simultaneously, leave $\beta$ inside $[+0.216, +0.275]$ under the seaborne definition with no sign reversals (Section~\ref{sec:res-cross}).
+\claimref{flagship_real_flagged_swing}
+
 \tableplaceholder{code/08\_cross\_commodity/outputs/exposure\_shares\_real.csv}{%
-  Phase 2 exposure shares $s_c$ under three primary-sourced definitions.
-  Each row cites the corresponding provenance file in \texttt{docs/verification/}.
-  Six FLAGGED defensible-by-construction values noted explicitly.}
+  Per-commodity Hormuz exposure shares $s_c$ under three definitions:
+  consumption (headline), seaborne, and central. Six of nine values are
+  marked defensible-by-construction; the construction rule and the
+  Phase 0 provenance file each value cites are recorded in the
+  source CSV.}
