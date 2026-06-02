@@ -1,0 +1,20 @@
+artifact_id: flagship_structural_calibration_parameters_part2
+produced_at: '2026-06-02T14:38:14Z'
+produced_by:
+  script_path: code/09_structural/model_part2.py
+  git_sha: 1f7e071652a5ece5163dba9914aafcf75666b2e4
+inputs:
+- source: upstream_artifact_id:flagship_calibration_inputs
+  sha256: see manifest (committed 1f7e071)
+  role: all empirical inputs for calibration
+- source: upstream_artifact_id:flagship_phase4_term_structure_event_study
+  sha256: see manifest (committed 5da0c63)
+  role: Brent release-day Δspread (period-2 moment)
+- source: this_repo_dataset_id:doc_iea_400mb_release_march_11_2026
+  sha256: see docs/verification/iea_400mb_release_march_11_2026.md
+  role: IEA-release magnitude (400 mb) for X_2 mapping
+- source: this_repo_dataset_id:doc_iea_omr_march_2026
+  sha256: see docs/verification/iea_omr_march_2026.md
+  role: 10 mb/d disruption denominator for restoration fraction
+pap_version: exploratory
+seed: null

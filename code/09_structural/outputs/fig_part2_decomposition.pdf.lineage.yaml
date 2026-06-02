@@ -1,0 +1,14 @@
+artifact_id: flagship_structural_part2_decomposition_figure
+produced_at: '2026-06-02T14:38:14Z'
+produced_by:
+  script_path: code/09_structural/model_part2.py
+  git_sha: 1f7e071652a5ece5163dba9914aafcf75666b2e4
+inputs:
+- source: upstream_artifact_id:flagship_structural_decomposition_per_commodity
+  sha256: see manifest (this session)
+  role: panel for figure
+- source: upstream_artifact_id:flagship_structural_calibration_parameters_part2
+  sha256: see manifest (this session)
+  role: sensitivity grid for figure
+pap_version: exploratory
+seed: null
