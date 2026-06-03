@@ -41,15 +41,10 @@ The model-implied event-peak Brent convenience yield --- $+71.7$ percentage poin
 \subsection{Open questions and future work}
 \label{sec:disc-future}
 
-%% TODO content:
-%%   - The FX-leg (a separately-acquirable additional pillar; e.g.
-%%     EUR/USD intraday at the closure) is in the R&R inventory,
-%%     NOT in this submission. Light forward pointer only.
-%%   - The Cushing-WTI channel and Europe-LNG-premium term are
-%%     candidate extensions that would address the documented
-%%     model-spec limitations.
-%%   - Multi-period dynamics (full impulse-response over h horizons)
-%%     would extend the structural overlay beyond the snapshot design.
-%%   - Application to non-Hormuz chokepoints (the eight-chokepoint
-%%     methodology generalisation).
-\todo{open-questions paragraph (light; do NOT promise FX leg here)}
+A natural extension is the cross-asset-class case. The within-commodity dose-response of Section~\ref{sec:res-cross} and the gas placebo of Section~\ref{sec:res-gas} support the chokepoint-as-continuous-dial reading on the commodity cross-section. Whether the same continuous-dial structure characterises the dollar-exchange-rate response across G10 USD pairs with differential oil-import dependence is a question the present paper does not pursue. The exercise would in principle discriminate between a net-oil-import dose-response prediction (importer currencies depreciate in proportion to import intensity) and a safe-haven prediction (JPY and CHF appreciate against USD on a risk-off impulse) --- two predictions that pooled oil-FX panels have historically found difficult to separate but that a single chokepoint event may identify cleanly.
+
+The multi-event chokepoint panel is the second direction. The eight-chokepoint placebo of the frozen companion paper establishes the AIS-shift methodology's cross-chokepoint external validity at the single-asset level; a panel that pooled within-commodity exposure variation across multiple chokepoint closures (Suez 2021, Bab-el-Mandeb 2024, Hormuz 2026, and future events as they occur) would tighten the cross-commodity identification by orders of magnitude over the single-event design here. The methodological scaffold is in place. The constraint is data availability per event: PortWatch transit measurement, primary-source share construction, and roll-clean commodity panels are not equally available across past chokepoint events.
+
+Structural identification of the gold mechanism requires data the present paper does not bring to bear. The three-channel framework of Section~\ref{sec:res-gold} is consistent with the cross-section but is not separately identified within it; point-identification of the relative contributions of the safe-haven, physical-supply, and real-rates-via-energy-shock channels requires term-structure-of-real-rates data over the event window and a sufficiently sharp structural model linking real-rate news to gold pricing. The direction is well-defined; we do not pursue it here.
+
+Welfare quantification under a calibrated macro model is a separate direction outside this paper's scope, named for completeness.
