@@ -13,3 +13,5 @@ results/exploratory/scratch/
 .DS_Store
 # Lineage graph is regenerable from artifact headers + manifest (CLAUDE.md §13.3)
 docs/lineage/graph.json
+# Build artifacts (Overleaf bundles etc.) are regenerable from committed sources
+/build/
