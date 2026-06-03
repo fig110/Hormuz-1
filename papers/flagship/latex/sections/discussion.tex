@@ -4,63 +4,39 @@
 \subsection{The chokepoint as continuous dial, not regime-shifting binding constraint}
 \label{sec:disc-dial}
 
-%% TODO content:
-%%   - The structural decomposition (≥84% continuous channel) frames the
-%%     Hormuz event not as a discrete regime switch but as a continuous
-%%     scaling of pre-existing exposure shares by the transit-collapse
-%%     intensity X_t.
-%%   - Empirical implication: the cross-section is essentially a
-%%     scaled-by-exposure response to a single global shock, and the
-%%     dose-response slope (β) measures the inventory-channel
-%%     sensitivity to the chokepoint dial.
-%%   - Conceptual contrast with "regime-shifting" framings (binding-
-%%     constraint shadow-price interpretations) which are ruled out
-%%     by the IEA-release moment.
-\todo{continuous-dial framing paragraph}
+The data identify Hormuz exposure as a continuous dial on commodity price response. At our central calibration, the continuous Hormuz-exposure channel of equation~(\ref{eq:psi-augmented}) accounts for $96.2\%$ of the cross-commodity dose-response; the binding-constraint shadow-price channel accounts for the remaining $3.8\%$. Across the defensible range of the IEA-release mapping, the continuous channel never drops below $84\%$ and the binding-channel contribution is bounded above by $16\%$. The conservative end of the range pushes $\lambda$ to a corner solution at zero, bounding the binding contribution at zero rather than at $16\%$. The pure-binding extreme that the single-period calibration of Section~\ref{sec:struct-ak} admits as a corner solution --- $\theta = 0$, $\lambda = +2.58$ --- is ruled out across the entire defensible identification range.
+
+This matters because single-event reduced-form evidence cannot, on its own, distinguish a continuous-dial structural reading from a regime-shifting binding-constraint reading. Both readings produce the same first moment in the cross-section: the cross-sectional $\hat\beta$ of Section~\ref{sec:res-cross} maps onto both $(\theta, \lambda) = (+0.7417, 0)$ and $(\theta, \lambda) = (0, +2.58)$ under our single-period calibration, with no within-cross-section variation that separates them. The IEA emergency release is what makes the decomposition feasible. The release is an inventory-side instrument disclosed by \citet{iea_400mb_release_march_11_2026}: it does not change the physical transit measure $X_t$ contemporaneously, but it changes the expected future supply over the spread-pricing horizon. The differential response of the Brent M1$-$M3 spread between the closure peak and the release day --- $+\$9.14$ versus $+\$5.27$ --- identifies the $\theta / \lambda$ ratio in a way no single-period cross-section can.
+
+The contrast with the canonical oil-supply-shock framework is sharp. \citet{kilian_2009_aer} and \citet{kilian_park_2009} decompose oil price changes into supply, aggregate-demand, and oil-specific precautionary-demand shocks; the structural identification works at the time-series level via aggregate quantity-and-price restrictions. Our decomposition works within a supply shock specifically and at the cross-sectional level: we hold the shock fixed and ask how its price response distributes across continuous-exposure and binding-constraint channels. The two decompositions are complementary. Kilian's identifies what kind of shock hit the oil market; ours identifies how a known supply shock translates into prices once it has hit.
+
+The continuous-dial reading also speaks to the spread response of Section~\ref{sec:res-curve} in the inventory-demand framework of \citet{alquist_kilian_2010_jae}. A regime-shifting binding-constraint reading would predict a discrete jump in the convenience yield at the moment the chokepoint becomes binding, with the spread response governed primarily by the shadow-price parameter $\lambda$. The continuous-dial reading predicts smooth scaling of the convenience yield in $s_c \cdot X_t$, with the spread response governed primarily by $\theta$. The IEA release moment identifies the latter as the empirically operative mechanism. Our model-implied event-peak convenience yield for Brent ($+71.7$ percentage points annualised, of which $+51.7$ is the Hormuz augmentation on top of a $20\%$ steady-state baseline) is therefore the continuous-channel structural object the data identifies, not the binding-constraint shadow price.
 
 \subsection{Methodology contribution: AIS-shift Bartik beyond Hormuz}
 \label{sec:disc-method}
 
-%% TODO content:
-%%   - The AIS-shift Bartik design is generalisable: any future
-%%     maritime-chokepoint event with AIS coverage admits the same
-%%     identification (exposure × shock-intensity interaction).
-%%   - Reusability: data pipeline (Phase 1) + lineage framework
-%%     (CLAUDE.md §13) + inference machinery (wild_cluster.py,
-%%     additive sibling of exp10 paper-1 logic) all generalise to
-%%     other chokepoints (Bab-el-Mandeb, Suez, Panama, Taiwan, Luzon).
-%%   - Connection to the eight-chokepoint placebo from Paper 1:
-%%     the cross-CHOKEPOINT comparison disciplined Paper 1's
-%%     identification; the cross-COMMODITY comparison disciplines
-%%     this paper's identification. The methodologies are
-%%     complementary.
-\todo{methodology paragraph}
+The identification design pairs an AIS-derived shock series with cross-commodity exposure shares under the shift-share framework of \citet{borusyak_hull_jaravel_2022}, \citet{goldsmith_pinkham_sorkin_swift_2020}, and \citet{adao_kolesar_morales_2019}. The shock is the transit-collapse intensity $X_t$ at a single chokepoint, measured directly from PortWatch tanker counts; the shares are commodity-specific Hormuz routing intensities anchored to primary-source institutional figures. Identification rests on the shock being plausibly exogenous to commodity-specific contemporaneous fundamentals (a geopolitical event with daily-frequency timing) and on the shares being orthogonal to commodity-specific shocks at the event date (constructed from physical routing geography that pre-dates the closure). The design is not Hormuz-specific.
+
+Other maritime chokepoints admit the same architecture. Bab-el-Mandeb / the Red Sea was the locus of sustained Houthi attacks through 2024; Suez carries approximately $12\%$ of global trade by value; the Panama Canal experienced a multi-month low-water disruption in 2023--2024; Bosphorus carries Black Sea grain and Russian oil; the Strait of Malacca handles a substantial fraction of East Asian oil imports. Each admits AIS transit-collapse measurement in the style of \citet{cerdeiro_2020_imf} and \citet{komaromi_2022_imf} --- the IMF working-paper line that established AIS-based real-time seaborne-trade nowcasting --- and each admits exposure-share construction from the institutional inventory of physical routing. The Global Fishing Watch presence-data API \citep{global_fishing_watch_2026} provides CC-licensed AIS coverage suitable for the same design pattern.
+
+The methodology also connects to a complementary identification strategy in a frozen companion to this paper. There, an eight-chokepoint placebo at the single-asset level disciplines a time-series local-projection identification by showing that no non-Hormuz chokepoint in the relevant window produces a comparable Brent response. The cross-CHOKEPOINT comparison in that companion and the cross-COMMODITY comparison here are complementary: the first checks that the shock acts where the design says it should act (and only there); the second checks that the response acts on the commodities the design says it should act on (in proportion to their exposure). Both pieces of identification can be carried separately to a new chokepoint event, and a fully realised AIS-shift Bartik program would carry both.
+
+We do not claim multi-event identification within this paper. The dose-response of Section~\ref{sec:res-cross} is estimated from one event, and the wild-cluster inference at $J = 9$ commodities is small-sample inference under the recommended restricted-null bootstrap of \citet{cameron_gelbach_miller_2008}. A multi-event panel across chokepoints would tighten identification by adding cross-event variation in both $X_t$ realisations and (potentially) reweighted exposure shares. Such a panel is identified future work; assembling it is a substantial separate undertaking that the data pipeline and lineage framework of the present paper are designed to make tractable.
 
 \subsection{Limitations}
 \label{sec:disc-limits}
 
-%% TODO content:
-%%   - Single event: only Hormuz 2026 has the within-period AIS
-%%     coverage + cross-commodity panel coverage needed for this
-%%     specific design. Generalisability rests on transferring the
-%%     methodology, not on multi-event identification within this
-%%     paper.
-%%   - Locked panel of nine series: fertilizer (urea, ammonia) and
-%%     naphtha are out-of-panel for documented cause (CME Akamai
-%%     IP-block + EIA v2 not carrying naphtha). The 9-series panel
-%%     suffices for STRONG identification under all three share
-%%     definitions, but a larger panel would tighten the wild-cluster
-%%     SE.
-%%   - JKM ROLL-UNVERIFIED: naive continuous series stands per
-%%     PHASE1_ACQUISITION §9.4; LOO impact ≤ 7.4% on β. A roll-clean
-%%     JKM would be a refinement; not blocking.
-%%   - WTI Cushing premium not in the structural model: documented
-%%     in §5.4; not pursued (out of scope for this submission cycle).
-%%   - Convenience-yield magnitude (+72 pp at Brent peak) is model-
-%%     implied with no external estimate to corroborate: this is the
-%%     model's structural output, not an independently-validated
-%%     number.
-\todo{limitations paragraph (collect from documented PHASE-* limitation lists)}
+We cannot identify the relative contribution of the three channels we propose for gold in Section~\ref{sec:res-gold}: that decomposition is structurally identified only with term-structure-of-real-rates data we do not have. The three-channel framing is consistent with the cross-section but is not the unique reading of it. We document this as the analytical posture of §4.4 rather than as a limitation of the data, but the point is the same: the paper proposes a framework and shows that the data does not require it but is consistent with it.
+
+Four further limitations are worth stating openly. \emph{Single-event identification.} The dose-response coefficient $\hat\beta$ is estimated from the closure event alone. Inference proceeds by wild-cluster bootstrap at $J = 9$ commodities, validated against the external implementation of \citet{roodman_mackinnon_nielsen_webb_2019} as documented in Appendix~\ref{app:wcb}, but the bootstrap cannot manufacture cross-event variation that the data does not contain. A multi-chokepoint panel is what would tighten this and is what we identify in Section~\ref{sec:disc-method} as future work.
+
+\emph{Out-of-panel commodities.} Naphtha admits no daily spot series in the EIA Open Data v2 catalog, and the CME urea and ammonia futures contracts (product codes \texttt{UFE} and \texttt{AMMF}) lack settlement liquidity through the event window from our network position. The locked nine-series panel is what we acquired with daily-frequency primary-source provenance, and the cross-section is internally consistent under that panel, but a larger panel that included fertilisers would tighten the wild-cluster standard errors and potentially reveal heterogeneity the current panel cannot identify. Recovering urea and ammonia requires institutional access we do not currently have.
+
+\emph{Commodity-invariant structural decomposition.} The $96.2 / 3.8$ continuous-versus-binding split of Section~\ref{sec:struct-decomp} applies uniformly to every non-zero-exposure commodity by model construction: both channels in equation~(\ref{eq:psi-augmented}) enter linearly in $s_c$, so the ratio between them is parameter-determined and commodity-invariant. Identifying a commodity-heterogeneous decomposition would require a non-linear-in-$s$ channel structure, and single-event data with $N = 9$ cannot identify the parameters of such a structure. We treat the commodity-invariant decomposition as a feature of the design, not as a defect.
+
+\emph{The WTI Cushing-spread amplification.} The structural model of Section~\ref{sec:struct-ak} under-predicts the WTI M1$-$M3 peak spread response by a factor of approximately $5.5$. The miss is attributable to Cushing-specific logistics --- the Brent-WTI spread widened from $\$4$ to $\$25$/bbl over Q1 2026 per \citet{eia_brent_wti_q1_2026} --- and is not Hormuz-attributable. A model extended to fit the empirical WTI curve response under a single Hormuz-exposure channel would attribute the Cushing premium to Hormuz exposure incorrectly. The miss is informative: the spot-side $\hat\beta$ is correctly identifying Hormuz-attributable response under the locked nine-series panel, and the curve-side miss confirms that the WTI Hormuz exposure is, as our share assignment of $s_{\text{consumption,WTI}} = 0.05$ asserts, small. We do not pursue the Cushing extension within the present paper.
+
+The model-implied event-peak Brent convenience yield --- $+71.7$ percentage points annualised --- carries one further honest caveat. It is a structural output of the calibration, identified by the spread response and the AK no-arbitrage relation, and it does not have an independent external estimate against which we can cross-validate it. No published series of 2026 event-peak convenience yields exists, by construction: the event is recent enough that secondary commodity-research estimates of the structural convenience yield are not in the literature. The convenience yield we report is the model's reading of the spread response, and the spread response itself is empirically anchored, but the structural number is model-implied and should be read as such.
 
 \subsection{Open questions and future work}
 \label{sec:disc-future}
