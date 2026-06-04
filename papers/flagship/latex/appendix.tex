@@ -1,4 +1,4 @@
-%% Appendix file — included after \appendix in main.tex.
+%% Appendix file -- included after \appendix in main.tex.
 %% Skeleton only; prose deferred.
 
 \section{Phase 0 verification details}
@@ -7,7 +7,7 @@
 %% TODO content:
 %%   - Per Phase 0 kill-list, each load-bearing factual claim is
 %%     traced to a primary-source provenance file under docs/verification/
-%%     with bibkey + URL + fetch date + ≤15-word verbatim snippet.
+%%     with bibkey + URL + fetch date + <=15-word verbatim snippet.
 %%   - Three "CONFIRMED"s were upgraded to true-primary in Phase 1:
 %%     IEA OMR Mar-2026 PDF, IEA GMR Q2-2026 PDF, MS Insights / Gower
 %%     2026-05-05 article (all directly fetched, sha256-anchored).
@@ -24,7 +24,7 @@
 %%   - Reference data/raw/manifest.yaml as the canonical record.
 %%   - Locked panel: nine series with provenance.
 %%   - Out-of-panel: urea, ammonia, naphtha (SAS-documented).
-\todo{provenance table (one row per dataset_id in the locked panel)}
+\todo{provenance table (one row per \texttt{dataset\_id} in the locked panel)}
 \claimref{flagship_brent_daily}
 \claimref{flagship_wti_daily}
 \claimref{flagship_diesel_daily}
@@ -42,19 +42,19 @@
 \label{app:wcb}
 
 %% TODO content (PHASE3_INFERENCE_AUDIT material in publication form):
-%%   - Implementation: code/07_readiness/wild_cluster.py — additive
+%%   - Implementation: code/07_readiness/wild_cluster.py -- additive
 %%     sibling extraction of CGM 2008 WCU primitive from
 %%     exp10_pooled_cross_event.py. Bit-correct.
 %%   - 4-way cross-check at the real Phase 3 panel:
 %%       HC1 SE = CR1 SE = WCU agent t = wildboottest external t (exact
 %%       match to four decimal places).
-%%   - WCR p-values via wildboottest: ≤ 0.0087 across all three share
-%%     definitions; WCU agent p ≤ 0.0375.
+%%   - WCR p-values via wildboottest: <= 0.0087 across all three share
+%%     definitions; WCU agent p <= 0.0375.
 %%   - Null-DGP empirical size simulation (1000 reps, B=999 inner):
 %%       HC1 |t|>1.96 rejection 11.6% (oversize, known small-N);
 %%       WCU 7.6%; WCR 6.4%. All within the [2%, 10%] tolerance band.
 %%   - Reproduce script: code/scripts/audit_wild_cluster.py.
-\todo{audit appendix per PHASE3_INFERENCE_AUDIT.md content}
+\todo{audit appendix per \texttt{PHASE3\_INFERENCE\_AUDIT.md} content}
 \claimref{flagship_audit_wild_cluster_real}
 \claimref{flagship_audit_wild_cluster_null_sim}
 
@@ -63,20 +63,20 @@
 
 %% TODO content:
 %%   - Full AK 2010 model derivation:
-%%       no-arbitrage / cost-of-carry; convenience yield ψ_{c,h};
+%%       no-arbitrage / cost-of-carry; convenience yield psi_{c,h};
 %%       precautionary inventory demand under supply-shortfall risk.
 %%   - Chokepoint augmentation:
-%%       ψ_{c,h} = ψ_base + θ · s_c · X_t + λ · 1{X_t > X̄} · s_c.
+%%       psi_{c,h} = psi_base + theta * s_c * X_t + lambda * 1{X_t > X-bar} * s_c.
 %%   - Spot equation derivation:
-%%       Δlog S_c = (1/η_S) · (θ + λ/X_t) · s_c · X_t.
+%%       Deltalog S_c = (1/eta_S) * (theta + lambda/X_t) * s_c * X_t.
 %%   - Term-structure equation:
-%%       spread_{c,h} = ψ_{c,h} - (r+c̄)·h = S_base · Δψ · h.
+%%       spread_{c,h} = psi_{c,h} - (r+c-bar)*h = S_base * Deltapsi * h.
 %%   - Two-period identification:
-%%       moment 1 (β) → (θ + λ/X_1) / η_S;
-%%       moment 2 (Brent peak Δspread) → θ·X_1 + λ;
-%%       moment 3 (Brent release-day Δspread) → θ·X_2 + λ.
+%%       moment 1 (beta) -> (theta + lambda/X_1) / eta_S;
+%%       moment 2 (Brent peak Deltaspread) -> theta*X_1 + lambda;
+%%       moment 3 (Brent release-day Deltaspread) -> theta*X_2 + lambda.
 %%   - X_2 mapping from the IEA-release rate.
-\todo{full derivation appendix per code/09_structural/MODEL_SPEC.md and MODEL_SPEC_PART2.md}
+\todo{full derivation appendix per \texttt{code/09\_structural/MODEL\_SPEC.md} and \texttt{MODEL\_SPEC\_PART2.md}}
 
 \section{Replication package overview}
 \label{app:repl}
@@ -86,11 +86,11 @@
 %%     readiness / tables / cross-commodity / structural), data/ (raw +
 %%     processed), docs/ (verification + lineage + pap_amendments),
 %%     papers/flagship/ + papers/paper1/.
-%%   - Lineage framework (CLAUDE.md §13): every artifact carries a
+%%   - Lineage framework (CLAUDE.md Sec.13): every artifact carries a
 %%     .lineage.yaml sidecar listing inputs by artifact_id and
 %%     producing-script git_sha.
 %%   - Provenance: every primary citation has a docs/verification/<bibkey>.md
-%%     with URL, fetch date, ≤15-word verbatim snippet.
+%%     with URL, fetch date, <=15-word verbatim snippet.
 %%   - Build the full reduced-form + structural set:
 %%       make all  (assumes ../../Data/processed/ exists from parent repo)
 %%   - Seeds: SEED=20260501 project-wide; documented in config/project.yaml.
