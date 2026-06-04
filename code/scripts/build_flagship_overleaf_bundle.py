@@ -42,6 +42,7 @@ FIGURE_SEARCH_DIRS = [
     LATEX / "figures",
     REPO / "code" / "08_cross_commodity" / "outputs",
     REPO / "code" / "09_structural" / "outputs",
+    REPO / "code" / "10_fx" / "outputs",
     REPO / "code" / "05_figures",
 ]
 
