@@ -278,3 +278,69 @@ files:
   license_note: Yahoo Finance gratis-not-libre; same posture as commodities/ttf_jun26.py.
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: fx_usd_eur_fred
+  path: data/raw/fx/fx_usd_eur_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU
+  fetch_date: '2026-06-03T21:31:03Z'
+  sha256: 153594aa08c88390a87c6f44349905163e2d5d61258d5fec8b280e2aee921cea
+  intended_use: Daily U.S. Dollars per Euro (FRED DEXUSEU). Within-FX placebo (CAD/JPY/EUR)
+    and R&R-inventory six-currency cross-section. Raw native convention; normalized
+    downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: fx_usd_gbp_fred
+  path: data/raw/fx/fx_usd_gbp_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK
+  fetch_date: '2026-06-03T21:31:31Z'
+  sha256: ce7b06a84c56907bdb94f87043d7814f59735bea20f34dad3cb7d2150a86198d
+  intended_use: Daily U.S. Dollars per UK Pound (FRED DEXUSUK). Within-FX placebo
+    (CAD/JPY/EUR) and R&R-inventory six-currency cross-section. Raw native convention;
+    normalized downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: fx_jpy_usd_fred
+  path: data/raw/fx/fx_jpy_usd_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS
+  fetch_date: '2026-06-03T21:32:05Z'
+  sha256: 97ec38d47471ab6f074d006882fe1d67ae7f527883b1cb730588da6d369b320e
+  intended_use: Daily Japanese Yen per U.S. Dollar (FRED DEXJPUS). Within-FX placebo
+    (CAD/JPY/EUR) and R&R-inventory six-currency cross-section. Raw native convention;
+    normalized downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: fx_chf_usd_fred
+  path: data/raw/fx/fx_chf_usd_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXSZUS
+  fetch_date: '2026-06-03T21:32:32Z'
+  sha256: cdaa3aeecb0168b198ca68d235f2efc623818542e594186fb61c6ed521923ac3
+  intended_use: Daily Swiss Francs per U.S. Dollar (FRED DEXSZUS). Within-FX placebo
+    (CAD/JPY/EUR) and R&R-inventory six-currency cross-section. Raw native convention;
+    normalized downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: fx_usd_aud_fred
+  path: data/raw/fx/fx_usd_aud_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSAL
+  fetch_date: '2026-06-03T21:32:57Z'
+  sha256: 38c597c8491b8ca0879f1be19218ac023a037d0e1cb51aa0daf8e28b7df9e4cc
+  intended_use: Daily U.S. Dollars per Australian Dollar (FRED DEXUSAL). Within-FX
+    placebo (CAD/JPY/EUR) and R&R-inventory six-currency cross-section. Raw native
+    convention; normalized downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: fx_cad_usd_fred
+  path: data/raw/fx/fx_cad_usd_fred.parquet
+  source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS
+  fetch_date: '2026-06-03T21:33:55Z'
+  sha256: 7fa080baf653d686ff8490d05d082f5471910f419f8ce5a527de51df4430b7e6
+  intended_use: Daily Canadian Dollars per U.S. Dollar (FRED DEXCAUS). Within-FX placebo
+    (CAD/JPY/EUR) and R&R-inventory six-currency cross-section. Raw native convention;
+    normalized downstream.
+  license_note: U.S. government data, public domain (FRB H.10 via FRED).
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []

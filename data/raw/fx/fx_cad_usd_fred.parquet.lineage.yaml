@@ -1,0 +1,13 @@
+artifact_id: fx_cad_usd_fred
+produced_at: '2026-06-03T21:33:55Z'
+produced_by:
+  script_path: code/10_fx/acquire_fx.py
+  git_sha: 9d5e23dae3e0be091c054399f271a2045c791c94
+inputs:
+- source: fred:DEXCAUS
+  sha256: n/a (live FRED endpoint)
+  role: 'Raw FRED DEXCAUS: Canadian Dollars per U.S. Dollar. foreign_per_usd=True
+    (True: raw value IS USD strength; False: USD strength = 1/value). Normalization
+    to USD-appreciation log return applied in compute_fx_placebo.py, not at acquisition.'
+pap_version: exploratory
+seed: null

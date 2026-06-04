@@ -1,0 +1,17 @@
+artifact_id: flagship_fx_placebo_event_window
+produced_at: '2026-06-04T12:32:09Z'
+produced_by:
+  script_path: code/10_fx/compute_fx_placebo.py
+  git_sha: 9d5e23dae3e0be091c054399f271a2045c791c94
+inputs:
+- source: this_repo_dataset_id:fx_cad_usd_fred
+  sha256: see data/raw/manifest.yaml
+  role: CAD raw FRED series (USD-appreciation normalized in-script)
+- source: this_repo_dataset_id:fx_usd_eur_fred
+  sha256: see data/raw/manifest.yaml
+  role: EUR raw FRED series (USD-appreciation normalized in-script)
+- source: this_repo_dataset_id:fx_jpy_usd_fred
+  sha256: see data/raw/manifest.yaml
+  role: JPY raw FRED series (USD-appreciation normalized in-script)
+pap_version: exploratory
+seed: null

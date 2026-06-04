@@ -1,0 +1,20 @@
+artifact_id: flagship_fx_placebo_figure
+produced_at: '2026-06-04T12:33:06Z'
+produced_by:
+  script_path: code/10_fx/plot_fx_placebo.py
+  git_sha: 9d5e23dae3e0be091c054399f271a2045c791c94
+inputs:
+- source: upstream_artifact_id:flagship_fx_placebo_event_window
+  sha256: see lineage (same session)
+  role: event-window move per currency (bottom panel)
+- source: this_repo_dataset_id:fx_cad_usd_fred
+  sha256: see data/raw/manifest.yaml
+  role: CAD USD-strength series
+- source: this_repo_dataset_id:fx_usd_eur_fred
+  sha256: see data/raw/manifest.yaml
+  role: EUR USD-strength series
+- source: this_repo_dataset_id:fx_jpy_usd_fred
+  sha256: see data/raw/manifest.yaml
+  role: JPY USD-strength series
+pap_version: exploratory
+seed: null

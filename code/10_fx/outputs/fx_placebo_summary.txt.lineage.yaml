@@ -1,0 +1,11 @@
+artifact_id: flagship_fx_placebo_summary
+produced_at: '2026-06-04T12:32:09Z'
+produced_by:
+  script_path: code/10_fx/compute_fx_placebo.py
+  git_sha: 9d5e23dae3e0be091c054399f271a2045c791c94
+inputs:
+- source: upstream_artifact_id:flagship_fx_placebo_event_window
+  sha256: see lineage (same run)
+  role: placebo panel summarized
+pap_version: exploratory
+seed: null

@@ -1,0 +1,12 @@
+WITHIN-FX PLACEBO — event-window USD-appreciation moves
+================================================================
+Convention: positive dlog_usd = USD appreciation = currency depreciates vs USD
+Window: pre-anchor <=2026-02-27 ; event mean 2026-03-02..03-06
+
+cur  class           dlog_usd     pct real  dose  haven ->dose?
+CAD  net exporter     +0.0023   +0.23    +     -      +   False
+EUR  net importer     +0.0168   +1.70    +     +      ?    True
+JPY  high importer    +0.0090   +0.91    +     +      -    True
+
+Dose-response matches: 2/3
+JPY horse race: realized=+ (dose predicts +, safe-haven predicts -).
