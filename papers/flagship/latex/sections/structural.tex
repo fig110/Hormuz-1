@@ -66,16 +66,41 @@ and all three target moments match exactly (zero residual). The calibration is r
 \subsection{Decomposition: continuous channel versus binding-constraint shadow price}
 \label{sec:struct-decomp}
 
-At the headline calibration of Section~\ref{sec:struct-twoperiod}, the Brent event-peak cross-sectional log return decomposes as $96.2\%$ continuous Hormuz-exposure channel and $3.8\%$ binding-constraint shadow-price channel. The continuous channel exhausts essentially all of the structural response; the binding-constraint contribution is approximately zero. Per the model's linear-in-$s_c$ specification (Equation~\ref{eq:psi-augmented}), the split is mechanically commodity-invariant: the same $96.2 / 3.8$ ratio applies to Brent, WTI, diesel, TTF, and JKM (the zero-exposure commodities have both channels mechanically at zero). The numerical decomposition is reported per commodity in \texttt{decomposition\_per\_commodity.csv}.
+A calibrated single-period inventory model with a chokepoint constraint is consistent with the reduced-form dose-response and bounds the contribution of the binding-constraint channel; it does not deliver a precise channel split, and we do not read it as doing so. The continuous Hormuz-exposure channel dominates the response. Across the defensible range of the IEA-release mapping ($f_{\text{restore}} \in [0.22, 0.50]$) the binding-constraint shadow-price channel contributes at most approximately $16\%$, and at the conservative end of the range the calibrated shadow price falls to a corner solution at zero, so the binding-constraint contribution is consistent with zero. Single-event data of this kind bounds the channel decomposition rather than point-identifying it; the substantive reading is the dominance of the continuous channel and the upper bound on the binding-constraint channel, not a point estimate of their ratio. The pure-binding extreme from Section~\ref{sec:struct-ak} ($\theta = 0$, $\lambda = +2.58$) is ruled out across the full mapping range. The central-calibration decomposition and the full sensitivity grid are reported in Table~\ref{tab:struct-decomp}; per the model's linear-in-$s_c$ specification (Equation~\ref{eq:psi-augmented}), the channel split is mechanically commodity-invariant across the non-zero-exposure commodities.
 \claimref{flagship_structural_decomposition_per_commodity}
-
-The 96.2 / 3.8 split is the central reading. Across the sensitivity range $f_{\text{restore}} \in [0.22, 0.50]$ the continuous-channel share remains above 84\% under any defensible mapping and the binding-channel share remains bounded above by 16\%. At the conservative end of the range ($f_{\text{restore}} \le 0.43$) the calibrated $\lambda$ goes negative --- a value that has no structural interpretation as a positive shadow-price contribution and that the model treats as a corner solution at zero. The conservative mapping therefore bounds the binding-channel contribution by zero rather than by $16\%$; the substantive reading is that the binding-constraint channel sits between zero and $16\%$ across the entire defensible mapping range, and reaches $3.8\%$ at the central calibration. The pure-binding extreme from Section~\ref{sec:struct-ak} ($\theta = 0$, $\lambda = +2.58$) is ruled out across the full range.
-
-The structural reading we propose is the continuous-dial one: the Hormuz closure acts on commodity prices as a smooth scaling of exposure by shock intensity, rather than as a discrete regime shift in which the chokepoint constraint becomes binding and a separate shadow-price channel activates. The continuous channel does essentially all the work, and the binding-constraint channel adds at most a small additional contribution that the data does not separately demand.
 \claimref{flagship_structural_calibration_parameters_part2}
 
-The structural object the calibration recovers is the model-implied convenience yield at the event peak. For Brent: the steady-state baseline is $\psi_{\text{base}} = 20$ percentage points annualised; the model-implied event-peak augmentation is $\Delta\psi = +51.7$ percentage points annualised; the total event-peak convenience yield is therefore $+71.7$ percentage points annualised. This is the load-bearing structural number. The same decomposition for TTF gives an event-peak convenience yield of $+71.7$ percentage points; for JKM, $+84.6$ percentage points. We report these as model-implied numbers, with the honest caveat that no external estimate of 2026 event-peak convenience yields exists for cross-validation; the calibrated convenience yield is the model's structural reading of the spread response, not a quantity corroborated by an independent measurement.
+The structural reading we propose is the continuous-dial one: the Hormuz closure acts on commodity prices as a smooth scaling of exposure by shock intensity, rather than as a discrete regime shift in which the chokepoint constraint becomes binding and a separate shadow-price channel activates. The continuous channel does essentially all the work, and the binding-constraint channel adds at most a small additional contribution that the data does not separately demand.
+
+The calibration also recovers a model-implied convenience yield at the event peak. For Brent, on a steady-state baseline of $\psi_{\text{base}} = 20$ percentage points annualised, the model-implied event-peak augmentation is $\Delta\psi = +51.7$ percentage points annualised, for a total event-peak convenience yield of $+71.7$ percentage points annualised (the same construction gives $+71.7$ for TTF and $+84.6$ for JKM). This is a model-implied magnitude, reported with the caveat that no external estimate of 2026 event-peak convenience yields exists for cross-validation: it is the model's structural reading of the spread response, not a quantity corroborated by an independent measurement.
 \claimref{flagship_structural_objects}
+
+\begin{table}[ht]\centering
+\caption{Two-period calibration: sensitivity of $(\theta, \lambda, \eta_S)$
+  to the IEA-release-to-flow restoration mapping $f_{\text{restore}}$.
+  At the central mapping ($f_{\text{restore}} = 0.44$) the channel
+  decomposition is $96.2\%$ continuous Hormuz-exposure / $3.8\%$
+  binding-constraint, commodity-invariant across the non-zero-exposure
+  commodities. A negative calibrated $\lambda$ (conservative mappings,
+  $f_{\text{restore}} \le 0.33$) has no positive-shadow-price
+  interpretation and is treated as a corner solution at zero, bounding
+  the binding-constraint contribution at zero; the generous end
+  ($f_{\text{restore}} = 0.50$) bounds it near $16\%$. The point estimate
+  is the continuous channel's dominance and the binding channel's upper
+  bound, not a precise split.}
+\label{tab:struct-decomp}
+\begin{tabular}{lrrrr}
+\toprule
+$f_{\text{restore}}$ & $X_2$ & $\theta$ & $\lambda$ & $\eta_S$ \\
+\midrule
+$0.22$            & $2.717$ & $+1.428$ & $-2.389$ & $1.821$ \\
+$0.33$            & $2.334$ & $+0.952$ & $-0.731$ & $1.821$ \\
+$0.44$ (central)  & $1.951$ & $+0.714$ & $+0.097$ & $1.821$ \\
+$0.50$            & $1.742$ & $+0.628$ & $+0.396$ & $1.821$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_structural_calibration_parameters_part2}
 
 \begin{figure}[ht]\centering
   \includegraphics[width=0.85\textwidth]{fig_part2_decomposition.pdf}
@@ -108,7 +133,7 @@ The structural object the calibration recovers is the model-implied convenience 
 
 Four limitations of the structural exercise are worth stating openly. They are not corrigible within the single-event dataset; they are features of what one period of cross-commodity data can identify, not problems to be fixed within the present paper.
 
-\emph{Commodity-invariant decomposition.} The 96.2 / 3.8 channel split applies to every non-zero-exposure commodity. This is mechanical: both channels in (\ref{eq:psi-augmented}) enter linearly in $s_c$, so the ratio between them at any commodity is determined by the parameters and is the same everywhere. Identifying a commodity-heterogeneous decomposition would require a non-linear-in-$s$ channel, which a single-event cross-section with $N = 9$ cannot identify. We do not pursue it.
+\emph{Commodity-invariant decomposition.} The continuous-versus-binding channel split (Table~\ref{tab:struct-decomp}) applies identically to every non-zero-exposure commodity. This is mechanical: both channels in (\ref{eq:psi-augmented}) enter linearly in $s_c$, so the ratio between them at any commodity is determined by the parameters and is the same everywhere. Identifying a commodity-heterogeneous decomposition would require a non-linear-in-$s$ channel, which a single-event cross-section with $N = 9$ cannot identify. We do not pursue it.
 
 \emph{The WTI Cushing-spread response.} The structural model under-predicts the WTI M1$-$M3 peak spread response by a factor of approximately 5.5: $\text{model} / \text{empirical} = 0.18$. This is consistent with the \S4.3 documented limitation. The WTI curve response combines two distinct mechanisms --- the Hormuz exposure channel that the model captures (and which is small at $s_{\text{consumption,WTI}} = 0.05$) and the Cushing-specific logistical premium that the model deliberately does not capture. A model that fit the empirical WTI curve response under a single Hormuz-exposure channel would attribute the Cushing premium to Hormuz incorrectly. The miss is informative: it confirms that the spot-side $\hat\beta$ is correctly identifying Hormuz-attributable response rather than the broader U.S.-domestic premium.
 

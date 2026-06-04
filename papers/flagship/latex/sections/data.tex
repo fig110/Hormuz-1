@@ -52,9 +52,28 @@ For each commodity $c$ we assign an exposure share $s_c$ measuring the fraction 
 Five of the nine $s_c$ values --- the WTI, diesel, JKM, wheat, iron-ore, and gold rows --- are not directly anchored to a primary-source quantitative figure for the relevant commodity. WTI is U.S.-domestic Cushing-priced crude and not Hormuz-routed in the standard physical-flow sense; we set $s_{\text{consumption},\text{WTI}} = 0.05$ to reflect the small share of U.S. petroleum imports drawn from the Persian Gulf, with $s_{\text{seaborne},\text{WTI}} = 0.10$ allowing for global-price arbitrage. Diesel is treated as a refined-product midpoint between Brent and WTI. The three zero-exposure commodities --- wheat (U.S./EU/Black Sea/Australia origins, non-Hormuz routing), iron ore (Australia/Brazil-to-Asia routing), and gold (not a transit-dependent flow) --- carry $s_c = 0$ under every definition. We refer to these six values as ``defensible by construction'' rather than primary-source-anchored; the Phase 3 robustness work documents that $\pm 50\%$ perturbations of all five non-zero defensible-by-construction shares, including the worst case in which both WTI and diesel are set to zero simultaneously, leave $\beta$ inside $[+0.216, +0.275]$ under the seaborne definition with no sign reversals (Section~\ref{sec:res-cross}).
 \claimref{flagship_real_flagged_swing}
 
-\tableplaceholder{code/08\_cross\_commodity/outputs/exposure\_shares\_real.csv}{%
-  Per-commodity Hormuz exposure shares $s_c$ under three definitions:
-  consumption (headline), seaborne, and central. Six of nine values are
-  marked defensible-by-construction; the construction rule and the
-  Phase 0 provenance file each value cites are recorded in the
-  source CSV.}
+\begin{table}[ht]\centering
+\caption{Hormuz exposure shares $s_c$ by commodity under the three
+  definitions: consumption (headline), seaborne, and central (the
+  midpoint of the first two). Six of the nine values are
+  defensible-by-construction (Section~\ref{sec:data-shares}); the
+  construction rule and the Phase~0 provenance file each value cites are
+  recorded in the source artifact.}
+\label{tab:exposure-shares}
+\begin{tabular}{lrrr}
+\toprule
+Commodity & $s_{\text{consumption}}$ & $s_{\text{seaborne}}$ & $s_{\text{central}}$ \\
+\midrule
+Brent          & $0.20$ & $0.35$ & $0.275$ \\
+WTI            & $0.05$ & $0.10$ & $0.075$ \\
+Diesel (ULSD)  & $0.10$ & $0.20$ & $0.150$ \\
+Henry Hub      & $0.00$ & $0.00$ & $0.000$ \\
+TTF (Jun-2026) & $0.20$ & $0.25$ & $0.225$ \\
+JKM            & $0.25$ & $0.30$ & $0.275$ \\
+CBOT wheat     & $0.00$ & $0.00$ & $0.000$ \\
+Iron ore       & $0.00$ & $0.00$ & $0.000$ \\
+Gold           & $0.00$ & $0.00$ & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_exposure_shares_real}

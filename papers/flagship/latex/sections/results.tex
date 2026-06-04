@@ -13,12 +13,26 @@ Replacing the consumption-share with the seaborne-share definition gives $\hat\b
 \claimref{flagship_real_regression_s_central}
 \claimref{flagship_real_definition_sensitivity}
 
-\tableplaceholder{code/08\_cross\_commodity/outputs/table\_real\_definition\_sensitivity.csv}{%
-  Cross-sectional dose-response under three share definitions. $\hat\beta$,
-  restricted-null wild-cluster bootstrap SE / $t$ / 95\% CI, WCR $p$,
-  $R^2$, $N$. Webb six-point weights, $B = 10{,}000$, seed
-  \texttt{20260501}; external verification against the
-  \texttt{wildboottest} package reported in Appendix~\ref{app:wcb}.}
+\begin{table}[ht]\centering
+\caption{Cross-sectional dose-response under three Hormuz-exposure share
+  definitions. $N = 9$ commodities. SE, $t$, and 95\% CI are from the
+  restricted-null wild-cluster bootstrap (Webb six-point weights,
+  $B = 10{,}000$, seed \texttt{20260501}); WCR $p$ is the restricted-null
+  bootstrap $p$-value, cross-checked against the \texttt{wildboottest}
+  package (Appendix~\ref{app:wcb}). The consumption-share definition is
+  the headline.}
+\label{tab:def-sensitivity}
+\begin{tabular}{lrrrcrr}
+\toprule
+Definition & $\hat\beta$ & SE$_{\text{wcb}}$ & $t_{\text{wcb}}$ & 95\% CI & WCR $p$ & $R^2$ \\
+\midrule
+Consumption (headline) & $+0.4074$ & $0.0692$ & $+5.24$ & $[+0.282,\,+0.534]$ & $0.0070$ & $0.806$ \\
+Seaborne               & $+0.2719$ & $0.0747$ & $+3.23$ & $[+0.147,\,+0.397]$ & $0.0078$ & $0.706$ \\
+Central                & $+0.3324$ & $0.0745$ & $+3.97$ & $[+0.207,\,+0.458]$ & $0.0075$ & $0.761$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_real_definition_sensitivity}
 
 Leave-one-out diagnostics confirm the cross-section is not driven by a single commodity. Dropping each commodity in turn under the consumption definition moves $\hat\beta$ across the range $[+0.349,\,+0.470]$, with the largest single-commodity influences being the TTF drop ($\Delta\beta = -14.3\%$) and the Brent drop ($\Delta\beta = +15.5\%$). No drop produces a sign flip; no drop exceeds the 25\% threshold that we set ex ante as the surface-and-stop bar for cross-sectional fragility. Recall from Section~\ref{sec:data-shares} that five of nine $s_c$ values are not anchored to commodity-specific primary-source figures; we stress-test that construction by perturbing the five non-zero defensible-by-construction shares (WTI, diesel, JKM, wheat, iron-ore, gold) by $\pm 50\%$ jointly and by zeroing out the two non-zero defensible-by-construction shares (WTI and diesel) simultaneously. Under the worst-case zero-out, $\hat\beta = +0.332$ with $t = +3.58$ and $R^2 = 0.609$ (consumption definition); the cross-section still rejects no-effect at the 1\% level under the same restricted-null bootstrap.
 \claimref{flagship_real_flagged_swing}
