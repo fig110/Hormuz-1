@@ -78,16 +78,16 @@ The calibration also recovers a model-implied convenience yield at the event pea
 \begin{table}[ht]\centering
 \caption{Two-period calibration: sensitivity of $(\theta, \lambda, \eta_S)$
   to the IEA-release-to-flow restoration mapping $f_{\text{restore}}$.
-  At the central mapping ($f_{\text{restore}} = 0.44$) the channel
-  decomposition is $96.2\%$ continuous Hormuz-exposure / $3.8\%$
-  binding-constraint, commodity-invariant across the non-zero-exposure
-  commodities. A negative calibrated $\lambda$ (conservative mappings,
-  $f_{\text{restore}} \le 0.33$) has no positive-shadow-price
-  interpretation and is treated as a corner solution at zero, bounding
-  the binding-constraint contribution at zero; the generous end
-  ($f_{\text{restore}} = 0.50$) bounds it near $16\%$. The point estimate
-  is the continuous channel's dominance and the binding channel's upper
-  bound, not a precise split.}
+  The reported quantity is a bound, not a precise split: across the
+  defensible range the binding-constraint contribution is bounded above
+  near $16\%$ (generous end, $f_{\text{restore}} = 0.50$) and is
+  consistent with zero under conservative mappings
+  ($f_{\text{restore}} \le 0.33$), where the calibrated $\lambda$ has no
+  positive-shadow-price interpretation and is treated as a corner
+  solution at zero; the continuous Hormuz-exposure channel dominates
+  throughout. At the central mapping ($f_{\text{restore}} = 0.44$) the
+  calibrated split is $96.2\%$ continuous / $3.8\%$ binding-constraint,
+  commodity-invariant across the non-zero-exposure commodities.}
 \label{tab:struct-decomp}
 \begin{tabular}{lrrrr}
 \toprule
@@ -122,8 +122,8 @@ $0.50$            & $1.742$ & $+0.628$ & $+0.396$ & $1.821$ \\
     $f_{\text{restore}} \in [0.22, 0.50]$. $\theta$ is positive and
     bounded below 0.75 over the central-to-generous range;
     $\lambda$ crosses zero around $f_{\text{restore}} \approx 0.43$
-    and the conservative end of the range pins it at the no-binding-
-    channel corner.
+    and the conservative end of the range pins it at the
+    no-binding-channel corner.
     \label{fig:part2-sens}}
 \end{figure}
 \claimref{flagship_structural_part2_sensitivity_figure}
