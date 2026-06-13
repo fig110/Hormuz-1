@@ -204,7 +204,7 @@ def main() -> int:
         ax.xaxis.set_major_locator(mdates.MonthLocator())
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     axes[-1].set_xlabel("Date")
-    fig.suptitle("Phase 4 — Term-structure / convenience-yield event study\n"
+    fig.suptitle("Term-structure / convenience-yield event study\n"
                  "(positive = backwardation; intensifies at closure, partially reverses at IEA release)",
                  fontsize=11)
     plt.tight_layout()

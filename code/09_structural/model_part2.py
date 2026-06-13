@@ -185,7 +185,7 @@ def main() -> int:
     ax.set_xticklabels(plot_df["commodity"], rotation=20, ha="right")
     ax.axhline(0, color="#444", lw=0.5)
     ax.set_ylabel(r"Event-window $\Delta \log P_c$")
-    ax.set_title("Phase 5 part 2 — Decomposition of Δlog spot price\n"
+    ax.set_title("Channel decomposition of Δlog spot price\n"
                  "Continuous Hormuz-exposure channel vs binding-constraint shadow-price channel\n"
                  f"(headline f_restore = 44%; θ={central['theta']:.3f}, λ={central['lambda']:.3f}, η_S={central['eta_S']:.3f})")
     ax.legend(loc="upper left", fontsize=9, frameon=True)
@@ -205,7 +205,7 @@ def main() -> int:
     ax.axvline(0.44, color="#888", lw=0.7, ls="--", label="Central f_restore = 0.44")
     ax.set_xlabel("IEA-release-to-flow restoration fraction f_restore")
     ax.set_ylabel("Parameter value")
-    ax.set_title("Phase 5 part 2 — Sensitivity of (θ, λ) to the X_2 mapping")
+    ax.set_title("Sensitivity of (θ, λ) to the X₂ mapping")
     ax.legend(loc="best", fontsize=9, frameon=True)
     plt.tight_layout()
     fig_sens = OUT / "fig_part2_sensitivity.pdf"

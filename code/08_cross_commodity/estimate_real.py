@@ -279,7 +279,7 @@ def main() -> int:
         ax.axvline(0, color="#999", lw=0.5)
         ax.set_xlabel(r"$s_c \cdot X_t$ (exposure × shock intensity, event-window mean)")
         ax.set_ylabel(r"Event-window $\Delta \log P_c$ (2026-03-02→03-06 vs ≤2026-02-27)")
-        ax.set_title(f"REAL Phase 3 — cross-commodity dose-response, share definition = {c}\n"
+        ax.set_title(f"Cross-commodity dose-response, share definition = {c}\n"
                      f"(Webb-6 wild-cluster bootstrap, J={r['G']}, B={N_BOOT}, seed={SEED})")
         ax.legend(loc="upper left", fontsize=9, frameon=True)
         plt.tight_layout()
@@ -321,7 +321,7 @@ def main() -> int:
                     ha="center", fontsize=10)
     ax.axhline(0, color="#444", lw=0.6)
     ax.set_ylabel("Event-window Δlog P (%)")
-    ax.set_title("REAL Phase 3 — within-commodity gas placebo\n"
+    ax.set_title("Within-commodity natural-gas benchmarks\n"
                  "(2026-03-02→03-06 mean vs ≤2026-02-27 anchor)")
     plt.tight_layout()
     fig_path = OUT / "fig_real_gas_placebo.pdf"

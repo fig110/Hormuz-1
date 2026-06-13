@@ -231,7 +231,7 @@ def main() -> int:
     ax.axvline(0, color="#999", lw=0.5)
     ax.set_xlabel(r"$s_c \cdot X_t$")
     ax.set_ylabel(r"Event-window $\Delta \log P_c$")
-    ax.set_title("Phase 5 (part 1) — Structural overlay\n"
+    ax.set_title("Structural overlay on the cross-sectional dose-response\n"
                  "(empirical points + AK-style single-period model fit; "
                  "model β matches by construction, target 1)")
     ax.legend(loc="upper left", fontsize=9, frameon=True)
