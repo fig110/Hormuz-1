@@ -91,11 +91,23 @@ This is a self-contained Overleaf-upload bundle. Upload the whole zip to
 a new Overleaf project (New Project -> Upload Project) and it compiles
 with no external dependencies.
 
-DRAFT MODE IS ON. The rendered PDF shows inline [claim_id] annotations in
-blue and any remaining [TODO: ...] markers in orange. To produce a clean
-submission-style PDF, open main.tex and comment out the line:
+DRAFT MODE IS OFF (clean read). The \\toggletrue{draftmode} line in main.tex
+is commented, so \\claimref{...} catalog annotations and \\todo{...} markers
+render EMPTY. The PDF is a straight-through read with no inline apparatus. To
+turn draft annotations back ON, open main.tex and uncomment:
 
-    \\toggletrue{draftmode}      % comment this line for submission-mode
+    %\\toggletrue{draftmode}     % uncomment for draft-mode annotations
+
+WATERMARK NOTE. main.tex still loads the draftwatermark package and prints a
+faint gray "DRAFT --- SKELETON" watermark across pages (independent of the
+draftmode toggle above). It does not impede reading; remove the draftwatermark
+\\usepackage + \\SetWatermark* lines for a watermark-free PDF.
+
+KNOWN-UNFINISHED. The five appendix sections (Phase 0 verification, Data
+sources, Wild-cluster bootstrap audit, Structural model derivation, Replication
+package overview) are intentional stubs: section headings with empty bodies
+(their \\todo content notes render empty in draft-mode-OFF). They are
+expected-empty, not an error.
 
 Compile sequence (Overleaf does this automatically; locally run):
 
