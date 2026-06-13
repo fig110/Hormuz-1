@@ -152,7 +152,7 @@ def event_study_row(commodity: str, df: pd.DataFrame) -> dict:
     }
 
 
-def main() -> int:
+def run_estimation() -> None:
     spreads = load_spreads()
 
     # 1. Event study table
@@ -186,34 +186,7 @@ def main() -> int:
     print("\nDose-response check (Δspread event-vs-pre vs s_consumption):")
     print(dr.to_string(index=False, float_format=lambda x: f"{x:+.4f}" if abs(x) < 1e3 else f"{x:.0f}"))
 
-    # 3. Time-series figure with event dates marked
-    fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
-    colors = {"brent": "#1f4068", "wti": "#c44569", "ttf": "#f6b352"}
-    for ax, (c, df) in zip(axes, spreads.items()):
-        d = df[df["date"] >= pd.Timestamp("2026-01-01")].copy()
-        ax.plot(d["date"], d["spread"], color=colors[c], lw=1.2,
-                label=df["pair"].iloc[0])
-        ax.axhline(0, color="#999", lw=0.5)
-        ax.axvline(pd.Timestamp("2026-02-28"), color="#222", lw=0.6, ls="--",
-                   label="Hormuz closure (2026-02-28)")
-        ax.axvline(pd.Timestamp("2026-03-11"), color="#444", lw=0.6, ls=":",
-                   label="IEA emergency release (2026-03-11)")
-        ax.set_ylabel("front − deferred ($)")
-        ax.set_title(df["pair"].iloc[0])
-        ax.legend(loc="upper left", fontsize=8, frameon=True)
-        ax.xaxis.set_major_locator(mdates.MonthLocator())
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    axes[-1].set_xlabel("Date")
-    fig.suptitle("Term-structure / convenience-yield event study\n"
-                 "(positive = backwardation; intensifies at closure, partially reverses at IEA release)",
-                 fontsize=11)
-    plt.tight_layout()
-    fig_path = OUT / "fig_phase4_term_structure.pdf"
-    plt.savefig(fig_path)
-    plt.close()
-    print(f"\nwrote {fig_path}")
-
-    # 4. Verdict — judged on the announcement-day window (peak → 03-11)
+    # 3. Verdict — judged on the announcement-day window (peak → 03-11)
     print("\n=== Phase 4 verdict ===")
     intensifies = all(r["delta_event_vs_pre"] > 0 for r in rows
                       if r["commodity"] in ("brent", "wti"))
@@ -232,7 +205,7 @@ def main() -> int:
     else:
         print("  NO — backwardation pattern not observed.")
 
-    # 5. Lineage sidecars
+    # 4. Lineage sidecars (CSV outputs)
     for fname, aid, role in [
         ("table_phase4_term_structure_event_study.csv",
          "flagship_phase4_term_structure_event_study",
@@ -262,6 +235,42 @@ def main() -> int:
             pap_version="exploratory",
             seed=None,
         )
+    print(f"\nwrote 2 csvs + lineage sidecars under {OUT}")
+
+
+def make_figures() -> None:
+    """Render the term-structure figure from the committed input series (the daily
+    spread series is recomputed by a light transform of the committed parquets; the
+    summary estimation tables are not re-estimated)."""
+    spreads = load_spreads()
+
+    # Time-series figure with event dates marked
+    fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
+    colors = {"brent": "#1f4068", "wti": "#c44569", "ttf": "#f6b352"}
+    for ax, (c, df) in zip(axes, spreads.items()):
+        d = df[df["date"] >= pd.Timestamp("2026-01-01")].copy()
+        ax.plot(d["date"], d["spread"], color=colors[c], lw=1.2,
+                label=df["pair"].iloc[0])
+        ax.axhline(0, color="#999", lw=0.5)
+        ax.axvline(pd.Timestamp("2026-02-28"), color="#222", lw=0.6, ls="--",
+                   label="Hormuz closure (2026-02-28)")
+        ax.axvline(pd.Timestamp("2026-03-11"), color="#444", lw=0.6, ls=":",
+                   label="IEA emergency release (2026-03-11)")
+        ax.set_ylabel("front − deferred ($)")
+        ax.set_title(df["pair"].iloc[0])
+        ax.legend(loc="upper left", fontsize=8, frameon=True)
+        ax.xaxis.set_major_locator(mdates.MonthLocator())
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    axes[-1].set_xlabel("Date")
+    fig.suptitle("Term-structure / convenience-yield event study\n"
+                 "(positive = backwardation; intensifies at closure, partially reverses at IEA release)",
+                 fontsize=11)
+    plt.tight_layout()
+    fig_path = OUT / "fig_phase4_term_structure.pdf"
+    plt.savefig(fig_path)
+    plt.close()
+    print(f"\nwrote {fig_path}")
+
     write_lineage_header(
         artifact_path=OUT / "fig_phase4_term_structure.pdf",
         artifact_id="flagship_phase4_term_structure_figure",
@@ -275,6 +284,14 @@ def main() -> int:
         seed=None,
     )
 
+
+def main() -> int:
+    plot_only = "--plot-only" in sys.argv
+    estimate_only = "--estimate-only" in sys.argv
+    if not plot_only:
+        run_estimation()
+    if not estimate_only:
+        make_figures()
     return 0
 
 

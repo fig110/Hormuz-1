@@ -147,7 +147,7 @@ def flagged_swing_check(panel: pd.DataFrame, s_col: str, X_t: float,
                        rng_dummy: np.random.Generator, baseline_beta: float) -> dict:
     """LOO over flagged commodities — check whether any flips β > 20%."""
     out = {}
-    for c in FLAGGED:
+    for c in sorted(FLAGGED):  # sorted() -> deterministic row order across runs
         if c not in panel["commodity"].values:
             continue
         sub = panel[panel["commodity"] != c].copy()
@@ -162,7 +162,7 @@ def flagged_swing_check(panel: pd.DataFrame, s_col: str, X_t: float,
     return out
 
 
-def main() -> int:
+def run_estimation() -> None:
     rng = np.random.default_rng(SEED)
 
     # 1. Build panel
@@ -257,91 +257,7 @@ def main() -> int:
     print("\n=== Gas placebo three-way (REAL) ===")
     print(gas.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
-    # 7. Scatter figs per definition, rendered from committed data
-    color_map = {True: "#c44569", False: "#1f4068"}
-    for c, r in by_def.items():
-        fig, ax = plt.subplots(figsize=(10, 7))
-        x = panel[f"reg_{c}"].values
-        y = panel["dlog"].values
-        ax.scatter(x, y, s=80, alpha=0.85, color="#1f4068", zorder=3)
-        xx = np.linspace(x.min() - 0.05, x.max() + 0.05, 100)
-        yy = r["alpha"] + r["beta"] * xx
-        ax.plot(xx, yy, "-", color="#c44569", lw=1.5, alpha=0.8,
-                label=(f"OLS fit ({c}): β = {r['beta']:+.4f}, "
-                       f"SE_wild = {r['se_wild']:.4f}, t_wild = {r['t_wild']:+.2f}\n"
-                       f"95% wild-cluster bootstrap CI = "
-                       f"[{r['ci_lo_wild']:+.4f}, {r['ci_hi_wild']:+.4f}]"))
-        for _, row in panel.iterrows():
-            ax.annotate(row["commodity"], (row[f"reg_{c}"], row["dlog"]),
-                        xytext=(row[f"reg_{c}"] + 0.03, row["dlog"] + 0.01),
-                        fontsize=9, ha="left", color="#333")
-        ax.axhline(0, color="#999", lw=0.5)
-        ax.axvline(0, color="#999", lw=0.5)
-        ax.set_xlabel(r"$s_c \cdot X_t$ (exposure × shock intensity, event-window mean)")
-        ax.set_ylabel(r"Event-window $\Delta \log P_c$ (2026-03-02→03-06 vs ≤2026-02-27)")
-        ax.set_title(f"Cross-commodity dose-response, share definition = {c}\n"
-                     f"(Webb-6 wild-cluster bootstrap, J={r['G']}, B={N_BOOT}, seed={SEED})")
-        ax.legend(loc="upper left", fontsize=9, frameon=True)
-        plt.tight_layout()
-        fig_path = OUT / f"fig_real_doseresponse_{c}.pdf"
-        plt.savefig(fig_path)
-        plt.close()
-        # lineage sidecar
-        write_lineage_header(
-            artifact_path=fig_path,
-            artifact_id=f"flagship_real_doseresponse_figure_{c}",
-            inputs=[
-                {"source": "upstream_artifact_id:flagship_real_cross_section_table",
-                 "sha256": "see manifest (this run)",
-                 "role": "panel (Δlog + s_c · X_t per commodity)"},
-                {"source": "upstream_artifact_id:flagship_exposure_shares_real",
-                 "sha256": "see manifest (committed bc19974)",
-                 "role": f"s_c definition column = {c}"},
-                {"source": "upstream_artifact_id:transit_collapse_intensity_daily",
-                 "sha256": "see parent manifest",
-                 "role": "X_t (X_PortWatch_tanker) event-window mean, READ-ONLY"},
-            ],
-            produced_by="code/08_cross_commodity/estimate_real.py",
-            pap_version="exploratory",
-            seed=SEED,
-        )
-        print(f"wrote {fig_path}")
-
-    # 8. Gas placebo figure
-    fig, ax = plt.subplots(figsize=(8, 5))
-    g = gas.set_index("commodity").loc[["henry_hub", "ttf_jun26", "jkm"]]
-    bars = ax.bar(["Henry Hub", "TTF (Jun-26 roll-clean)", "JKM (naive)"],
-                  100 * g["dlog"].values,
-                  color=["#1f4068", "#c44569", "#f6b352"],
-                  edgecolor="black", linewidth=0.5)
-    for b in bars:
-        h = b.get_height()
-        ax.annotate(f"{h:+.1f}%", xy=(b.get_x() + b.get_width() / 2.0, h),
-                    xytext=(0, 5 if h > 0 else -12), textcoords="offset points",
-                    ha="center", fontsize=10)
-    ax.axhline(0, color="#444", lw=0.6)
-    ax.set_ylabel("Event-window Δlog P (%)")
-    ax.set_title("Within-commodity natural-gas benchmarks\n"
-                 "(2026-03-02→03-06 mean vs ≤2026-02-27 anchor)")
-    plt.tight_layout()
-    fig_path = OUT / "fig_real_gas_placebo.pdf"
-    plt.savefig(fig_path)
-    plt.close()
-    write_lineage_header(
-        artifact_path=fig_path,
-        artifact_id="flagship_real_gas_placebo_figure",
-        inputs=[
-            {"source": "upstream_artifact_id:flagship_real_cross_section_table",
-             "sha256": "see manifest (this run)",
-             "role": "Δlog per commodity for gas leg (HH/TTF/JKM)"},
-        ],
-        produced_by="code/08_cross_commodity/estimate_real.py",
-        pap_version="exploratory",
-        seed=None,
-    )
-    print(f"wrote {fig_path}")
-
-    # 9. Lineage sidecars for the CSV/TXT outputs
+    # 7. Lineage sidecars for the CSV/TXT outputs
     for fname, aid, role in [
         ("table_real_cross_section.csv", "flagship_real_cross_section_table",
          "panel of Δlog + s_c · X_t for each definition"),
@@ -409,6 +325,123 @@ def main() -> int:
     else:
         print("  All checks PASS (no surface-and-stop fired).")
 
+    print("\n(estimation complete)")
+
+
+def make_figures() -> None:
+    """Render figures from the COMMITTED estimation outputs (never recompute)."""
+    panel = pd.read_csv(OUT / "table_real_cross_section.csv")
+    sens = pd.read_csv(OUT / "table_real_definition_sensitivity.csv")
+    gas = pd.read_csv(OUT / "gas_placebo_real.csv")
+    # Reconstruct by_def from the committed sensitivity table; the OLS intercept
+    # alpha = ybar - beta*xbar is derived from the committed panel (exact for OLS,
+    # not a re-estimate of beta, which is read from the committed table).
+    by_def = {}
+    for _, srow in sens.iterrows():
+        c = srow["definition"]
+        beta = float(srow["beta"])
+        xbar = float(panel[f"reg_{c}"].mean())
+        ybar = float(panel["dlog"].mean())
+        by_def[c] = {
+            "alpha": ybar - beta * xbar,
+            "beta": beta,
+            "se_wild": float(srow["se_wild"]),
+            "t_wild": float(srow["t_wild"]),
+            "ci_lo_wild": float(srow["ci_lo_wild"]),
+            "ci_hi_wild": float(srow["ci_hi_wild"]),
+            "G": int(srow["n"]),
+        }
+
+    # 1. Scatter figs per definition, rendered from committed data
+    for c, r in by_def.items():
+        fig, ax = plt.subplots(figsize=(10, 7))
+        x = panel[f"reg_{c}"].values
+        y = panel["dlog"].values
+        ax.scatter(x, y, s=80, alpha=0.85, color="#1f4068", zorder=3)
+        xx = np.linspace(x.min() - 0.05, x.max() + 0.05, 100)
+        yy = r["alpha"] + r["beta"] * xx
+        ax.plot(xx, yy, "-", color="#c44569", lw=1.5, alpha=0.8,
+                label=(f"OLS fit ({c}): β = {r['beta']:+.4f}, "
+                       f"SE_wild = {r['se_wild']:.4f}, t_wild = {r['t_wild']:+.2f}\n"
+                       f"95% wild-cluster bootstrap CI = "
+                       f"[{r['ci_lo_wild']:+.4f}, {r['ci_hi_wild']:+.4f}]"))
+        for _, row in panel.iterrows():
+            ax.annotate(row["commodity"], (row[f"reg_{c}"], row["dlog"]),
+                        xytext=(row[f"reg_{c}"] + 0.03, row["dlog"] + 0.01),
+                        fontsize=9, ha="left", color="#333")
+        ax.axhline(0, color="#999", lw=0.5)
+        ax.axvline(0, color="#999", lw=0.5)
+        ax.set_xlabel(r"$s_c \cdot X_t$ (exposure × shock intensity, event-window mean)")
+        ax.set_ylabel(r"Event-window $\Delta \log P_c$ (2026-03-02→03-06 vs ≤2026-02-27)")
+        ax.set_title(f"Cross-commodity dose-response, share definition = {c}\n"
+                     f"(Webb-6 wild-cluster bootstrap, J={r['G']}, B={N_BOOT}, seed={SEED})")
+        ax.legend(loc="upper left", fontsize=9, frameon=True)
+        plt.tight_layout()
+        fig_path = OUT / f"fig_real_doseresponse_{c}.pdf"
+        plt.savefig(fig_path)
+        plt.close()
+        write_lineage_header(
+            artifact_path=fig_path,
+            artifact_id=f"flagship_real_doseresponse_figure_{c}",
+            inputs=[
+                {"source": "upstream_artifact_id:flagship_real_cross_section_table",
+                 "sha256": "see manifest (this run)",
+                 "role": "panel (Δlog + s_c · X_t per commodity)"},
+                {"source": "upstream_artifact_id:flagship_exposure_shares_real",
+                 "sha256": "see manifest (committed bc19974)",
+                 "role": f"s_c definition column = {c}"},
+                {"source": "upstream_artifact_id:transit_collapse_intensity_daily",
+                 "sha256": "see parent manifest",
+                 "role": "X_t (X_PortWatch_tanker) event-window mean, READ-ONLY"},
+            ],
+            produced_by="code/08_cross_commodity/estimate_real.py",
+            pap_version="exploratory",
+            seed=SEED,
+        )
+        print(f"wrote {fig_path}")
+
+    # 2. Gas placebo figure
+    fig, ax = plt.subplots(figsize=(8, 5))
+    g = gas.set_index("commodity").loc[["henry_hub", "ttf_jun26", "jkm"]]
+    bars = ax.bar(["Henry Hub", "TTF (Jun-26 roll-clean)", "JKM (naive)"],
+                  100 * g["dlog"].values,
+                  color=["#1f4068", "#c44569", "#f6b352"],
+                  edgecolor="black", linewidth=0.5)
+    for b in bars:
+        h = b.get_height()
+        ax.annotate(f"{h:+.1f}%", xy=(b.get_x() + b.get_width() / 2.0, h),
+                    xytext=(0, 5 if h > 0 else -12), textcoords="offset points",
+                    ha="center", fontsize=10)
+    ax.axhline(0, color="#444", lw=0.6)
+    ax.set_ylabel("Event-window Δlog P (%)")
+    ax.set_title("Within-commodity natural-gas benchmarks\n"
+                 "(2026-03-02→03-06 mean vs ≤2026-02-27 anchor)")
+    plt.tight_layout()
+    fig_path = OUT / "fig_real_gas_placebo.pdf"
+    plt.savefig(fig_path)
+    plt.close()
+    write_lineage_header(
+        artifact_path=fig_path,
+        artifact_id="flagship_real_gas_placebo_figure",
+        inputs=[
+            {"source": "upstream_artifact_id:flagship_real_cross_section_table",
+             "sha256": "see manifest (this run)",
+             "role": "Δlog per commodity for gas leg (HH/TTF/JKM)"},
+        ],
+        produced_by="code/08_cross_commodity/estimate_real.py",
+        pap_version="exploratory",
+        seed=None,
+    )
+    print(f"wrote {fig_path}")
+
+
+def main() -> int:
+    plot_only = "--plot-only" in sys.argv
+    estimate_only = "--estimate-only" in sys.argv
+    if not plot_only:
+        run_estimation()
+    if not estimate_only:
+        make_figures()
     return 0
 
 

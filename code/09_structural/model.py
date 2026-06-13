@@ -137,7 +137,7 @@ def model_spread_dollar(commodity: str, s: float, X: float, params: dict,
     return base * model_delta_psi(s, X, params) * h_years
 
 
-def main() -> int:
+def run_estimation() -> None:
     inputs = load_inputs()
     spot = inputs["spot"]; ts = inputs["ts"]
 
@@ -214,7 +214,50 @@ def main() -> int:
     overlay["residual_emp_minus_model"] = overlay["dlog_empirical"] - overlay["dlog_model"]
     overlay.to_csv(OUT / "scatter_overlay.csv", index=False)
 
-    # 5. Figures (rendered from committed data)
+    # 5. Implied convenience yield headline
+    dpsi_brent = model_delta_psi(0.20, X_T_EVENT, params)
+    psi_total_brent = PSI_BASE_ANNUALIZED + dpsi_brent
+    print(f"\n=== IMPLIED CONVENIENCE YIELD (HEADLINE) ===")
+    print(f"  Brent baseline ψ (Considine 1997)            : {PSI_BASE_ANNUALIZED:+.4f} (= +20.0pp annualized)")
+    print(f"  Brent Δψ at event (model, headline λ=0)      : {dpsi_brent:+.4f} (= +{100*dpsi_brent:.1f}pp annualized)")
+    print(f"  Brent total ψ at event peak                  : {psi_total_brent:+.4f} (= +{100*psi_total_brent:.1f}pp annualized)")
+
+    # 6. Lineage sidecars (CSV outputs)
+    for fname, aid, role in [
+        ("calibration_parameters.csv", "flagship_structural_calibration_parameters",
+         "calibrated θ, η_S, λ (headline + sensitivity)"),
+        ("structural_objects.csv", "flagship_structural_objects",
+         "per-commodity Δlog spot model + Δψ implied"),
+        ("spread_fit.csv", "flagship_structural_spread_fit",
+         "model-implied vs empirical Δpeak spread per commodity"),
+        ("scatter_overlay.csv", "flagship_structural_scatter_overlay",
+         "scatter data: s_c·X_t, empirical Δlog, model Δlog"),
+    ]:
+        write_lineage_header(
+            artifact_path=OUT / fname,
+            artifact_id=aid,
+            inputs=[
+                {"source": "upstream_artifact_id:flagship_calibration_inputs",
+                 "sha256": "see manifest (this session)",
+                 "role": "all empirical inputs for calibration + fit checks"},
+                {"source": "this_repo_dataset_id:doc_alquist_kilian_2010_jae",
+                 "sha256": "see docs/verification/alquist_kilian_2010_jae.md",
+                 "role": "structural anchor / literature parameter priors"},
+            ],
+            produced_by="code/09_structural/model.py",
+            pap_version="exploratory",
+            seed=None,
+        )
+    print(f"\nwrote 4 csvs + lineage sidecars under {OUT}")
+
+
+def make_figures() -> None:
+    """Render figures from the COMMITTED estimation outputs (never recompute)."""
+    overlay = pd.read_csv(OUT / "scatter_overlay.csv")
+    spread_fit = pd.read_csv(OUT / "spread_fit.csv")
+    cal = pd.read_csv(OUT / "calibration_parameters.csv")
+    params = cal[cal["variant"] == "headline (lambda=0)"].iloc[0]
+
     # (a) Scatter overlay
     fig, ax = plt.subplots(figsize=(10, 7))
     ax.scatter(overlay["s_times_X"], overlay["dlog_empirical"], s=80, alpha=0.85,
@@ -269,40 +312,7 @@ def main() -> int:
     plt.savefig(fig_path2)
     plt.close()
 
-    # 6. Implied convenience yield headline
-    dpsi_brent = model_delta_psi(0.20, X_T_EVENT, params)
-    psi_total_brent = PSI_BASE_ANNUALIZED + dpsi_brent
-    print(f"\n=== IMPLIED CONVENIENCE YIELD (HEADLINE) ===")
-    print(f"  Brent baseline ψ (Considine 1997)            : {PSI_BASE_ANNUALIZED:+.4f} (= +20.0pp annualized)")
-    print(f"  Brent Δψ at event (model, headline λ=0)      : {dpsi_brent:+.4f} (= +{100*dpsi_brent:.1f}pp annualized)")
-    print(f"  Brent total ψ at event peak                  : {psi_total_brent:+.4f} (= +{100*psi_total_brent:.1f}pp annualized)")
-
-    # 7. Lineage sidecars
-    for fname, aid, role in [
-        ("calibration_parameters.csv", "flagship_structural_calibration_parameters",
-         "calibrated θ, η_S, λ (headline + sensitivity)"),
-        ("structural_objects.csv", "flagship_structural_objects",
-         "per-commodity Δlog spot model + Δψ implied"),
-        ("spread_fit.csv", "flagship_structural_spread_fit",
-         "model-implied vs empirical Δpeak spread per commodity"),
-        ("scatter_overlay.csv", "flagship_structural_scatter_overlay",
-         "scatter data: s_c·X_t, empirical Δlog, model Δlog"),
-    ]:
-        write_lineage_header(
-            artifact_path=OUT / fname,
-            artifact_id=aid,
-            inputs=[
-                {"source": "upstream_artifact_id:flagship_calibration_inputs",
-                 "sha256": "see manifest (this session)",
-                 "role": "all empirical inputs for calibration + fit checks"},
-                {"source": "this_repo_dataset_id:doc_alquist_kilian_2010_jae",
-                 "sha256": "see docs/verification/alquist_kilian_2010_jae.md",
-                 "role": "structural anchor / literature parameter priors"},
-            ],
-            produced_by="code/09_structural/model.py",
-            pap_version="exploratory",
-            seed=None,
-        )
+    # Figure lineage sidecars
     for fp, aid, role in [
         (fig_path1, "flagship_structural_scatter_overlay_figure",
          "scatter rendered from committed data"),
@@ -324,8 +334,16 @@ def main() -> int:
             pap_version="exploratory",
             seed=None,
         )
+    print(f"\nwrote 2 pdfs + figure lineage sidecars under {OUT}")
 
-    print(f"\nwrote 4 csvs + 2 pdfs + lineage sidecars under {OUT}")
+
+def main() -> int:
+    plot_only = "--plot-only" in sys.argv
+    estimate_only = "--estimate-only" in sys.argv
+    if not plot_only:
+        run_estimation()
+    if not estimate_only:
+        make_figures()
     return 0
 
 

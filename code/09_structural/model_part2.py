@@ -125,7 +125,7 @@ def decompose_commodity(commodity: str, s: float, dlog_emp: float,
     }
 
 
-def main() -> int:
+def run_estimation() -> None:
     # 1. Sensitivity across restoration fractions
     f_grid = [0.22, 0.33, 0.44, 0.50]
     sens_rows = [calibrate(f) for f in f_grid]
@@ -164,7 +164,47 @@ def main() -> int:
 
     decomp.to_csv(OUT / "decomposition_per_commodity.csv", index=False)
 
-    # 4. Decomposition figure (stacked bars)
+    # 4. Lineage sidecars for the CSV outputs
+    for fname, aid, role in [
+        ("calibration_parameters_part2.csv", "flagship_structural_calibration_parameters_part2",
+         "(θ, λ, η_S) across f_restore mapping sensitivity"),
+        ("decomposition_per_commodity.csv", "flagship_structural_decomposition_per_commodity",
+         "continuous vs binding-constraint Δlog decomposition under headline calibration"),
+    ]:
+        write_lineage_header(
+            artifact_path=OUT / fname,
+            artifact_id=aid,
+            inputs=[
+                {"source": "upstream_artifact_id:flagship_calibration_inputs",
+                 "sha256": "see manifest (committed 1f7e071)",
+                 "role": "all empirical inputs for calibration"},
+                {"source": "upstream_artifact_id:flagship_phase4_term_structure_event_study",
+                 "sha256": "see manifest (committed 5da0c63)",
+                 "role": "Brent release-day Δspread (period-2 moment)"},
+                {"source": "this_repo_dataset_id:doc_iea_400mb_release_march_11_2026",
+                 "sha256": "see docs/verification/iea_400mb_release_march_11_2026.md",
+                 "role": "IEA-release magnitude (400 mb) for X_2 mapping"},
+                {"source": "this_repo_dataset_id:doc_iea_omr_march_2026",
+                 "sha256": "see docs/verification/iea_omr_march_2026.md",
+                 "role": "10 mb/d disruption denominator for restoration fraction"},
+            ],
+            produced_by="code/09_structural/model_part2.py",
+            pap_version="exploratory",
+            seed=None,
+        )
+    print(f"\nwrote 2 csvs + lineage sidecars under {OUT}")
+
+
+def make_figures() -> None:
+    """Render figures from the COMMITTED estimation outputs (never recompute)."""
+    sens = pd.read_csv(OUT / "calibration_parameters_part2.csv")
+    decomp = pd.read_csv(OUT / "decomposition_per_commodity.csv")
+    central = sens[(sens["f_restore"] - 0.44).abs() < 1e-9].iloc[0]
+    nonzero = decomp[decomp["s_consumption"] > 0]
+    avg_pct_cont = float(nonzero["pct_continuous"].mean())
+    avg_pct_bind = float(nonzero["pct_binding"].mean())
+
+    # Decomposition figure (stacked bars)
     fig, ax = plt.subplots(figsize=(10, 6))
     plot_df = decomp[decomp["s_consumption"] > 0].copy()
     x = np.arange(len(plot_df))
@@ -194,7 +234,7 @@ def main() -> int:
     plt.savefig(fig_decomp)
     plt.close()
 
-    # 5. Sensitivity figure
+    # Sensitivity figure
     fig, ax = plt.subplots(figsize=(9, 5))
     s_df = sens.copy()
     ax.plot(s_df["f_restore"], s_df["theta"], "o-", color="#1f4068",
@@ -212,34 +252,7 @@ def main() -> int:
     plt.savefig(fig_sens)
     plt.close()
 
-    # 6. Lineage sidecars
-    for fname, aid, role in [
-        ("calibration_parameters_part2.csv", "flagship_structural_calibration_parameters_part2",
-         "(θ, λ, η_S) across f_restore mapping sensitivity"),
-        ("decomposition_per_commodity.csv", "flagship_structural_decomposition_per_commodity",
-         "continuous vs binding-constraint Δlog decomposition under headline calibration"),
-    ]:
-        write_lineage_header(
-            artifact_path=OUT / fname,
-            artifact_id=aid,
-            inputs=[
-                {"source": "upstream_artifact_id:flagship_calibration_inputs",
-                 "sha256": "see manifest (committed 1f7e071)",
-                 "role": "all empirical inputs for calibration"},
-                {"source": "upstream_artifact_id:flagship_phase4_term_structure_event_study",
-                 "sha256": "see manifest (committed 5da0c63)",
-                 "role": "Brent release-day Δspread (period-2 moment)"},
-                {"source": "this_repo_dataset_id:doc_iea_400mb_release_march_11_2026",
-                 "sha256": "see docs/verification/iea_400mb_release_march_11_2026.md",
-                 "role": "IEA-release magnitude (400 mb) for X_2 mapping"},
-                {"source": "this_repo_dataset_id:doc_iea_omr_march_2026",
-                 "sha256": "see docs/verification/iea_omr_march_2026.md",
-                 "role": "10 mb/d disruption denominator for restoration fraction"},
-            ],
-            produced_by="code/09_structural/model_part2.py",
-            pap_version="exploratory",
-            seed=None,
-        )
+    # Figure lineage sidecars
     for fp, aid, role in [
         (fig_decomp, "flagship_structural_part2_decomposition_figure",
          "stacked-bar decomposition of Δlog by channel"),
@@ -261,8 +274,16 @@ def main() -> int:
             pap_version="exploratory",
             seed=None,
         )
+    print(f"\nwrote 2 pdfs + figure lineage sidecars under {OUT}")
 
-    print(f"\nwrote 2 csvs + 2 pdfs + lineage sidecars under {OUT}")
+
+def main() -> int:
+    plot_only = "--plot-only" in sys.argv
+    estimate_only = "--estimate-only" in sys.argv
+    if not plot_only:
+        run_estimation()
+    if not estimate_only:
+        make_figures()
     return 0
 
 
