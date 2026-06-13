@@ -1,30 +1,77 @@
 %% Appendix file -- included after \appendix in main.tex.
-%% Skeleton only; prose deferred.
+%% Assembled in the appendix-assembly session from committed artifacts only
+%% (provenance gate cleared; no new estimation). Every quantitative claim
+%% resolves to a committed artifact path stated inline.
 
-\section{Phase 0 verification details}
+\section{Phase~0 verification details}
 \label{app:phase0}
 
-%% TODO content:
-%%   - Per Phase 0 kill-list, each load-bearing factual claim is
-%%     traced to a primary-source provenance file under docs/verification/
-%%     with bibkey + URL + fetch date + <=15-word verbatim snippet.
-%%   - Three "CONFIRMED"s were upgraded to true-primary in Phase 1:
-%%     IEA OMR Mar-2026 PDF, IEA GMR Q2-2026 PDF, MS Insights / Gower
-%%     2026-05-05 article (all directly fetched, sha256-anchored).
-%%   - Provenance index: list every docs/verification/<bibkey>.md file
-%%     cited in the paper.
-\todo{Phase 0 paragraph + provenance index table}
+Every load-bearing external factual claim in this paper --- each data series,
+each institutional exposure figure, each dated event --- is traced to a
+primary-source provenance file under \texttt{\detokenize{docs/verification/<bibkey>.md}}
+carrying the source URL, the ISO-8601 fetch date, and a verbatim snippet of at
+most fifteen words supporting the specific claim it backs (the verification
+discipline of the project constitution). Citations to econometric method and to
+published IMF/academic working papers (for example the wild-cluster bootstrap
+references and the AIS-measurement methodology papers) are standard
+bibliographic references in \texttt{references.bib} and are not event/data
+provenance items.
+
+Three claims that earlier project phases recorded as secondary-source
+``confirmed'' were upgraded to directly-fetched true-primary sources, each with
+a provenance file and a hashed local copy: the IEA Oil Market Report of March
+2026 \citep{iea_omr_march_2026}, the IEA Gas Market Report Q2~2026, and the
+Morgan Stanley / Gower note of 5~May~2026 on gold and monetary policy
+\citep{morgan_stanley_gower_gold_2026}. The forbidden-content kill-list of the
+project constitution (a set of hallucinated constructs from earlier AI drafts)
+is enforced by the pre-commit verifier and none of its entries appears in this
+manuscript.
+
+The load-bearing provenance files cited by the paper, each verified to exist
+this session, are: \texttt{iea\_omr\_march\_2026}, \texttt{iea\_gmr\_q2\_2026},
+\texttt{iea\_400mb\_release\_march\_11\_2026},
+\texttt{kiel\_policy\_brief\_206\_hormuz\_2026},
+\texttt{ifpri\_hormuz\_fertilizer\_shares\_2026},
+\texttt{eia\_brent\_wti\_q1\_2026}, \texttt{opec\_apr5\_2026},
+\texttt{morgan\_stanley\_gower\_gold\_2026}, \texttt{ranaldo\_soderlind\_2010},
+\texttt{habib\_stracca\_2012}, \texttt{kilian\_2009\_aer},
+\texttt{alquist\_kilian\_2010\_jae}, \texttt{global\_fishing\_watch\_2026},
+\texttt{argus\_urea\_egypt\_feb27\_mar17\_2026}, and
+\texttt{argus\_ammonia\_me\_feb27\_mar18\_2026}. Each resolves to a file under
+\texttt{\detokenize{docs/verification/}} of the same name.
 
 \section{Data sources and provenance}
 \label{app:data}
 
-%% TODO content:
-%%   - Per-commodity acquisition table: dataset_id, source URL, fetch
-%%     date, sha256, license, intended use, status.
-%%   - Reference data/raw/manifest.yaml as the canonical record.
-%%   - Locked panel: nine series with provenance.
-%%   - Out-of-panel: urea, ammonia, naphtha (SAS-documented).
-\todo{provenance table (one row per \texttt{dataset\_id} in the locked panel)}
+The locked panel is nine daily commodity price series. The canonical provenance
+record --- source URL, fetch date, \texttt{sha256}, license, and intended use
+for each --- is \texttt{\detokenize{data/raw/manifest.yaml}}; the table below
+gives the \texttt{\detokenize{dataset_id}} and source for each series and is not
+a substitute for the manifest hashes.
+
+\begin{table}[ht]\centering
+\caption{Locked nine-series panel. Canonical hashes, fetch dates, and licenses
+  are in \texttt{\detokenize{data/raw/manifest.yaml}}; the headline
+  $s_{\text{consumption}}$ exposure shares are reproduced from
+  Table~\ref{tab:exposure-shares} (source artifact
+  \texttt{\detokenize{code/08_cross_commodity/outputs/exposure_shares_real.csv}}).}
+\label{tab:data-panel-provenance}
+\begin{tabular}{llr}
+\toprule
+Commodity & \texttt{\detokenize{dataset_id}} & $s_{\text{consumption}}$ \\
+\midrule
+Brent crude        & \texttt{\detokenize{brent_daily_fred}}        & $0.20$ \\
+WTI crude          & \texttt{\detokenize{wti_daily_fred}}          & $0.05$ \\
+Diesel (ULSD)      & \texttt{\detokenize{diesel_daily_fred}}       & $0.10$ \\
+Henry Hub gas      & \texttt{\detokenize{henry_hub_daily_fred}}    & $0.00$ \\
+TTF (Jun-26)       & \texttt{\detokenize{ttf_jun26_daily_analysis}} & $0.20$ \\
+JKM (front-month)  & \texttt{\detokenize{jkm_daily_proxy}}         & $0.25$ \\
+CBOT wheat         & \texttt{\detokenize{cbot_wheat_daily_yfinance}} & $0.00$ \\
+Iron ore           & \texttt{\detokenize{iron_ore_daily_proxy}}    & $0.00$ \\
+COMEX gold         & \texttt{\detokenize{gold_daily_comex}}        & $0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 \claimref{flagship_brent_daily}
 \claimref{flagship_wti_daily}
 \claimref{flagship_diesel_daily}
@@ -34,64 +81,219 @@
 \claimref{flagship_cbot_wheat_daily}
 \claimref{flagship_iron_ore_daily}
 \claimref{flagship_gold_daily}
-\claimref{flagship_wti_term_structure_daily}
-\claimref{flagship_ttf_term_structure_daily}
-\claimref{brent_term_structure_daily}
+
+The four FRED-sourced series (Brent \texttt{\detokenize{DCOILBRENTEU}}, WTI,
+diesel, Henry Hub) are U.S.-government public-domain data. The TTF series is the
+roll-clean Jun-2026 analysis primitive; JKM enters as the naive Yahoo continuous
+front-month and carries the ROLL-UNVERIFIED caveat noted in
+Section~\ref{sec:res-gas}. The exposure shares $s_c$ are anchored to the
+institutional figures cited in Section~\ref{sec:data-shares}: the IEA OMR
+\citep{iea_omr_march_2026}, the Kiel Policy Brief
+\citep{kiel_policy_brief_206_hormuz_2026}, and IFPRI
+\citep{ifpri_hormuz_fertilizer_shares_2026}; six of the nine values are
+defensible-by-construction as recorded in the source artifact's
+\texttt{basis} column. Three fertilizer-adjacent series probed but kept out of
+the locked panel (urea, ammonia, naphtha) carry their own Argus provenance
+files (\texttt{\detokenize{argus_urea_egypt_feb27_mar17_2026}},
+\texttt{\detokenize{argus_ammonia_me_feb27_mar18_2026}}) and are documented as
+out-of-panel.
 
 \section{Wild-cluster bootstrap audit}
 \label{app:wcb}
 
-%% TODO content (PHASE3_INFERENCE_AUDIT material in publication form):
-%%   - Implementation: code/07_readiness/wild_cluster.py -- additive
-%%     sibling extraction of CGM 2008 WCU primitive from
-%%     exp10_pooled_cross_event.py. Bit-correct.
-%%   - 4-way cross-check at the real Phase 3 panel:
-%%       HC1 SE = CR1 SE = WCU agent t = wildboottest external t (exact
-%%       match to four decimal places).
-%%   - WCR p-values via wildboottest: <= 0.0087 across all three share
-%%     definitions; WCU agent p <= 0.0375.
-%%   - Null-DGP empirical size simulation (1000 reps, B=999 inner):
-%%       HC1 |t|>1.96 rejection 11.6% (oversize, known small-N);
-%%       WCU 7.6%; WCR 6.4%. All within the [2%, 10%] tolerance band.
-%%   - Reproduce script: code/scripts/audit_wild_cluster.py.
-\todo{audit appendix per \texttt{PHASE3\_INFERENCE\_AUDIT.md} content}
+This appendix reports the inference audit that the small-sample posture of
+Section~\ref{sec:id-wcr} and the term-structure inference of
+Section~\ref{sec:res-curve} reference. The wild-cluster machinery is
+\texttt{\detokenize{code/07_readiness/wild_cluster.py}}, a verbatim additive
+extraction of the Cameron--Gelbach--Miller (2008) unrestricted wild-cluster
+(WCU) primitive from the four-event pooled local-projection code; no logic was
+modified. Weights are the Webb (2014) six-point scheme
+$\{\pm\sqrt{1.5}, \pm 1, \pm\sqrt{0.5}\}$ with probability $1/6$ each; draws are
+$B = 10{,}000$ on the real panel and $B = 999$ in the null simulation; the seed
+is \texttt{20260501}. With one observation per cluster ($J = N = 9$) the CR1
+cluster-robust standard error equals the HC1 heteroskedasticity-robust standard
+error by an exact small-sample identity ($(9/8)(8/7) = 9/7 = n/(n-k)$), so the
+wild-cluster $t$-statistic coincides with the HC1 $t$ by construction, not by
+coincidence.
+
+\begin{table}[ht]\centering
+\caption{Four-way inference comparison on the real Phase~3 panel
+  ($N = 9$). Source artifact
+  \texttt{\detokenize{code/08_cross_commodity/outputs/audit_wild_cluster_real.csv}}.
+  HC1, CR1, the agent WCU implementation, and the external
+  \texttt{wildboottest} package agree on the $t$-statistic to four decimal
+  places. The agent's WCU $p$-values are anti-conservative at small $J$; the
+  restricted-null WCR $p$-value (audit implementation) is the headline reported
+  in Table~\ref{tab:def-sensitivity}, externally cross-checked by
+  \texttt{wildboottest}.}
+\label{tab:wcb-audit}
+\begin{tabular}{lrrrrrr}
+\toprule
+Definition & $\hat\beta$ & HC1=CR1 SE & $t$ & WCU $p$ & WCR $p$ & \texttt{wildboottest} $p$ \\
+\midrule
+Consumption & $+0.4074$ & $0.0778$ & $+5.237$ & $0.0000$ & $0.0087$ & $0.0070$ \\
+Seaborne    & $+0.2719$ & $0.0840$ & $+3.235$ & $0.0375$ & $0.0078$ & $0.0056$ \\
+Central     & $+0.3324$ & $0.0837$ & $+3.969$ & $0.0000$ & $0.0075$ & $0.0056$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 \claimref{flagship_audit_wild_cluster_real}
+
+The agent's WCU bootstrap standard error ($0.0692$, $0.0747$, $0.0745$ across
+the three definitions) is the standard deviation of the percentile bootstrap
+$\hat\beta$-distribution, slightly smaller than the HC1 SE at small $J$ as
+expected for the unrestricted variant. The reported $t_{\text{wcb}}$ is the
+cluster-robust $t = \hat\beta / \mathrm{SE}_{\text{CR1}}$. Under the restricted
+variant recommended at small $J$, every definition rejects the no-effect null
+at the $1\%$ level: WCR $p = 0.0087, 0.0078, 0.0075$, corroborated externally by
+\texttt{wildboottest} at $0.0070, 0.0056, 0.0056$ --- the two restricted
+implementations agree to within Monte-Carlo noise at $B = 10{,}000$.
+
+A null-DGP size simulation calibrated to the panel ($N = 9$, residual scale
+$\sigma = 0.162$, $\beta = 0$ imposed; $1{,}000$ simulated datasets, inner
+bootstrap $B = 999$) gives the empirical rejection rates at the $5\%$ nominal
+level below.
+
+\begin{table}[ht]\centering
+\caption{Null-DGP empirical size at $5\%$ nominal. Source artifact
+  \texttt{\detokenize{code/08_cross_commodity/outputs/audit_wild_cluster_null_sim.csv}}.}
+\label{tab:wcb-size}
+\begin{tabular}{lr}
+\toprule
+Method & Empirical rejection rate \\
+\midrule
+HC1 asymptotic ($|t| > 1.96$)   & $0.116$ \\
+WCU agent ($p_{\text{WCU}} < 0.05$) & $0.076$ \\
+WCR restricted ($p_{\text{WCR}} < 0.05$) & $0.064$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 \claimref{flagship_audit_wild_cluster_null_sim}
+
+The HC1 asymptotic test is oversize ($11.6\%$) --- the well-known small-$N$ HC1
+size distortion. The WCU rate ($7.6\%$) is mildly oversize and within the
+$[2\%, 10\%]$ tolerance band; the WCR rate ($6.4\%$) is closest to nominal,
+matching the standard recommendation that the restricted variant is appropriate
+for hypothesis tests at small $J$. The audit verdict is VERIFIES: the
+implementation is bit-correct against the WCU specification, the $t$-statistics
+match the external package exactly, and the empirical size is within tolerance.
+The audit is reproduced by
+\texttt{\detokenize{code/scripts/audit_wild_cluster.py}} (external dependency:
+the \texttt{wildboottest} package, \citealp{roodman_mackinnon_nielsen_webb_2019}).
 
 \section{Structural model derivation}
 \label{app:struct}
 
-%% TODO content:
-%%   - Full AK 2010 model derivation:
-%%       no-arbitrage / cost-of-carry; convenience yield psi_{c,h};
-%%       precautionary inventory demand under supply-shortfall risk.
-%%   - Chokepoint augmentation:
-%%       psi_{c,h} = psi_base + theta * s_c * X_t + lambda * 1{X_t > X-bar} * s_c.
-%%   - Spot equation derivation:
-%%       Deltalog S_c = (1/eta_S) * (theta + lambda/X_t) * s_c * X_t.
-%%   - Term-structure equation:
-%%       spread_{c,h} = psi_{c,h} - (r+c-bar)*h = S_base * Deltapsi * h.
-%%   - Two-period identification:
-%%       moment 1 (beta) -> (theta + lambda/X_1) / eta_S;
-%%       moment 2 (Brent peak Deltaspread) -> theta*X_1 + lambda;
-%%       moment 3 (Brent release-day Deltaspread) -> theta*X_2 + lambda.
-%%   - X_2 mapping from the IEA-release rate.
-\todo{full derivation appendix per \texttt{code/09\_structural/MODEL\_SPEC.md} and \texttt{MODEL\_SPEC\_PART2.md}}
+The structural overlay borrows the Alquist--Kilian (2010)
+\citep{alquist_kilian_2010_jae} no-arbitrage / cost-of-carry relation and its
+precautionary-inventory channel, and adds a single physical-chokepoint element
+indexed by the transit-collapse intensity $X_t$ (event-window mean
+$\bar X_t = 3.4834$). With the uniform convention front-minus-deferred,
+\[
+  \mathrm{spread}_{c,h} = S_c - F_{c,h} = \psi_{c,h} - (r + \bar c)\, h,
+\]
+so a positive spread (backwardation) is a positive convenience yield net of
+cost-of-carry. The convenience yield carries the chokepoint shock through a
+continuous precautionary term and a discrete binding term:
+\[
+  \psi_{c,h} = \psi_{c,h}^{\text{base}} + \theta\, s_c X_t
+              + \lambda\, \mathbf{1}\{X_t > \bar X\}\, s_c .
+\]
+By no-arbitrage the event-window spot response is
+\[
+  \Delta \log S_c = \frac{1}{\eta_S}\,(\theta + \lambda / X_t)\, s_c X_t,
+\]
+the structural counterpart of the reduced-form dose-response
+$\Delta \log P_c = \alpha + \beta\, (s_c X_t)$, so that
+$\beta = (\theta + \lambda / X_t)/\eta_S$. In the single-period headline
+calibration the binding term is set to $\lambda = 0$ (continuous-shifter
+interpretation) and the cross-section pins $\theta = 0.7418$ with
+$\eta_S = 1.8206$, reproducing $\beta = \theta/\eta_S = 0.4074$ exactly (source
+artifact
+\texttt{\detokenize{code/09_structural/outputs/calibration_parameters.csv}};
+literature priors $r = 4.30\%$ p.a., $\bar c = 0.005$/month, base convenience
+yield $0.20$ annualized). The implied event-peak convenience yields are the
+structural objects recovered from the spread response: for Brent
+$\Delta\psi = +51.7$ percentage points annualized for a total of $+71.7$, the
+same $+71.7$ for TTF, and $+84.6$ for JKM (source artifact
+\texttt{\detokenize{code/09_structural/outputs/structural_objects.csv}}).
+
+The two-period extension uses the 11~March 2026 IEA emergency release
+\citep{iea_400mb_release_march_11_2026} as a second identifying moment: with the
+binding indicator on across both periods, the $\lambda$ contribution is fixed
+and the $\theta$ contribution scales with the change in $X$, so the release-day
+reversal of the Brent backwardation separates the continuous from the binding
+channel. The separation is governed by the IEA-release-to-flow restoration
+mapping $f_{\text{restore}}$; the sensitivity grid below is the source of
+Table~\ref{tab:struct-decomp}.
+
+\begin{table}[ht]\centering
+\caption{Two-period calibration grid. Source artifact
+  \texttt{\detokenize{code/09_structural/outputs/calibration_parameters_part2.csv}}.
+  $X_1 = 3.4834$ throughout; $\eta_S = 1.8206$.}
+\label{tab:struct-grid-appendix}
+\begin{tabular}{lrrrr}
+\toprule
+$f_{\text{restore}}$ & $X_2$ & $\theta$ & $\lambda$ & $\eta_S$ \\
+\midrule
+$0.22$            & $2.717$ & $+1.428$ & $-2.389$ & $1.821$ \\
+$0.33$            & $2.334$ & $+0.952$ & $-0.731$ & $1.821$ \\
+$0.44$ (central)  & $1.951$ & $+0.714$ & $+0.097$ & $1.821$ \\
+$0.50$ (generous) & $1.742$ & $+0.628$ & $+0.396$ & $1.821$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_structural_calibration_parameters_part2}
+
+At the central mapping ($f_{\text{restore}} = 0.44$) the per-commodity channel
+decomposition is $96.2\%$ continuous Hormuz-exposure and $3.8\%$
+binding-constraint, commodity-invariant across the non-zero-exposure commodities
+because both channels enter linearly in $s_c$ (source artifact
+\texttt{\detokenize{code/09_structural/outputs/decomposition_per_commodity.csv}}:
+$96.23\% / 3.77\%$). Across the defensible range the binding-constraint
+contribution is bounded above near $16\%$ at the generous end
+($f_{\text{restore}} = 0.50$) and is consistent with zero under conservative
+mappings ($f_{\text{restore}} \le 0.33$), where the calibrated $\lambda$ turns
+negative, has no positive-shadow-price interpretation, and is treated as a
+corner solution at zero. The reported quantity is the bound and the continuous
+channel's dominance, not a precise split. The derivation is reproduced by
+\texttt{\detokenize{code/09_structural/model.py}} (single period) and
+\texttt{\detokenize{code/09_structural/model_part2.py}} (two period).
+\claimref{flagship_structural_objects}
+\claimref{flagship_structural_decomposition_per_commodity}
 
 \section{Replication package overview}
 \label{app:repl}
 
-%% TODO content:
-%%   - Repository structure: code/ (acquire / build / impute / estimate /
-%%     readiness / tables / cross-commodity / structural), data/ (raw +
-%%     processed), docs/ (verification + lineage + pap_amendments),
-%%     papers/flagship/ + papers/paper1/.
-%%   - Lineage framework (CLAUDE.md Sec.13): every artifact carries a
-%%     .lineage.yaml sidecar listing inputs by artifact_id and
-%%     producing-script git_sha.
-%%   - Provenance: every primary citation has a docs/verification/<bibkey>.md
-%%     with URL, fetch date, <=15-word verbatim snippet.
-%%   - Build the full reduced-form + structural set:
-%%       make all  (assumes ../../Data/processed/ exists from parent repo)
-%%   - Seeds: SEED=20260501 project-wide; documented in config/project.yaml.
-\todo{replication package overview}
+The repository is organized as \texttt{\detokenize{code/}} (acquisition,
+building, estimation, readiness, cross-commodity, structural, FX),
+\texttt{\detokenize{data/}} (raw and processed), \texttt{\detokenize{docs/}}
+(verification, lineage, pre-analysis plan and amendments), and
+\texttt{\detokenize{papers/flagship/}}. Every artifact produced in this
+repository carries a \texttt{\detokenize{.lineage.yaml}} sidecar listing its
+inputs by \texttt{\detokenize{artifact_id}} and the producing script's git SHA;
+every primary citation has a \texttt{\detokenize{docs/verification/<bibkey>.md}}
+provenance file. The project-wide seed is \texttt{20260501}, recorded in
+\texttt{\detokenize{config/project.yaml}}.
+
+The headline results reproduce from committed outputs as follows. The
+cross-sectional dose-response $\hat\beta = +0.4074$ (consumption) is produced by
+\texttt{\detokenize{code/08_cross_commodity/estimate_real.py}} into
+\texttt{\detokenize{code/08_cross_commodity/outputs/regression_real_s_consumption.txt}}
+and \texttt{\detokenize{table_real_cross_section.csv}}. The within-commodity gas
+returns (Henry Hub $+0.07\%$, TTF $+41.57\%$, JKM $+34.14\%$; differentials
+$+41.50$ and $+34.07$ percentage points) are in
+\texttt{\detokenize{code/08_cross_commodity/outputs/gas_placebo_real.csv}}. The
+inference audit numbers are in
+\texttt{\detokenize{audit_wild_cluster_real.csv}} and
+\texttt{\detokenize{audit_wild_cluster_null_sim.csv}}. The structural
+calibration and decomposition are in
+\texttt{\detokenize{code/09_structural/outputs/}}
+(\texttt{\detokenize{calibration_parameters.csv}},
+\texttt{\detokenize{calibration_parameters_part2.csv}},
+\texttt{\detokenize{structural_objects.csv}},
+\texttt{\detokenize{decomposition_per_commodity.csv}}). The full reduced-form
+and structural set rebuilds via \texttt{make all}, which assumes the parent
+repository's \texttt{\detokenize{../../Data/processed/}} exists for the inherited
+$X_t$ transit-collapse-intensity series. Each path named here was verified to
+exist at production time.
