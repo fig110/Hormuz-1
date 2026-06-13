@@ -3,32 +3,27 @@
 %% (provenance gate cleared; no new estimation). Every quantitative claim
 %% resolves to a committed artifact path stated inline.
 
-\section{Phase~0 verification details}
+\section{Data and source verification}
 \label{app:phase0}
 
 Every load-bearing external factual claim in this paper --- each data series,
 each institutional exposure figure, each dated event --- is traced to a
 primary-source provenance file under \texttt{\detokenize{docs/verification/<bibkey>.md}}
-carrying the source URL, the ISO-8601 fetch date, and a verbatim snippet of at
-most fifteen words supporting the specific claim it backs (the verification
-discipline of the project constitution). Citations to econometric method and to
+carrying the source URL, the fetch date, and a short verbatim quotation
+supporting the specific claim it backs. Citations to econometric method and to
 published IMF/academic working papers (for example the wild-cluster bootstrap
 references and the AIS-measurement methodology papers) are standard
 bibliographic references in \texttt{references.bib} and are not event/data
 provenance items.
 
-Three claims that earlier project phases recorded as secondary-source
-``confirmed'' were upgraded to directly-fetched true-primary sources, each with
-a provenance file and a hashed local copy: the IEA Oil Market Report of March
-2026 \citep{iea_omr_march_2026}, the IEA Gas Market Report Q2~2026, and the
-Morgan Stanley / Gower note of 5~May~2026 on gold and monetary policy
-\citep{morgan_stanley_gower_gold_2026}. The forbidden-content kill-list of the
-project constitution (a set of hallucinated constructs from earlier AI drafts)
-is enforced by the pre-commit verifier and none of its entries appears in this
-manuscript.
+Three claims initially recorded from secondary sources were upgraded to
+directly-fetched primary sources, each with a provenance record and a hashed
+local copy: the IEA Oil Market Report of March 2026 \citep{iea_omr_march_2026},
+the IEA Gas Market Report Q2~2026, and the Morgan Stanley / Gower note of
+5~May~2026 on gold and monetary policy \citep{morgan_stanley_gower_gold_2026}.
 
-The load-bearing provenance files cited by the paper, each verified to exist
-this session, are: \texttt{iea\_omr\_march\_2026}, \texttt{iea\_gmr\_q2\_2026},
+The load-bearing provenance files cited by the paper, each present in the
+replication package, are: \texttt{iea\_omr\_march\_2026}, \texttt{iea\_gmr\_q2\_2026},
 \texttt{iea\_400mb\_release\_march\_11\_2026},
 \texttt{kiel\_policy\_brief\_206\_hormuz\_2026},
 \texttt{ifpri\_hormuz\_fertilizer\_shares\_2026},
@@ -103,11 +98,11 @@ out-of-panel.
 
 This appendix reports the inference audit that the small-sample posture of
 Section~\ref{sec:id-wcr} and the term-structure inference of
-Section~\ref{sec:res-curve} reference. The wild-cluster machinery is
-\texttt{\detokenize{code/07_readiness/wild_cluster.py}}, a verbatim additive
-extraction of the Cameron--Gelbach--Miller (2008) unrestricted wild-cluster
-(WCU) primitive from the four-event pooled local-projection code; no logic was
-modified. Weights are the Webb (2014) six-point scheme
+Section~\ref{sec:res-curve} reference. The wild-cluster bootstrap is
+implemented in \texttt{\detokenize{code/07_readiness/wild_cluster.py}}, an
+implementation of the Cameron--Gelbach--Miller (2008) unrestricted wild-cluster
+(WCU) bootstrap shared with the companion time-series paper. Weights are the
+Webb (2014) six-point scheme
 $\{\pm\sqrt{1.5}, \pm 1, \pm\sqrt{0.5}\}$ with probability $1/6$ each; draws are
 $B = 10{,}000$ on the real panel and $B = 999$ in the null simulation; the seed
 is \texttt{20260501}. With one observation per cluster ($J = N = 9$) the CR1
@@ -117,12 +112,12 @@ wild-cluster $t$-statistic coincides with the HC1 $t$ by construction, not by
 coincidence.
 
 \begin{table}[ht]\centering
-\caption{Four-way inference comparison on the real Phase~3 panel
-  ($N = 9$). Source artifact
+\caption{Four-way inference comparison on the cross-commodity panel
+  ($N = 9$). Source
   \texttt{\detokenize{code/08_cross_commodity/outputs/audit_wild_cluster_real.csv}}.
-  HC1, CR1, the agent WCU implementation, and the external
+  HC1, CR1, our WCU implementation, and the external
   \texttt{wildboottest} package agree on the $t$-statistic to four decimal
-  places. The agent's WCU $p$-values are anti-conservative at small $J$; the
+  places. The WCU $p$-values are anti-conservative at small $J$; the
   restricted-null WCR $p$-value (audit implementation) is the headline reported
   in Table~\ref{tab:def-sensitivity}, externally cross-checked by
   \texttt{wildboottest}.}
@@ -139,7 +134,7 @@ Central     & $+0.3324$ & $0.0837$ & $+3.969$ & $0.0000$ & $0.0075$ & $0.0056$ \
 \end{table}
 \claimref{flagship_audit_wild_cluster_real}
 
-The agent's WCU bootstrap standard error ($0.0692$, $0.0747$, $0.0745$ across
+The WCU bootstrap standard error ($0.0692$, $0.0747$, $0.0745$ across
 the three definitions) is the standard deviation of the percentile bootstrap
 $\hat\beta$-distribution, slightly smaller than the HC1 SE at small $J$ as
 expected for the unrestricted variant. The reported $t_{\text{wcb}}$ is the
@@ -163,7 +158,7 @@ level below.
 Method & Empirical rejection rate \\
 \midrule
 HC1 asymptotic ($|t| > 1.96$)   & $0.116$ \\
-WCU agent ($p_{\text{WCU}} < 0.05$) & $0.076$ \\
+WCU ($p_{\text{WCU}} < 0.05$) & $0.076$ \\
 WCR restricted ($p_{\text{WCR}} < 0.05$) & $0.064$ \\
 \bottomrule
 \end{tabular}
@@ -174,10 +169,9 @@ The HC1 asymptotic test is oversize ($11.6\%$) --- the well-known small-$N$ HC1
 size distortion. The WCU rate ($7.6\%$) is mildly oversize and within the
 $[2\%, 10\%]$ tolerance band; the WCR rate ($6.4\%$) is closest to nominal,
 matching the standard recommendation that the restricted variant is appropriate
-for hypothesis tests at small $J$. The audit verdict is VERIFIES: the
-implementation is bit-correct against the WCU specification, the $t$-statistics
-match the external package exactly, and the empirical size is within tolerance.
-The audit is reproduced by
+for hypothesis tests at small $J$. The audit confirms the implementation: it
+matches the WCU specification, the $t$-statistics match the external package
+exactly, and the empirical size is within tolerance. The audit is reproduced by
 \texttt{\detokenize{code/scripts/audit_wild_cluster.py}} (external dependency:
 the \texttt{wildboottest} package, \citealp{roodman_mackinnon_nielsen_webb_2019}).
 
@@ -268,12 +262,11 @@ channel's dominance, not a precise split. The derivation is reproduced by
 The repository is organized as \texttt{\detokenize{code/}} (acquisition,
 building, estimation, readiness, cross-commodity, structural, FX),
 \texttt{\detokenize{data/}} (raw and processed), \texttt{\detokenize{docs/}}
-(verification, lineage, pre-analysis plan and amendments), and
-\texttt{\detokenize{papers/flagship/}}. Every artifact produced in this
-repository carries a \texttt{\detokenize{.lineage.yaml}} sidecar listing its
-inputs by \texttt{\detokenize{artifact_id}} and the producing script's git SHA;
-every primary citation has a \texttt{\detokenize{docs/verification/<bibkey>.md}}
-provenance file. The project-wide seed is \texttt{20260501}, recorded in
+(verification, provenance, and the pre-analysis plan), and
+\texttt{\detokenize{papers/flagship/}}. Each result records the inputs and the
+producing script (with its commit hash) that generated it; every primary
+citation has a \texttt{\detokenize{docs/verification/<bibkey>.md}} provenance
+file. The project-wide seed is \texttt{20260501}, recorded in
 \texttt{\detokenize{config/project.yaml}}.
 
 The headline results reproduce from committed outputs as follows. The
@@ -295,5 +288,5 @@ calibration and decomposition are in
 \texttt{\detokenize{decomposition_per_commodity.csv}}). The full reduced-form
 and structural set rebuilds via \texttt{make all}, which assumes the parent
 repository's \texttt{\detokenize{../../Data/processed/}} exists for the inherited
-$X_t$ transit-collapse-intensity series. Each path named here was verified to
-exist at production time.
+$X_t$ transit-collapse-intensity series. Each path named here is part of the
+replication package.
