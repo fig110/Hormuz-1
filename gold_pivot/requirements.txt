@@ -8,3 +8,7 @@ openpyxl>=3.1        # E1 reads the Caldara–Iacoviello daily GPR .xls/.xlsx
 xlrd>=2.0            # legacy .xls fallback for the GPR daily file
 # Optional external cross-check used by the reused wild-cluster audit:
 # wildboottest        # (only if re-running the WCR external cross-check)
+# Optional fetch helpers for the network-enabled E1-E4 run (the fetch layer itself
+# uses only stdlib urllib + the documented FRED JSON API, so neither is a hard dep):
+# fredapi>=0.5         # convenience client for the keyed FRED API (needs FRED_API_KEY)
+# yfinance>=0.2        # only for non-FRED series not already in the committed compendium

@@ -18,7 +18,10 @@ Event-window convention (matches the reused Tier-0 results):
 from __future__ import annotations
 
 import io
+import json
+import os
 import sys
+import urllib.parse
 import urllib.request
 import urllib.error
 from datetime import date
@@ -29,7 +32,13 @@ PRE_ANCHOR = pd.Timestamp("2026-02-27")
 EVENT_FIRST = pd.Timestamp("2026-03-02")
 EVENT_LAST = pd.Timestamp("2026-03-06")
 
+# Two documented, auditable FRED data routes (NEITHER is a scrape):
+#   1. Keyless public CSV — no API key, but the graph host is filtered/blocked in
+#      some sandboxes (the HTTPS read hangs even though TCP connects).
+#   2. Keyed JSON API (api.stlouisfed.org) — requires FRED_API_KEY; this is the
+#      primary route when a key is present. https://fred.stlouisfed.org/docs/api/fred/
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+FRED_API = "https://api.stlouisfed.org/fred/series/observations"
 
 
 class DataUnavailable(RuntimeError):
@@ -51,10 +60,8 @@ def fail_loud(series_label: str, source_hint: str, exc: Exception | None = None)
     return DataUnavailable(msg)
 
 
-def fetch_fred(series_id: str, *, label: str | None = None) -> pd.Series:
-    """Fetch a daily FRED series as a date-indexed float Series. Fails loud on any
-    network/parse failure; never returns a fabricated value."""
-    label = label or series_id
+def _fetch_fred_keyless(series_id: str, label: str) -> pd.Series:
+    """Keyless public-CSV route. Fails loud on any network/parse failure."""
     url = FRED_CSV.format(sid=series_id)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -74,6 +81,67 @@ def fetch_fred(series_id: str, *, label: str | None = None) -> pd.Series:
     if s.empty:
         raise fail_loud(f"FRED:{series_id} ({label}) [empty]", f"FRED series id {series_id}: {url}")
     return s
+
+
+def _fetch_fred_keyed(series_id: str, api_key: str, label: str) -> pd.Series:
+    """Keyed JSON-API route (api.stlouisfed.org). Documented, auditable; used when
+    FRED_API_KEY is present. Fails loud on any network/parse failure; the key is
+    redacted from every error message."""
+    params = urllib.parse.urlencode(
+        {"series_id": series_id, "api_key": api_key, "file_type": "json"}
+    )
+    url = f"{FRED_API}?{params}"
+    safe = url.replace(api_key, "***")
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "gold_pivot/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError, ValueError) as e:
+        emsg = repr(e).replace(api_key, "***")
+        raise fail_loud(
+            f"FRED:{series_id} ({label}) [keyed API]",
+            f"FRED API observations for {series_id}: {safe}",
+            RuntimeError(emsg),
+        )
+    obs = payload.get("observations")
+    if not obs:
+        raise fail_loud(f"FRED:{series_id} ({label}) [keyed API empty]",
+                        f"FRED API observations for {series_id}: {safe}")
+    idx = pd.to_datetime([o["date"] for o in obs])
+    vals = pd.to_numeric([o.get("value") for o in obs], errors="coerce")  # FRED missing = '.'
+    s = pd.Series(vals, index=idx, name=series_id).dropna().astype(float)
+    if s.empty:
+        raise fail_loud(f"FRED:{series_id} ({label}) [keyed API empty]",
+                        f"FRED API observations for {series_id}: {safe}")
+    return s
+
+
+def fetch_fred(series_id: str, *, label: str | None = None) -> pd.Series:
+    """Fetch a daily FRED series as a date-indexed float Series. Never returns a
+    fabricated value. Routes through the keyed JSON API when FRED_API_KEY is set
+    (the only FRED host reachable in this environment); otherwise tries the
+    keyless public CSV and, on failure, fails loud naming BOTH the missing key and
+    the blocked endpoint."""
+    label = label or series_id
+    api_key = os.environ.get("FRED_API_KEY")
+    if api_key:
+        return _fetch_fred_keyed(series_id, api_key, label)
+    try:
+        return _fetch_fred_keyless(series_id, label)
+    except DataUnavailable as e:
+        raise DataUnavailable(
+            f"\n{'='*70}\n"
+            f"DATA UNAVAILABLE — cannot fetch: FRED:{series_id} ({label})\n"
+            f"NO FRED_API_KEY is set, AND the keyless public CSV endpoint is not "
+            f"reachable from this environment.\n"
+            f"To fetch: provision a free FRED API key as the env var FRED_API_KEY "
+            f"(https://fred.stlouisfed.org/docs/api/api_key.html) — the keyed host "
+            f"api.stlouisfed.org IS reachable here — OR open egress to "
+            f"fred.stlouisfed.org's graph CSV endpoint.\n"
+            f"NO value is substituted.\n"
+            f"Underlying keyless error: {e}\n"
+            f"{'='*70}\n"
+        ) from e
 
 
 def event_window_return(s: pd.Series, *, log: bool = True) -> dict:
