@@ -1,0 +1,10 @@
+currency,net_oil_import_intensity,source_citation
+# Fill net_oil_import_intensity with a cited public IEA/EIA figure per economy
+# (e.g. net oil imports as share of consumption, or net exporter = negative).
+# Do NOT guess; cite the source per row. CAD should be a net EXPORTER (negative).
+JPY,,
+EUR,,
+CAD,,
+GBP,,
+CHF,,
+AUD,,

@@ -1,0 +1,10 @@
+# gold_pivot — reproduction environment
+# Reused Tier-0 estimation/plotting and the new E1–E7 experiments run on:
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+pyarrow>=12.0        # parquet read for the copied data series
+openpyxl>=3.1        # E1 reads the Caldara–Iacoviello daily GPR .xls/.xlsx
+xlrd>=2.0            # legacy .xls fallback for the GPR daily file
+# Optional external cross-check used by the reused wild-cluster audit:
+# wildboottest        # (only if re-running the WCR external cross-check)
