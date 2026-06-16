@@ -1,3 +1,11 @@
+> **RESOLVED 2026-06-16.** A `FRED_API_KEY` was provisioned; the keyed FRED JSON
+> API route fetched all five series and **E2 has now run end-to-end on real data**.
+> Verdict: **DISCONFIRM** → see `results/E2_VERDICT.md` and
+> `results/E2_real_rate_decomposition.json`. The block below is retained as the
+> historical record of the blocked boundary and how it was cleared.
+
+---
+
 # E2 — FETCH BLOCKED (surface-and-stop) — **NOT a result, NOT a verdict**
 
 **Date:** 2026-06-16 · **Experiment:** E2 (gold real-rate decomposition, the deciding gate)

@@ -82,17 +82,34 @@ Brent-WTI, Morgan Stanley/Gower gold, Ranaldo-Söderlind, Habib-Stracca, Kilian
 
 ---
 
-## B. NEW — external series the experiments fetch at run time (NOT in this folder)
+## B. NEW — external series the experiments fetch at run time
 
-These are **not present** and are **never fabricated**. Each experiment fetches
-them from the named primary source and **fails loud** (no substitution) if the
-source is unreachable. See `code/experiments/` and `../REPLICATION.md`.
+These are **never fabricated**. Each experiment fetches from the named primary
+source and **fails loud** (no substitution) if the source is unreachable. See
+`code/experiments/` and `../REPLICATION.md`.
+
+### B.1 FETCHED and committed (E2, 2026-06-16)
+
+E2's five FRED series were fetched via the keyed FRED JSON API (documented,
+auditable urllib call — not a scrape) and committed under
+`data/raw/fred_real_rates/`. Each carries a `*.provenance.md` sidecar (series id,
+exact API call with key redacted, fetch date, sha256, coverage) and a row in
+`_manifest.tsv`. FRED "." missing markers were dropped, never interpolated.
+
+| File (under `data/raw/fred_real_rates/`) | FRED series | Coverage | SHA-256 (prefix) |
+|---|---|---|---|
+| `DFII10_daily.parquet` | 10y TIPS real yield | 2003-01-02 … 2026-06-12 | `f031e7aa…` |
+| `T10YIE_daily.parquet` | 10y breakeven inflation | 2003-01-02 … 2026-06-15 | `cb7fba31…` |
+| `DFII5_daily.parquet` | 5y TIPS real yield | 2003-01-02 … 2026-06-12 | `834644ed…` |
+| `T5YIE_daily.parquet` | 5y breakeven inflation | 2003-01-02 … 2026-06-15 | `5c38bb75…` |
+| `DGS2_daily.parquet` | 2y Treasury CMT | 1976-06-01 … 2026-06-12 | `5652b71f…` |
+
+E2 ran on these + the reused gold copy → verdict **DISCONFIRM** (`results/E2_VERDICT.md`).
+
+### B.2 Still pending fetch (NOT in this folder; fail-loud until fetched)
 
 | Series | Primary source | Used by |
 |---|---|---|
-| 10y TIPS real yield **DFII10** | FRED | E2 (centerpiece) |
-| 10y breakeven **T10YIE** | FRED | E2 |
-| 5y **DFII5 / T5YIE**, 2y **DGS2** | FRED | E2 robustness |
 | Daily GPR **GPRD** | Caldara-Iacoviello (matteoiacoviello.com) | E1 |
 | Long-history gold + **DEXJPUS/DEXUSEU/DEXCAUS** | FRED | E3 (2008/2020/2022 episodes) |
 | **SP500**, **VIXCLS** | FRED | E4 |

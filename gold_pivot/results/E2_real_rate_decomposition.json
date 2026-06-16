@@ -1,0 +1,193 @@
+{
+  "experiment": "E2 \u2014 gold real-rate decomposition (deciding gate)",
+  "produced_at": "2026-06-16T14:41:23.263141+00:00",
+  "windows": {
+    "pre_anchor": "2026-02-27",
+    "event_window": "2026-03-02..2026-03-06 (mean)",
+    "estimation_window": "2025-09-01..2026-02-26 (pre-event)"
+  },
+  "inputs_sha_note": "gold=compendium copy; FRED series=data/raw/fred_real_rates/*.parquet (sidecar provenance)",
+  "level_check": {
+    "DFII10_real10_pp": {
+      "pre": 1.72,
+      "event_mean": 1.7900000000000003,
+      "move": 0.07000000000000028,
+      "n_event": 5
+    },
+    "T10YIE_be10_pp": {
+      "pre": 2.25,
+      "event_mean": 2.306,
+      "move": 0.05600000000000005,
+      "n_event": 5
+    },
+    "gold_dlog": {
+      "pre": 5230.5,
+      "event_mean": 5146.67998046875,
+      "move": -0.01615503299786089,
+      "n_event": 5
+    },
+    "real_yield_rose": true,
+    "note": "10y real yield change over event window in percentage points; POSITIVE => rose (consistent with the 'gold fell as real rates rose' reading); NEGATIVE => the rising-real-rate reading cannot hold regardless of fit."
+  },
+  "descriptive": {
+    "corr_dloggold_dreal10_est": -0.016230703932400295,
+    "corr_dloggold_dbe10_est": 0.059380109578303725,
+    "est_window": "2025-09-01..2026-02-26",
+    "n_est_daily_obs": 121
+  },
+  "primary_regression_10y": {
+    "n": 121,
+    "k": 3,
+    "dof": 118,
+    "r2": 0.004755722690578668,
+    "r2_adj": -0.012112824382462417,
+    "coef": {
+      "const": 0.0031261966780730594,
+      "d_real10": -0.024631233635185747,
+      "d_be10": 0.09958411494546449
+    },
+    "se_classical": {
+      "const": 0.0017877578240541635,
+      "d_real10": 0.0645068677607589,
+      "d_be10": 0.1364520813484969
+    },
+    "se_hac_nw": {
+      "const": 0.0013482046381244046,
+      "d_real10": 0.05791130593804662,
+      "d_be10": 0.13665866977650368
+    },
+    "t_hac": {
+      "const": 2.318784989808492,
+      "d_real10": -0.4253268552005403,
+      "d_be10": 0.728706895130238
+    }
+  },
+  "primary_attribution_10y": {
+    "event_gold_move_dlog": -0.01615503299786089,
+    "cumulative_regressor_changes": {
+      "d_real10": 0.07000000000000028,
+      "d_be10": 0.05600000000000005
+    },
+    "components": {
+      "d_real10": -0.0017241863544630092,
+      "d_be10": 0.005576710436946016
+    },
+    "predicted_from_channels": 0.003852524082483007,
+    "residual_excl_intercept": -0.020007557080343897,
+    "share_explained": {
+      "d_real10": 0.10672750434439292,
+      "d_be10": -0.3451995695511384
+    },
+    "share_real_rate": 0.10672750434439292,
+    "intercept_daily": 0.0031261966780730594,
+    "intercept_drift_over_horizon": 0.009378590034219179,
+    "residual_incl_drift": -0.029386147114563076
+  },
+  "robustness_5y": {
+    "regression": {
+      "n": 121,
+      "k": 3,
+      "dof": 118,
+      "r2": 0.011757056296003321,
+      "r2_adj": -0.004992824105759297,
+      "coef": {
+        "const": 0.003060785243113989,
+        "d_real5": -0.014615119012025692,
+        "d_be5": 0.10209277382224505
+      },
+      "se_classical": {
+        "const": 0.0017764991881473898,
+        "d_real5": 0.058048968685208334,
+        "d_be5": 0.08745555128018627
+      },
+      "se_hac_nw": {
+        "const": 0.0013512495013657093,
+        "d_real5": 0.0364105923280579,
+        "d_be5": 0.0753872972580673
+      },
+      "t_hac": {
+        "const": 2.265151802106458,
+        "d_real5": -0.4013974527067313,
+        "d_be5": 1.3542437192403787
+      }
+    },
+    "attribution": {
+      "event_gold_move_dlog": -0.01615503299786089,
+      "cumulative_regressor_changes": {
+        "d_real5": 0.07199999999999984,
+        "d_be5": 0.0900000000000003
+      },
+      "components": {
+        "d_real5": -0.0010522885688658476,
+        "d_be5": 0.009188349644002084
+      },
+      "predicted_from_channels": 0.008136061075136237,
+      "residual_excl_intercept": -0.02429109407299713,
+      "share_explained": {
+        "d_real5": 0.06513688761918236,
+        "d_be5": -0.5687608094157856
+      },
+      "share_real_rate": 0.06513688761918236
+    }
+  },
+  "robustness_dgs2_control": {
+    "regression": {
+      "n": 121,
+      "k": 4,
+      "dof": 117,
+      "r2": 0.004827620309008074,
+      "r2_adj": -0.02068962019588927,
+      "coef": {
+        "const": 0.003125551269481503,
+        "d_real10": -0.01808728424606756,
+        "d_be10": 0.10473957539707078,
+        "d_dgs2": -0.007481295584803595
+      },
+      "se_classical": {
+        "const": 0.0017953304324143833,
+        "d_real10": 0.09624211841590094,
+        "d_be10": 0.1480584901932841,
+        "d_dgs2": 0.08137214937872082
+      },
+      "se_hac_nw": {
+        "const": 0.0013463823001498617,
+        "d_real10": 0.11570744669505532,
+        "d_be10": 0.13436490921015193,
+        "d_dgs2": 0.08174925582286495
+      },
+      "t_hac": {
+        "const": 2.321444116677416,
+        "d_real10": -0.15631910272582747,
+        "d_be10": 0.7795158424381028,
+        "d_dgs2": -0.0915151521503038
+      }
+    },
+    "attribution": {
+      "event_gold_move_dlog": -0.01615503299786089,
+      "cumulative_regressor_changes": {
+        "d_real10": 0.07000000000000028,
+        "d_be10": 0.05600000000000005,
+        "d_dgs2": 0.1499999999999999
+      },
+      "components": {
+        "d_real10": -0.0012661098972247345,
+        "d_be10": 0.005865416222235969,
+        "d_dgs2": -0.0011221943377205386
+      },
+      "predicted_from_channels": 0.003477111987290696,
+      "residual_excl_intercept": -0.019632144985151586,
+      "share_explained": {
+        "d_real10": 0.07837247360574143,
+        "d_be10": -0.36307051944818786,
+        "d_dgs2": 0.06946406967222721
+      },
+      "share_real_rate": 0.07837247360574143
+    }
+  },
+  "honesty_bounds": [
+    "Gold->real-rate ACCOUNTING only; does NOT establish the real-rate move was CAUSED by the energy shock.",
+    "energy->real-rate is a separate inference one event cannot prove.",
+    "Accounting/bounding exercise, not a point-identified decomposition (blueprint guardrails)."
+  ],
+  "decision_rule": "CONFIRM if the real-rate component explains the BULK (>~0.5) of the event-window gold move AND the level check shows real yields rose; DISCONFIRM if not; PARTIAL if mixed."
+}
