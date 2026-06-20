@@ -1,0 +1,21 @@
+series_id	human_name	primary_source	method	coverage	sha256	dest
+Xt_transit_collapse	Transit-collapse intensity Xt = -log(n_t/n_bar)	PortWatch AIS tanker-transit counts across the Hormuz cordon	constructed (construct_X.py); see gold_pivot provenance	2019-01-01..2026-04-26	aa9a91b61508471b0f59cd4cbc0f99b25145669114b1836e8c185e662428dd3f	data/processed/transit_collapse_intensity_daily.parquet
+gold_daily	COMEX gold front-month daily	Yahoo Finance ticker GC=F	yfinance	2022-01-03..2026-05-22	99af164706398fae8b91f70ade17033fc9ef851146e0862cd45b88f24d27ff71	data/raw/gold_daily.parquet
+USDJPY	USD/JPY (yen per USD)	FRED DEXJPUS	FRED H.10	2024-01-02..2026-05-29	97ec38d47471ab6f074d006882fe1d67ae7f527883b1cb730588da6d369b320e	data/raw/fx/fx_jpy_usd_fred.parquet
+USDEUR	USD per EUR	FRED DEXUSEU	FRED H.10	2024-01-02..2026-05-29	153594aa08c88390a87c6f44349905163e2d5d61258d5fec8b280e2aee921cea	data/raw/fx/fx_usd_eur_fred.parquet
+USDCAD	CAD per USD	FRED DEXCAUS	FRED H.10	2024-01-02..2026-05-29	7fa080baf653d686ff8490d05d082f5471910f419f8ce5a527de51df4430b7e6	data/raw/fx/fx_cad_usd_fred.parquet
+USDGBP	USD per GBP	FRED DEXUSUK	FRED H.10	2024-01-02..2026-05-29	ce7b06a84c56907bdb94f87043d7814f59735bea20f34dad3cb7d2150a86198d	data/raw/fx/fx_usd_gbp_fred.parquet
+USDCHF	CHF per USD	FRED DEXSZUS	FRED H.10	2024-01-02..2026-05-29	cdaa3aeecb0168b198ca68d235f2efc623818542e594186fb61c6ed521923ac3	data/raw/fx/fx_chf_usd_fred.parquet
+USDAUD	USD per AUD	FRED DEXUSAL	FRED H.10	2024-01-02..2026-05-29	38c597c8491b8ca0879f1be19218ac023a037d0e1cb51aa0daf8e28b7df9e4cc	data/raw/fx/fx_usd_aud_fred.parquet
+DFII10	10y TIPS real yield	FRED DFII10	FRED keyed JSON API (2026-06-16)	2003-01-02..2026-06-12	f031e7aacd619567277666b5d509950b2c2bb1b1ec06ea4346fe0ddfe00aeb0f	data/raw/fred_real_rates/DFII10_daily.parquet
+T10YIE	10y breakeven inflation	FRED T10YIE	FRED keyed JSON API (2026-06-16)	2003-01-02..2026-06-15	cb7fba31e67bd5135f746a940c95e3490fa234de429293f6fb8ae65c3d7c7182	data/raw/fred_real_rates/T10YIE_daily.parquet
+DFII5	5y TIPS real yield	FRED DFII5	FRED keyed JSON API (2026-06-16)	2003-01-02..2026-06-12	834644ed12119a8bb4ae51780d8377cb8c86e1f741db9ebd9d950a24e28eccb4	data/raw/fred_real_rates/DFII5_daily.parquet
+T5YIE	5y breakeven inflation	FRED T5YIE	FRED keyed JSON API (2026-06-16)	2003-01-02..2026-06-15	5c38bb756c8027146c57590457f51c98553f8de4942a590a983aea0d181138e4	data/raw/fred_real_rates/T5YIE_daily.parquet
+DGS2	2y Treasury CMT	FRED DGS2	FRED keyed JSON API (2026-06-16)	1976-06-01..2026-06-12	5652b71fd3f30fd24cc72b2021909fa3af1f42d3f89b0a67ada1bddfb3761cfa	data/raw/fred_real_rates/DGS2_daily.parquet
+brent	Brent crude daily	FRED DCOILBRENTEU	FRED	1987-05-20..2026-05-18	638da9efdbe66ba18951de33f366f5d56e72872127edef9cb76ac76793d5824a	data/raw/commodities/brent_daily.parquet
+wti	WTI crude daily	FRED DCOILWTICO	FRED	1986-01-02..2026-05-18	bfee1797cf2a57dd1ab3d6c3d0c9f08bbc7e851d68c90c372cbc2cb7d5c040a9	data/raw/commodities/wti_daily.parquet
+diesel	NY Harbor ULSD diesel daily	FRED DDFUELNYH	FRED	2006-06-14..2026-05-18	48abc3d3fbf562e4e8c82f1c4f183da3d394ba8a50483a9d5ecf15021135d497	data/raw/commodities/diesel_daily.parquet
+henry_hub	Henry Hub natural gas daily	FRED DHHNGSP	FRED	1997-01-07..2026-05-18	e42e0cc7959b10c682dccbd0dc25d7b8585d9c1f9ff668013e88d51a16b326b0	data/raw/commodities/henry_hub_daily.parquet
+ttf_jun26	TTF roll-clean Jun-2026 (European LNG)	Yahoo TTFM26.NYM	yfinance	2025-09-02..2026-05-22	e3710a3e875b74936d97472f2e60f0fe67b5deed0e08e35479b705ab8345b16b	data/raw/commodities/ttf_jun26_daily.parquet
+jkm	JKM naive front-month (Asian LNG, ROLL-UNVERIFIED)	Yahoo JKM=F	yfinance	2022-01-03..2026-05-22	aac83cf9d7a0662ec0fee4d3c959954629b16c8784369b70846fc85cdc4e8260	data/raw/commodities/jkm_daily.parquet
+cbot_wheat	CBOT wheat daily	Yahoo ZW=F	yfinance	2022-01-03..2026-05-22	7ec488f792d89391bbc48ec64de85df27e6f46a3d71f15ec4876c43e9ed30bba	data/raw/commodities/cbot_wheat_daily.parquet
