@@ -48,3 +48,22 @@ the source that won), and (c) procedural calls the agent took between gates.
   credentials/egress or a network-enabled run.
 - **Duplicate PI planning docs** in `gold_pivot/` (root vs `paper/`) — unrelated
   to this compendium; noted for cleanup at the PI's discretion.
+
+## Update (2026-06-21) — R environment RESOLVED (was an open item above)
+
+The R tooling open item is resolved. R was provisioned in USERSPACE (no sudo;
+apt needs a password this environment does not grant, and no conda/brew existed)
+via a bootstrapped micromamba env, because conda-forge + CRAN egress is open here
+(only FRED/Yahoo are blocked). Installed and **load-verified**:
+- R 4.5.3; `ConnectednessApproach` 1.0.4 (TVP-VAR/QVAR), `rmgarch` 1.4.2 /
+  `rugarch` 1.5.5 (DCC-GARCH), `frequencyConnectedness` 0.2.4 (Baruník-Křehlík
+  frequency-domain), `xts` 0.14.2, `zoo` 1.8.15.
+- A TVP-VAR `ConnectednessApproach()` smoke test ran end-to-end and returned a TCI.
+Exact rebuild commands are in REPLICATION.md §0.2. The env lives at
+`~/micromamba/envs/renv` (outside the compendium, as a system R would be); invoke
+with `~/micromamba/bin/micromamba run -n renv Rscript ...`.
+
+Consequence: Gate 1 no longer needs an external R environment or a Python TVP-VAR
+substitute — the R estimation stack is available here. The remaining Gate-1
+blocker is DATA egress only (FRED keyed API needs FRED_API_KEY; Yahoo `^VIX` and
+matteoiacoviello GPR need open egress), per DATA_PROVENANCE §3.

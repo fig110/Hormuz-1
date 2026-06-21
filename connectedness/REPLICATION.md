@@ -17,19 +17,40 @@ pip install pandas numpy pyarrow matplotlib openpyxl xlrd
   verifies the reused series from `gold_pivot/` (needs the parent tree present;
   for a clean clone the copied `data/` + `DATA_PROVENANCE.md` are the record).
 
-### 0.2 R (connectedness estimation) — **REQUIRED at Gate 1; NOT yet available here**
-The TVP-VAR / Diebold-Yilmaz connectedness and DCC-GARCH estimation use R:
-```r
-install.packages(c("ConnectednessApproach", "rmgarch", "rugarch", "zoo", "xts"))
+### 0.2 R (connectedness estimation) — **PROVISIONED (2026-06-21), userspace, no sudo**
+The TVP-VAR / Diebold-Yilmaz connectedness and DCC-GARCH estimation use R. R is
+now installed in a userspace micromamba environment (the system has no
+passwordless sudo, and apt/conda were unavailable, but conda-forge + CRAN egress
+is open — only FRED/Yahoo are blocked). Reproduce the toolchain with:
+```bash
+# 1. bootstrap micromamba (userspace; conda-forge egress is open)
+curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj bin/micromamba
+export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+# 2. R + compiler toolchain + binary R deps + the C libs the CRAN garch stack needs
+./bin/micromamba create -y -n renv -c conda-forge \
+  r-base c-compiler cxx-compiler fortran-compiler make pkg-config \
+  r-rcpp r-rcpparmadillo r-xts r-zoo r-data.table r-mass r-matrix \
+  gmp mpfr nlopt
+# 3. the three estimation packages from CRAN (build from source against the conda libs)
+P="$HOME/micromamba/envs/renv"
+./bin/micromamba run -n renv bash -c \
+  "CPPFLAGS=-I$P/include LDFLAGS='-L$P/lib -Wl,-rpath,$P/lib' PKG_CONFIG_PATH=$P/lib/pkgconfig \
+   Rscript -e 'install.packages(c(\"rugarch\",\"rmgarch\",\"ConnectednessApproach\"), repos=\"https://cloud.r-project.org\", Ncpus=parallel::detectCores())'"
 ```
-- `ConnectednessApproach` — TVP-VAR + QVAR + frequency-domain (Baruník-Křehlík).
-- `rmgarch` / `rugarch` — DCC-GARCH dynamic correlations.
+**Installed and load-verified (2026-06-21):** R 4.5.3 · `ConnectednessApproach`
+1.0.4 (TVP-VAR + QVAR; Gate 1/2) · `rmgarch` 1.4.2 / `rugarch` 1.5.5 (DCC-GARCH) ·
+`frequencyConnectedness` 0.2.4 (Baruník-Křehlík frequency-domain; Gate 3) · `xts`
+0.14.2 · `zoo` 1.8.15. A TVP-VAR smoke test ran end-to-end and returned a TCI.
 
-> **PI item (surfaced this session):** `R` / `Rscript` are **NOT installed** in
-> the current environment. Gate 1 needs either (a) an R-capable environment with
-> the packages above, or (b) PI approval to use a Python TVP-VAR equivalent
-> (e.g. a statsmodels/`numpy` TVP-VAR with a Diebold-Yilmaz GFEVD implementation).
-> Do not run the estimation until this is resolved — logged in `DECISIONS.md`.
+**Invoke R for Gate 1+** (the env is outside the repo, under `~/micromamba/`):
+```bash
+~/micromamba/bin/micromamba run -n renv Rscript connectedness/code/experiments/<gate1>.R
+```
+> Note: the env lives at `~/micromamba/envs/renv` (outside the compendium, like a
+> system R would be); the compendium records the exact create commands above so a
+> replicator rebuilds the identical toolchain. The data-fetch boundary is
+> unchanged — FRED keyed API needs `FRED_API_KEY`; Yahoo/matteoiacoviello need
+> egress (DATA_PROVENANCE §3).
 
 ## 1. Reproduce the setup (offline)
 ```bash
