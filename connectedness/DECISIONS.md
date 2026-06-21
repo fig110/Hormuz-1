@@ -67,3 +67,30 @@ Consequence: Gate 1 no longer needs an external R environment or a Python TVP-VA
 substitute — the R estimation stack is available here. The remaining Gate-1
 blocker is DATA egress only (FRED keyed API needs FRED_API_KEY; Yahoo `^VIX` and
 matteoiacoviello GPR need open egress), per DATA_PROVENANCE §3.
+
+## Update (2026-06-21) — Pre-Gate-1 egress probe: data egress is largely OPEN
+
+Reachability probe only (no series fetched, no gate run). Findings:
+- **FRED keyless CSV** (`fred.stlouisfed.org/graph/fredgraph.csv?id=…`): **REACHABLE
+  (HTTP 200, no API key needed)** — a change from the prior sessions where it was
+  blocked. Confirmed existing + pullable: VIXCLS (from 1990), DEXJPUS (from 1971),
+  DEXUSEU, DEXCAUS, DEXUSUK, DEXSZUS, DEXUSAL (all 200; H.10 long histories ≫ 2019),
+  and IR14270 (LBMA long-history gold) 200. So VIX, the 6 long FX, long gold, and
+  the FRED-native energy nodes (DCOILBRENTEU/DCOILWTICO/DDFUELNYH/DHHNGSP) are all
+  reachable WITHOUT the key.
+- **FRED keyed API** (`api.stlouisfed.org`): host LIVE (proper 400 on a dummy key)
+  but `FRED_API_KEY` is NOT set this session (the E2 run passed it inline). Not
+  needed given the keyless route works; the key remains the robust fallback.
+- **GPR daily NOT on FRED** (GPRD/GPR/GPRC all 404). Its primary source
+  `matteoiacoviello.com` is **REACHABLE (200)**, incl. `data_gpr_daily_recent.xls`
+  (200) — so GPR daily is fetchable from its primary source directly.
+- **Yahoo** (`query1.finance.yahoo.com`): **HTTP 429 (throttled)** — reachable but
+  rate-limited. Only needed for nodes FRED lacks (continuous TTF/JKM LNG); the
+  multi-year haven-flip network can run on FRED-native nodes + GPR without Yahoo.
+
+**Consequence:** Gate 1's tooling (R) AND data egress are now both available.
+What runs TODAY: VIX (VIXCLS), long FX (DEX*), long gold (IR14270), FRED energy
+nodes, GPR daily (matteoiacoviello) — all from primary sources. What still needs
+a decision: continuous long-history LNG (TTF/JKM) depends on throttled Yahoo and
+is optional for the network; FRED_API_KEY can be supplied as the keyless-route
+fallback. No hard blocker remains for the Gate-1 haven-flip test.
