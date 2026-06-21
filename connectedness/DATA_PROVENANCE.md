@@ -113,3 +113,29 @@ automatically when `FRED_API_KEY` is set (else falls back to the flaky keyless
 route). matteoiacoviello.com (GPR) is reachable (200). Set `FRED_API_KEY`
 (as in the gold_pivot E2 run) and re-run; the fetch → estimate → gate-test
 pipeline then runs end-to-end.
+
+## 6. Gate 1 fetch — DONE (2026-06-21, keyed FRED API + Yahoo gold) — resolves §5
+
+With FRED_API_KEY provided by the PI, the 13 Gate-1 nodes were fetched from primary
+sources (keyed FRED JSON API api.stlouisfed.org — stable, not the flaky keyless
+host; Yahoo chart export for gold; matteoiacoviello for GPR). Each is committed to
+data/raw/gate1/<id>.parquet with a *.provenance.md sidecar (api call key-redacted,
+fetch date, coverage, sha256). FRED "." and Yahoo null markers dropped, never
+interpolated. The API key is in the env var only — never written to any file
+(leak-checked: 0 hits).
+
+DIRECTION-OF-TRUTH CORRECTION (logged in DECISIONS): the planned long-gold node
+`IR14270` returned only 101 obs — it is the **monthly** "Import Price Index (End
+Use): Nonmonetary Gold", NOT a daily gold spot. FRED has no usable daily gold spot
+(LBMA daily series discontinued). The gold node is therefore **GOLD_GCF = Yahoo
+GC=F** (COMEX continuous front-month, daily, 2018-01-02..2026-06-19, 2129 obs). The
+artifact/source won; the plan was corrected to the source.
+
+| series_id | primary_source | method | coverage | obs |
+|---|---|---|---|---|
+| GOLD_GCF | Yahoo GC=F | chart JSON | 2018-01-02..2026-06-19 | 2129 |
+| VIXCLS, DEXJPUS, DEXUSEU, DEXCAUS, DEXUSUK, DEXSZUS, DEXUSAL | FRED (keyed API) | JSON | 2018-01-02..2026-06-17 | ~2110-2156 |
+| DCOILBRENTEU, DCOILWTICO, DDFUELNYH, DHHNGSP | FRED (keyed API) | JSON | 2018-01-02..2026-06-15 | ~2110-2140 |
+| GPRD | matteoiacoviello.com | xls | 2018-01-01..2026-06-15 | 3088 |
+
+Full hashes in each sidecar + data/raw/gate1/_provenance_rows.md.

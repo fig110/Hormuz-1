@@ -41,13 +41,17 @@ FRED = {
     "DEXUSUK": "USD per GBP",
     "DEXSZUS": "CHF per USD",
     "DEXUSAL": "USD per AUD",
-    "IR14270": "LBMA Gold Price PM, USD/oz (long history)",
     "DCOILBRENTEU": "Brent crude spot, USD/bbl",
     "DCOILWTICO": "WTI crude spot, USD/bbl",
     "DDFUELNYH": "NY Harbor ULSD diesel spot, USD/gal",
     "DHHNGSP": "Henry Hub natural gas spot, USD/MMBtu",
 }
 GPR_URL = "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls"
+# Daily long-history gold: FRED has no usable daily gold spot (LBMA daily series
+# discontinued; IR14270 is a MONTHLY import price index), so the gold network node
+# is the COMEX continuous front-month from Yahoo (documented chart data export).
+GOLD_TICKER = "GC=F"
+GOLD_ID = "GOLD_GCF"
 
 
 def _get(url: str, timeout: int = 10, rounds: int = 40) -> bytes:
@@ -124,6 +128,29 @@ def fetch_fred(sid: str) -> pd.Series:
     return s
 
 
+def fetch_gold_yahoo() -> pd.Series:
+    """Daily COMEX gold (continuous front-month) from the Yahoo chart data export.
+    Documented JSON endpoint (not a scrape). Drops null closes, never interpolates."""
+    import json
+    p1 = int(pd.Timestamp(START).timestamp())
+    p2 = int(pd.Timestamp.utcnow().timestamp())
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{GOLD_TICKER}"
+           f"?period1={p1}&period2={p2}&interval=1d")
+    try:
+        raw = _get(url, timeout=20, rounds=8)
+    except (subprocess.CalledProcessError, OSError, RuntimeError) as e:
+        fail(f"Yahoo {GOLD_TICKER} (daily gold)", url, e)
+    res = json.loads(raw)["chart"]["result"][0]
+    ts = res["timestamp"]
+    close = res["indicators"]["quote"][0]["close"]
+    s = pd.Series(close, index=pd.to_datetime(ts, unit="s").normalize(), name=GOLD_ID)
+    s = s.dropna().astype(float)                 # drop null closes; never interpolate
+    s = s[s.index >= pd.Timestamp(START)]
+    if s.empty:
+        fail(f"Yahoo {GOLD_TICKER} [empty]", url)
+    return s
+
+
 def fetch_gpr() -> pd.Series:
     try:
         raw = _get(GPR_URL)
@@ -162,6 +189,26 @@ def main() -> int:
             f"- **status**: NEW (fetched for Gate 1)\n")
         prov_rows.append(f"| `{sid}` ({name}) | FRED {sid} | keyless CSV | {cov} | `{h[:12]}…` | NEW |")
         print(f"  fetched FRED {sid}: {cov} ({len(s)} obs)")
+
+    # daily long-history gold (Yahoo GC=F) — the gold network node
+    gold = fetch_gold_yahoo()
+    series[GOLD_ID] = gold
+    p = OUT / f"{GOLD_ID}.parquet"
+    gold.rename("value").reset_index().rename(columns={gold.index.name or "index": "date"}).to_parquet(p)
+    h = hashlib.sha256(p.read_bytes()).hexdigest()
+    cov = f"{gold.index.min().date()}..{gold.index.max().date()}"
+    (OUT / f"{GOLD_ID}.parquet.provenance.md").write_text(
+        f"# Provenance — {GOLD_ID}.parquet\n\n- **series_id**: {GOLD_ID}\n"
+        f"- **human_name**: COMEX gold continuous front-month, daily close\n"
+        f"- **primary_source**: Yahoo Finance ticker {GOLD_TICKER}\n"
+        f"- **method**: Yahoo chart JSON data export (v8/finance/chart)\n"
+        f"- **fetch_date**: {FETCH_DATE}\n- **coverage**: {cov} ({len(gold)} obs)\n"
+        f"- **sha256**: `{h}`\n- **missing-value handling**: null closes dropped, never interpolated\n"
+        f"- **note**: FRED has no usable daily gold spot (LBMA daily discontinued; "
+        f"IR14270 is a monthly index) — Yahoo {GOLD_TICKER} is the daily long-history source.\n"
+        f"- **status**: NEW (fetched for Gate 1)\n")
+    prov_rows.append(f"| `{GOLD_ID}` (COMEX gold daily) | Yahoo {GOLD_TICKER} | chart JSON | {cov} | `{h[:12]}…` | NEW |")
+    print(f"  fetched Yahoo {GOLD_TICKER} (gold): {cov} ({len(gold)} obs)")
 
     g = fetch_gpr()
     series["GPRD"] = g

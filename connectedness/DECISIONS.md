@@ -120,3 +120,25 @@ Deferred to the PI (blocker — please action):
   then; it will not run the gate on fabricated or substituted data.
 - The Gate-1 framing/venue ruling remains the PI's, to be made FROM the verdict
   once the data is fetched.
+
+## Update (2026-06-21) — GATE 1 RAN on real data → BORDERLINE (leans DISCONFIRM); HALT
+
+PI provided FRED_API_KEY; the keyed FRED API resolved the §5 fetch blocker. Gate 1
+ran end-to-end on real 2018-2026 data (1597 common trading days, 13-node TVP-VAR).
+
+**Verdict: BORDERLINE** by the pre-committed rule; substantively **leans DISCONFIRM
+of the strong twin-haven-flip headline** — at Hormuz neither gold nor JPY becomes a
+net transmitter (both stay net receivers); JPY moves *more* haven-like (delta −5.0,
+opposite of the predicted flip, vs +1.1 in Ukraine / +0.6 in Red Sea); gold shows
+only a mild non-sign-changing rise (+3.0, the largest across episodes but no zero
+crossing). Numbers reported un-rounded in results/GATE1_VERDICT.md. **HALTING** —
+the framing/venue ruling is the PI's (per PROJECT_SPEC §2: do not proceed past a
+gate without a recorded human ruling).
+
+**Direction-of-truth correction** (PROJECT_SPEC §3.3): planned gold node IR14270
+was the MONTHLY nonmonetary-gold import price index (101 obs), not a daily gold
+spot → corrected to the source: gold node = Yahoo GC=F daily (GOLD_GCF). The
+artifact won; the plan was corrected, not the data.
+
+Procedural: LNG (TTF/JKM) omitted from the gate network per the session task;
+node set = gold + JPY + 5 FX + 4 FRED energy + VIX + GPR (13).

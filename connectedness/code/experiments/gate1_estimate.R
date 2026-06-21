@@ -38,7 +38,7 @@ ret <- diff(log(lev)) * 100                 # daily % log-returns
 ret <- ret[stats::complete.cases(ret), ]    # common trading days only (no fabrication)
 cat(sprintf("returns panel: %d days x %d nodes (%s .. %s)\n",
             nrow(ret), ncol(ret), min(index(ret)), max(index(ret))))
-stopifnot(nrow(ret) > 250, all(c("IR14270","DEXJPUS") %in% colnames(ret)))
+stopifnot(nrow(ret) > 250, all(c("GOLD_GCF","DEXJPUS") %in% colnames(ret)))
 
 # --- TVP-VAR connectedness (ACG 2020 defaults: VAR(1), 10-step GFEVD, kappa .99) ---
 ca <- ConnectednessApproach(

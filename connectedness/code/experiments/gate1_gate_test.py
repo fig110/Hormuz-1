@@ -3,7 +3,7 @@ GATE 1 — the haven-flip test (apply the pre-committed decision rule to the
 estimated net-directional connectedness; produce the verdict).
 
 Reads the committed gate1_net_directional.csv (written by gate1_estimate.R) and,
-for GOLD (IR14270) and JPY (DEXJPUS), characterises net-directional connectedness
+for GOLD (GOLD_GCF) and JPY (DEXJPUS), characterises net-directional connectedness
 (NET = TO minus FROM; >0 transmitter, <0 receiver/haven-like) in each stress
 window, then asks whether the HORMUZ window shows a flip toward transmitter that
 is DISTINCT from the other episodes.
@@ -38,7 +38,7 @@ import pandas as pd
 
 CONN = Path(__file__).resolve().parents[2]
 DEFAULT = CONN / "results" / "gate1_net_directional.csv"
-GOLD, JPY = "IR14270", "DEXJPUS"
+GOLD, JPY = "GOLD_GCF", "DEXJPUS"
 PRE_DAYS = 60
 
 # episode windows (datable stress episodes for the comparison)
@@ -110,7 +110,7 @@ def main(argv):
     lines = ["# GATE 1 — haven-flip verdict\n",
              f"**VERDICT: {v}**\n\n{why}\n",
              "_One dated event compared against other episodes — associational, not an identified causal effect._\n",
-             "\n## Gold (IR14270) net-directional connectedness by episode\n",
+             "\n## Gold (GOLD_GCF) net-directional connectedness by episode\n",
              g.round(3).to_markdown(),
              "\n## JPY (DEXJPUS) net-directional connectedness by episode\n",
              j.round(3).to_markdown(),
