@@ -93,3 +93,23 @@ via `data/_manifest.tsv` and the per-file sidecars; sha256(copy)==sha256(source)
 ==recorded for all 20. No value was interpolated, synthesized, or substituted.
 New series are listed as PENDING and will be fetched live at Gate 1 or the
 experiment fails loud.
+
+## 5. Gate 1 fetch — ATTEMPTED, BLOCKED (surface-and-stop, 2026-06-21)
+
+The Gate-1 long-history series (VIXCLS; the 6 FX DEXJPUS/DEXUSEU/DEXCAUS/DEXUSUK/
+DEXSZUS/DEXUSAL; IR14270 LBMA gold; energy DCOILBRENTEU/DCOILWTICO/DDFUELNYH/
+DHHNGSP from 2018; GPRD from matteoiacoviello) were NOT fetched: the keyless FRED
+graph host (fredgraph.csv) flaps and throttles automated bulk access in this
+environment — interactive curl catches good windows (200 in <1s) but the
+unattended fetch script lands on sustained bad windows (HTTP/2 → curl exit 92
+PROTOCOL_ERROR; HTTP/1.1 → exit 28 timeout), 0/13 across multiple multi-minute
+runs. NO series was fabricated or substituted (PROJECT_SPEC §4b). These series
+remain PENDING.
+
+**Resolution (the robust route):** the FRED keyed JSON API host `api.stlouisfed.org`
+is stable here (clean 400 on every probe, never hangs) and is the documented
+programmatic route. `connectedness/code/experiments/gate1_fetch.py` now uses it
+automatically when `FRED_API_KEY` is set (else falls back to the flaky keyless
+route). matteoiacoviello.com (GPR) is reachable (200). Set `FRED_API_KEY`
+(as in the gold_pivot E2 run) and re-run; the fetch → estimate → gate-test
+pipeline then runs end-to-end.

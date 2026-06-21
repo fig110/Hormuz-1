@@ -94,3 +94,29 @@ nodes, GPR daily (matteoiacoviello) — all from primary sources. What still nee
 a decision: continuous long-history LNG (TTF/JKM) depends on throttled Yahoo and
 is optional for the network; FRED_API_KEY can be supplied as the keyless-route
 fallback. No hard blocker remains for the Gate-1 haven-flip test.
+
+## Update (2026-06-21) — GATE 1 ran to the data boundary, then SURFACE-AND-STOP
+
+Gate 1 (haven-flip) could not produce a verdict: the data fetch is blocked. The
+keyless FRED graph host throttles/flaps under automated bulk access (0/13 across
+multiple runs; interactive curl succeeds in good windows but the unattended script
+does not). NO data and NO verdict were fabricated — per PROJECT_SPEC §4b/§5 a
+blocked fetch is a loud surface-and-stop, reported as a protocol success.
+
+The complete pipeline (fetch → TVP-VAR estimate → gate-test) is built and
+synthetic-smoke-tested, ready to run end-to-end once data is reachable.
+
+Procedural calls taken:
+- Node set for the gate: gold (IR14270 long LBMA), JPY + 5 FX, 4 FRED energy nodes,
+  VIX, GPR (13 nodes); LNG (TTF/JKM) omitted per the session task (Yahoo-throttled,
+  not load-bearing for the gold/JPY flip).
+- curl HTTP-version finding logged: forcing --http1.1 hangs this host; HTTP/2 works
+  in good windows but the host still throttles automated bursts.
+
+Deferred to the PI (blocker — please action):
+- **Provision `FRED_API_KEY`** (the stable api.stlouisfed.org route; used for E2)
+  OR open stable egress to fred.stlouisfed.org's graph CSV host. With the key set,
+  re-running the three Gate-1 scripts produces the verdict. The agent HALTS until
+  then; it will not run the gate on fabricated or substituted data.
+- The Gate-1 framing/venue ruling remains the PI's, to be made FROM the verdict
+  once the data is fetched.
