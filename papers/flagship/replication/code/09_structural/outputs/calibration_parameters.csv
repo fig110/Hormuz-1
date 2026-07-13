@@ -1,0 +1,3 @@
+variant,theta,lambda,eta_S,beta_implied_check,brent_spread_implied_check,psi_base_annualized,r_annual,c_bar_monthly
+headline (lambda=0),0.7417309476485243,0.0,1.820645428690536,0.4074,9.140000000000002,0.2,0.043,0.005
+sensitivity (theta=0),0.0,2.5837455830388696,1.820645428690536,0.4074,9.140000000000002,0.2,0.043,0.005

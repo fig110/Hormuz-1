@@ -1,0 +1,20 @@
+All price and rate series used in this study are drawn from public primary
+sources and are documented, with SHA-256 hashes and fetch dates, in the
+replication package. The crude, refined-product, and U.S.\ gas series and the
+exchange rates are public-domain U.S.-government data from the Federal Reserve
+Economic Data service (FRED series \texttt{DCOILBRENTEU}, \texttt{DCOILWTICO},
+\texttt{DDFUELNYH}, \texttt{DHHNGSP}; \texttt{DEXJPUS}, \texttt{DEXUSEU},
+\texttt{DEXCAUS}, \texttt{DEXUSUK}, \texttt{DEXSZUS}, \texttt{DEXUSAL}). The
+European and Asian LNG benchmarks (ICE TTF June-2026; JKM front-month), the wheat,
+iron-ore, and gold benchmarks, and the futures-curve contracts are exchange-settled
+series retrieved from Yahoo Finance (tickers \texttt{TTFM26.NYM}, \texttt{JKM=F},
+\texttt{ZW=F}, \texttt{TIO=F}, \texttt{GC=F}, and the Brent/WTI/TTF term-structure
+contracts); these vendor feeds are gratis-not-libre, so replicators re-download
+them from the vendor. The JKM series is a naive continuous front-month and is
+flagged as roll-unverified throughout. The transit-collapse intensity $X_t$ is
+constructed from the PortWatch vessel-position feed as documented in the package.
+Exposure shares are anchored to the International Energy Agency Oil Market Report
+(March 2026), Kiel Policy Brief 206, and IFPRI, as cited in Section~2. The
+replication package---all producing code, the committed data inputs and outputs,
+a hash manifest, and step-by-step instructions---reproduces every number and
+figure in the paper.

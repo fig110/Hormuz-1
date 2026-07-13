@@ -1,0 +1,15 @@
+REAL Phase 3 — share definition = s_consumption
+============================================================
+Δlog P_c ~ α + β · (s_c · X_t),   X_t = 3.4834
+J clusters (commodities) = 9;  bootstrap B = 10000;  seed = 20260501
+Weights: Webb (2014) six-point; framework: CGM (2008).
+
+β        = +0.4074
+α        = +0.0182
+SE_wild  = 0.0692
+t_wild   = +5.237
+p_wild   = 0.0000
+95%CI    = [+0.2817, +0.5340]
+SE_clust = 0.0778  (CR1 cluster-robust observed)
+R²       = 0.8063
+N        = 9

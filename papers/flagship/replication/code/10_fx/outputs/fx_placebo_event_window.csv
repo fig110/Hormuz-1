@@ -1,0 +1,4 @@
+currency,dataset_id,foreign_per_usd,exposure_class,net_import_metric,pre_raw,pre_usd_strength,event_raw_mean,event_usd_strength_mean,dlog_usd_appreciation,pct_usd_appreciation,n_event,realized_sign_usd_appreciation,predicted_dose_response,predicted_safe_haven,matches_dose_response,matches_safe_haven
+CAD,fx_cad_usd_fred,True,net exporter,crude net exports ~+4.2 mb/d (2024),1.3632,1.3632,1.3664,1.3664,0.0023446669592542763,0.23474178403757318,5,+,-,+,False,True
+EUR,fx_usd_eur_fred,False,net importer,oil import dependency 96.6% (2024),1.1822,0.845880561664693,1.16246,0.8602532829750436,0.016848691399753337,1.6991431133096313,5,+,+,?,True,
+JPY,fx_jpy_usd_fred,True,high importer,oil import reliance 97% (2022),156.05,156.05,157.464,157.464,0.009020391993897628,0.9061198333867315,5,+,+,-,True,False

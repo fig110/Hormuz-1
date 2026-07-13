@@ -1,0 +1,144 @@
+\section{Structural Overlay}
+\label{sec:structural}
+
+\subsection{Calibrated Alquist-Kilian inventory-demand model with chokepoint constraint}
+\label{sec:struct-ak}
+
+The reduced-form $\hat\beta$ of Section~\ref{sec:res-cross} is a single scalar that summarises a cross-sectional log-return response. To interpret it structurally we map it onto an inventory-demand model, following the framework of \citet{alquist_kilian_2010_jae}. In their setting the no-arbitrage cost-of-carry relation between the front-month log spot $\log S_c$ and the $h$-month log futures $\log F_{c,h}$ is
+\begin{equation}
+\log F_{c,h} - \log S_c \;=\; (r + \bar c)\,h - \psi_{c,h},
+\label{eq:ak-no-arbitrage}
+\end{equation}
+where $r$ is the per-period risk-free rate, $\bar c$ is the physical-storage cost per unit time per dollar of spot, and $\psi_{c,h}$ is the convenience yield --- the marginal benefit of holding a barrel of inventory rather than the equivalent claim on future delivery. The convenience yield is the structural object that connects spot to futures.
+
+The Hormuz augmentation is a single additive perturbation to $\psi$ that scales with commodity exposure and shock intensity:
+\begin{equation}
+\psi_{c,h} \;=\; \psi_{\text{base}} \;+\; \theta\,s_c\,X_t \;+\; \lambda\,\mathbf{1}\{X_t > \bar X\}\,s_c.
+\label{eq:psi-augmented}
+\end{equation}
+The first augmentation term $\theta\,s_c\,X_t$ is the continuous Hormuz-exposure channel: convenience yield rises in proportion to exposure-weighted shock intensity. The second term $\lambda\,\mathbf{1}\{X_t > \bar X\}\,s_c$ is the binding-constraint shadow-price channel: a discrete contribution that fires only when the chokepoint shock exceeds a binding threshold $\bar X$. We set $\bar X = 1.0$ throughout, between the pre-event noise floor of $X_t$ ($X_t < 0.5$ in the baseline window) and the event-window plateau ($X_t \approx 3.5$). At the event window the indicator is on; the structural interest is the relative size of the two channels, which we cannot identify from a single period of data and which Section~\ref{sec:struct-twoperiod} returns to.
+
+Combining (\ref{eq:psi-augmented}) with the spot-supply elasticity $\eta_S$ (the inverse semi-elasticity of cross-sectional spot supply to inventory-demand pressure) gives the spot-side equation
+\begin{equation}
+\Delta \log S_c \;=\; \frac{1}{\eta_S}\,(\theta + \lambda/X_t)\,s_c\,X_t,
+\label{eq:spot-structural}
+\end{equation}
+which has the same functional form as the reduced-form regression (\ref{eq:doseresponse}) and identifies
+\begin{equation}
+\beta \;=\; (\theta + \lambda/X_t) / \eta_S.
+\label{eq:beta-mapping}
+\end{equation}
+The single-period calibration matches two targets: the cross-sectional $\hat\beta = +0.4074$ (Target 1) and the Brent M1$-$M3 event-peak spread $\Delta\text{spread} = +\$9.14$/bbl (Target 2). For non-free literature anchors we use $r = 4.30\%$ per year (FRED three-month T-bill yield, March 2026), $\bar c = 0.5\%$ per month (the typical physical-storage cost net of interest used in \citealt{considine_1997} and inherited via \citealt{alquist_kilian_2010_jae}), and $\psi_{\text{base}} = 20\%$ annualised (the Considine benchmark for the steady-state convenience yield net of interest and storage). The two targets and the literature anchors leave the scalar combination $\theta + \lambda/X_t$ and the elasticity $\eta_S$ identified: under the $\lambda = 0$ corner solution the single-period calibration gives $\theta = +0.7417$ and $\eta_S = +1.8206$; under the $\theta = 0$ corner solution it gives $\lambda = +2.5837$ and the same $\eta_S$. The two corner solutions produce identical first-moment fits to both targets. Their structural interpretations differ.
+\claimref{flagship_structural_calibration_parameters}
+\claimref{flagship_structural_objects}
+\claimref{flagship_structural_spread_fit}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_structural_scatter_overlay.pdf}
+  \caption{Structural overlay on the cross-sectional scatter under the
+    single-period $\lambda = 0$ calibration. Empirical
+    $\Delta \log P_c$ versus $s_c \cdot X_t$ with the model-implied
+    fit (red line) tracing the OLS regression line by construction at
+    Target 1.
+    \label{fig:struct-scatter}}
+\end{figure}
+\claimref{flagship_structural_scatter_overlay_figure}
+
+\subsection{Two-period extension: the IEA release as identifying moment}
+\label{sec:struct-twoperiod}
+
+The single-period calibration of Section~\ref{sec:struct-ak} cannot separately identify $\theta$ and $\lambda$: only the scalar combination $\theta + \lambda/X_t$ enters the spot-side equation (\ref{eq:spot-structural}) and the convenience-yield equation (\ref{eq:psi-augmented}) at a single value of $X_t$. The two $(\theta, \lambda)$ corner solutions reported in Section~\ref{sec:struct-ak} produce identical model-implied moments at the closure window; the split between them is not in the data at single period.
+
+The 11 March 2026 IEA emergency release of 400 mb supplies the second identifying moment. The release itself was an inventory-side action: it did not change physical transit through Hormuz, and the contemporaneous $X_t$ series stayed in the $[3.0, 3.8]$ range across 2026-03-09 through 2026-03-13. What the release plausibly changed is the expected future supply over the contract horizon entering the Brent M1$-$M3 spread. The closure had taken approximately 10 mb/d of Gulf production offline (per the IEA Oil Market Report's institutional framing); a 400 mb release spread over a 90-day delivery schedule adds approximately 4.4 mb/d, a restoration fraction of $f_{\text{restore}} = 4.4 / 10 \approx 0.44$. Under the assumption that the spread-pricing horizon's effective $X$ value falls in proportion, the post-release effective shock intensity is
+\begin{equation}
+X_2 \;=\; X_1 \cdot (1 - f_{\text{restore}}) \;=\; 3.4834 \cdot 0.56 \;=\; 1.95.
+\label{eq:x2-mapping}
+\end{equation}
+This is the central mapping. We carry a sensitivity range $f_{\text{restore}} \in [0.22, 0.50]$ throughout: the lower bound uses 20 mb/d (the IEA's pre-disruption flow figure) as the denominator instead of the disruption gap; the upper bound uses a shorter effective horizon than 90 days. The mapping is the only non-data-driven modelling choice in \S5; we make it explicit and report sensitivity to it openly.
+
+The Brent M1$-$M3 spread on the release day (2026-03-11) was $+\$5.27$/bbl, down $-\$4.74$/bbl from the 2026-03-09 peak. Adding this as the third target moment to the two of Section~\ref{sec:struct-ak} gives a just-identified system in $(\theta, \lambda, \eta_S)$: the consumption-share $\hat\beta$ identifies the structural combination via (\ref{eq:beta-mapping}); the Brent peak spread identifies one linear combination of $\theta$ and $\lambda$ via (\ref{eq:psi-augmented}); the Brent release-day spread identifies a second linear combination, exploiting the variation in $X_t$ between periods. At the central mapping ($f_{\text{restore}} = 0.44$, $X_2 = 1.95$) the calibrated values are
+\begin{equation*}
+\theta \;=\; +0.7138, \quad \lambda \;=\; +0.0974, \quad \eta_S \;=\; +1.8206,
+\end{equation*}
+and all three target moments match exactly (zero residual). The calibration is reported in \texttt{calibration\_parameters\_part2.csv} along with the three sensitivity-range alternatives.
+\claimref{flagship_structural_calibration_parameters_part2}
+
+\subsection{Decomposition: continuous channel versus binding-constraint shadow price}
+\label{sec:struct-decomp}
+
+A calibrated single-period inventory model with a chokepoint constraint is consistent with the reduced-form dose-response and bounds the contribution of the binding-constraint channel; it does not deliver a precise channel split, and we do not read it as doing so. The continuous Hormuz-exposure channel dominates the response. Across the defensible range of the IEA-release mapping ($f_{\text{restore}} \in [0.22, 0.50]$) the binding-constraint shadow-price channel contributes at most approximately $16\%$, and at the conservative end of the range the calibrated shadow price falls to a corner solution at zero, so the binding-constraint contribution is consistent with zero. Single-event data of this kind bounds the channel decomposition rather than point-identifying it; the substantive reading is the dominance of the continuous channel and the upper bound on the binding-constraint channel, not a point estimate of their ratio. The pure-binding extreme from Section~\ref{sec:struct-ak} ($\theta = 0$, $\lambda = +2.58$) is ruled out across the full mapping range. The central-calibration decomposition and the full sensitivity grid are reported in Table~\ref{tab:struct-decomp}; per the model's linear-in-$s_c$ specification (Equation~\ref{eq:psi-augmented}), the channel split is mechanically commodity-invariant across the non-zero-exposure commodities.
+\claimref{flagship_structural_decomposition_per_commodity}
+\claimref{flagship_structural_calibration_parameters_part2}
+
+The structural reading we propose is the continuous-dial one: the Hormuz closure acts on commodity prices as a smooth scaling of exposure by shock intensity, rather than as a discrete regime shift in which the chokepoint constraint becomes binding and a separate shadow-price channel activates. The continuous channel does essentially all the work, and the binding-constraint channel adds at most a small additional contribution that the data does not separately demand.
+
+The calibration also recovers a model-implied convenience yield at the event peak. For Brent, on a steady-state baseline of $\psi_{\text{base}} = 20$ percentage points annualised, the model-implied event-peak augmentation is $\Delta\psi = +51.7$ percentage points annualised, for a total event-peak convenience yield of $+71.7$ percentage points annualised (the same construction gives $+71.7$ for TTF and $+84.6$ for JKM). This is a model-implied magnitude, reported with the caveat that no external estimate of 2026 event-peak convenience yields exists for cross-validation: it is the model's structural reading of the spread response, not a quantity corroborated by an independent measurement.
+\claimref{flagship_structural_objects}
+
+\begin{table}[ht]\centering
+\caption{Two-period calibration: sensitivity of $(\theta, \lambda, \eta_S)$
+  to the IEA-release-to-flow restoration mapping $f_{\text{restore}}$.
+  The reported quantity is a bound, not a precise split: across the
+  defensible range the binding-constraint contribution is bounded above
+  near $16\%$ (generous end, $f_{\text{restore}} = 0.50$) and is
+  consistent with zero under conservative mappings
+  ($f_{\text{restore}} \le 0.33$), where the calibrated $\lambda$ has no
+  positive-shadow-price interpretation and is treated as a corner
+  solution at zero; the continuous Hormuz-exposure channel dominates
+  throughout. At the central mapping ($f_{\text{restore}} = 0.44$) the
+  calibrated split is $96.2\%$ continuous / $3.8\%$ binding-constraint,
+  commodity-invariant across the non-zero-exposure commodities.}
+\label{tab:struct-decomp}
+\begin{tabular}{lrrrr}
+\toprule
+$f_{\text{restore}}$ & $X_2$ & $\theta$ & $\lambda$ & $\eta_S$ \\
+\midrule
+$0.22$            & $2.717$ & $+1.428$ & $-2.389$ & $1.821$ \\
+$0.33$            & $2.334$ & $+0.952$ & $-0.731$ & $1.821$ \\
+$0.44$ (central)  & $1.951$ & $+0.714$ & $+0.097$ & $1.821$ \\
+$0.50$            & $1.742$ & $+0.628$ & $+0.396$ & $1.821$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_structural_calibration_parameters_part2}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_part2_decomposition.pdf}
+  \caption{Channel decomposition of $\Delta \log P_c$ at the
+    headline two-period calibration ($f_{\text{restore}} = 0.44$).
+    Stacked bars: continuous Hormuz-exposure channel ($\theta / \eta_S
+    \cdot s_c \cdot X_1$, lower) versus binding-constraint shadow-price
+    channel ($\lambda / \eta_S \cdot s_c$, upper). Black horizontal
+    bars indicate empirical $\Delta \log P_c$. The split is
+    commodity-invariant by construction.
+    \label{fig:part2-decomp}}
+\end{figure}
+\claimref{flagship_structural_part2_decomposition_figure}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.8\textwidth]{fig_part2_sensitivity.pdf}
+  \caption{Sensitivity of the calibrated $(\theta, \lambda)$ to the
+    IEA-release-to-flow restoration-fraction mapping
+    $f_{\text{restore}} \in [0.22, 0.50]$. $\theta$ is positive and
+    bounded below 0.75 over the central-to-generous range;
+    $\lambda$ crosses zero around $f_{\text{restore}} \approx 0.43$
+    and the conservative end of the range pins it at the
+    no-binding-channel corner.
+    \label{fig:part2-sens}}
+\end{figure}
+\claimref{flagship_structural_part2_sensitivity_figure}
+
+\subsection{Documented limitations}
+\label{sec:struct-limits}
+
+Four limitations of the structural exercise are worth stating openly. They are not corrigible within the single-event dataset; they are features of what one period of cross-commodity data can identify, not problems to be fixed within the present paper.
+
+\emph{Commodity-invariant decomposition.} The continuous-versus-binding channel split (Table~\ref{tab:struct-decomp}) applies identically to every non-zero-exposure commodity. This is mechanical: both channels in (\ref{eq:psi-augmented}) enter linearly in $s_c$, so the ratio between them at any commodity is determined by the parameters and is the same everywhere. Identifying a commodity-heterogeneous decomposition would require a non-linear-in-$s$ channel, which a single-event cross-section with $N = 9$ cannot identify. We do not pursue it.
+
+\emph{The WTI Cushing-spread response.} The structural model under-predicts the WTI M1$-$M3 peak spread response by a factor of approximately 5.5: $\text{model} / \text{empirical} = 0.18$. This is consistent with the \S4.3 documented limitation. The WTI curve response combines two distinct mechanisms --- the Hormuz exposure channel that the model captures (and which is small at $s_{\text{consumption,WTI}} = 0.05$) and the Cushing-specific logistical premium that the model deliberately does not capture. A model that fit the empirical WTI curve response under a single Hormuz-exposure channel would attribute the Cushing premium to Hormuz incorrectly. The miss is informative: it confirms that the spot-side $\hat\beta$ is correctly identifying Hormuz-attributable response rather than the broader U.S.-domestic premium.
+
+\emph{The TTF cross-section residual.} The structural model under-predicts the TTF event-window log return by approximately 13 percentage points (empirical $+41.6\%$, model $+28.4\%$). The same single-channel structure that delivers the clean decomposition prevents the model from capturing a TTF-specific reroute premium: any term that scales with European reroute capacity rather than with $s_c \cdot X_t$ is mechanically outside the augmentation (\ref{eq:psi-augmented}). The residual is the price the structural exercise pays for the clean continuous-channel reading.
+
+\emph{$\lambda$ sign-flip at conservative mappings.} The binding-channel parameter $\lambda$ crosses zero at $f_{\text{restore}} \approx 0.43$ and goes negative at conservative end of the sensitivity range. There is no structural interpretation for a negative $\lambda$ in the augmentation (\ref{eq:psi-augmented}); the conservative range therefore identifies the binding-channel contribution as bounded above at zero rather than at the central-mapping $3.8\%$. This is an honest identification limit, not a correctable model misspecification: it reflects what a single event-and-release pair of observations of the $X$-spread response can identify about the structural split, given the X-mapping choice.
+
+Taken together, the four limitations bound the structural reading where it sits: the cross-commodity dose-response of Section~\ref{sec:res-cross} is well-fit by a single-channel continuous-dial chokepoint augmentation of the Alquist-Kilian inventory-demand framework, and the IEA release identifies the channel mix as bounded above at $16\%$ binding-constraint contribution and concentrated near $96\%$ continuous-channel contribution at the central mapping. The places the model misses --- WTI Cushing, TTF reroute --- are the places where commodity-specific structural detail orthogonal to Hormuz exposure shows up in the data, and we make no attempt to absorb them.

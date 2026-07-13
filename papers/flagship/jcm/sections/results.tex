@@ -1,0 +1,155 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-sectional dose-response}
+\label{sec:res-cross}
+
+OLS estimation of (\ref{eq:doseresponse}) under the headline consumption-share definition gives $\hat\beta = +0.4074$ with restricted-null wild-cluster bootstrap standard error $0.0692$, $t_{\text{wcb}} = +5.24$, and 95\% bootstrap confidence interval $[+0.282,\,+0.534]$. The restricted-null bootstrap $p$-value is $0.0087$. The cross-sectional fit is tight: $R^2 = 0.806$ across $N = 9$ commodities. The interaction $s_c \cdot X_t$ explains roughly four-fifths of the cross-commodity dispersion in event-window log returns.
+\claimref{flagship_real_regression_s_consumption}
+\claimref{flagship_real_cross_section_table}
+
+Replacing the consumption-share with the seaborne-share definition gives $\hat\beta = +0.2719$ (WCR $p = 0.0078$, $t = +3.23$, $R^2 = 0.706$); the central-share midpoint definition gives $\hat\beta = +0.3324$ (WCR $p = 0.0075$, $t = +3.97$, $R^2 = 0.761$). All three definitions are sign-consistent, all reject the no-effect null at the 1\% level under the recommended restricted-null bootstrap, and all carry confidence intervals that exclude zero. The mechanical scaling of $\beta$ across definitions reflects the inverse relationship between exposure-share magnitudes and the slope they imply for a given $\Delta$log response: the seaborne shares are roughly 75\% larger than the consumption shares (35\% vs 20\% for Brent, 25\% vs 20\% for LNG), and the slope shrinks proportionally. The substantive question --- whether the cross-sectional dose-response holds at all --- is answered uniformly across the three definitions.
+\claimref{flagship_real_regression_s_seaborne}
+\claimref{flagship_real_regression_s_central}
+\claimref{flagship_real_definition_sensitivity}
+
+\begin{table}[ht]\centering
+\caption{Cross-sectional dose-response under three Hormuz-exposure share
+  definitions. $N = 9$ commodities. SE, $t$, and 95\% CI are from the
+  restricted-null wild-cluster bootstrap (Webb six-point weights,
+  $B = 10{,}000$, seed \texttt{20260501}); WCR $p$ is the restricted-null
+  bootstrap $p$-value, cross-checked against the \texttt{wildboottest}
+  package (Appendix~\ref{app:wcb}). The consumption-share definition is
+  the headline.}
+\label{tab:def-sensitivity}
+\begin{tabular}{lrrrcrr}
+\toprule
+Definition & $\hat\beta$ & SE$_{\text{wcb}}$ & $t_{\text{wcb}}$ & 95\% CI & WCR $p$ & $R^2$ \\
+\midrule
+Consumption (headline) & $+0.4074$ & $0.0692$ & $+5.24$ & $[+0.282,\,+0.534]$ & $0.0087$ & $0.806$ \\
+Seaborne               & $+0.2719$ & $0.0747$ & $+3.23$ & $[+0.147,\,+0.397]$ & $0.0078$ & $0.706$ \\
+Central                & $+0.3324$ & $0.0745$ & $+3.97$ & $[+0.207,\,+0.458]$ & $0.0075$ & $0.761$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\claimref{flagship_real_definition_sensitivity}
+
+Leave-one-out diagnostics confirm the cross-section is not driven by a single commodity. Dropping each commodity in turn under the consumption definition moves $\hat\beta$ across the range $[+0.349,\,+0.470]$, with the largest single-commodity influences being the TTF drop ($\Delta\beta = -14.3\%$) and the Brent drop ($\Delta\beta = +15.5\%$). No drop produces a sign flip; no drop exceeds the 25\% threshold we set ex ante as the bar for cross-sectional fragility. Recall from Section~\ref{sec:data-shares} that six of nine $s_c$ values are not anchored to commodity-specific primary-source figures; we stress-test that construction by perturbing five of them (WTI, diesel, wheat, iron-ore, and gold) by $\pm 50\%$ jointly and by zeroing out the two non-zero such shares (WTI and diesel) simultaneously. Under the worst-case zero-out, $\hat\beta = +0.332$ with $t = +3.58$ and $R^2 = 0.609$ (consumption definition); the cross-section still rejects no-effect at the 1\% level under the same restricted-null bootstrap.
+\claimref{flagship_real_flagged_swing}
+
+Figure~\ref{fig:doseresponse-consumption} shows the scatter. The high-exposure cluster (Brent, diesel, TTF Jun-26, JKM) carries log returns between $+15\%$ and $+42\%$; the zero-exposure cluster (Henry Hub, wheat, iron-ore, gold) sits within $\pm 2\%$ of the intercept; WTI at $s_c = 0.05$ falls between the two clusters. The fitted line is the OLS slope under the consumption definition; the confidence band is the percentile envelope of the bootstrap $\hat\beta$ distribution.
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_real_doseresponse_s_consumption.pdf}
+  \caption{Cross-sectional dose-response under $s_{\text{consumption}}$
+    (headline). Each point is one commodity; horizontal axis is
+    $s_c \cdot X_t$; vertical axis is event-window $\Delta \log P_c$
+    over 2026-03-02 through 2026-03-06 versus the last close on or
+    before 2026-02-27. Fitted OLS line with restricted-null
+    wild-cluster bootstrap 95\% confidence band.
+    \label{fig:doseresponse-consumption}}
+\end{figure}
+\claimref{flagship_real_doseresponse_figure_s_consumption}
+
+\subsection{Within-commodity gas placebo}
+\label{sec:res-gas}
+
+Within the natural-gas market, three benchmark prices differ in their Hormuz exposure: Henry Hub (U.S.\ domestic gas, no LNG seaborne exposure, $s_c = 0$ by construction); TTF (European hub, exposed to Hormuz LNG via the global LNG market, $s_c = 0.20$); and JKM (East-Asia delivered LNG, exposed via the Qatar-to-Asia corridor that runs through Hormuz, $s_c = 0.25$). Over the five-session event window the three event-window log returns are:
+\begin{quote}
+\begin{tabular}{ll}
+  Henry Hub: & $+0.07\%$ \\
+  TTF (Jun-26 roll-clean): & $+41.57\%$ \\
+  JKM (naive front-month, ROLL-UNVERIFIED): & $+34.14\%$
+\end{tabular}
+\end{quote}
+The differential between TTF and Henry Hub is $+41.50$ percentage points; between JKM and Henry Hub, $+34.07$ percentage points. The three series price the same physical commodity in the same currency over the same calendar window. Their event-window returns differ by a factor of more than five hundred, ranging from essentially zero at the zero-exposure leg to large double-digit percentages at the high-exposure legs. The differential cannot plausibly be attributed to global macro conditions: such conditions would move all three legs together. The dispersion lines up with the one variable in which the three legs differ --- their Hormuz exposure, as the cross-sectional dose-response of Section~\ref{sec:res-cross} measures it across all nine commodities.
+\claimref{flagship_real_gas_placebo_table}
+
+We do not read this three-way contrast as a standalone identification check, although our first pass did. One leg is not clean: the Henry Hub return reflects the structural segmentation of U.S. gas --- a landlocked, glut-priced benchmark that does not arbitrage with seaborne LNG at daily frequency and barely reacts to any global supply scare --- so the headline Henry-Hub-versus-LNG spread overstates the component a chokepoint reading can claim. The differential that survives excluding Henry Hub, TTF versus JKM, is directionally consistent with the chokepoint reading but we do not rest on it: JKM is roll-unverified in our panel (Section~\ref{sec:data-panel}), the gap is small relative to the unverified roll component, and Europe-versus-Asia demand cannot be separated from chokepoint exposure on one episode. The gas benchmarks earn their place in the evidence not here, as a standalone check, but in the cross-sectional dose-response of Section~\ref{sec:res-cross}, where Henry Hub sits at $s_c = 0$ and the two LNG benchmarks at $s_c = 0.20$ and $0.25$: their event-window moves are consistent with that exposure ordering. Because these three benchmarks are themselves among the nine points the cross-section regresses, they do not provide evidence for the ordering independent of it --- they are within-market texture that motivates the cross-section, not a second identification check standing outside it.
+
+The JKM leg carries an unavoidable caveat. No free fixed-month JKM contract was obtainable from any of the seven third-party feeds we probed (see Section~\ref{sec:data-panel}). The reported $+34.14\%$ is the event-window log return on the naive Yahoo \texttt{JKM=F} continuous front-month series, and may include three to five percentage points of unverified contract-roll injection by analogy with the TTF case for which the roll bias was measurable. Dropping JKM from the cross-sectional regression of Section~\ref{sec:res-cross} moves the headline $\hat\beta$ by $+7.4\%$ (from $+0.4074$ to $+0.4374$); the JKM contribution is not load-bearing for the cross-section. We retain the naive series with an explicit ROLL-UNVERIFIED caveat throughout.
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.7\textwidth]{fig_real_gas_placebo.pdf}
+  \caption{Within-commodity gas placebo. Event-window
+    $\Delta \log P$ for Henry Hub ($s_c = 0$), TTF Jun-2026
+    roll-clean ($s_c = 0.20$), and JKM naive front-month
+    (ROLL-UNVERIFIED, $s_c = 0.25$). Same physical commodity, same
+    currency, same window; the dispersion lines up with the three
+    benchmarks' differing Hormuz exposure as the cross-section of
+    Section~\ref{sec:res-cross} measures it --- within-market texture,
+    not a standalone identification check.
+    \label{fig:gas-placebo}}
+\end{figure}
+\claimref{flagship_real_gas_placebo_figure}
+
+\subsection{Term-structure / convenience-yield evidence}
+\label{sec:res-curve}
+
+The cross-sectional spot-price evidence has a curve-level counterpart. We compute three crude-and-gas futures-curve spreads daily from 2025-12-02 through 2026-05-04: Brent M1$-$M3 (front-month \texttt{BZ=F} minus Jul-2026 \texttt{BZN26.NYM}); WTI M1$-$M3 (\texttt{CL=F} minus \texttt{CLN26.NYM}); and TTF M3$-$M4 (\texttt{TTFM26.NYM} minus \texttt{TTFN26.NYM}). The convention throughout is front-minus-deferred, so positive spreads denote backwardation. The Brent spread sits at $+\$0.87$/bbl on 2026-02-27 (the pre-anchor date), peaks at $+\$10.01$/bbl on 2026-03-09 (the peak deferred-discount of the entire series), partially reverses to $+\$5.27$/bbl on 2026-03-11 (the IEA 400 mb release announcement day), and re-strengthens to $+\$7-8$/bbl through 2026-03-12 and 2026-03-13. The peak-versus-pre change is $+\$9.14$/bbl; the release-day reversal is $-\$4.74$/bbl from peak. This is the curve-level mechanic predicted under the inventory-demand framework of \citet{alquist_kilian_2010_jae}: a physical-supply constraint that tightens the spot market relative to deferred contracts shows up as a deepening of front-end backwardation, and a credible inventory release partially relaxes it.
+\claimref{flagship_phase4_term_structure_event_study}
+
+The WTI M1$-$M3 spread follows the same qualitative pattern at larger dollar magnitudes: $+\$0.84$ on 2026-02-27, $+\$12.52$ at peak, $+\$6.21$ on release day; peak-vs-pre $+\$11.68$/bbl, release-day reversal $-\$6.31$/bbl from peak. The dollar magnitude exceeds Brent's despite WTI's much smaller Hormuz exposure ($s_{\text{consumption,WTI}} = 0.05$ versus $0.20$ for Brent) for a reason that has nothing to do with the chokepoint shock: the Cushing delivery point experienced a distinct logistical premium through Q1 2026, with the Brent-WTI spread widening from approximately $\$4$/bbl in early January to a peak of $\$25$/bbl on 2026-03-31 \citep{eia_brent_wti_q1_2026}. The WTI curve response reflects this U.S.-domestic premium layered on top of the global Hormuz response. The cross-sectional spot regression in Section~\ref{sec:res-cross} captures the WTI spot response correctly via its low exposure share; the curve response simply cannot be cleanly decomposed at the dollar level into the two underlying drivers. We document this as a known limitation of the term-structure evidence and return to it in the structural section.
+\claimref{flagship_phase4_term_structure_dose_response}
+
+TTF M3$-$M4 moves directionally with the crude curves at smaller absolute magnitude: $+\$0.215$ pre, $+\$1.086$ at peak, $+\$0.593$ on release day; peak-vs-pre $+\$0.871$, release-day reversal $-\$0.493$ from peak. The smaller absolute scale reflects in part the adjacent-month construction (M3$-$M4 versus M1$-$M3 for the crudes) and in part the relative pre-shock convenience-yield level. The directional consistency across all three commodities --- intensifying backwardation at closure, partial reversal at the inventory release, re-strengthening over the days that follow --- is the qualitative pattern the framework predicts.
+
+The post-release re-strengthening admits one structural observation: it is consistent with markets pricing the 400 mb release as temporary relief rather than as resolution of the disruption, which would have produced sustained spread compression.\footnote{We make no policy-evaluation claim. The fact that the spread did not stay compressed beyond a single trading day is what the data shows; whether that fact constitutes evidence about the appropriate scale of strategic-reserve action is a question of standards and counterfactuals we do not take up.}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.9\textwidth]{fig_phase4_term_structure.pdf}
+  \caption{Term-structure event study. Brent M1$-$M3 (front minus
+    deferred), WTI M1$-$M3, TTF M3$-$M4 daily spreads, 2025-12-02 to
+    2026-05-04. Vertical dashed line: 2026-02-28 closure;
+    vertical dotted line: 2026-03-11 IEA 400 mb emergency release.
+    \label{fig:term-structure}}
+\end{figure}
+\claimref{flagship_phase4_term_structure_figure}
+
+\subsection{The gold non-result}
+\label{sec:res-gold}
+
+Over the five-session event window, COMEX gold's log return is $-1.62\%$. Computing the parallel cumulative return over the full month of March from our committed gold series gives $-11.14\%$ (pre-anchor close $\$5230.50$; last March close $\$4647.60$). The market commentary that emerged in the weeks after the closure took the negative March return as a puzzle: a major geopolitical event triggering a depreciation in the asset class traditionally identified with the safe-haven channel.
+\claimref{flagship_gold_daily}
+\claimref{flagship_real_cross_section_table}
+
+We argue in this paper that the gold response is informative about which channels of the Hormuz shock are active across the broader cross-section, and we propose a three-channel decomposition of the gold price within which to read the data. The decomposition supports two qualitatively different levels of claim that the prose below holds carefully apart. The first is a \emph{constraint} the cross-commodity data imposes on the joint behaviour of channels across asset classes: the differentiated cross-commodity pattern rules out a class of single-channel readings that single-asset analysis of gold could not refute. The second is the \emph{relative weight} of the three channels within the gold response specifically. That second question is an identification problem the cross-commodity data cannot solve, and we are explicit about not claiming an answer to it; what the data does answer is the cross-section-imposed constraint, and we are explicit about claiming that.
+
+The first channel is the \emph{safe-haven} channel familiar from the literature on gold and geopolitical-risk premia. Under this channel a geopolitical event raises the geopolitical risk premium on equities and other risk assets; gold absorbs precautionary demand and appreciates. This channel predicts gold up; the data shows gold down. The simple safe-haven account is not consistent with the observed direction.
+
+The second channel is the \emph{physical-supply} channel that drives the high-exposure commodities in our cross-section. Gold is not Hormuz-transited at any material physical scale: the United Arab Emirates serves as a gold trading hub but is not a physical-flow chokepoint for the metal in the way Hormuz is for crude or LNG. Under the physical-supply channel the predicted gold response is approximately zero --- the channel does not act on assets it does not route. This channel correctly predicts the absence of a positive Hormuz-supply-shock contribution to gold, but it does not explain the observed depreciation.
+
+The third channel is what \citet{morgan_stanley_gower_gold_2026} call the real-rates-via-energy-shock channel, and it is the channel that predicts the observed sign. The Hormuz closure raised the expected path of energy prices, which feeds into inflation expectations and the expected path of the policy rate via the central-bank reaction function. Higher expected real rates depress gold via the standard real-rate-gold-price relationship. Gower writes that ``[g]old's sensitivity to monetary policy has taken over as the key price driver,'' attributing the failure of the safe-haven channel in this event specifically to its dominance by the monetary-policy-response channel.
+
+The cross-commodity evidence joins gold's response to the rest of the cross-section in a way that imposes a structural constraint on the joint behaviour of channels. The high-Hormuz-exposure cluster (Brent, diesel, TTF, JKM) moves up; the zero-Hormuz-exposure cluster operates differently across two sub-clusters: wheat, iron-ore, and Henry Hub stay near zero, while gold moves down. A geopolitical-risk channel that operated uniformly across asset classes would predict the same direction of response across these clusters --- risk assets down, gold up, against a common geopolitical-risk premium --- which is inconsistent with the differentiated cross-section we observe. The differentiated pattern therefore rules out a pure single-channel reading of the form ``Hormuz is a geopolitical-risk event and the cross-section reflects the geopolitical-risk premium uniformly,'' and this is a constraint single-asset analysis of gold cannot impose. What remains within the gold response is a multi-channel composition in which a physical-supply channel does not act on the metal through the cross-sectional $s_c$-indexed mechanism (gold is not Hormuz-routed; $s_{\text{consumption,gold}} = 0$ by construction), while a real-rates-via-energy-shock channel of the kind \citet{morgan_stanley_gower_gold_2026} describe predicts the observed direction. The relative weight of the physical-supply and real-rates channels within the gold response specifically --- gold mining and refining are energy-intensive; an oil-shock cost-channel into gold is a candidate within-gold mechanism this paper does not measure --- remains separately unidentified by our data, and we do not claim a decomposition. The framework we propose is consistent with the cross-section, identifies the cross-commodity constraint above, and leaves the within-gold relative-weight question for a structural exercise we name in Section~\ref{sec:disc-limits}.
+\claimref{flagship_gold_three_channel_mechanism}
+
+The gold non-result invites a sharper question: did \emph{any} canonical safe-haven asset behave as a safe haven during the Hormuz shock? Gold is one of the two assets most identified with safe-haven flight; the other is the Japanese yen. The yen's safe-haven standing is a documented prior in the currency literature: \citet{ranaldo_soderlind_2010} establish that ``the Swiss franc and Japanese yen appreciate against the US dollar when US stock prices decrease,'' and \citet{habib_stracca_2012} find that currencies of large, less financially open economies hedge global risk-aversion shocks. A geopolitical risk-off impulse should therefore appreciate the yen against the dollar. Over the same event window we use for the commodity panel (2026-03-02 to 2026-03-06 mean versus the $\leq$2026-02-27 pre-anchor), the yen instead \emph{depreciated} against the dollar by $0.91\%$. This is against the safe-haven prediction, and in the direction the net-oil-import channel predicts for Japan, a roughly 97\%-oil-import-reliant economy: an energy-price shock is a terms-of-trade loss that weighs on the importer's currency.
+\claimref{flagship_fx_placebo_event_window}
+
+Two further currencies frame the yen result without carrying it. The euro also depreciated against the dollar over the window ($1.70\%$); the eurozone is a $96.6\%$ oil importer, so the direction is consistent with the same channel. We do not read the euro move as a dose-response magnitude, however: the euro depreciated \emph{more} than the yen despite the two economies' broadly similar oil-import dependence, a discrepancy we attribute to contemporaneous ECB--BoJ monetary-policy differentials rather than to differential Hormuz exposure. The Canadian dollar is the honest complication. Canada is a net oil exporter, and the terms-of-trade logic predicts the exporter's currency should \emph{appreciate} when oil rises; the Canadian dollar was instead essentially flat ($0.23\%$ dollar appreciation against it). The most plausible reading is that two channels offset: the petro-currency terms-of-trade lift (Canadian dollar up) against the risk-currency depreciation beta that commodity currencies carry in a global risk-off episode (Canadian dollar down), netting to approximately flat. The exporter prediction is not borne out for the Canadian dollar, and the single-event data cannot disentangle the two offsetting channels --- a structural limitation we state rather than absorb.
+
+The load-bearing claim is narrow and we hold it precisely. The two assets most identified with safe-haven flight --- gold and the yen --- both moved against the safe-haven prediction during the Hormuz shock. Whether they did so through a common channel (the energy-shock-via-real-rates mechanism of this section operating on both) or through distinct channels is not separately identified here; what the joint pattern establishes is that the safe-haven prior fails for both canonical safe-haven assets, reinforcing the reading that the cross-asset response to the Hormuz closure is not a uniform geopolitical-risk premium. We do not claim the gold and yen responses are independent corroboration: a common real-rates channel acting on both is fully consistent with what we observe, and the data does not separate it from a two-channel account --- the same identification limit Section~\ref{sec:disc-limits} states for the within-gold decomposition.
+\claimref{flagship_fx_safe_haven_refutation}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.85\textwidth]{fig_fx_placebo.pdf}
+  \caption{The dollar's value against the Canadian dollar, euro, and yen
+    around the Hormuz closure, indexed to 100 at the 2026-02-27
+    pre-anchor (top); a rising line is dollar appreciation, i.e.\ that
+    currency depreciating. Vertical lines mark the 2026-02-28 closure
+    and the 2026-03-11 IEA emergency-release announcement. The lower
+    panel pairs each currency's event-window move with its verified
+    net-oil-import exposure class. The exhibit supports the safe-haven
+    refutation of Section~\ref{sec:res-gold} --- the yen and euro
+    depreciated against the dollar over the event window, the yen
+    against its safe-haven prior; the Canadian dollar was approximately
+    flat, an exporter response blunted by the offsetting petro-currency
+    and risk-currency channels discussed in the text. It is \emph{not}
+    a clean exposure-ordered dose-response and is not read as one: the
+    euro depreciated more than the yen despite similar exposure, and
+    the Canadian dollar's sign does not flip to appreciation. Rendered
+    from committed FRED daily series.
+    \label{fig:fx-safe-haven}}
+\end{figure}
+\claimref{flagship_fx_placebo_figure}

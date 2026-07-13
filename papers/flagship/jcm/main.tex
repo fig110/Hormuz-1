@@ -1,0 +1,94 @@
+%% ============================================================
+%% Pricing a Chokepoint: Commodity Price Responses to the 2026
+%% Strait of Hormuz Closure
+%% JCM (Journal of Commodity Markets, Elsevier) submission format.
+%%
+%% This is a FORMATTING COPY of papers/flagship/latex/ (which stays the
+%% committed source of the honest-scope build). Section prose is copied
+%% VERBATIM into sections/ (byte-identical); only the document class,
+%% front matter, bibliography style, DAS, and highlights are new. NO
+%% result, number, or claim is altered.
+%%
+%% Compile (needs a TeX distribution with elsarticle, e.g. Overleaf):
+%%   pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% Highlights are in the separate Elsevier file highlights.tex.
+%% ============================================================
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+% ---- submission-mode toggle (matches the committed build): claimref/todo empty
+\newtoggle{draftmode}
+%\toggletrue{draftmode}   % uncomment to show \claimref catalog annotations
+\newcommand{\claimrefdraft}[1]{\textcolor{blue!60!black}{\small[\texttt{\detokenize{#1}}]}}
+\newcommand{\claimrefempty}[1]{}
+\iftoggle{draftmode}{\let\claimref\claimrefdraft}{\let\claimref\claimrefempty}
+\newcommand{\todoinline}[1]{\textcolor{orange!70!black}{\textbf{[TODO: #1]}}}
+\newcommand{\todonone}[1]{}
+\iftoggle{draftmode}{\let\todo\todoinline}{\let\todo\todonone}
+\newcommand{\tableplaceholder}[2]{}
+
+\journal{Journal of Commodity Markets}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Pricing a Chokepoint: Commodity Price Responses to the\\
+2026 Strait of Hormuz Closure}
+
+\author[iau]{Mohammadreza Talimkhani}
+\ead{mr.talimkhani@gmail.com}
+\author[sharif]{Ali Rostami}
+\ead{ali.roustami@researcher.sharif.edu}
+\author[sharif]{Hamidreza Rabiee}
+\ead{rabiee@sharif.edu}
+%% PI ITEM: designate ONE corresponding author per JCM policy by adding
+%% \corref{cor1} to the chosen \author and uncommenting the \cortext line.
+%% The agent did NOT set this (PI decision).
+% \cortext[cor1]{Corresponding author.}
+
+\affiliation[iau]{organization={Department of Economics, Islamic Azad University of Karaj},
+  country={Iran}}
+\affiliation[sharif]{organization={Department of Computer Engineering, Sharif University of Technology},
+  country={Iran}}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{keyword}
+maritime chokepoints \sep oil supply shocks \sep commodity price dynamics \sep
+cross-sectional dose-response \sep event study \sep convenience yield \sep
+Strait of Hormuz
+\end{keyword}
+
+%% JEL classification (proposed for PI approval): G13, G14, Q41, F14
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/identification}
+\input{sections/results}
+\input{sections/structural}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\section*{Data availability}
+\input{das}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\appendix
+\input{appendix}
+
+\end{document}

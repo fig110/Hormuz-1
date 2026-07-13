@@ -1,0 +1,17 @@
+commodity,object,value,s_consumption,X_t_event,regressor_s_times_X,source_artifact_id
+brent,spot_dlog_event,0.1787866193051957,0.2,3.483418504304518,0.6966837008609037,flagship_real_cross_section_table
+wti,spot_dlog_event,0.1573202545885374,0.05,3.483418504304518,0.17417092521522592,flagship_real_cross_section_table
+diesel,spot_dlog_event,0.2241854506419226,0.1,3.483418504304518,0.34834185043045185,flagship_real_cross_section_table
+henry_hub,spot_dlog_event,0.0006686727096356,0.0,3.483418504304518,0.0,flagship_real_cross_section_table
+ttf_jun26,spot_dlog_event,0.415658398831999,0.2,3.483418504304518,0.6966837008609037,flagship_real_cross_section_table
+jkm,spot_dlog_event,0.3413884971041513,0.25,3.483418504304518,0.8708546260761295,flagship_real_cross_section_table
+cbot_wheat,spot_dlog_event,-0.0166279678474236,0.0,3.483418504304518,0.0,flagship_real_cross_section_table
+iron_ore,spot_dlog_event,0.0139144738917783,0.0,3.483418504304518,0.0,flagship_real_cross_section_table
+gold,spot_dlog_event,-0.0161550329978608,0.0,3.483418504304518,0.0,flagship_real_cross_section_table
+brent,spread_delta_peak_vs_pre,9.139999389648438,0.2,3.483418504304518,0.6966837008609037,flagship_phase4_term_structure_event_study
+wti,spread_delta_peak_vs_pre,11.68000030517578,0.05,3.483418504304518,0.17417092521522592,flagship_phase4_term_structure_event_study
+ttf,spread_delta_peak_vs_pre,0.871002197265625,0.2,3.483418504304518,0.6966837008609037,flagship_phase4_term_structure_event_study
+cross_section_headline,beta_empirical_s_consumption,0.4074,,3.483418504304518,,flagship_real_regression_s_consumption
+cross_section_headline,beta_se_wild_s_consumption,0.0692,,3.483418504304518,,flagship_real_regression_s_consumption
+cross_section_headline,beta_95ci_lo_s_consumption,0.2817,,3.483418504304518,,flagship_real_regression_s_consumption
+cross_section_headline,beta_95ci_hi_s_consumption,0.534,,3.483418504304518,,flagship_real_regression_s_consumption

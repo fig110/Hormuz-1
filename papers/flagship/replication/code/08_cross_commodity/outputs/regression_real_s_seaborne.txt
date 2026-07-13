@@ -1,0 +1,15 @@
+REAL Phase 3 — share definition = s_seaborne
+============================================================
+Δlog P_c ~ α + β · (s_c · X_t),   X_t = 3.4834
+J clusters (commodities) = 9;  bootstrap B = 10000;  seed = 20260501
+Weights: Webb (2014) six-point; framework: CGM (2008).
+
+β        = +0.2719
+α        = +0.0181
+SE_wild  = 0.0747
+t_wild   = +3.235
+p_wild   = 0.0375
+95%CI    = [+0.1467, +0.3966]
+SE_clust = 0.0840  (CR1 cluster-robust observed)
+R²       = 0.7064
+N        = 9
