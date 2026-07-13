@@ -1,0 +1,20 @@
+REVIEWER GATE III — Task 4: consumption-share sharpness, leave-one-out
+======================================================================
+BASELINE full-9: continuous s_consumption RI p = 0.0013, binary RI p = 0.0079, ratio = 6.00x sharper
+
+      dropped  n  continuous_ri_p  binary_ri_p  continuous_sharper  sharper_ratio_binary_over_cont
+(none) full-9  9           0.0013       0.0079                True                          6.0000
+        brent  8           0.0018       0.0286                True                         16.0000
+          wti  8           0.0048       0.0286                True                          6.0000
+       diesel  8           0.0036       0.0286                True                          8.0000
+    henry_hub  8           0.0060       0.0179                True                          3.0000
+    ttf_jun26  8           0.0018       0.0286                True                         16.0000
+          jkm  8           0.0036       0.0286                True                          8.0000
+   cbot_wheat  8           0.0060       0.0179                True                          3.0000
+     iron_ore  8           0.0060       0.0179                True                          3.0000
+         gold  8           0.0060       0.0179                True                          3.0000
+
+======================================================================
+Continuous stays strictly sharper than binary under 9/9 leave-one-out drops.
+Largest continuous RI p (least sharp) when dropping: henry_hub (continuous p = 0.0060 vs binary 0.0179).
+READ: sharpness is LOO-robust -> the rewrite may mention mild gradient evidence (with the within-energy-null caveat).

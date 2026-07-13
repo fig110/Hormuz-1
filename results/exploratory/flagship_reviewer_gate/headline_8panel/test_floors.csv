@@ -1,0 +1,4 @@
+test,statistic,sidedness,tie_rule,n,k_exposed,n_partitions,comb_check,beta_obs,n_at_least_as_extreme,observed_p_two_sided,min_attainable_p,floor_fraction,observed_equals_floor,observed_is_most_extreme
+binary_9panel,mean-difference (exposed - unexposed Δlog),two-sided (|beta_perm| >= |beta_obs|),>= with 1e-12 abs tol; exact ties counted as-extreme,9,5,126,126,0.2680178076553289,1,0.007936507936507936,0.007936507936507936,1/126,True,True
+binary_8panel_no_jkm,mean-difference (exposed - unexposed Δlog),two-sided (|beta_perm| >= |beta_obs|),>= with 1e-12 abs tol; exact ties counted as-extreme,8,4,70,70,0.2485376444028813,2,0.02857142857142857,0.02857142857142857,2/70,True,True
+binary_spot7,mean-difference (exposed - unexposed Δlog),two-sided (|beta_perm| >= |beta_obs|),>= with 1e-12 abs tol; exact ties counted as-extreme,7,3,35,35,0.19131407173951953,1,0.02857142857142857,0.02857142857142857,1/35,True,True

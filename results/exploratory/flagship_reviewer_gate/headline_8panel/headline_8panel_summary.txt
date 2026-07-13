@@ -1,0 +1,13 @@
+REVIEWER GATE III — Task 2: JKM-free 8-commodity headline numeric base
+======================================================================
+X_t = 3.483419;  panel (n=8, JKM dropped): ['brent', 'wti', 'diesel', 'henry_hub', 'ttf_jun26', 'cbot_wheat', 'iron_ore', 'gold']
+
+Cross-section + share-RI + WCB, per definition:
+   definition   beta     r2  share_ri_p_two_sided  p_wild  se_wild  t_wild  ci_lo_wild  ci_hi_wild  n
+s_consumption 0.4374 0.7657                0.0036  0.3164   0.1199  3.1779      0.2364      0.6403  8
+   s_seaborne 0.2561 0.6419                0.0149  0.4670   0.0948  2.3536      0.0987      0.4148  8
+    s_central 0.3280 0.6982                0.0101  0.4734   0.1115  2.5627      0.1429      0.5154  8
+
+Binary exposed/unexposed RI (4 exposed = Brent/WTI/diesel/TTF, 4 unexposed):
+  β(mean-diff) = +0.2485   exact two-sided p = 0.0286   partitions = 70 (C(8,4))
+  floor p = 0.0286 (= 2/70);  observed is most-extreme partition: True;  observed==floor: True

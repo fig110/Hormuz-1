@@ -1,0 +1,40 @@
+REVIEWER GATE III — Task 3: exact-test spec & p-value floors
+==================================================================
+
+--- binary_9panel ---
+  statistic        : mean-difference (exposed - unexposed Δlog)
+  sidedness        : two-sided (|beta_perm| >= |beta_obs|)
+  tie-handling     : >= with 1e-12 abs tol; exact ties counted as-extreme
+  partitions       : C(9,5) = 126 (check 126)
+  β_obs            : +0.26802
+  # >= as extreme  : 1
+  observed p (2s)  : 0.00794 (= 1/126)
+  min attainable p : 0.00794 (= 1/126)
+  observed==floor  : True   most-extreme split: True
+
+--- binary_8panel_no_jkm ---
+  statistic        : mean-difference (exposed - unexposed Δlog)
+  sidedness        : two-sided (|beta_perm| >= |beta_obs|)
+  tie-handling     : >= with 1e-12 abs tol; exact ties counted as-extreme
+  partitions       : C(8,4) = 70 (check 70)
+  β_obs            : +0.24854
+  # >= as extreme  : 2
+  observed p (2s)  : 0.02857 (= 2/70)
+  min attainable p : 0.02857 (= 2/70)
+  observed==floor  : True   most-extreme split: True
+
+--- binary_spot7 ---
+  statistic        : mean-difference (exposed - unexposed Δlog)
+  sidedness        : two-sided (|beta_perm| >= |beta_obs|)
+  tie-handling     : >= with 1e-12 abs tol; exact ties counted as-extreme
+  partitions       : C(7,3) = 35 (check 35)
+  β_obs            : +0.19131
+  # >= as extreme  : 1
+  observed p (2s)  : 0.02857 (= 1/35)
+  min attainable p : 0.02857 (= 1/35)
+  observed==floor  : True   most-extreme split: True
+
+==================================================================
+CLAIM CHECK — 9-panel binary two-sided p = 1/126: VERIFIED
+  1/126 = 0.007937; observed = 0.007937; exactly one partition (the observed) is as extreme (asymmetric 5-vs-4 split, so the mirror is strictly less extreme).
+Note on floors: balanced splits (8-panel 4v4) have complementation symmetry -> every |β| occurs in pairs -> floor = 2/70. Unbalanced splits (9-panel 5v4, spot 3v4) can reach 1/C when the observed is uniquely most extreme.
