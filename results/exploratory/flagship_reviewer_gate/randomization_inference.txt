@@ -1,0 +1,27 @@
+REVIEWER GATE — Task 2: exact randomization inference, full panel (N=9)
+======================================================================
+X_t = 3.483419;  permutations enumerated = 362,880 (= 9!)
+RI: permute s_c across the 9 commodities, re-estimate β, locate observed β.
+
+--- s_consumption ---
+  β_obs = +0.4074
+  exact RI p (two-sided) = 0.0013   RI p (one-sided) = 0.0013
+  committed WCB p = 0.0000   committed WCR-audit p = 0.0087
+  RI vs WCR at 10%: agree
+
+--- s_seaborne ---
+  β_obs = +0.2719
+  exact RI p (two-sided) = 0.0085   RI p (one-sided) = 0.0047
+  committed WCB p = 0.0375   committed WCR-audit p = 0.0078
+  RI vs WCR at 10%: agree
+
+--- s_central ---
+  β_obs = +0.3324
+  exact RI p (two-sided) = 0.0033   RI p (one-sided) = 0.0026
+  committed WCB p = 0.0000   committed WCR-audit p = 0.0075
+  RI vs WCR at 10%: agree
+
+======================================================================
+SUMMARY: full-panel β has RI two-sided p <= 0.10 under 3/3 definitions.
+Note: at N=9 the finest achievable two-sided p is bounded by the number of
+distinct permutation outcomes; ties in s_c (four zeros) coarsen the grid.
