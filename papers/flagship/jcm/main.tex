@@ -47,14 +47,15 @@
 
 \author[iau]{Mohammadreza Talimkhani}
 \ead{mr.talimkhani@gmail.com}
-\author[sharif]{Ali Rostami}
+\author[sharif]{Ali Rostami\corref{cor1}}
 \ead{ali.roustami@researcher.sharif.edu}
-\author[sharif]{Hamidreza Rabiee}
+\author[sharif]{Hamidreza Rabiee\corref{cor1}}
 \ead{rabiee@sharif.edu}
-%% PI ITEM: designate ONE corresponding author per JCM policy by adding
-%% \corref{cor1} to the chosen \author and uncommenting the \cortext line.
-%% The agent did NOT set this (PI decision).
-% \cortext[cor1]{Corresponding author.}
+%% PI RULING (this session): BOTH Rostami and Rabiee designated co-corresponding.
+%% NOTE: confirm the JCM submission system permits co-corresponding authors;
+%% some Elsevier journals accept only one. If restricted to one, drop the
+%% \corref{cor1} from the author not chosen.
+\cortext[cor1]{Corresponding author.}
 
 \affiliation[iau]{organization={Department of Economics, Islamic Azad University of Karaj},
   country={Iran}}
@@ -66,12 +67,12 @@
 \end{abstract}
 
 \begin{keyword}
-maritime chokepoints \sep oil supply shocks \sep commodity price dynamics \sep
-cross-sectional dose-response \sep event study \sep convenience yield \sep
-Strait of Hormuz
+Maritime chokepoints \sep Strait of Hormuz \sep Commodity price responses \sep
+Shift-share identification \sep AIS shipping data \sep Convenience yield \sep
+Wild-cluster bootstrap
 \end{keyword}
 
-%% JEL classification (proposed for PI approval): G13, G14, Q41, F14
+%% JEL classification (PI ruling): Q02, G13, G14, Q41, F14
 \end{frontmatter}
 
 \input{sections/introduction}
@@ -84,6 +85,12 @@ Strait of Hormuz
 
 \section*{Data availability}
 \input{das}
+
+\section*{Declaration of generative AI in scientific writing}
+During the preparation of this work the authors used Claude (Anthropic) to assist
+with drafting, editing, code implementation, and analysis. The authors reviewed and
+edited the content as needed and take full responsibility for the content of the
+publication.
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}
