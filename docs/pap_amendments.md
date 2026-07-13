@@ -1419,3 +1419,68 @@ None. Both changes are documented in commit history through
 Sessions 7.6–7.9; this entry consolidates them in the amendments
 ledger so the PAP-amendments record is complete on its own without
 the reader needing to walk the commit log.
+
+---
+
+## Amendment 12 — JKM-free 8-commodity headline (referee-requested); 9-panel retained as pre-specified appendix spec — 2026-07-13T00:00:00Z
+
+**PAP sections affected:** flagship cross-sectional specification (the pre-specified
+$N=9$ daily-commodity panel for the Hormuz event-study cross-section).
+
+### 12.1 The deviation (stated plainly)
+
+The pre-specified and locked flagship cross-section is the **nine-commodity daily
+panel** (Brent, WTI, diesel, Henry Hub, TTF, JKM, wheat, iron ore, gold). At referee
+request, the **headline** is moved to an **eight-commodity panel that drops JKM**;
+the nine-commodity panel is retained, unchanged, as the appendix specification.
+
+This is a **post-PAP AMENDMENT, not a PAP match.** No artifact using the 8-panel
+headline was promoted to `results/frozen/` before this entry was written. The
+promotion of `results/frozen/flagship_headline_8panel/` carries `pap_version:
+amendment-12` (not `pap-v1.0`) in its lineage.
+
+### 12.2 Rationale / what was learned
+
+JKM enters the panel as a naive Yahoo continuous front-month series flagged
+ROLL-UNVERIFIED throughout (no free fixed-month JKM contract was obtainable from any
+probed feed). A referee asked that the roll-dirty series not sit in the headline.
+The committed leave-one-out shows dropping JKM moves the continuous consumption-share
+$\hat\beta$ from $+0.4074$ to $+0.4374$ (a $+7.4\%$ swing, no sign flip, well inside
+the ex-ante 25\% fragility bar): the JKM contribution is not load-bearing, so dropping
+it costs nothing and removes the one series a referee could challenge on data quality.
+
+### 12.3 What is now narrower / what survives
+
+- **Headline (8-panel):** exposed-vs-unexposed binary contrast, exact randomization
+  inference $p = 0.0286$ (the floor $= 2/70$); cross-section $\hat\beta =
+  0.4374/0.2561/0.3280$ (consumption/seaborne/central), $R^2 = 0.766/0.642/0.698$;
+  restricted-null WCR $p = 0.0139/0.0141/0.0137$.
+- **Pre-specified 9-panel (appendix, unchanged):** binary contrast exact $p = 0.0079$
+  (the floor $= 1/126$); the pre-specified result **survives** — it is reported in the
+  appendix and is more, not less, significant than the headline.
+- **Optics (honest):** the headline uses the *more conservative* JKM-free subset; the
+  pre-specified spec survives in the appendix. The amendment narrows the headline claim
+  and strengthens its data-quality footing.
+
+### 12.4 Inference handling (resolved by the N=8 WCB diagnosis)
+
+The headline inference is the **exact permutation test**. The restricted-null WCR is
+kept as bootstrap corroboration (stable at $N=8$, externally confirmed via
+`wildboottest` to $<0.001$, consistent with the 9-panel WCR). The **unrestricted WCU**
+is dropped (its $0.0\to0.47$ swing at $N=8$ is genuine small-$G$ fat-tail behavior,
+reproduced by the external package — documented in one sentence in the paper, no WCU
+number in the headline). See `results/exploratory/flagship_reviewer_gate/headline_8panel/`.
+
+### 12.5 Supersession
+
+None. The 9-panel specification is not superseded; it is relocated to the appendix and
+retained verbatim. Appendix C (the wild-cluster audit) audits the 9-panel inference,
+which is now the appendix spec — its 9-panel numbers are correct in that context.
+
+### 12.6 Acceptance contract
+
+The rewrite points every headline number at `results/frozen/flagship_headline_8panel/`;
+the appendix points 9-panel numbers at the committed 9-panel artifacts. The structural
+calibration ($\theta, \eta_S$) reproduces the 9-panel $\hat\beta = 0.4074$ and is
+labeled explicitly "calibrated to the pre-specified 9-panel specification (see
+appendix)."
