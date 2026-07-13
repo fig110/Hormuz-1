@@ -60,5 +60,8 @@ downstream step reads the provided Xₜ parquet.
   it and shows β moves only ~7.4% when JKM is dropped.
 - Yahoo vendor series are gratis-not-libre — re-fetch from Yahoo to refresh; FRED
   series are public domain.
-- A digit-exact FRED re-pull and a major-version (numpy 1.x) reproduction run are
-  the remaining PI-side confirmations (see the paper's REPLICATION_REPORT.md).
+- **Digit-exact FRED re-pull: CONFIRMED 2026-07-13** — all seven FRED-sourced
+  series (Brent, WTI, diesel, Henry Hub; CAD/EUR/JPY) reproduced digit-exact from
+  the keyed FRED API against the committed values (script
+  `code/scripts/verify_fred_repull.py`; see PROVENANCE.md). A major-version
+  (numpy 1.x) reproduction run remains the one outstanding PI-side confirmation.

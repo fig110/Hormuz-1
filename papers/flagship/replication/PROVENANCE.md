@@ -52,3 +52,28 @@ citation for each value is in that file's `basis` column and Section 2 of the pa
 - Yahoo vendor feeds are **gratis-not-libre**: redistribution is restricted;
   replicators re-fetch from Yahoo themselves. FRED series are public domain.
 - All hashes: `MANIFEST.tsv`.
+
+## Digit-exact FRED re-pull — CONFIRMED 2026-07-13
+
+Every FRED-sourced series was re-pulled from the keyed FRED API
+(`api.stlouisfed.org/fred/series/observations`) on **2026-07-13** and compared
+digit-exact against the committed values, applying the paper's event-window logic
+(pre-anchor = last close ≤ 2026-02-27; event mean = mean close 2026-03-02..03-06).
+Verification script: `code/scripts/verify_fred_repull.py` (API key read from env,
+never stored). **Result: ALL MATCH** — every pre-anchor level, every individual
+event-window observation, every 5-session event mean, and every `dlog` reproduced
+to full stored precision.
+
+| FRED series | Paper role | pre-anchor | event mean | verdict |
+|---|---|---|---|---|
+| DCOILBRENTEU | Brent (Δlog +0.17879 ≈ +17.9%) | 71.32 | 85.282 | MATCH |
+| DCOILWTICO | WTI (Δlog +0.15732) | 66.96 | 78.368 | MATCH |
+| DDFUELNYH | Diesel NYH (Δlog +0.22419) | 2.686 | 3.361 | MATCH |
+| DHHNGSP | Henry Hub (Δlog +0.00067, ~zero) | 2.99 | 2.992 | MATCH |
+| DEXCAUS | CAD/USD (FX placebo) | 1.3632 | 1.3664 | MATCH |
+| DEXUSEU | USD/EUR (FX placebo) | 1.1822 | 1.16246 | MATCH |
+| DEXJPUS | JPY/USD (FX placebo) | 156.05 | 157.464 | MATCH |
+
+Out of scope for a FRED re-pull (documented above): TTF, JKM, wheat, iron ore, and
+**gold** are Yahoo-sourced; **r = 4.30%/y** in the structural calibration is a
+literature constant (`code/09_structural/model.py`), not a FRED series.
