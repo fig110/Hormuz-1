@@ -3,8 +3,13 @@
 ## 0. Install
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install pandas numpy pyarrow matplotlib
+pip install pandas numpy pyarrow matplotlib pyyaml wildboottest
 ```
+`pyyaml` is required for every run (the scripts import `code/utils/lineage.py`,
+which uses it for artifact headers). `wildboottest` is required only to populate
+the external WCR cross-check columns (`t_wildboottest`/`p_wildboottest`) in
+`audit_wild_cluster_real.csv`; without it those two columns write empty and the
+rest of the run is unaffected. `wildboottest` pulls its own numba/statsmodels deps.
 Python ≥ 3.10. Last reproduced byte-identically on numpy 2.4.x / pandas 3.0.x
 (and on a fresh venv at numpy 2.4.6 / pandas 3.0.3), and — across a major-version
 delta — on numpy 1.26.4 / pandas 1.5.3 / python 3.11.15 (see §4). Seed `20260501` governs the
