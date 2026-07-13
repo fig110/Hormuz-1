@@ -1,0 +1,34 @@
+FLAGSHIP CURVE-STRUCTURE GATE — prompt scarcity vs deferred expectations
+==========================================================================
+Committed contracts only. Spread = front-minus-deferred (positive = backwardation).
+Carry (r+cbar) = 0.103/yr; convenience yield MEASURED via Eq (3), annualized.
+Normal window 2025-12-01..2026-02-20; pre-anchor 2026-02-27; release 2026-03-11.
+
+--- Brent M1-M3 ---
+  (a) FRONT spike pre->peak (2026-03-09): +36.5%   DEFERRED move: +24.2%  (deferred/front ratio = 0.66)
+  (b) spread pre=+0.870 -> peak=+10.010  (widening +9.140); normal mean=+1.239, sd=0.631
+  (c) release reversal peak->release: +4.740  (release spread=+5.270)
+  (d) SD magnitudes: spike +13.9 SD vs normal level, +32.0 SD vs daily-change; reversal +16.6 SD (daily-change units)
+  conv. yield (annualized pp): pre=+17.5  peak=+74.3  release=+45.7
+
+--- Brent M1-M6 ---
+  (a) FRONT spike pre->peak (2026-03-09): +36.5%   DEFERRED move: +13.5%  (deferred/front ratio = 0.37)
+  (b) spread pre=+3.390 -> peak=+20.550  (widening +17.160); normal mean=+1.776, sd=1.180
+  (c) release reversal peak->release: +7.600  (release spread=+12.950)
+  (d) SD magnitudes: spike +15.9 SD vs normal level, +41.1 SD vs daily-change; reversal +18.2 SD (daily-change units)
+  conv. yield (annualized pp): pre=+21.8  peak=+66.2  release=+46.7
+
+--- WTI M1-M3 ---
+  (a) FRONT spike pre->peak (2026-03-06): +35.6%   DEFERRED move: +17.8%  (deferred/front ratio = 0.50)
+  (b) spread pre=+0.840 -> peak=+12.960  (widening +12.120); normal mean=+0.659, sd=0.411
+  (c) release reversal peak->release: +6.750  (release spread=+6.210)
+  (d) SD magnitudes: spike +29.9 SD vs normal level, +57.0 SD vs daily-change; reversal +31.7 SD (daily-change units)
+  conv. yield (annualized pp): pre=+17.9  peak=+102.6  release=+54.6
+
+--- TTF M3-M4 (no front; degenerate) ---
+  (a) FRONT spike pre->peak (2026-03-13): +58.1%   DEFERRED move: +57.8%  (deferred/front ratio = 1.00)
+  (b) spread pre=-0.215 -> peak=-0.422  (widening -0.207); normal mean=-0.050, sd=0.095
+  (c) release reversal peak->release: +0.171  (release spread=-0.593)
+  (d) SD magnitudes: spike -3.9 SD vs normal level, -6.0 SD vs daily-change; reversal +5.0 SD (daily-change units)
+  conv. yield (annualized pp): pre=+18.6  peak=+20.6  release=+25.0
+
