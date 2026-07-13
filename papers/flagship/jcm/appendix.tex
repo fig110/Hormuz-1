@@ -97,8 +97,12 @@ out-of-panel.
 \label{app:wcb}
 
 This appendix reports the inference audit that the small-sample posture of
-Section~\ref{sec:id-wcr} and the term-structure inference of
-Section~\ref{sec:res-curve} reference. The wild-cluster bootstrap is
+Section~\ref{sec:id-wcr} references. The audit is run on the \emph{pre-specified
+nine-commodity panel} (Appendix~\ref{app:ninepanel}); its $N = 9$ numbers are the
+correct audit quantities for that panel, not superseded headline figures. The
+headline eight-commodity inference is the exact permutation test of
+Section~\ref{sec:res-cross}, with the restricted-null bootstrap as corroboration;
+the $N = 8$ bootstrap diagnosis appears at the end of this appendix. The wild-cluster bootstrap is
 implemented in \texttt{\detokenize{code/07_readiness/wild_cluster.py}}, an
 implementation of the Cameron--Gelbach--Miller (2008) unrestricted wild-cluster
 (WCU) bootstrap shared with the companion time-series paper. Weights are the
@@ -117,10 +121,10 @@ coincidence.
   \texttt{\detokenize{code/08_cross_commodity/outputs/audit_wild_cluster_real.csv}}.
   HC1, CR1, our WCU implementation, and the external
   \texttt{wildboottest} package agree on the $t$-statistic to four decimal
-  places. The WCU $p$-values are anti-conservative at small $J$; the
-  restricted-null WCR $p$-value (audit implementation) is the headline reported
-  in Table~\ref{tab:def-sensitivity}, externally cross-checked by
-  \texttt{wildboottest}.}
+  places. The WCU $p$-values are anti-conservative at small $J$ and are not
+  reported as inference; the restricted-null WCR $p$-value (audit implementation)
+  is the bootstrap corroboration for the pre-specified panel, externally
+  cross-checked by \texttt{wildboottest}.}
 \label{tab:wcb-audit}
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -175,6 +179,49 @@ exactly, and the empirical size is within tolerance. The audit is reproduced by
 \texttt{\detokenize{code/scripts/audit_wild_cluster.py}} (external dependency:
 the \texttt{wildboottest} package, \citealp{roodman_mackinnon_nielsen_webb_2019}).
 
+\paragraph{The eight-commodity headline panel.} Re-running the bootstrap on the
+JKM-free headline panel confirms that the restricted-null variant is what should
+be reported and the unrestricted variant is not. The restricted-null WCR
+$p$-values are stable at $0.0139$, $0.0141$, $0.0137$ (consumption, seaborne,
+central), consistent with the nine-panel values above and externally confirmed by
+\texttt{wildboottest} at $0.0132$, $0.0135$, $0.0134$ (agreement to within
+$0.001$). The unrestricted WCU $p$-values, by contrast, swing to $0.32$, $0.47$,
+$0.47$ --- a large move produced by dropping a single commodity, which the
+external package reproduces ($0.31$, $0.45$, $0.46$). This is the fat-tailed
+small-cluster behaviour of the unrestricted bootstrap $t$-statistic
+\citep{mackinnon_webb_2017}, not an implementation defect; it is why we report no
+WCU $p$-value as inference and rely on the exact permutation test with the stable,
+externally confirmed WCR as corroboration. The diagnosis is reproduced by
+\texttt{\detokenize{code/scripts/diag_wcb_n8.py}}.
+\claimref{flagship_wcb_n8_diagnosis}
+
+\section{The pre-specified nine-commodity panel}
+\label{app:ninepanel}
+
+The pre-registered cross-section is the nine-commodity daily panel that includes
+the roll-unverified Asian LNG series (JKM). The headline of the paper uses the
+eight-commodity subset that excludes JKM, a referee-requested amendment documented
+in the pre-analysis-plan amendments ledger; this appendix reports the pre-specified
+nine-commodity results in full so the reader can confirm that the pre-registered
+result survives and is, if anything, stronger than the headline.
+
+On the nine commodities the cross-sectional slope is $\hat\beta = +0.4074$
+(consumption, $R^2 = 0.806$), $+0.2719$ (seaborne, $R^2 = 0.706$), and $+0.3324$
+(central, $R^2 = 0.761$). The exposed-versus-unexposed binary contrast has five
+exposed commodities against four unexposed; the observed split is again the most
+extreme of all $\binom{9}{5} = 126$ partitions, so the exact two-sided
+randomization $p$-value attains its floor at $p = 1/126 = 0.0079$ --- smaller (more
+significant) than the eight-panel headline floor of $2/70 = 0.0286$, because the
+asymmetric five-versus-four split admits a unique most-extreme partition. The
+share-based randomization test gives $p = 0.0013$, $0.0085$, $0.0033$, and the
+restricted-null WCR gives $p = 0.0087$, $0.0078$, $0.0075$ (Appendix~\ref{app:wcb}).
+Dropping JKM to form the headline panel moves the consumption slope from $+0.4074$
+to $+0.4374$ (a $+7.4\%$ change, no sign flip): the pre-registered result and the
+headline agree on sign, magnitude, and significance, and the headline is the more
+conservative of the two.
+\claimref{flagship_headline_8panel}
+\claimref{flagship_test_floors}
+
 \section{Structural model derivation}
 \label{app:struct}
 
@@ -197,7 +244,7 @@ By no-arbitrage the event-window spot response is
 \[
   \Delta \log S_c = \frac{1}{\eta_S}\,(\theta + \lambda / X_t)\, s_c X_t,
 \]
-the structural counterpart of the reduced-form dose-response
+the structural counterpart of the reduced-form exposure contrast
 $\Delta \log P_c = \alpha + \beta\, (s_c X_t)$, so that
 $\beta = (\theta + \lambda / X_t)/\eta_S$. In the single-period headline
 calibration the binding term is set to $\lambda = 0$ (continuous-shifter
@@ -270,13 +317,17 @@ file. The project-wide seed is \texttt{20260501}, recorded in
 \texttt{\detokenize{config/project.yaml}}.
 
 The headline results reproduce from committed outputs as follows. The
-cross-sectional dose-response $\hat\beta = +0.4074$ (consumption) is produced by
+eight-commodity headline base $\hat\beta = +0.4374$ (consumption), the binary
+exposed-versus-unexposed contrast ($p = 0.0286 = 2/70$), and the restricted-null
+WCR corroboration are frozen in
+\texttt{\detokenize{results/frozen/flagship_headline_8panel/}}; the pre-specified
+nine-panel slope $\hat\beta = +0.4074$ (consumption) is produced by
 \texttt{\detokenize{code/08_cross_commodity/estimate_real.py}} into
 \texttt{\detokenize{code/08_cross_commodity/outputs/regression_real_s_consumption.txt}}
 and \texttt{\detokenize{table_real_cross_section.csv}}. The within-commodity gas
 returns (Henry Hub $+0.07\%$, TTF $+41.57\%$, JKM $+34.14\%$; differentials
-$+41.50$ and $+34.07$ percentage points) are in
-\texttt{\detokenize{code/08_cross_commodity/outputs/gas_placebo_real.csv}}. The
+$+41.50$ and $+34.07$ percentage points) are in the committed gas-benchmark output
+under \texttt{\detokenize{code/08_cross_commodity/outputs/}}. The
 inference audit numbers are in
 \texttt{\detokenize{audit_wild_cluster_real.csv}} and
 \texttt{\detokenize{audit_wild_cluster_null_sim.csv}}. The structural
