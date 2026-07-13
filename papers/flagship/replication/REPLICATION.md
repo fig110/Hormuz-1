@@ -6,7 +6,8 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install pandas numpy pyarrow matplotlib
 ```
 Python ≥ 3.10. Last reproduced byte-identically on numpy 2.4.x / pandas 3.0.x
-(and on a fresh venv at numpy 2.4.6 / pandas 3.0.3). Seed `20260501` governs the
+(and on a fresh venv at numpy 2.4.6 / pandas 3.0.3), and — across a major-version
+delta — on numpy 1.26.4 / pandas 1.5.3 / python 3.11.15 (see §4). Seed `20260501` governs the
 one bootstrap step. All inputs are in `data/`; no network fetch is required to
 reproduce the paper's numbers (the series were fetched once, hashed in
 `MANIFEST.tsv`, and committed).
@@ -63,5 +64,19 @@ downstream step reads the provided Xₜ parquet.
 - **Digit-exact FRED re-pull: CONFIRMED 2026-07-13** — all seven FRED-sourced
   series (Brent, WTI, diesel, Henry Hub; CAD/EUR/JPY) reproduced digit-exact from
   the keyed FRED API against the committed values (script
-  `code/scripts/verify_fred_repull.py`; see PROVENANCE.md). A major-version
-  (numpy 1.x) reproduction run remains the one outstanding PI-side confirmation.
+  `code/scripts/verify_fred_repull.py`; see PROVENANCE.md).
+- **Major-version (numpy 1.x) reproduction: CONFIRMED 2026-07-13** — the estimation
+  package reproduces **byte-identically across a major-version delta** (numpy 1.x ↔
+  2.x). All 20 CSV/TXT outputs — deterministic numbers (β=0.4074, R²=0.806, the
+  structural calibration θ/λ/η_S, convenience yields) AND the seeded B=10,000
+  wild-cluster bootstrap p-values (0.0087/0.0078/0.0075) AND the 1,000-rep null-DGP
+  size simulation (0.116/0.076/0.064) — are sha256-identical to the committed
+  values (max value delta 0.0). Independent value-diff: EXACT-MATCH=20, zero
+  structural or last-digit drift. The seeded PCG64 stream did not diverge between
+  numpy 1.x and 2.x, so even the bootstrap p-values match to the last digit.
+  Old stack: python 3.11.15 / numpy 1.26.4 / pandas 1.5.3 / scipy 1.10.1 /
+  matplotlib 3.11.0 / statsmodels 0.14.6 / pyarrow 24.0.0 (pyyaml 6.0.3 for the
+  lineage headers; wildboottest 0.3.2 for the external WCR cross-check column).
+  Comparison driver: `code/scripts/compare_oldstack_outputs.py`. Outputs were
+  regenerated into a scratch copy of the package; the committed outputs were not
+  overwritten.
