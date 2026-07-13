@@ -1,0 +1,24 @@
+REVIEWER GATE II — Task 5: within-energy β 95% CI (N=5)
+============================================================
+X_t = 3.483419
+
+--- s_consumption ---
+  β = +0.2525   SE = 0.1698   95% CI = [-0.2878, +0.7928]  (df=3)
+  full-panel β = +0.4074
+  CI spans zero: True;  CI upper bound exceeds full-panel β: True
+
+--- s_seaborne ---
+  β = +0.1033   SE = 0.1816   95% CI = [-0.4747, +0.6813]  (df=3)
+  full-panel β = +0.2719
+  CI spans zero: True;  CI upper bound exceeds full-panel β: True
+
+--- s_central ---
+  β = +0.1773   SE = 0.1860   95% CI = [-0.4145, +0.7692]  (df=3)
+  full-panel β = +0.3324
+  CI spans zero: True;  CI upper bound exceeds full-panel β: True
+
+============================================================
+Read: the within-energy slope is a NEGATIVE RESULT — under every
+definition the 95% CI includes zero and extends above the full-panel
+slope, i.e. the data cannot distinguish 'no within-energy gradient'
+from 'a gradient steeper than the headline'. N=5 is simply underpowered.

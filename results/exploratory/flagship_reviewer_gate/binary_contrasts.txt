@@ -1,0 +1,31 @@
+REVIEWER GATE II — binary exposed/unexposed contrast (exact RI)
+==================================================================
+X_t = 3.483419
+Binary dummy: 1 = Hormuz-exposed (s_c>0), 0 = unexposed (s_c=0).
+
+--- full_9  (n=9, exposed=5, unexposed=4) ---
+  exposed   = ['brent', 'wti', 'diesel', 'ttf_jun26', 'jkm']
+  unexposed = ['henry_hub', 'cbot_wheat', 'iron_ore', 'gold']
+  BINARY   β(mean-diff) = +0.2680   exact RI p (2-sided) = 0.0079  over 126 assignments (C(n,k))
+  CONTINUOUS β(s_cons)  = +0.4074   exact RI p (2-sided) = 0.0013  over 362880 perms
+
+--- no_jkm_8  (n=8, exposed=4, unexposed=4) ---
+  exposed   = ['brent', 'wti', 'diesel', 'ttf_jun26']
+  unexposed = ['henry_hub', 'cbot_wheat', 'iron_ore', 'gold']
+  BINARY   β(mean-diff) = +0.2485   exact RI p (2-sided) = 0.0286  over 70 assignments (C(n,k))
+  CONTINUOUS β(s_cons)  = +0.4374   exact RI p (2-sided) = 0.0036  over 40320 perms
+
+--- spot_7  (n=7, exposed=3, unexposed=4) ---
+  exposed   = ['brent', 'wti', 'diesel']
+  unexposed = ['henry_hub', 'cbot_wheat', 'iron_ore', 'gold']
+  BINARY   β(mean-diff) = +0.1913   exact RI p (2-sided) = 0.0286  over 35 assignments (C(n,k))
+  CONTINUOUS β(s_cons)  = +0.3194   exact RI p (2-sided) = 0.0143  over 5040 perms
+
+==================================================================
+Task 1 read — binary vs continuous share RI, FULL 9 panel:
+  binary RI p = 0.0079
+  share  RI p = 0.0013 / 0.0085 / 0.0033 (s_consumption/seaborne/central)
+  read: s_consumption continuous RI is sharper than the binary split -> mild gradient evidence beyond the exposed/unexposed dichotomy.
+
+Task 2 read — spot-only (FRED-spot; drop TTF+JKM): contrast SURVIVES; instrument heterogeneity not load-bearing.
+Task 4 read — JKM-free headline is the no_jkm_8 panel above; 9-commodity version retained for the appendix.
