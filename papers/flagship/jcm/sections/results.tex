@@ -62,9 +62,10 @@ collects the estimates.
   exposed-versus-unexposed permutation test in the text ($p = 0.0286 = 2/70$, the
   attained floor).}
 \label{tab:def-sensitivity}
-\begin{tabular}{lrrcr}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{l r r c r}
 \toprule
-Definition & $\hat\beta$ & $R^2$ & share-RI $p$ & WCR $p$ \\
+Definition & $\hat\beta$ & $R^2$ & share-RI\ $p$ & WCR\ $p$ \\
 \midrule
 Consumption (headline) & $+0.4374$ & $0.766$ & $0.0036$ & $0.0139$ \\
 Seaborne               & $+0.2561$ & $0.642$ & $0.0149$ & $0.0141$ \\
@@ -128,7 +129,12 @@ The $95\%$ confidence interval on the consumption-definition within-energy slope
 $[-0.29,\,+0.79]$: it spans zero and its upper bound exceeds the full-panel slope,
 so the data cannot distinguish ``no gradient among exposed commodities'' from ``a
 gradient steeper than the headline.'' At five points the test is simply
-underpowered. Figure~\ref{fig:within-energy} makes the tension concrete: Brent and
+underpowered. This within-energy set includes the roll-unverified JKM series that
+the headline panel excludes; dropping it changes nothing, and if anything makes the
+result more null --- on the four remaining exposed commodities the within-group
+slope is $+0.25$, $+0.07$, $+0.14$ with exact randomization $p$-values of $0.50$,
+$0.75$, $0.71$ (consumption, seaborne, central). Figure~\ref{fig:within-energy}
+makes the tension concrete: Brent and
 TTF share the same consumption exposure ($s_c = 0.20$) but sit far apart in
 event-window return, with Brent below the fitted line and TTF above it. We report
 this as a negative result, not a footnote: it defines what a second event would have

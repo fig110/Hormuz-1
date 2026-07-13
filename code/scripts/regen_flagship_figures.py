@@ -34,7 +34,10 @@ ENERGY = ["brent", "wti", "diesel", "ttf_jun26", "jkm"]
 
 
 def fig_crosssection():
+    # HEADLINE panel = eight commodities (JKM excluded); slope must match the
+    # frozen 8-panel base beta = +0.4374, not the nine-panel +0.4074.
     p = pd.read_csv(X08 / "table_real_cross_section.csv")
+    p = p[p["commodity"] != "jkm"].reset_index(drop=True)
     x = p["reg_s_consumption"].values.astype(float)
     y = p["dlog"].values.astype(float)
     exp = p["s_consumption"].values.astype(float) > 0
@@ -42,7 +45,7 @@ def fig_crosssection():
     xs = np.linspace(x.min() - 0.05, x.max() + 0.1, 50)
     fig, ax = plt.subplots(figsize=(7, 5))
     ax.plot(xs, np.polyval(coef, xs), color="#b0b0b0", lw=1.5, ls="--", zorder=1,
-            label=f"OLS slope = {coef[0]:+.3f}")
+            label=f"OLS slope = {coef[0]:+.4f}  (N=8, JKM excluded)")
     ax.scatter(x[exp], y[exp], s=70, color="#1f4e79", zorder=3, label="Hormuz-exposed")
     ax.scatter(x[~exp], y[~exp], s=70, color="#c0504d", zorder=3, label="unexposed")
     for xi, yi, c in zip(x, y, p["commodity"]):
@@ -162,12 +165,41 @@ def fig_fx():
     plt.close(fig)
 
 
+def fig_decomp():
+    # Fig 6: channel decomposition. Clean title -- "central mapping", not
+    # "headline" (which now means the 8-panel). Data-identical.
+    d = pd.read_csv(X09 / "decomposition_per_commodity.csv")
+    order = ["brent", "wti", "diesel", "ttf_jun26", "jkm"]
+    d = d.set_index("commodity").loc[[c for c in order if c in set(d["commodity"])]].reset_index()
+    x = np.arange(len(d))
+    fig, ax = plt.subplots(figsize=(9, 5))
+    ax.bar(x, d["dlog_continuous"], color="#1f3b63", edgecolor="black", lw=0.5,
+           label=f"exposure-intensity channel ({d['pct_continuous'].mean():.1f}% avg)")
+    ax.bar(x, d["dlog_binding"], bottom=d["dlog_continuous"], color="#c44569",
+           edgecolor="black", lw=0.5,
+           label=f"binding-constraint channel ({d['pct_binding'].mean():.1f}% avg)")
+    for xi, ye in zip(x, d["dlog_empirical"]):
+        ax.plot([xi - 0.4, xi + 0.4], [ye, ye], color="black", lw=2,
+                label="empirical $\\Delta\\log$" if xi == 0 else None)
+    ax.set_xticks(x)
+    ax.set_xticklabels(d["commodity"].str.replace("_jun26", ""), rotation=20)
+    ax.set_ylabel(r"Event-window $\Delta\log P_c$")
+    ax.set_title("Channel decomposition at the central mapping "
+                 "($f_{restore}=44\\%$; $\\theta=0.714$, $\\lambda=0.097$, $\\eta_S=1.821$)")
+    ax.legend(loc="upper left", fontsize=8, frameon=True)
+    ax.grid(True, axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_part2_decomposition.pdf")
+    plt.close(fig)
+
+
 def main():
     fig_crosssection()
     fig_structural()
     fig_within_energy()
     fig_fx()
-    print("regenerated 4 figures into", FIG)
+    fig_decomp()
+    print("regenerated 5 figures into", FIG)
 
 
 if __name__ == "__main__":

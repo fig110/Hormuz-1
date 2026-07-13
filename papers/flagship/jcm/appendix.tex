@@ -38,14 +38,17 @@ replication package, are: \texttt{iea\_omr\_march\_2026}, \texttt{iea\_gmr\_q2\_
 \section{Data sources and provenance}
 \label{app:data}
 
-The locked panel is nine daily commodity price series. The canonical provenance
+The acquired panel comprises nine daily commodity price series; the headline
+cross-section uses eight of them, with the roll-unverified JKM row entering only
+the pre-specified nine-panel appendix (Appendix~\ref{app:ninepanel}). The canonical provenance
 record --- source URL, fetch date, \texttt{sha256}, license, and intended use
 for each --- is \texttt{\detokenize{data/raw/manifest.yaml}}; the table below
 gives the \texttt{\detokenize{dataset_id}} and source for each series and is not
 a substitute for the manifest hashes.
 
 \begin{table}[ht]\centering
-\caption{Locked nine-series panel. Canonical hashes, fetch dates, and licenses
+\caption{The acquired nine-series panel (all nine hashed; the headline cross-section
+  uses eight, JKM excluded to the appendix). Canonical hashes, fetch dates, and licenses
   are in \texttt{\detokenize{data/raw/manifest.yaml}}; the headline
   $s_{\text{consumption}}$ exposure shares are reproduced from
   Table~\ref{tab:exposure-shares} (source artifact
