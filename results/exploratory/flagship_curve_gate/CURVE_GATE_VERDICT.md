@@ -26,7 +26,9 @@ via the paper's Eq (3), annualized, front contract as spot proxy. Normal window
 | **Brent M1−M3** | **+36.5%** | +24.2% | 0.66 | +0.87 → +10.01 | −4.74 | **+13.9 / +32.0 SD** | +17.5 → **+74.3** → +45.7 |
 | **Brent M1−M6** | +36.5% | +13.5% | **0.37** | +3.39 → +20.55 | −7.60 | +15.9 / +41.1 SD | +21.8 → +66.2 → +46.7 |
 | **WTI M1−M3** | +35.6% | +17.8% | 0.50 | +0.84 → +12.96 | −6.75 | **+29.9 / +57.0 SD** | +17.9 → +102.6† → +54.6 |
-| TTF M3−M4 (no front) | +58.1% | +57.8% | **1.00** | −0.22 → −0.42 | +0.17 | −3.9 / −6.0 SD | +18.6 → +20.6 → +25.0 |
+| TTF M3−M4 (no front) | +51.6% | +46.9% | 0.91 | +0.22 → +1.80 | +1.21 | +18.4 / +46.1 SD | +18.6 → +56.9 → +25.0 |
+
+*(TTF spread sign corrected 2026-07-14 to the committed phase-4 convention front−deferred = M3−M4; pre-anchor +0.215 matches the committed study exactly. TTF remains DEGENERATE — M3 is not a prompt month, the two deferred legs move nearly together (ratio 0.91) — so it is still reported as not-testable for the prompt-vs-deferred structure, not as a result. The correction does not affect the Brent/WTI verdict.)*
 
 † WTI's peak convenience yield is inflated by the documented Cushing logistical
 premium (Brent−WTI spread widened $4→$25/bbl over Q1 2026); Brent is the cleaner
@@ -63,7 +65,7 @@ not only a §5 calibration output.
 ## TTF — surface-and-stop (not a null)
 
 The committed TTF term-structure data holds **only M3 and M4** (both deferred; no
-M1/front contract). The two deferred legs moved essentially together (ratio 1.00),
+M1/front contract). The two deferred legs moved nearly together (ratio 0.91),
 so a prompt-vs-deferred test **cannot be run** for TTF on owned data. This is a data
 limitation to report, not evidence against the structure. Acquiring a TTF front
 (M1) contract would require a fetch not attempted this session (no proprietary data

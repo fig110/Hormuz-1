@@ -26,9 +26,9 @@ Normal window 2025-12-01..2026-02-20; pre-anchor 2026-02-27; release 2026-03-11.
   conv. yield (annualized pp): pre=+17.9  peak=+102.6  release=+54.6
 
 --- TTF M3-M4 (no front; degenerate) ---
-  (a) FRONT spike pre->peak (2026-03-13): +58.1%   DEFERRED move: +57.8%  (deferred/front ratio = 1.00)
-  (b) spread pre=-0.215 -> peak=-0.422  (widening -0.207); normal mean=-0.050, sd=0.095
-  (c) release reversal peak->release: +0.171  (release spread=-0.593)
-  (d) SD magnitudes: spike -3.9 SD vs normal level, -6.0 SD vs daily-change; reversal +5.0 SD (daily-change units)
-  conv. yield (annualized pp): pre=+18.6  peak=+20.6  release=+25.0
+  (a) FRONT spike pre->peak (2026-03-05): +51.6%   DEFERRED move: +46.9%  (deferred/front ratio = 0.91)
+  (b) spread pre=+0.215 -> peak=+1.802  (widening +1.587); normal mean=+0.050, sd=0.095
+  (c) release reversal peak->release: +1.209  (release spread=+0.593)
+  (d) SD magnitudes: spike +18.4 SD vs normal level, +46.1 SD vs daily-change; reversal +35.1 SD (daily-change units)
+  conv. yield (annualized pp): pre=+18.6  peak=+56.9  release=+25.0
 

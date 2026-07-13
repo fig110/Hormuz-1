@@ -102,8 +102,22 @@ def stats_block(df, dcol, spread, front, deferred, h_years, label):
     }
 
 
+def daily_series(df, dcol, spread, front, deferred, h_years, label):
+    """Committed daily object: date, front-minus-deferred spread, measured
+    annualized convenience yield. Plotting READS this; it does not recompute."""
+    d = pd.to_datetime(df[dcol])
+    out = pd.DataFrame({
+        "date": d.values,
+        "benchmark": label,
+        "spread_front_minus_deferred": spread.values,
+        "conv_yield_annual_pp": 100 * conv_yield_annual(front.values, deferred.values, h_years),
+    })
+    return out.sort_values("date")
+
+
 def main():
     rows = []
+    daily = []
     # ---- Brent: M1 spot-proxy, M3 and M6 deferred ----
     b = pd.read_parquet(RAW / "brent_term_structure_daily.parquet")
     # front-minus-deferred = -(deferred - front)
@@ -111,17 +125,24 @@ def main():
                             2/12, "Brent M1-M3"))
     rows.append(stats_block(b, "date", -b["m6_minus_m1"], b["brent_m1_close"], b["brent_m6_close"],
                             5/12, "Brent M1-M6"))
+    daily.append(daily_series(b, "date", -b["m3_minus_m1"], b["brent_m1_close"], b["brent_m3_close"], 2/12, "Brent M1-M3"))
+    daily.append(daily_series(b, "date", -b["m6_minus_m1"], b["brent_m1_close"], b["brent_m6_close"], 5/12, "Brent M1-M6"))
     # ---- WTI: M1 spot-proxy, M3 deferred (front-minus-deferred already positive) ----
     w = pd.read_parquet(RAW / "wti_term_structure_daily.parquet")
     rows.append(stats_block(w, "date", w["m1_minus_m3"], w["wti_m1_close"], w["wti_m3_close"],
                             2/12, "WTI M1-M3"))
+    daily.append(daily_series(w, "date", w["m1_minus_m3"], w["wti_m1_close"], w["wti_m3_close"], 2/12, "WTI M1-M3"))
     # ---- TTF: NO front contract -- M3/M4 adjacent deferred pair (DEGENERATE test) ----
     t = pd.read_parquet(RAW / "ttf_term_structure_daily.parquet")
-    rows.append(stats_block(t, "date", -t["m3_minus_m4"], t["ttf_m3_close"], t["ttf_m4_close"],
+    # front-minus-deferred for the M3/M4 pair is m3_minus_m4 (M3 is the nearer leg),
+    # matching the committed phase-4 study's convention. NOTE: still degenerate --
+    # M3 is not a prompt month, so this is not a true prompt-vs-deferred test.
+    rows.append(stats_block(t, "date", t["m3_minus_m4"], t["ttf_m3_close"], t["ttf_m4_close"],
                             1/12, "TTF M3-M4 (no front; degenerate)"))
 
     res = pd.DataFrame(rows)
     res.to_csv(OUT / "curve_gate_series.csv", index=False)
+    pd.concat(daily, ignore_index=True).to_csv(OUT / "curve_gate_daily.csv", index=False)
 
     L = ["FLAGSHIP CURVE-STRUCTURE GATE — prompt scarcity vs deferred expectations",
          "=" * 74,

@@ -219,36 +219,76 @@ motivates the between-group contrast rather than providing evidence independent 
 it.
 \claimref{flagship_real_gas_placebo_table}
 
-\subsection{Term-structure / convenience-yield evidence}
+\subsection{The futures curve: prompt scarcity priced against deferred normalization}
 \label{sec:res-curve}
 
-The cross-sectional spot evidence has a curve-level counterpart. We compute three
-crude-and-gas futures-curve spreads daily from 2025-12-02 through 2026-05-04: Brent
-M1$-$M3 (\texttt{BZ=F} minus \texttt{BZN26.NYM}); WTI M1$-$M3 (\texttt{CL=F} minus
-\texttt{CLN26.NYM}); and TTF M3$-$M4 (\texttt{TTFM26.NYM} minus \texttt{TTFN26.NYM}).
-The convention is front-minus-deferred, so positive spreads denote backwardation.
-The Brent spread sits at $+\$0.87$/bbl on 2026-02-27 (pre-anchor), peaks at
-$+\$10.01$/bbl on 2026-03-09, and partially reverses to $+\$5.27$/bbl on 2026-03-11,
-the IEA 400~mb release-announcement day; the peak-versus-pre change is $+\$9.14$/bbl
-and the release-day reversal $-\$4.74$/bbl. This is the curve-level mechanic under
-the inventory-demand framework of \citet{alquist_kilian_2010_jae}: a physical-supply
-constraint that tightens the spot market relative to deferred contracts deepens
-front-end backwardation, and a credible inventory release partially relaxes it.
+The cross-sectional contrast has a co-equal counterpart in the shape of the futures
+curve, which tells the same story from the supply side. Using the daily contracts we
+hold --- Brent M1, M3, and M6; WTI M1 and M3 --- we read directly whether the closure
+priced acute prompt physical scarcity against deferred expectations of normalization.
+It did. For Brent, the clean benchmark, the front (M1) rose about $+36\%$ from the
+pre-anchor close to the 9 March peak while the deferred end stayed relatively
+anchored, moving $+24\%$ at M3 and only $+14\%$ at the longer M6 --- the anchoring is
+strongest at the longest tenor we hold (M6 moved $0.37$ times as much as the front).
+The whole energy curve shifted up, as an energy-supply shock should, but the front
+shifted far more, so front-month backwardation deepened sharply: the Brent M1$-$M3
+spread widened from $+\$0.87$/bbl on 2026-02-27 (pre-anchor) to $+\$10.01$/bbl at the
+9 March peak, and the M1$-$M6 spread from $+\$3.39$ to $+\$20.55$. Against the spread's
+normal daily variation these are extreme moves: the M1$-$M3 peak is $+13.9$ standard
+deviations above its normal-window level (and $+32$ SD in daily-change units) and the
+M1$-$M6 peak $+15.9$ SD --- outside any normal range. This is the curve-level mechanic
+under the inventory-demand framework of \citet{alquist_kilian_2010_jae}: a
+physical-supply constraint tightening the prompt market relative to deferred contracts
+deepens front-end backwardation.
+\claimref{flagship_curve_structure_gate}
 \claimref{flagship_phase4_term_structure_event_study}
 
-The WTI M1$-$M3 spread follows the same qualitative path at larger dollar magnitude
-($+\$0.84$ pre, $+\$12.52$ peak, $+\$6.21$ release day). The larger scale despite
-WTI's smaller Hormuz exposure reflects a distinct Cushing logistical premium through
-Q1 2026 --- the Brent$-$WTI spread widened from about $\$4$/bbl to a peak of
-$\$25$/bbl on 2026-03-31 \citep{eia_brent_wti_q1_2026} --- layered on top of the
-global response; the curve response cannot be cleanly decomposed at the dollar level
-into the two drivers, a limitation we state. TTF M3$-$M4 moves directionally with the
-crude curves at smaller absolute magnitude ($+\$0.215$ pre, $+\$1.086$ peak,
-$+\$0.593$ release day). The directional consistency across all three commodities ---
-backwardation intensifying at closure, partial reversal at the inventory release ---
-is the qualitative pattern the framework predicts, and it is the basis for the
-signed-bias argument of Section~\ref{sec:res-robust}.
+The 11 March emergency stock release partially reversed the structure, and did so in
+the direction that identifies it: it compressed the front more than the deferred, as
+an action addressing prompt scarcity should. The Brent M1$-$M3 spread fell
+$-\$4.74$/bbl from peak to the release day (to $+\$5.27$) and the M1$-$M6 spread
+$-\$7.60$; it did not fully unwind --- markets priced the release as temporary relief,
+not resolution, and the spread re-strengthened over the following sessions. This is
+the same partial-reversal-at-the-release moment the illustrative overlay of
+Section~\ref{sec:structural} uses, now read as a \emph{measured} feature of the curve
+rather than only a calibration target.
+\claimref{flagship_curve_structure_gate}
+
+The convenience yield the curve implies is likewise a measured daily object, not only
+the calibration of Section~\ref{sec:structural}. Inverting the Alquist--Kilian
+no-arbitrage relation on the held contracts, with the front contract as the spot
+proxy and the same literature carry priors used in Section~\ref{sec:structural}
+($r = 4.30\%$/yr, $\bar c = 0.5\%$/month), the annualized Brent M1$-$M3 convenience
+yield rises from a pre-event $+17.5$ percentage points to a peak of $+74.3$ points and
+eases to $+45.7$ at the release. That measured peak lands within about three points of
+the independently model-calibrated $+71.7$ points of Section~\ref{sec:structural} ---
+a direct measurement and a structural calibration meeting at the same number.
+Figure~\ref{fig:curve-cy} plots the daily spread and the measured convenience yield
+through the event.
+\claimref{flagship_curve_structure_gate}
+
+WTI corroborates the same structure at larger magnitude --- its front rose about
+$+36\%$ against a $+18\%$ deferred move, and its M1$-$M3 spike is even more extreme in
+standard-deviation terms ($+30$ SD above its normal level) --- but we read it as
+corroboration, not as a second clean benchmark. Its dollar magnitude carries a distinct
+Cushing logistical premium through Q1 2026, with the Brent$-$WTI spread widening from
+about $\$4$/bbl to a peak of $\$25$/bbl \citep{eia_brent_wti_q1_2026} layered on top of
+the global response, so its curve response cannot be cleanly decomposed at the dollar
+level into the two drivers. Brent is the cleaner benchmark; WTI confirms the direction
+and the anomalous magnitude.
 \claimref{flagship_phase4_term_structure_dose_response}
+
+One honest limitation bounds the curve test: it runs on Brent and WTI, the benchmarks
+for which we hold a genuine prompt (M1) contract. The committed TTF data holds only the
+M3 and M4 contracts --- both deferred, with no prompt month --- so a prompt-versus-deferred
+test cannot be run for TTF, and its two deferred legs move nearly together. TTF's
+adjacent M3$-$M4 spread did deepen backwardation over the window (from $+\$0.215$ to
+$+\$1.086$ at the 9 March peak), which is what the signed-bias argument of
+Section~\ref{sec:res-robust} uses; but that is a within-curve movement, not a
+front-versus-deferred prompt test. TTF's spot-price response is captured where it
+belongs, in the cross-section of Section~\ref{sec:res-cross}, and we do not substitute
+a TTF prompt contract we do not hold.
+\claimref{flagship_curve_structure_gate}
 
 \begin{figure}[ht]\centering
   \includegraphics[width=0.9\textwidth]{fig_phase4_term_structure.pdf}
@@ -259,3 +299,18 @@ signed-bias argument of Section~\ref{sec:res-robust}.
     \label{fig:term-structure}}
 \end{figure}
 \claimref{flagship_phase4_term_structure_figure}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.9\textwidth]{fig_curve_convenience_yield.pdf}
+  \caption{The futures curve priced acute prompt scarcity against deferred
+    normalization. Top: daily front-minus-deferred spread (positive = backwardation)
+    for Brent M1$-$M3, Brent M1$-$M6, and WTI M1$-$M3 over 2026-01-15 to 2026-03-20.
+    Bottom: the annualized convenience yield measured directly from the same
+    contracts by inverting the Alquist--Kilian no-arbitrage relation (Eq.\ 3), with
+    the front contract as the spot proxy and literature carry priors $r = 4.30\%$/yr,
+    $\bar c = 0.5\%$/month. Both jump sharply at the 2026-02-28 closure (dashed) and
+    partially reverse at the 2026-03-11 IEA emergency release (dotted). Rendered from
+    the committed curve series.
+    \label{fig:curve-cy}}
+\end{figure}
+\claimref{flagship_curve_structure_gate}
