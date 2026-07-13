@@ -12,26 +12,33 @@ N_BOOT=10,000, same machinery as `estimate_real.py`).
 
 ## Headline statistic set (8-panel)
 
-| definition | β | R² | share-RI p (2-sided) | binary-RI p | WCB p_wild |
-|---|---|---|---|---|---|
-| s_consumption | 0.4374 | 0.766 | 0.0036 | 0.0286 | 0.316 |
-| s_seaborne | 0.2561 | 0.642 | 0.0149 | 0.0286 | 0.467 |
-| s_central | 0.3280 | 0.698 | 0.0101 | 0.0286 | 0.473 |
+| definition | β | R² | share-RI p (2-sided) | binary-RI p | WCR p (restricted) | WCU p (unrestricted) |
+|---|---|---|---|---|---|---|
+| s_consumption | 0.4374 | 0.766 | 0.0036 | 0.0286 | **0.0139** | 0.316 |
+| s_seaborne | 0.2561 | 0.642 | 0.0149 | 0.0286 | **0.0141** | 0.467 |
+| s_central | 0.3280 | 0.698 | 0.0101 | 0.0286 | **0.0137** | 0.473 |
 
 Binary exposed/unexposed (4 exposed = Brent/WTI/diesel/TTF vs 4 unexposed):
 β(mean-diff) = **+0.2485**, exact two-sided **p = 0.0286 = 2/70** (the floor;
 observed split is the most extreme partition).
 
-## Inference caveat (honest — load-bearing for the rewrite)
+## Inference caveat (honest — RESOLVED by the N=8 WCB diagnosis, reviewer-gate IV)
 
-The **unrestricted** wild-cluster bootstrap `p_wild` is NOT reliable at this N and
-should not headline: it is 0.32/0.47/0.47 on the 8-panel vs 0.0/0.0375/0.0 on the
-committed 9-panel — a swing of that size from dropping one commodity is the known
-small-G pathology of the *unrestricted* (WCU) bootstrap t-statistic (fat-tailed at
-G≈8). The reliable inference for this design is the **exact randomization test**
-(share-RI 0.0036/0.0149/0.0101; binary-RI 2/70) and the restricted-null WCR audit
-p reported in the committed audit table. Report RI as the headline inference; cite
-WCB only with this caveat, or drop it.
+Two distinct wild-cluster bootstraps must not be conflated:
+
+- **WCR (restricted null)** — the paper's *actual* headline bootstrap (Appendix C;
+  9-panel 0.0087/0.0078/0.0075). At N=8 it is **0.0139/0.0141/0.0137 — stable,
+  significant, and external-confirmed** by the `wildboottest` package
+  (0.0132/0.0135/0.0134, |Δ|<0.001). **KEEP WCR as corroboration in the rewrite.**
+- **WCU (unrestricted)** — the 0.32/0.47/0.47 values above. This swing from the
+  committed 9-panel 0.0/0.0375/0.0 is **genuine small-G WCU pathology** (fat-tailed
+  WCU t-statistic at G≈8), **reproduced by the external package** (0.31/0.45/0.46),
+  i.e. not an implementation bug. **DROP WCU** from reporting.
+
+Headline inference: **exact randomization test** (share-RI 0.0036/0.0149/0.0101;
+binary-RI 2/70), corroborated by **WCR** (~0.014) and the external cross-check.
+Diagnosis artifact: `wcb_n8_diagnosis.csv`/`.txt` (`code/scripts/diag_wcb_n8.py`;
+harness validated against the committed 9-panel audit).
 
 ## Test-specification floors (referee-proofing)
 

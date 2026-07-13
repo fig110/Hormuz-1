@@ -1,0 +1,40 @@
+REVIEWER GATE IV — WCB diagnosis at N=8 (WCR + external cross-check)
+========================================================================
+X_t=3.483419; B=10000; SEED=20260501; tol=0.01
+
+[1] HARNESS VALIDATION — 9-panel in-house vs committed audit:
+  s_consumption  WCU 0.0000 (cm 0.0000) | WCR 0.0087 (cm 0.0087) -> OK
+  s_seaborne     WCU 0.0375 (cm 0.0375) | WCR 0.0078 (cm 0.0078) -> OK
+  s_central      WCU 0.0000 (cm 0.0000) | WCR 0.0075 (cm 0.0075) -> OK
+  harness reproduces committed 9-panel: True
+
+[2] in-house WCR/WCU vs external wildboottest WCR/WCU:
+panel    definition  n   beta  inhouse_wcu_p  inhouse_wcr_p  external_wcr_p  external_wcu_p  external_t
+   n9 s_consumption  9 0.4074         0.0000         0.0087          0.0070          0.0000      5.2372
+   n9    s_seaborne  9 0.2719         0.0375         0.0078          0.0056          0.0369      3.2348
+   n9     s_central  9 0.3324         0.0000         0.0075          0.0056          0.0000      3.9688
+   n8 s_consumption  8 0.4374         0.3164         0.0139          0.0132          0.3117      3.1779
+   n8    s_seaborne  8 0.2561         0.4670         0.0141          0.0135          0.4507      2.3536
+   n8     s_central  8 0.3280         0.4734         0.0137          0.0134          0.4584      2.5627
+
+[3] in-house vs external agreement (|Δ| <= MC-aware tol):
+  n9 s_consumption  WCR Δ=0.0017(tol 0.0100) agree | WCU Δ=0.0000(tol 0.0100) agree
+  n9 s_seaborne     WCR Δ=0.0022(tol 0.0100) agree | WCU Δ=0.0006(tol 0.0100) agree
+  n9 s_central      WCR Δ=0.0019(tol 0.0100) agree | WCU Δ=0.0000(tol 0.0100) agree
+  n8 s_consumption  WCR Δ=0.0007(tol 0.0100) agree | WCU Δ=0.0047(tol 0.0197) agree
+  n8 s_seaborne     WCR Δ=0.0006(tol 0.0100) agree | WCU Δ=0.0163(tol 0.0211) agree
+  n8 s_central      WCR Δ=0.0003(tol 0.0100) agree | WCU Δ=0.0150(tol 0.0212) agree
+  -> WCR external-agree (all): True;  WCU external-agree (all): True
+
+[4] WCU-swing diagnosis (9-panel -> 8-panel, while β rises):
+  s_consumption  in-house WCU 0.000->0.316  |  external WCU 0.000->0.312  (external moves: True)
+  s_seaborne     in-house WCU 0.037->0.467  |  external WCU 0.037->0.451  (external moves: True)
+  s_central      in-house WCU 0.000->0.473  |  external WCU 0.000->0.458  (external moves: True)
+
+  DIAGNOSIS: external package REPRODUCES the WCU swing -> GENUINE small-G WCU behavior (not an in-house bug).
+
+[VERDICT INPUTS]
+  8-panel WCR in-house = ['0.0139', '0.0141', '0.0137']
+  8-panel WCR external = ['0.0132', '0.0135', '0.0134']
+  WCR external-agree: True;  WCU external-agree (MC-aware): True;  WCR stable (all <=0.05): True;  external reproduces WCU swing: True
+  -> OUTCOME (a): WCR stable ~0.014 AND external-confirmed; the WCU swing is reproduced externally (genuine small-G WCU pathology). KEEP WCR as corroboration in the rewrite; DROP only WCU.
