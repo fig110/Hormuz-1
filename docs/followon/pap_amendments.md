@@ -96,6 +96,13 @@ stated now so the Fisher combination's later interpretation cannot be accused of
 rationalizing a weak or null BAM result ex post — and per A1.2's decision rule, a null
 Object-1 result does not change what enters the combination.
 
+### A1 interpretation note (PI ruling 2026-07-15, resolving an A1.6 ambiguity)
+A1.6's "no freight-rate acquisition" bar applies **only to freight/shipping-cost data**
+(the rerouting dose is measured from Cape transit counts precisely to avoid depending
+on freight data). It does **not** bar acquisition of commodity **price** series — those
+are ordinary outcome data, required for every event exactly as Hormuz required them.
+Logged here per PI instruction so the scope of A1.6 is not re-litigated.
+
 ### A1.6 What A1 does not license
 No BAM price-data assembly until PI signs this amendment. No revision of A1.4 after
 any BAM-window price observation. No freight-rate acquisition (out of scope; the dose
