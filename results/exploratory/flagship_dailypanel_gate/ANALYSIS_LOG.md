@@ -35,5 +35,9 @@ the gate window; verified via `code/scripts/inspect_nonpositive_values.py` — z
 non-positive values inside 2026-02-02→03-20 for all eight series. No effect on the gate.
 
 Notes:
+- **§14.1 ordering slip (surfaced to PI, accepted 2026-07-14):** the gates commit
+  `d0fc2a5` landed one commit BEFORE this artifact's `docs/paper_use_catalog.md` row
+  (`flagship_daily_panel_gate`), which lands with the `flagship(revision)` commit.
+  Catalog is append-only-correct thereafter; no history rewrite.
 - No new data entered the project; all inputs committed with existing provenance.
 - Estimation decoupled from plotting: no figure produced.

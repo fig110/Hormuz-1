@@ -22,6 +22,11 @@ before the closure. Disposition per PI ruling: one sentence in §4.3 + appendix 
 framed as robustness (no manuscript edit made this session — outcome reported to PI first).
 
 Notes:
+- **§14.1 ordering slip (surfaced to PI, accepted 2026-07-14):** the gates commit
+  `d0fc2a5` landed one commit BEFORE this artifact's `docs/paper_use_catalog.md` row
+  (`flagship_anticipation_placebo_gate`), which lands with the `flagship(revision)`
+  commit. Catalog is append-only-correct thereafter; no history rewrite. Same slip
+  applies to the sibling `flagship_dailypanel_gate` row.
 - Estimation decoupled from plotting: no figure produced; the gate writes committed CSV/TXT only.
 - No new data entered the project: all inputs are committed artifacts already carrying provenance
   (data/raw/manifest.yaml; parent manifest for X_t — not used in this gate).

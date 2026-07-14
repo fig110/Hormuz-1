@@ -225,6 +225,47 @@ conservative of the two.
 \claimref{flagship_headline_8panel}
 \claimref{flagship_test_floors}
 
+\subsection*{Anticipation placebo}
+
+Table~\ref{tab:placebo} reports the pre-closure placebo underlying the anticipation
+check in Section~\ref{sec:res-robust}: the same eight-commodity exposed-versus-unexposed
+contrast computed on the week before the closure, with the placebo window mean
+(20--27~February~2026) measured against an anchor of the last close on or before
+19~February --- the mirror of the event-window construction. The exposed-minus-unexposed
+mean difference is $-0.0212$ (exact randomization $p = 0.229$ over all 70 partitions),
+opposite in sign to and $8.5\%$ the magnitude of the event-window contrast of $+0.2485$.
+Individually, no Brent or TTF daily return over 25--27~February exceeds one standard
+deviation of that benchmark's pre-event daily volatility (2~January--19~February); the
+largest is TTF's $+3.1\%$ on 26~February against a daily standard deviation of $3.2\%$.
+\claimref{flagship_anticipation_placebo_gate}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lcr}
+\toprule
+Commodity & Exposed ($s_c > 0$) & $\Delta\log P$ (placebo) \\
+\midrule
+Brent           & yes & $-0.0219$ \\
+WTI             & yes & $-0.0099$ \\
+Diesel          & yes & $+0.0202$ \\
+TTF (Jun-2026)  & yes & $-0.0325$ \\
+Henry Hub       & no  & $-0.0174$ \\
+CBOT wheat      & no  & $+0.0242$ \\
+Iron ore        & no  & $-0.0046$ \\
+Gold            & no  & $+0.0387$ \\
+\midrule
+\multicolumn{2}{l}{Exposed $-$ unexposed mean difference} & $-0.0212$ \\
+\multicolumn{2}{l}{Exact randomization $p$ (two-sided, 70 partitions)} & $0.229$ \\
+\bottomrule
+\end{tabular}
+\caption{Pre-closure anticipation placebo on the eight-commodity headline panel.
+Placebo $\Delta\log P$ is the log ratio of the 20--27~February~2026 window mean to
+the last close on or before 19~February, mirroring the event-window construction
+(Section~\ref{sec:res-robust}). The contrast that defines the headline result is
+absent in the pre-closure week.}
+\label{tab:placebo}
+\end{table}
+
 \section{Structural model derivation}
 \label{app:struct}
 

@@ -166,8 +166,8 @@ contrast.
 \subsection{Robustness to instrument heterogeneity and the roll-unverified series}
 \label{sec:res-robust}
 
-Three checks address the concern that the contrast rides on price-series
-construction rather than on Hormuz exposure.
+Five checks address the concern that the contrast rides on price-series
+construction, anticipation, or window choice rather than on Hormuz exposure.
 
 \emph{Like-for-like spot series.} Restricting the panel to homogeneous FRED spot
 series only --- Brent, WTI, and diesel as the exposed side; Henry Hub, wheat, iron
@@ -201,6 +201,24 @@ flip): its contribution is not load-bearing, so the headline loses nothing by
 excluding it. JKM is retained as a nine-panel appendix row
 (Appendix~\ref{app:ninepanel}) with its caveat attached.
 \claimref{flagship_real_flagged_swing}
+
+\emph{Anticipation.} A pre-closure placebo repeats the exposed-versus-unexposed
+contrast on the week before the closure (mean of 20--27~February against an anchor
+of the last close on or before 19~February). The placebo contrast is absent: the
+point estimate is $-0.021$ --- opposite in sign and $8.5\%$ the magnitude of the
+event-window contrast --- with exact randomization $p = 0.229$, and no
+exposed-benchmark daily return over 25--27~February exceeds one standard deviation
+of its pre-event daily volatility (Appendix~\ref{app:ninepanel},
+Table~\ref{tab:placebo}). The pre-anchor is therefore not contaminated by
+anticipatory repricing.
+\claimref{flagship_anticipation_placebo_gate}
+
+\emph{Within-window daily variation.} Exploiting the daily variation of the transit
+index inside the event window --- a balanced eight-commodity daily-return panel with
+day and commodity fixed effects --- adds no explanatory power beyond the
+closure-jump contrast ($R^2_{\text{within}} = 0.007$ for the exposure-scaled daily
+index), consistent with the step character of the transit collapse.
+\claimref{flagship_daily_panel_gate}
 
 \subsection{Within-commodity gas benchmarks}
 \label{sec:res-gas}
