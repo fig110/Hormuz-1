@@ -104,4 +104,9 @@ that restriction cannot be revised by a later amendment invoking a disappointing
 Object 1 result; it can only be revised, if ever, by a PAP-level amendment made before
 any BAM price data is observed under the revised design.
 
-**PI sign-off:** ______ (pending — HALTED)
+**PI sign-off:** APPROVED (v2, two-object design) — signed off in chat 2026-07-15;
+recorded here per PAP amendment discipline. Lineage: proposal `e176bb0` → revision
+`64d8e49` (v1→v2 per PI directive: split single plateau window into onset-window
+Fisher-eligible Object 1 + drift-only H5 Object 2) → this signature. A1 is now LIVE:
+licenses BAM Object-1 (onset-window) price assembly under the frozen A1.4 exposure
+set. Object 2 remains descriptive/H5-only; still no freight-rate acquisition.
