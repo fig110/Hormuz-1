@@ -333,6 +333,20 @@ files:
   license_note: U.S. government data, public domain (FRB H.10 via FRED).
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: sca_annual_navigation_report_2021
+  path: data/raw/followon/sca_annual_navigation_report_2021.pdf
+  source_url: https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2021.pdf
+  fetch_date: '2026-07-14T20:52:41Z'
+  sha256: 19464cbb21ef19cfc6e3ae5aee77739fd598831516a4df4139a78489d40d2b7e
+  intended_use: Follow-on Suez 2021 share-anchor material (monthly traffic tables,
+    cargo ton by direction, transits by ship type incl. LNG Ships). Primary SCA
+    publication. NOTE - contains NO Ever Given interruption narrative and NO
+    commodity-level cargo breakdown; those anchors remain open (see
+    docs/followon/exposure_share_feasibility.md). No price assembly licensed.
+  license_note: Suez Canal Authority official publication, publicly downloadable
+    from suezcanal.gov.eg; cite as SCA Annual Navigation Report 2021.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
 - dataset_id: fx_cad_usd_fred
   path: data/raw/fx/fx_cad_usd_fred.parquet
   source_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS
