@@ -75,11 +75,26 @@ Applied to the candidate set, fixed as of this document:
 **Question:** is a daily-or-weekly rerouting dose for Bab-el-Mandeb 2023–24 acquirable
 from a primary source under full provenance discipline (documented API or committed
 institutional publication; hash, fetch date, license)?
-**Rule:** PASS → BAM enters the panel with the §2 rerouting dose and its window/baseline
-pre-registered in a PAP amendment at that time. FAIL → BAM drops to a narrative
-comparison section and is excluded from H2–H4. Either way the verdict is logged and
-HALTed to PI before proceeding. Deliverable 3 scopes candidate sources; no acquisition
-before PI approves.
+
+**Numeric criteria (PI amendment 2026-07-14, fixed BEFORE the Cape 2023–24 series was
+inspected).** Data: `n_total` for `Cape of Good Hope` in the committed parent panel
+(`parent_dataset_id: imf_portwatch_chokepoints_daily`; verified present with full daily
+coverage). Fixed baseline: 2023-06-01 → 2023-10-31 (mean m, daily SD s — the same fixed
+pre-disruption convention as the memo's BAM check, adopted precisely to avoid
+reproducing the trailing-baseline convention-dependence one level up). Ramp statistic:
+the 30-day rolling mean R_t, evaluated over 2023-11-01 → 2024-12-31.
+- **PASS:** R_t > m + 2s for ≥ 60 consecutive calendar days, AND peak R_t ≥ 1.15·m
+  (magnitude floor so a low-variance series cannot pass on noise). On PASS, the BAM
+  rerouting dose is defined as Cape excess transits over the fixed baseline (% and SD
+  units), pre-registered here.
+- **BORDERLINE (HALT):** longest exceedance run in [30, 60) days at k = 2; or ≥ 60 days
+  at k ∈ [1, 2); or peak R_t/m ∈ [1.10, 1.15).
+- **FAIL:** anything else.
+
+PASS → BAM enters the panel with this dose and its window/baseline set in a PAP
+amendment. FAIL → BAM drops to a narrative comparison section and is excluded from
+H2–H4. BORDERLINE → HALT for PI. Either way the verdict is logged and HALTed to PI
+before proceeding. The gate runs on committed data only (no external fetch).
 
 ## 6. Panama corroboration check (pre-registered)
 
@@ -112,6 +127,13 @@ pathology finding).
 **7.4 Dose-response within event:** only where ≥ 3 distinct primary-sourced non-zero
 shares exist in that event's panel; otherwise binary contrast only. Exact share-RI as
 in the flagship.
+
+**7.4a Independence disclosure (PI amendment 2026-07-14).** The Fisher combination
+(H4) treats within-event exact p-values as independent. The Suez and BAM (if included)
+exposure sets will overlap materially (same Asia–Europe lane commodities), so the
+combined p is interpreted under approximate independence with that overlap disclosed
+in the paper; the per-event exact p-values, which require no independence assumption,
+remain the primary evidence.
 
 **7.5 Software/seed:** python/numpy/pandas pinned at run time in each ANALYSIS_LOG;
 seed 20260501 for anything stochastic; estimation decoupled from plotting.
