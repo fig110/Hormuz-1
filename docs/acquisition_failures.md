@@ -26,3 +26,10 @@ Failures from prior sessions are in `data/raw/acquisition_log.md`.
 | iTraxx Crossover | FAILED — PI decision required | No |
 | Eni WER 2025 PDF | FAILED — manual download required | No |
 | Intraday Brent (CL=F proxy) | ACQUIRED ✓ (proxy) | data/raw/A/brent_intraday_5m.csv |
+
+## Follow-on scoping probes (2026-07-14)
+
+| Series/source | Endpoint | Error | Timestamp | Notes |
+|---|---|---|---|---|
+| ACP (Panama Canal Authority) statistics/advisories | https://pancanal.com/en/statistics/ | connect ECONNREFUSED 34.66.60.178:443 | 2026-07-14 | Retrievability probe only (no acquisition intended this session). Network-level refusal from agent network — same pattern as the CME Akamai block. Retry via PI network/VPN, or source ACP announcement dates from EIA/USDA secondary quotations. Needed for PAP §6 Panama corroboration check; fallback (detected window + caveat) pre-registered. |
+| Suez Canal Authority navigation statistics | https://www.suezcanal.gov.eg/English/Navigation/Pages/NavigationStatistics.aspx | none — reachable | 2026-07-14 | PROBE OK: portal exists, offers "Yearly Cargo Ton by Direction", ship-type and annual reports. Commodity-level granularity not yet verified. Logged here for symmetry with the failed probe. |
