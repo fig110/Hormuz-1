@@ -1,0 +1,6 @@
+BAM window derivation (pre-stated rule in docstring; commit gate 9bb2d73)
+ramp_start (first z>2 day)        : 2024-02-21
+peak_date / peak R_30d            : 2024-08-08 / 100.367
+peak plateau (R_30d >= 0.90*peak) : 2024-07-31 -> 2024-08-14 (15 days)
+proposed BAM price event window   : the peak plateau above
+proposed pre-anchor               : last close <= 2023-10-31 (fixed pre-disruption baseline family, same as gate)
