@@ -1,0 +1,17 @@
+GATE B — within-window daily panel (8-panel, JKM-free)
+================================================================
+window 2026-02-02 -> 2026-03-20; balanced days = 33; obs = 264; clusters J = 8; B = 10000; seed = 20260501
+within-transform corr(D(s*Xt), D(s*post)) = +0.6962
+
+Spec 1: D(s*Xt) only   [R2_within = 0.0073]
+  d_sx     beta = +0.0661  SE_wild = 0.0431  t = +1.437  p_wild = 0.3235  95%CI = [-0.0146, +0.1469]
+
+Spec 2: D(s*post) only   [R2_within = 0.0576]
+  d_spost  beta = +0.8739  SE_wild = 0.3725  t = +2.186  p_wild = 0.3823  95%CI = [+0.2373, +1.5094]
+
+Spec 3: both   [R2_within = 0.0705]
+  d_sx     beta = -0.1218  SE_wild = 0.0493  t = -2.265  p_wild = 0.0748  95%CI = [-0.2172, -0.0267]
+  d_spost  beta = +1.2743  SE_wild = 0.4930  t = +2.391  p_wild = 0.2392  95%CI = [+0.3984, +2.1486]
+
+decision rule input: Spec-3 D(s*Xt) p_wild = 0.0748, beta = -0.1218
+VERDICT: BORDERLINE — HALT for PI

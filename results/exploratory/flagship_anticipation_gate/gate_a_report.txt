@@ -1,0 +1,17 @@
+GATE A — anticipation placebo (8-panel, JKM-free)
+============================================================
+placebo window: 2026-02-20 -> 2026-02-27 vs anchor <= 2026-02-19
+binary beta_placebo = -0.0212   (event-window beta = +0.2485; ratio = -0.085)
+exact RI p (two-sided, 70 partitions) = 0.2286
+
+hot-day check (Brent / TTF, 2/25-2/27, vs pre-event daily SD):
+commodity       date       ret  pre_event_sd         z  exceeds_2sd
+    brent 2026-02-25 -0.007329      0.022803 -0.321406        False
+    brent 2026-02-26  0.013629      0.022803  0.597657        False
+    brent 2026-02-27 -0.004756      0.022803 -0.208562        False
+ttf_jun26 2026-02-25  0.010105      0.032436  0.311533        False
+ttf_jun26 2026-02-26  0.030868      0.032436  0.951637        False
+ttf_jun26 2026-02-27 -0.001920      0.032436 -0.059181        False
+
+any day exceeds 2 SD: False
+VERDICT: FLAT
