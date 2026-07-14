@@ -26,3 +26,15 @@ Headline measured facts (feeding `docs/followon/dose_commensurability_memo.md`):
 
 Surface-and-stop events this block: the BAM committed-window zero-dose finding (reported
 in the memo §3, deferred to PI); none other. Nothing fabricated; parent repo read-only.
+
+## 2026-07-14 — BAM feasibility gate (PAP §5, tag followon-pap-v0.1; PI-authorized)
+
+| analysis_id | what_it_computes | input | code_path | software | outputs (sha256) | date_run |
+|---|---|---|---|---|---|---|
+| followon_bam_feasibility_gate | PAP §5 numeric rule verbatim: Cape of Good Hope n_total, fixed baseline 2023-06-01→10-31 (m=52.935, s=14.141), 30d rolling mean over 2023-11-01→2024-12-31; longest m+2s run, peak ratio, verdict | parent raw `imf_portwatch_chokepoints_daily` (READ-ONLY; committed data only per gate rule) | `code/scripts/gate_bam_feasibility.py` (rule restated in docstring; criteria fixed in tagged PAP BEFORE the Cape 2023–24 series was inspected) | python 3.13.7 / numpy 2.4.4 / pandas 3.0.2 | `bam_gate_report.txt` = `d732b6ab288cfa4…55c87586d`; `cape_daily_ramp.csv` = `ce47cb537c3ebeb…8d8048ac2` | 2026-07-14 |
+
+**VERDICT: PASS.** Longest run above m+2s = 242 consecutive days (rule ≥60); peak
+R_t/m = 1.896 (rule ≥1.15); peak z = +3.354 SD. Per the tagged PAP, on PASS the BAM
+rerouting dose is Cape excess transits over the fixed baseline (% and SD units), and
+BAM enters the panel via a PAP amendment setting its window/baseline. HALTED to PI
+before any such amendment or any BAM price-data assembly.

@@ -1,0 +1,11 @@
+BAM FEASIBILITY GATE — PAP §5 (followon-pap-v0.1)
+============================================================
+series: Cape of Good Hope n_total (committed parent panel)
+fixed baseline 2023-06-01..2023-10-31: m = 52.935, s = 14.141
+evaluation window 2023-11-01..2024-12-31
+longest run R_t > m+2s : 242 consecutive days (rule: >= 60)
+longest run R_t > m+1s : 346 consecutive days
+peak R_t = 100.367  ->  peak/m = 1.8960 (rule: >= 1.15)
+peak z vs fixed baseline = +3.354 SD
+
+VERDICT: PASS
