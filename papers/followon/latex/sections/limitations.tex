@@ -1,0 +1,47 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Single-event-per-tier bounds.} Even Panama's ``replication'' is a
+single event. Its null establishes only that the design did not find
+significance on this one shallower, anticipated shock --- not that the
+design fails to generalize in general, and not that a deep, sudden closure
+at a different chokepoint would return the same null. The same single-event
+caveat that bounds the flagship's own Hormuz result applies here with equal
+force to Panama's.
+
+\paragraph{The free-data ceiling is a data-availability limit, not evidence
+of an effect's absence.} We repeat, because it is easy to lose in summary:
+the inability to construct a European gasoil future or a 2021-covering
+natural-gas series from free sources tells us nothing about whether
+Bab-el-Mandeb's or Suez's gasoil markets actually repriced on exposure.
+Institutional or paid data access (ICE, Platts, Argus, Refinitiv) might
+resolve either gap; this project did not have such access and did not
+attempt to acquire it.
+
+\paragraph{The exposure-share upgrade obtained sound magnitudes but stops
+short of a routing share.} We queried UN Comtrade's public API
+\citep{un_comtrade_api} for bilateral trade-flow magnitudes to anchor
+Suez's and Panama's exposure shares to a primary source rather than leave
+them defensible-by-construction. The API itself performed well: sixteen
+pre-registered queries all returned clean, internally consistent figures
+(Asia-Pacific destinations account for roughly $17$--$60\%$ of relevant
+U.S.\ export categories by value, depending on the commodity), after we
+diagnosed and fixed a flow-direction coding error that had produced
+implausible zeros in an earlier pass. The remaining gap is narrower and
+specific: converting a trade-flow \emph{magnitude} into a
+chokepoint-\emph{routing} share requires a further, disclosed routing
+assumption --- what fraction of a given bilateral flow plausibly transits
+the canal in question --- that we have not resolved in this draft. Panama's
+exposure signs (Section~\ref{sec:panama}) therefore remain
+defensible-by-construction, with the Comtrade magnitudes offered as
+corroborating context; the queries did not fail, the conversion step is
+simply not yet done.
+
+\paragraph{Corn and soybean carry an unresolved roll-quality flag.} No free
+source we probed --- including DBnomics, which resolved the equivalent
+problem for TTF --- republishes historical fixed-month CBOT agricultural
+futures contracts. The continuous front-month series used for both
+commodities in the Panama panel are flagged ROLL-UNVERIFIED, and the
+leave-one-out disclosure in Section~\ref{sec:panama} shows this is not a
+merely formal caveat: both legs move the estimate by more than the
+flagship's own twenty-percent fragility threshold.

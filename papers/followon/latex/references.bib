@@ -1,0 +1,161 @@
+%% Follow-on paper bibliography.
+%% Shared entries copied verbatim from papers/flagship/jcm/references.bib so
+%% the two papers cite the methodology identically (companion pair). New
+%% entries added for this program's primary sources. Every new bibkey
+%% resolves to docs/verification/<bibkey>.md.
+
+%% ============================================================
+%% Shared with the flagship (inference methodology)
+%% ============================================================
+
+@article{cameron_gelbach_miller_2008,
+  author       = {Cameron, A. Colin and Gelbach, Jonah B. and Miller, Douglas L.},
+  title        = {Bootstrap-Based Improvements for Inference with Clustered Errors},
+  journal      = {Review of Economics and Statistics},
+  volume       = {90},
+  number       = {3},
+  pages        = {414--427},
+  year         = {2008},
+  doi          = {10.1162/rest.90.3.414},
+}
+
+@article{webb_2014,
+  author       = {Webb, Matthew D.},
+  title        = {Reworking Wild Bootstrap Based Inference for Clustered Errors},
+  journal      = {Queen's Economics Department Working Paper No. 1315},
+  year         = {2014},
+}
+
+@article{roodman_mackinnon_nielsen_webb_2019,
+  author       = {Roodman, David and MacKinnon, James G. and Nielsen, Morten {\O}rregaard and Webb, Matthew D.},
+  title        = {Fast and Wild: Bootstrap Inference in {S}tata Using \texttt{boottest}},
+  journal      = {The Stata Journal},
+  volume       = {19},
+  number       = {1},
+  pages        = {4--60},
+  year         = {2019},
+  doi          = {10.1177/1536867X19830877},
+}
+
+@article{mackinnon_webb_2018,
+  author       = {MacKinnon, James G. and Webb, Matthew D.},
+  title        = {The Wild Bootstrap for Few (Treated) Clusters},
+  journal      = {Econometrics Journal},
+  volume       = {21},
+  number       = {2},
+  pages        = {114--135},
+  year         = {2018},
+  doi          = {10.1111/ectj.12107},
+}
+
+@article{mackinnon_webb_2023,
+  author       = {MacKinnon, James G. and Webb, Matthew D.},
+  title        = {Cluster-Robust Inference: A Guide to Empirical Practice},
+  journal      = {Journal of Econometrics},
+  volume       = {232},
+  number       = {2},
+  pages        = {272--299},
+  year         = {2023},
+  doi          = {10.1016/j.jeconom.2022.04.001},
+}
+
+@article{alquist_kilian_2010_jae,
+  author       = {Alquist, Ron and Kilian, Lutz},
+  title        = {What Do We Learn from the Price of Crude Oil Futures?},
+  journal      = {Journal of Applied Econometrics},
+  volume       = {25},
+  number       = {4},
+  pages        = {539--573},
+  year         = {2010},
+  doi          = {10.1002/jae.1159},
+}
+
+@article{fisher_1925_statistical_methods,
+  author       = {Fisher, Ronald A.},
+  title        = {Statistical Methods for Research Workers},
+  publisher    = {Oliver and Boyd},
+  address      = {Edinburgh},
+  year         = {1925},
+}
+
+%% ============================================================
+%% Primary data sources acquired for this program
+%% (each bibkey resolves to docs/verification/<bibkey>.md)
+%% ============================================================
+
+@misc{portwatch_methodology_page,
+  author       = {{IMF PortWatch}},
+  title        = {{IMF-Oxford Seaborne Trade Monitor}},
+  organization = {International Monetary Fund},
+  year         = {2026},
+  url          = {https://portwatch.imf.org/},
+  note         = {Daily tanker transit counts for 28 maritime chokepoints, derived from AIS satellite data.},
+}
+
+@misc{sca_annual_navigation_report_2021,
+  author       = {{Suez Canal Authority}},
+  title        = {{Annual Navigation Report 2021}},
+  organization = {Suez Canal Authority},
+  year         = {2021},
+  url          = {https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation\%20Reports/Annual\%20Reports\%E2\%80\%8B\%E2\%80\%8B\%E2\%80\%8B/2021.pdf},
+}
+
+@misc{sca_ever_given_refloat_announcement_2021,
+  author       = {{Suez Canal Authority}},
+  title        = {{Official Announcement: Ever Given Successfully Refloated}},
+  organization = {Suez Canal Authority},
+  year         = {2021},
+  url          = {https://www.suezcanal.gov.eg/English/MediaCenter/News/Pages/nav_29-03-2021.aspx},
+  note         = {29 March 2021.},
+}
+
+@misc{ukpi_ever_given_media_statement_2021,
+  author       = {{UK P\&I Club}},
+  title        = {{Ever Given Media Statement}},
+  organization = {UK P\&I Club},
+  year         = {2021},
+  url          = {https://www.ukpandi.com/news-and-resources/news/article/press-release-articles/2021/ever-given-media-statement/},
+  note         = {Grounding $\sim$0540 UTC 23 March 2021; refloat $\sim$1300 UTC 29 March 2021.},
+}
+
+@misc{acp_advisory_a35_2023,
+  author       = {{Panama Canal Authority}},
+  title        = {{Advisory to Shipping No.\ A-35-2023: Additional Measures to Mitigate the Extended Dry Season and Reduction in Precipitation in the Canal Watershed}},
+  organization = {Panama Canal Authority, Vice Presidency for Operations},
+  year         = {2023},
+  url          = {https://pancanal.com/wp-content/uploads/2023/01/ADV35-2023-Additional-Measures-to-Mitigate-the-Extended-Dry-Season-and-Reduction-in-Precipitation-in-the-Canal-Watershed.pdf},
+  note         = {25 July 2023.},
+}
+
+@misc{acp_advisory_a48_2023,
+  author       = {{Panama Canal Authority}},
+  title        = {{Advisory to Shipping No.\ A-48-2023: Reduction in Transits Due to the Ongoing Deficit in Precipitation in the Canal Watershed}},
+  organization = {Panama Canal Authority, Vice Presidency for Operations},
+  year         = {2023},
+  url          = {https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf},
+  note         = {30 October 2023.},
+}
+
+@misc{eu_weekly_oil_bulletin_historical,
+  author       = {{European Commission, DG ENER}},
+  title        = {{Weekly Oil Bulletin: Historical Price Data (2005--)}},
+  organization = {European Commission},
+  year         = {2026},
+  url          = {https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en},
+}
+
+@misc{dbnomics_ice_ttf_futures,
+  author       = {{DBnomics}},
+  title        = {{ICE --- Dutch TTF Gas Futures}},
+  organization = {DBnomics, republishing Intercontinental Exchange data},
+  year         = {2026},
+  url          = {https://api.db.nomics.world/v22/series/ICE/DUTCH_TTF_GAS_FUTURES},
+}
+
+@misc{un_comtrade_api,
+  author       = {{United Nations Statistics Division}},
+  title        = {{UN Comtrade Database, Public API}},
+  organization = {United Nations},
+  year         = {2026},
+  url          = {https://comtradeapi.un.org/public/v1/preview/C/A/HS},
+}

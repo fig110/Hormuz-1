@@ -1,0 +1,26 @@
+All price and dose series used in this study are drawn from public primary
+sources and are documented, with SHA-256 hashes and fetch dates where
+applicable, in the replication package. The Hormuz panel is inherited
+unchanged from the companion flagship study's replication package. The
+Panama panel draws U.S.\ domestic natural gas and propane series from the
+Federal Reserve Economic Data no-key CSV endpoint (FRED series
+\texttt{DPROPANEMBTX} and the flagship's committed Henry Hub series),
+agricultural futures from Yahoo Finance (\texttt{ZC=F}, \texttt{ZS=F},
+flagged roll-unverified), and the Brent/TTF/gold/iron-ore unexposed legs from
+the flagship's committed panel. The Bab-el-Mandeb TTF instrument is a
+fixed-delivery-month ICE Dutch TTF Gas Futures contract republished by
+DBnomics \citep{dbnomics_ice_ttf_futures}. The Bab-el-Mandeb and Suez
+descriptive diesel/heating-gasoil series are drawn from the European
+Commission's Weekly Oil Bulletin \citep{eu_weekly_oil_bulletin_historical}.
+The Suez blockage dates are drawn from the UK P\&I Club's media statement
+\citep{ukpi_ever_given_media_statement_2021} and the Suez Canal Authority's
+contemporaneous announcement \citep{sca_ever_given_refloat_announcement_2021}.
+The Panama Canal Authority's restriction advisories A-35-2023 and A-48-2023
+\citep{acp_advisory_a35_2023,acp_advisory_a48_2023} corroborate the
+detected Panama event window. All four events' transit-loss doses are
+constructed from the IMF PortWatch vessel-position feed
+\citep{portwatch_methodology_page}. Exposure-share magnitude corroboration
+uses the UN Comtrade public API \citep{un_comtrade_api}. The replication
+package --- all producing code, the committed data inputs and outputs, a
+hash manifest, and step-by-step instructions --- reproduces every number
+and figure in the paper.

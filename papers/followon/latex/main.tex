@@ -1,0 +1,90 @@
+%% ============================================================
+%% When Exposure-Ordered Repricing Does and Doesn't Appear: A
+%% Reproducibility-Gated Look at Four Chokepoint Disruptions
+%% JCM (Journal of Commodity Markets, Elsevier) submission format.
+%% Companion paper to papers/flagship/jcm/ (the Hormuz 2026 flagship study).
+%%
+%% This LaTeX build is a FORMATTING pass of the PI-approved, frozen
+%% papers/followon/draft_v1.md. No content, number, or claim was altered in
+%% translation; only structure, citations, and exhibit wiring were added.
+%%
+%% Compile (needs a TeX distribution with elsarticle, e.g. Overleaf):
+%%   pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% ============================================================
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+\journal{Journal of Commodity Markets}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Exposure-Ordered Repricing Does and Doesn't Appear: A
+Reproducibility-Gated Look at Four Chokepoint Disruptions}
+
+%% AUTHOR LIST NOT SPECIFIED IN THE FROZEN MARKDOWN DRAFT (draft_v1.md has no
+%% author block). Placeholder below reuses the flagship paper's author list,
+%% as a companion-paper default -- THIS IS A CONTENT DECISION, NOT A
+%% FORMATTING ONE, AND IS NOT CONFIRMED. Flagged explicitly in the session
+%% report; PI/Ali to confirm or revise before any submission.
+\author[iau]{Mohammadreza Talimkhani}
+\ead{mr.talimkhani@gmail.com}
+\author[sharif]{Ali Rostami}
+\ead{ali.roustami@researcher.sharif.edu}
+\author[sharif]{Hamidreza Rabiee\corref{cor1}}
+\ead{rabiee@sharif.edu}
+\cortext[cor1]{Corresponding author. Department of Computer Engineering,
+  Sharif University of Technology, Azadi Avenue, Tehran, Iran.
+  Tel.: +98 21 66164156. E-mail address: rabiee@sharif.edu.}
+
+\affiliation[iau]{organization={Department of Economics, Islamic Azad University of Karaj},
+  country={Iran}}
+\affiliation[sharif]{organization={Department of Computer Engineering, Sharif University of Technology},
+  addressline={Azadi Avenue}, city={Tehran}, country={Iran}}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{keyword}
+Maritime chokepoints \sep Reproducibility \sep Cross-sectional event study \sep
+Randomization inference \sep Bab-el-Mandeb \sep Suez Canal \sep Panama Canal
+\end{keyword}
+
+%% JEL classification: Q02, G13, G14, Q41, F14, C12
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/design}
+\input{sections/hormuz}
+\input{sections/panama}
+\input{sections/descriptive}
+\input{sections/atlas}
+\input{sections/fisher}
+\input{sections/discussion}
+\input{sections/limitations}
+
+\section*{Data availability}
+\input{das}
+
+\section*{Declaration of generative AI in scientific writing}
+During the preparation of this work the authors used Claude (Anthropic) to
+assist with drafting, editing, code implementation, and analysis. The
+authors reviewed and edited the content as needed and take full
+responsibility for the content of the publication.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}
