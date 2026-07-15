@@ -313,3 +313,11 @@ next session's write-up favors one outcome's narrative over the other's.
 
 **PI sign-off:** SIGNED (2026-07-15), given in the same message as the trigger
 instruction.
+
+**EXECUTED (2026-07-15):** ACP Advisories A-35-2023 and A-48-2023 acquired,
+hashed, and provenance-filed (`docs/verification/acp_advisory_a35_2023.md`,
+`acp_advisory_a48_2023.md`). Outcome: the announcements precede and progressively
+tighten into the detected window — **corroborating** per the rule fixed above.
+Written into `papers/followon/draft_v1.md` §4 exactly as pre-registered: window
+unchanged, read as supporting evidence plus reinforcement of the anticipation
+argument. Check closed.

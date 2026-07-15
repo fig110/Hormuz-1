@@ -333,6 +333,50 @@ files:
   license_note: U.S. government data, public domain (FRB H.10 via FRED).
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: sca_ever_given_refloat_announcement_2021
+  path: data/raw/followon/sca_ever_given_refloat_announcement_2021.html
+  source_url: https://www.suezcanal.gov.eg/English/MediaCenter/News/Pages/nav_29-03-2021.aspx
+  fetch_date: '2026-07-15T11:17:17Z'
+  sha256: 009ccd01987ba2a2a5e04786edeb306fcc143810e06880974115e13f120e40e7
+  intended_use: Follow-on Suez S5 -- primary SCA announcement of the Ever Given
+    refloat, 29 March 2021. Backs the manuscript's blockage-duration statement.
+  license_note: Suez Canal Authority official news release, publicly accessible.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: ukpi_ever_given_media_statement_2021
+  path: data/raw/followon/ukpi_ever_given_media_statement_2021.html
+  source_url: https://www.ukpandi.com/news-and-resources/news/article/press-release-articles/2021/ever-given-media-statement/
+  fetch_date: '2026-07-15T11:17:17Z'
+  sha256: 8c483d2823def54d8df1dbc2485ca38486dd93fa0bbc1c9f9f76428c9e08022a
+  intended_use: Follow-on Suez S5 -- UK P&I Club media statement giving UTC-precise
+    grounding (0540 UTC 23 Mar 2021) and refloat (1300 UTC 29 Mar 2021) times.
+  license_note: UK P&I Club public press release.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: acp_advisory_a35_2023
+  path: data/raw/followon/acp_advisory_a35_2023.pdf
+  source_url: https://pancanal.com/wp-content/uploads/2023/01/ADV35-2023-Additional-Measures-to-Mitigate-the-Extended-Dry-Season-and-Reduction-in-Precipitation-in-the-Canal-Watershed.pdf
+  fetch_date: '2026-07-15T11:17:17Z'
+  sha256: 21f5361ad839825509ef72383c999a746f1910797585d098a25801135cecc0c5
+  intended_use: Follow-on Panama PAP S6 / Amendment A4 corroboration check --
+    ACP Advisory to Shipping No. A-35-2023 (dated 25 July 2023), transit capacity
+    cut to ~32 vessels/day effective 30 July 2023.
+  license_note: Panama Canal Authority official advisory, publicly accessible.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
+- dataset_id: acp_advisory_a48_2023
+  path: data/raw/followon/acp_advisory_a48_2023.pdf
+  source_url: https://pancanal.com/wp-content/uploads/2023/01/ADV48-2023-Reduction-in-Transits-Due-to-the-Ongoing-Deficit-in-Precipitation-in-the-Canal-Watershed.pdf
+  fetch_date: '2026-07-15T11:17:17Z'
+  sha256: 29c4b82c57d19d3f344ed0151f47d8f1f2a1c87be83c84be4b3c27182b51d13d
+  intended_use: Follow-on Panama PAP S6 / Amendment A4 corroboration check --
+    ACP Advisory to Shipping No. A-48-2023 (dated 30 Oct 2023), documents the
+    29 Sept 2023 announcement of a further reduction effective 1 Nov 2023, and
+    the full progressive schedule (32->25->24->22->20->18 vessels/day) running
+    July 2023 through Feb 2024, directly overlapping the detected window.
+  license_note: Panama Canal Authority official advisory, publicly accessible.
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
 - dataset_id: eu_weekly_oil_bulletin_historical
   path: data/raw/followon/eu_weekly_oil_bulletin_historical.xlsx
   source_url: https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en

@@ -252,6 +252,28 @@ it (`code/scripts/panama_window_shape_check.py`). The detected window is
 onset-adjacent, and we use it as both the dose window and the price event window,
 with the pre-anchor set at the last close on or before 6 December 2023.
 
+**Corroboration against primary Panama Canal Authority advisories.** We acquired
+and provenance-filed the ACP's own restriction announcements for this period.
+Advisory A-35-2023 (25 July 2023) cut daily transit capacity to approximately
+32 vessels effective 30 July 2023
+(`docs/verification/acp_advisory_a35_2023.md`); Advisory A-48-2023 (30 October
+2023) documents a further reduction announced 29 September 2023 and effective
+1 November 2023, together with the full progressive schedule that followed —
+25 slots/day from 3 November, 24 from 7 November, 22 from 1 December, 20 from
+1 January 2024, and 18 "until further notice" from 1 February 2024
+(`docs/verification/acp_advisory_a48_2023.md`). This is corroboration, not a
+clean date-bracket: the *announcements* precede the detected window by four to
+five months, while the detected window itself captures the period of *deepest
+sustained* transit reduction — the 22-, 20-, and 18-slot boreal-winter trough,
+not the initial announcement dates. That gap is itself informative rather than
+a weakness in the detection rule: it is direct primary-source confirmation
+that Panama's restriction was announced well in advance of, and tightened
+progressively into, the window we test — the anticipated, gradually-building
+shock character that §4's argument below (on why a null here does not impeach
+Hormuz) depends on. The detected window is unchanged by this check either way,
+per the reading fixed in advance of acquiring these documents
+(`docs/followon/pap_amendments.md`, Amendment A4).
+
 **Exposure set, frozen before any price was examined.** Panama's exposure logic
 runs in the opposite geographic direction from Hormuz: the commodities at risk
 from a capacity-constrained canal are U.S.-Gulf-origin exports whose economic
@@ -316,7 +338,13 @@ conventional significance threshold
 depend on Henry Hub's inclusion; we report the point estimate's sensitivity
 plainly rather than characterize it as stable, since a swing of this size in a
 small panel is itself informative about how little the seven remaining
-commodities pin the estimate down.
+commodities pin the estimate down. These two facts — a robust null and an
+unstable point estimate — are not in tension: in a seven-unit panel built
+around a genuinely small or absent true effect, the significance test should
+stay negative under reshuffling exactly as it does here, while the point
+estimate itself has little data to anchor it and can move substantially on a
+single commodity's removal; both are the expected signature of a weak signal
+in a small sample, not conflicting evidence about what the sample shows.
 
 Two further disclosures, made in full rather than smoothed over. First, a
 leave-one-out check on the two roll-unverified legs shows the estimate is
@@ -407,14 +435,19 @@ approximately a week inside a longer analysis window; transit counts over the
 full window show a modest mean decline ($-1.9\%$ in total transits) but the
 single worst day falls $7.2$ standard deviations below the pre-blockage
 baseline — the dose is real and severe at the daily level even though a
-window-mean statistic understates it. The exact grounding and refloat dates
-from a primary document remain **pending acquisition**: the Suez Canal
-Authority's own 2021 Annual Navigation Report, which we did acquire and
-provenance-file (`docs/verification/sca_annual_navigation_report_2021.md`),
-contains monthly traffic and cargo-tonnage tables but no incident narrative,
-and a primary-sourced date record is being obtained separately rather than
-taken from a secondary account, consistent with this project's provenance
-discipline throughout.
+window-mean statistic understates it. Primary-sourced dates confirm the
+blockage was six days, full-length: the vessel grounded at approximately
+05:40 UTC on 23 March 2021 and was refloated at approximately 13:00 UTC on
+29 March 2021 (UK P&I Club media statement,
+`docs/verification/ukpi_ever_given_media_statement_2021.md`), corroborated by
+the Suez Canal Authority's own contemporaneous announcement of the successful
+refloat on 29 March 2021
+(`docs/verification/sca_ever_given_refloat_announcement_2021.md`). The Suez
+Canal Authority's 2021 Annual Navigation Report, separately acquired and
+provenance-filed (`docs/verification/sca_annual_navigation_report_2021.md`),
+contains monthly traffic and cargo-tonnage tables but no incident narrative;
+the grounding/refloat dates come from the two press sources above, not from
+that report.
 
 No TTF instrument of any kind — fixed-contract or continuous — is retrievable
 for 2021 from the sources we probed: DBnomics' republished ICE contract catalog
