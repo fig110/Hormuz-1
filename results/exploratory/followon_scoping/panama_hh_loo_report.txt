@@ -1,0 +1,17 @@
+Panama Henry-Hub leave-one-out (n=7: 3 exposed vs 4 unexposed)
+============================================================
+commodity  exposed      dlog
+  propane        1  0.170718
+     corn        1 -0.042667
+  soybean        1 -0.054080
+    brent        0  0.085631
+      ttf        0 -0.279330
+     gold        0  0.000744
+ iron_ore        0 -0.001765
+
+headline (n=8) beta = +0.0346
+LOO (drop henry_hub) beta = +0.0733, exact RI p = 0.6000 (35 partitions, floor = 0.0571)
+delta vs headline beta = +111.75%
+sign_flip = False
+
+CONCLUSION: the null is ROBUST to dropping Henry Hub -- the result does not depend on the domestic-US-benchmark leg the gate would otherwise flag.

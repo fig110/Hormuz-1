@@ -7,11 +7,11 @@ instruction — no compile, no submission-target framing, until that review.
 Governing planning doc: docs/followon/paper_skeleton_v2.md (with three refinements).
 -->
 
-# Chokepoint Closures and the Limits of Exposure-Ordered Repricing: A Reproducibility-Gated Multi-Event Assessment
+# When Exposure-Ordered Repricing Does and Doesn't Appear: A Reproducibility-Gated Look at Four Chokepoint Disruptions
 
-<!-- Title placeholder, drafted alongside the abstract, per REFINEMENT 3 -- open
-to revision; reflects what the paper actually shows (one deep result, one null
-replication, a reproducibility architecture) rather than a generalization claim. -->
+<!-- Title per PI (2026-07-15), replacing the "Multi-Event Assessment" placeholder,
+which risked an inferential connotation ("multi-event") the paper deliberately
+does not claim given two of four events are descriptive-only and one is null. -->
 
 ## Abstract
 
@@ -261,8 +261,8 @@ before observing any Panama-window price:
 **exposed** — Henry Hub natural gas (a U.S. domestic benchmark used here as a
 proxy for U.S. LNG export economics; flagged as a weaker, indirect
 defensible-by-construction mechanism, since Panama-routing congestion would need
-to feed back through export-terminal congestion to move a domestic price),
-Mont Belvieu propane (FRED series `DPROPANEMBTX`, fetched via the same no-key
+to feed back through export-terminal congestion to move a domestic price), Mont
+Belvieu propane (FRED series `DPROPANEMBTX`, fetched via the same no-key
 route the flagship's own acquisition code uses), corn and soybean front-month
 futures (`ZC=F`, `ZS=F`); **unexposed** — Brent, TTF, gold, and iron ore, none of
 which route through the canal. West Texas Intermediate, NY Harbor diesel, and
@@ -273,6 +273,19 @@ wheat exports split between Pacific-Northwest-direct and Gulf-via-Panama
 routings with no clean single assignment), and pre-registered exclusion, rather
 than a post-hoc call after seeing prices, is the discipline this design requires
 throughout (`docs/followon/pap_amendments.md`, Amendment A3).
+
+We flag directly that Henry Hub's inclusion sits in tension with the
+outcome-instrument reproducibility gate of §2, which elsewhere in this paper
+rejects exactly this move — a domestic U.S. benchmark standing in for a
+foreign-routing exposure — when we considered NY Harbor diesel for
+Bab-el-Mandeb's European leg (§5). The two cases are not identical: Panama's
+exposure runs *from* the United States, so a U.S. domestic price is at least the
+correct side of the ocean, with a real if attenuated transmission channel
+(export-terminal congestion feeding back to domestic storage economics), where
+Bab-el-Mandeb's candidate U.S. instrument had no analogous domestic-European
+channel to appeal to at all. We do not consider this distinction fully
+satisfying on its own, which is why we additionally report, below, that the
+null result is unchanged when Henry Hub is dropped from the panel entirely.
 
 No fixed-maturity futures contract for corn or soybean is retrievable from any
 free source we probed — Yahoo Finance lists only currently-active contracts, and
@@ -292,6 +305,19 @@ zero.** We report this as the finding, not as a specification to be corrected: n
 alternative exposure set, window, or estimator was tried after this result was
 observed.
 
+Because Henry Hub is the panel's one instrument in tension with the §2 gate, we
+report a leave-one-out check dropping it entirely: on the resulting
+seven-commodity, three-versus-four panel, $\hat\delta = +0.0733$ — still
+correctly signed, and its point estimate more than doubles relative to the
+headline $+0.0346$ — but the exact two-sided randomization $p$-value is
+$0.6000$ ($21$ of $35$ partitions at least as extreme), still far from any
+conventional significance threshold
+(`results/exploratory/followon_scoping/panama_hh_loo.csv`). The null does not
+depend on Henry Hub's inclusion; we report the point estimate's sensitivity
+plainly rather than characterize it as stable, since a swing of this size in a
+small panel is itself informative about how little the seven remaining
+commodities pin the estimate down.
+
 Two further disclosures, made in full rather than smoothed over. First, a
 leave-one-out check on the two roll-unverified legs shows the estimate is
 fragile: dropping corn moves $\hat\delta$ by $+27.5\%$ and dropping soybean moves
@@ -310,9 +336,9 @@ undercuts confidence in the significant result on the other. We think the
 opposite is closer to true, for a reason the design itself makes checkable rather
 than asserted. Hormuz and Panama differ on three axes simultaneously, and all
 three point the same direction. *Depth*: Hormuz's measured transit-loss dose is
-4.1–4.5 standard deviations below its pre-closure baseline; Panama's is
-1.2–2.3 standard deviations below its own (`dose_atlas_final.csv`, §6) — a
-shallower shock by every measure we have. *Anticipation*: Hormuz's closure was
+$4.47\sigma$ below its pre-closure baseline; Panama's is $2.33\sigma$ below its
+own (total vessel transits, the convention fixed in §6; `dose_atlas_final.csv`)
+— roughly half the depth by the same measure. *Anticipation*: Hormuz's closure was
 unanticipated by markets, confirmed by a flat pre-event placebo (§3); Panama's
 restriction was drought-driven and progressively announced, the textbook case of
 a forecastable shock that a market can price in before, rather than at, the
@@ -381,11 +407,14 @@ approximately a week inside a longer analysis window; transit counts over the
 full window show a modest mean decline ($-1.9\%$ in total transits) but the
 single worst day falls $7.2$ standard deviations below the pre-blockage
 baseline — the dose is real and severe at the daily level even though a
-window-mean statistic understates it. We were unable to source the exact
-blockage/refloat dates from a primary document: the Suez Canal Authority's own
-2021 Annual Navigation Report, which we did acquire and provenance-file
-(`docs/verification/sca_annual_navigation_report_2021.md`), contains monthly
-traffic and cargo-tonnage tables but no incident narrative.
+window-mean statistic understates it. The exact grounding and refloat dates
+from a primary document remain **pending acquisition**: the Suez Canal
+Authority's own 2021 Annual Navigation Report, which we did acquire and
+provenance-file (`docs/verification/sca_annual_navigation_report_2021.md`),
+contains monthly traffic and cargo-tonnage tables but no incident narrative,
+and a primary-sourced date record is being obtained separately rather than
+taken from a secondary account, consistent with this project's provenance
+discipline throughout.
 
 No TTF instrument of any kind — fixed-contract or continuous — is retrievable
 for 2021 from the sources we probed: DBnomics' republished ICE contract catalog
@@ -403,20 +432,30 @@ gate for Suez, and no formal test is reported.
 Independent of which events clear the reproducibility gate, the underlying
 disruption to each chokepoint is measurable from the same public,
 IMF-PortWatch-sourced daily transit data throughout, and we report all four
-together as a standalone exhibit (`dose_atlas_final.csv`).
+together as a standalone exhibit (`dose_atlas_final.csv`). **Measurement
+convention, fixed once here and used everywhere in this paper a depth figure is
+cited:** all percentage and standard-deviation figures below use *total vessel
+transits* (`n_total`), not tanker-only counts, against each event's own
+pre-disruption baseline (trailing 120 days for Hormuz/Suez/BAM; the fixed
+2023-06-01–10-31 baseline for BAM's dose per the PAP §5 gate convention). Where
+a table cell reports a window-mean figure, an event's single worst day can
+differ substantially (Suez, below) — both are reported and distinguished, never
+conflated.
 
-| Event | Window | Shock type | Anticipated | Tier | Transit loss (total, % / SD) |
+| Event | Window | Shock type | Anticipated | Tier | Transit loss (window mean, % / SD) |
 |---|---|---|---|---|---|
 | Hormuz 2026 | 2026-02-28 → 03-31 | supply cut | no | 1 (primary) | $-90.8\%$ / $-4.47\,\sigma$ |
 | Panama 2023–24 | 2023-12-07 → 2024-03-05 | capacity rationing | yes | 1 (standalone, null) | $-29.7\%$ / $-2.33\,\sigma$ |
 | Bab-el-Mandeb 2024 | onset 2024-02-21 (Cape mirror) | rerouting | yes | 2 (descriptive) | Cape excess $+89.6\%$ peak |
 | Suez 2021 | 2021-03-23 → 04-30 | blockage | no | 2 (descriptive) | $-1.9\%$ mean / $-7.17\,\sigma$ worst day |
 
-The four measurements span roughly an order of magnitude in depth (Hormuz's
-$4.47\sigma$ against Panama's $2.33\sigma$), two distinct anticipation regimes,
-and four distinct shock mechanisms, using a single, publicly reproducible
-measurement pipeline throughout. We offer this table as a resource independent
-of this paper's own inferential conclusions: a future study with access to
+The four measurements span roughly a twofold range in window-mean depth
+(Hormuz's $4.47\sigma$ against Panama's $2.33\sigma$; Suez's window mean is
+shallower still at $-0.14\sigma$, though its single worst day reaches
+$-7.17\sigma$), two distinct anticipation regimes, and four distinct shock
+mechanisms, using a single, publicly reproducible measurement pipeline
+throughout. We offer this table as a resource independent of this paper's own
+inferential conclusions: a future study with access to
 additional or paid outcome-price data could, without repeating any of the
 dose-measurement work here, extend the inferential panel to Bab-el-Mandeb or
 Suez directly from this atlas.
@@ -465,8 +504,8 @@ inconvenient TTF move in a descriptive series, is the same process that gives
 the Hormuz result — reported unchanged from the flagship — its credibility here.
 
 Recall the argument from §4 for why Panama's null does not undercut confidence
-in Hormuz: the two events differ simultaneously in shock depth (roughly
-$4.5\sigma$ against roughly $2.3\sigma$ in measured transit loss), in
+in Hormuz: the two events differ simultaneously in shock depth ($4.47\sigma$
+against $2.33\sigma$ in measured window-mean transit loss, §6's convention), in
 anticipation (a confirmed-flat pre-event placebo at Hormuz against a
 drought-driven, progressively announced restriction at Panama), and in exposure-
 set composition (a tightly linked global energy complex against an agricultural
@@ -512,18 +551,21 @@ Suez's gasoil markets actually repriced on exposure. Institutional or paid data
 access (ICE, Platts, Argus, Refinitiv) might resolve either gap; this project
 did not have such access and did not attempt to acquire it.
 
-**The exposure-share upgrade is partial.** We queried UN Comtrade's public API
-for bilateral trade-flow magnitudes that could anchor Suez's and Panama's
-exposure shares to a primary source rather than leave them
-defensible-by-construction, and the queries returned real, plausible-magnitude
-figures (e.g., Asia-Pacific destinations account for roughly 17–60% of relevant
-U.S. export categories by value, depending on the commodity). But converting a
-trade-flow magnitude into a specific chokepoint-routing share requires a
-routing assumption — what fraction of a given bilateral flow plausibly transits
-the canal in question — that we have not resolved or disclosed in this draft;
-Panama's exposure signs (§4) are therefore still defensible-by-construction,
-with the Comtrade magnitudes offered only as corroborating context, not as a
-primary-sourced share.
+**The exposure-share upgrade obtained sound magnitudes but stops short of a
+routing share.** We queried UN Comtrade's public API for bilateral trade-flow
+magnitudes to anchor Suez's and Panama's exposure shares to a primary source
+rather than leave them defensible-by-construction. The API itself performed
+well: sixteen pre-registered queries all returned clean, internally consistent
+figures (Asia-Pacific destinations account for roughly 17–60% of relevant U.S.
+export categories by value, depending on the commodity), after we diagnosed and
+fixed a flow-direction coding error that had produced implausible zeros in an
+earlier pass. The remaining gap is narrower and specific: converting a
+trade-flow *magnitude* into a chokepoint-*routing* share requires a further,
+disclosed routing assumption — what fraction of a given bilateral flow
+plausibly transits the canal in question — that we have not resolved in this
+draft. Panama's exposure signs (§4) therefore remain defensible-by-construction,
+with the Comtrade magnitudes offered as corroborating context; the queries did
+not fail, the conversion step is simply not yet done.
 
 **Corn and soybean carry an unresolved roll-quality flag.** No free source we
 probed — including DBnomics, which resolved the equivalent problem for TTF —
