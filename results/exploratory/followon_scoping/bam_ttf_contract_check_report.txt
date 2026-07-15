@@ -1,0 +1,10 @@
+BAM TTF contract check (DBnomics ICE/DUTCH_TTF_GAS_FUTURES)
+============================================================
+contract coverage_start coverage_end  n_obs  covers_onset_window  covers_object1_preanchor  onset_dlog
+   Mar24     2020-11-11   2024-02-28    853                 True                      True   -0.006115
+   Apr24     2020-11-11   2024-03-27    873                 True                      True   -0.007896
+   May24     2020-11-11   2024-04-29    895                 True                      True   -0.009690
+
+Pre-registered candidate (Apr24, M3-at-event): coverage rule verdict = PASS
+Roll-boundary/liquidity diagnostic (Mar24/Apr24/May24 onset Δlog): PASS (same-sign, monotone-or-near-monotone)
+  Mar24 Δlog=-0.006114873168782776, Apr24 Δlog=-0.007895702539331228, May24 Δlog=-0.009690077875183415

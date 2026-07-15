@@ -38,3 +38,39 @@ R_t/m = 1.896 (rule ≥1.15); peak z = +3.354 SD. Per the tagged PAP, on PASS th
 rerouting dose is Cape excess transits over the fixed baseline (% and SD units), and
 BAM enters the panel via a PAP amendment setting its window/baseline. HALTED to PI
 before any such amendment or any BAM price-data assembly.
+
+## 2026-07-15 — directed-sequence checks (steps 1-4, PI ruling 2026-07-15)
+
+| analysis_id | what_it_computes | input | code_path | software | outputs (sha256) | date_run |
+|---|---|---|---|---|---|---|
+| followon_bam_ttf_contract_check | Coverage rule + roll-boundary/liquidity diagnostic for BAM's TTF leg on DBnomics ICE fixed-month contracts (Mar24/Apr24/May24) | `api.db.nomics.world/v22` ICE/DUTCH_TTF_GAS_FUTURES (public, no key) | `code/scripts/bam_ttf_contract_check.py` | python 3.13.7 / pandas 3.0.2 / numpy 2.4.4 | `bam_ttf_contract_check.csv` = `ee371c8fd49e08d…8bf589e`; `bam_ttf_contract_check_report.txt` = `34b7a2194e772fe…d91c1429e9` | 2026-07-15 |
+| followon_bam_panel_definition_check | Exact-RI combinatorial floor for BAM's collapsed 1-exposed(TTF)-vs-4-unexposed panel; descriptive unexposed-leg Δlogs from already-committed flagship data | committed flagship parquets (henry_hub/gold/wti/iron_ore) + bam_ttf_contract_check.csv | `code/scripts/bam_panel_definition_check.py` | same | `bam_panel_definition_unexposed_dlogs.csv` = `d028053cb59cf92…8022b9c47`; `bam_panel_definition_report.txt` = `51d45177001ac86…5dff13f4f0` | 2026-07-15 |
+| followon_comtrade_share_anchors | UN Comtrade public preview API queries (24 pre-registered, HS-code x reporter x partner x year) for Suez/Panama exposure-share magnitudes | `comtradeapi.un.org/public/v1/preview/C/A/HS` (public, no key) | `code/scripts/comtrade_share_anchors.py` | same | `comtrade_share_anchors.csv` = `3f4dbce3ac04e5a…6165417306`; `comtrade_queries_log.md` = `69d063c94a8e4c0…345b3806b70` | 2026-07-15 |
+
+**Step 1 result: PASS/PASS.** Apr24 fixed contract (CONTRACT=5756699) covers both
+the onset window and Object-1 pre-anchor; Mar24/Apr24/May24 onset Δlogs same-signed
+and monotonic (−0.61%/−0.79%/−0.97%). BAM's TTF leg is LOCKED to Apr24.
+
+**Step 2 result: COLLAPSES.** With gasoil ruled descriptive-only (PI), BAM's
+Fisher-eligible exposed set is n=1 (TTF only) vs 4 unexposed. Exact-RI floor
+C(5,1)=5, two-sided floor p=2/5=0.40 — a combinatorial fact, exceeds 0.10 regardless
+of data. Per PI's own pre-registered collapse criterion: BAM → Tier 2 (descriptive).
+See Amendment A2, `docs/followon/pap_amendments.md` (PROPOSAL, awaiting confirmation).
+
+**Step 3 result: no fixed-contract source found for corn/soy on any platform probed
+(DBnomics has no CBOT dataset; Yahoo fixed-month tickers all delisted).**
+ROLL-UNVERIFIED flag stands for Panama's corn/soy legs if used as load-bearing —
+same treatment precedent as the flagship's JKM. Not a HALT; anticipated fallback.
+
+**Step 4 result: PARTIAL — 14/24 queries returned data, 10 hit HTTP 429 (rate
+limit) on the free preview tier.** Two data-quality concerns disclosed: implausible
+zero returns on three queries (likely classification/flow-code mismatch, not
+genuine zero trade) and one near-trivial Kuwait-crude record. **No exposure share
+derived or asserted from this pull** — recommend a paced (rate-limit-respecting)
+follow-up before any share is computed from Comtrade data. Full session narrative:
+`results/exploratory/followon_scoping/directed_sequence_report.md`.
+
+Notes: no price panel assembled for BAM or Panama this session; no Fisher
+combination computed for any event; UN Comtrade share figures explicitly withheld
+from use pending verification, per the anti-hallucination rule (no unverified
+number stated as fact).

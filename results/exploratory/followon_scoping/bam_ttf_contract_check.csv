@@ -1,0 +1,4 @@
+contract,coverage_start,coverage_end,n_obs,covers_onset_window,covers_object1_preanchor,onset_dlog
+Mar24,2020-11-11,2024-02-28,853,True,True,-0.006114873168782776
+Apr24,2020-11-11,2024-03-27,873,True,True,-0.007895702539331228
+May24,2020-11-11,2024-04-29,895,True,True,-0.009690077875183415

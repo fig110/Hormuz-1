@@ -1,0 +1,25 @@
+label,reporterCode,partnerCode,cmdCode,flowCode,period,n_records,primaryValue_usd,netWgt_kg,fetch_timestamp,response_sha256,note
+panama_lng_us_to_world,842,0,271111,M,2023,1.0,1004379476.0,1533725546.349,2026-07-15T00:40:49Z,10b2b30f8a8fb4ee1482148df2b8f4267c5fe08d6fceef9b919672f533180610,"US LNG exports, reporter-side (flowCode M reads as partner-perspective import into World per Comtrade convention; see log note)"
+panama_lng_us_to_china,842,156,271111,M,2023,,,,2026-07-15T00:40:50Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_lng_us_to_japan,842,392,271111,M,2023,0.0,0.0,0.0,2026-07-15T00:40:51Z,697b3d5cc2a92d2e2b63ab7e2d02691b3cdd538c902e9e52e95e95acf459485c,
+panama_lng_us_to_korea,842,410,271111,M,2023,,,,2026-07-15T00:40:53Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_propane_us_to_world,842,0,271112,M,2023,1.0,1785159514.0,2781919992.054,2026-07-15T00:40:53Z,afd413c2e9d154d37d1bdeb2e6eb7840146c28a6c5bc36c5b3b93a96abfd11f3,
+panama_propane_us_to_china,842,156,271112,M,2023,,,,2026-07-15T00:40:55Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_propane_us_to_japan,842,392,271112,M,2023,,,,2026-07-15T00:40:56Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_propane_us_to_korea,842,410,271112,M,2023,0.0,0.0,0.0,2026-07-15T00:40:56Z,26b093947f504a0ada440a2c8640062cc206501e2be7be8d40b93bb94f18e50c,
+panama_corn_us_to_world,842,0,1005,M,2023,,,,2026-07-15T00:40:59Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_corn_us_to_china,842,156,1005,M,2023,1.0,135887.0,77735.0,2026-07-15T00:40:59Z,a78d24e64a2cc87ee9c2da86cc46e35efeb1709249f35e8fb59c943c8298de65,
+panama_corn_us_to_japan,842,392,1005,M,2023,0.0,0.0,0.0,2026-07-15T00:41:01Z,65a09982fd54f10976d88d3d5859795c3b14b5c30954a226066a3fbadd2973de,
+panama_corn_us_to_korea,842,410,1005,M,2023,,,,2026-07-15T00:41:02Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_soybean_us_to_world,842,0,1201,M,2023,,,,2026-07-15T00:41:03Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_soybean_us_to_china,842,156,1201,M,2023,1.0,2490569.0,1277012.0,2026-07-15T00:41:04Z,f1259a877d82f5b6bbcb1f742566457821ffd89dda8b836057ca1b0e5f8c60c7,
+panama_soybean_us_to_japan,842,392,1201,M,2023,,,,2026-07-15T00:41:04Z,,FAILED: HTTP Error 429: Too Many Requests
+panama_soybean_us_to_korea,842,410,1201,M,2023,,,,2026-07-15T00:41:05Z,,FAILED: HTTP Error 429: Too Many Requests
+suez_crude_eu_from_world,97,0,2709,M,2021,4.0,458210583202.849,59835319767.0,2026-07-15T00:41:06Z,d69b409ca7080c648fbb863abba4ea7b5488551ab98f14761d4ee2e924d9b60d,
+suez_crude_eu_from_saudi,97,682,2709,M,2021,3.0,23384564732.672,46649296581.962,2026-07-15T00:41:12Z,225c1042b07929212b4ea02d7747bc4e914ccb97f5856ca7c7858d5f4a712f37,
+suez_crude_eu_from_iraq,97,368,2709,M,2021,3.0,30483232641.046,63531066416.0,2026-07-15T00:41:15Z,9cc1e246db51d00dfd9ec408346903c4fbd51f7607a06de455dab3c56ccb9f21,
+suez_crude_eu_from_uae,97,784,2709,M,2021,,,,2026-07-15T00:41:16Z,,FAILED: HTTP Error 429: Too Many Requests
+suez_crude_eu_from_kuwait,97,414,2709,M,2021,2.0,1728.714,4324.0,2026-07-15T00:41:17Z,4a510cfba5d6cf8d7896906b904d10bc5f8d9a1ebb41a6a303550032ebe2584b,
+suez_products_eu_from_world,97,0,2710,M,2021,,,,2026-07-15T00:41:18Z,,FAILED: HTTP Error 429: Too Many Requests
+suez_products_eu_from_saudi,97,682,2710,M,2021,3.0,12617145130.738,21447798633.048,2026-07-15T00:41:20Z,2581049e56e21278a33bcf04ff8e3621ee58c9d34ac22d3d3995e43dbb782de4,
+suez_products_eu_from_uae,97,784,2710,M,2021,3.0,7272565562.426,11358982074.808,2026-07-15T00:41:23Z,83fc171243bd735eb811377b7e91d353f747743bb9d78328cd3f97584b8bb234,

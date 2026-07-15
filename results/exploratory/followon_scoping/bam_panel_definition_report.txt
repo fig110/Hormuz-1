@@ -1,0 +1,16 @@
+BAM panel-definition check (n=5: 1 exposed [TTF] vs 4 unexposed)
+============================================================
+exact-RI combinatorics: C(5,1) = 5 label assignments; attainable two-sided floor p = 0.4000
+  -> the floor EXCEEDS 0.10 by construction; a TTF-only exposed leg cannot reach conventional significance under any possible data.
+
+TTF (Apr24) onset Δlog = -0.0078957025393312
+Unexposed onset Δlogs (descriptive, from committed flagship data):
+commodity  onset_dlog
+henry_hub    0.054067
+     gold    0.000912
+      wti    0.003340
+ iron_ore   -0.010794
+unexposed mean = +0.01188
+descriptive binary contrast (TTF - unexposed mean) = -0.01978
+
+ASSESSMENT (reported, not decided): the exact-RI floor (0.40) means BAM-TTF-only cannot contribute a significant per-event p to H1/H4 regardless of the observed contrast. It COULD still carry a sign for H2 and a magnitude rank for H3, but its own p-value is structurally uninformative. PI ruling requested: route BAM to Tier 2 (descriptive) given the floor, or retain it in H2/H3 (sign/ordering only, excluded from the Fisher p-combination in H4 on account of its floor).
