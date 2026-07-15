@@ -7,13 +7,105 @@ instruction — no compile, no submission-target framing, until that review.
 Governing planning doc: docs/followon/paper_skeleton_v2.md (with three refinements).
 -->
 
-# [Title placeholder — set after abstract is finalized]
+# Chokepoint Closures and the Limits of Exposure-Ordered Repricing: A Reproducibility-Gated Multi-Event Assessment
 
-<!-- §1 Abstract and Introduction: drafted LAST, per REFINEMENT 3. Placeholder only. -->
+<!-- Title placeholder, drafted alongside the abstract, per REFINEMENT 3 -- open
+to revision; reflects what the paper actually shows (one deep result, one null
+replication, a reproducibility architecture) rather than a generalization claim. -->
+
+## Abstract
+
+*(Drafted last, per REFINEMENT 3: written to the finished body, not the reverse.
+Claim ceiling locked before drafting — no pooled multi-event identification
+language; Panama stated as a null replication, not omitted; the Fisher
+combination does not appear.)*
+
+A companion study finds that the 28 February 2026 closure of the Strait of
+Hormuz repriced commodities in exact proportion to their physical exposure to
+the chokepoint: an eight-commodity exposed-versus-unexposed contrast attains
+the floor of its exact randomization test ($p = 0.0286$), corroborated by a
+restricted-null wild-cluster bootstrap, on a panel unaffected by anticipation.
+This paper asks whether that design — and that result — generalizes. We apply
+the identical exposure-ordered contrast, under a newly introduced
+**outcome-instrument reproducibility gate**, to three further chokepoint
+disruptions using only free, public, documented price data: Bab-el-Mandeb 2024,
+Suez 2021, and the Panama Canal's 2023–24 drought-driven capacity rationing.
+The gate — requiring every exposed-side instrument to match the correct
+economic basin and to be either a genuine spot series or a roll-clean
+fixed-maturity contract — sorts the three into two outcomes. For Panama, a
+complete, pre-registered eight-commodity panel is constructible from public
+sources, but the resulting contrast, though correctly signed, is not
+statistically distinguishable from zero (exact $p = 0.7714$; wild-cluster
+$p = 0.7443$), a result we report as a finding rather than a specification to be
+revisited, alongside a leave-one-out disclosure showing the estimate is
+sensitive to its two roll-uncertain agricultural legs. We argue this null is
+consistent with — not evidence against — a correctly functioning design meeting
+a materially weaker, anticipated shock: Panama's measured transit-loss dose is
+roughly half of Hormuz's in standard-deviation terms, and its restriction was
+forecastable rather than sudden. For Bab-el-Mandeb and Suez, no reproducible
+correct-instrument outcome panel could be constructed with public data at all —
+a European gasoil future exists nowhere in the free data ecosystem we surveyed,
+and a 2021-covering natural-gas contract is similarly unavailable — so both
+events are reported descriptively, with their disruption doses measured but no
+inferential claim attached. We contribute a four-event atlas of measured
+chokepoint disruption intensity, a documented, source-by-source map of where
+public commodity-price data does and does not support this style of
+identification, and a template — code, pre-registered decision rules, and
+provenance discipline throughout — for extending either the atlas or the
+inferential panel as further chokepoint events occur or further data becomes
+accessible.
 
 ## 1. Introduction
 
-*[To be drafted last, after §2–§6 are fixed, per PI sequencing instruction.]*
+The companion flagship study documents a sharp result: at the 28 February 2026
+closure of the Strait of Hormuz, commodities physically exposed to the strait —
+Brent, WTI, diesel, and European gas — recorded the four largest event-window
+returns in an eight-commodity panel, while four unexposed commodities moved
+within roughly two percent; the exposed-versus-unexposed contrast attains the
+minimum achievable $p$-value under exact randomization inference, and a
+pre-closure placebo confirms the panel was not anticipating the closure. That
+result raises an immediate question the single event cannot answer on its own:
+does the pattern reflect something general about how markets price physical
+chokepoint exposure, or is it a property of this one deep, sudden,
+energy-specific shock?
+
+We take up that question by applying the identical design — unmodified — to
+three further chokepoint disruptions of the past several years: the Houthi-
+driven rerouting of Red Sea shipping around the Cape of Good Hope beginning in
+late 2023, the week-long blockage of the Suez Canal by the container ship
+*Ever Given* in March 2021, and the historic 2023–24 drought that forced the
+Panama Canal Authority to progressively ration transit slots. Doing so
+surfaces a problem the flagship's single-event design never had to confront at
+scale: an event's physical disruption can be well measured from public
+satellite-derived shipping data while no reproducible, correctly-matched
+outcome price series exists to test it against. We formalize this as an
+**outcome-instrument reproducibility gate** (§2) — a check applied uniformly,
+before any hypothesis is tested, on whether every candidate exposed commodity's
+price series both matches the economic mechanism the exposure logic claims and
+meets a roll-clean or genuine-spot construction standard — and report exactly
+where, across four events surveyed with a documented, source-by-source sweep of
+free public data providers, that gate is and is not cleared.
+
+The paper that results is smaller in its claims than the one we set out to
+write, and we think that is the honest outcome rather than a disappointing one.
+Two of the four candidate events — Bab-el-Mandeb and Suez — cannot support any
+formal test with public data at all, for reasons we document rather than
+paper over (§5). The third, Panama, does clear the gate, and yields a
+correctly-signed but statistically null contrast (§4) — a result we report in
+full, including its own fragility to specification choices we did not have the
+option of avoiding (two agricultural legs with no roll-clean instrument
+anywhere in the public data ecosystem). We argue, and the paper's structure is
+built to make checkable rather than merely asserted, that this null is the
+signature of a correctly functioning test meeting a genuinely weaker,
+anticipated shock — not evidence that the Hormuz result is unreliable. What the
+paper delivers, in place of a four-event confirmation that the underlying data
+do not support, is: one deep, fully-identified result (§3, inherited from the
+flagship); one honest, pre-registered null replication with its own boundary
+conditions stated explicitly (§4); a transparent map of where public
+commodity-price data run out (§5); a reusable measurement of chokepoint
+disruption intensity across all four events regardless of inferential status
+(§6); and a secondary, explicitly caveated cross-event combination reported
+once because it was pre-registered, not because it changes any conclusion (§7).
 
 ---
 
@@ -351,5 +443,94 @@ about the design generalizing — rests on this number.
 
 ---
 
-<!-- Next: S1/abstract/S8, last, per REFINEMENT 3 (abstract claim ceiling). -->
+## 8. Discussion
+
+This paper's contribution is not a four-event confirmation that exposure-ordered
+repricing generalizes across chokepoint disruptions — the public data available
+to test that claim do not exist for two of the four candidate events, and the
+one event where the claim was fully testable returned a null. The contribution
+is the reproducibility-gated tier map itself, together with one clean
+replication attempt whose null is reported in full rather than engineered away.
+We think this is, deliberately, a more credible paper than the alternative. A
+forced four-event pool — built by substituting a wrong-basin instrument where
+the correct one was unavailable, or by treating a mismatched-frequency weekly
+reference price as equivalent to a daily exchange settlement — would have
+produced a cleaner-looking headline number and a considerably weaker claim to
+trust: any competent referee presented with four confirmations across
+structurally different chokepoint events, each resting on data quietly patched
+together to fit, would be right to ask how convenient that is. The process that
+instead produced a null it could not wish away, disclosed a leave-one-out
+fragility it did not have to disclose, and stopped rather than diagnosed away an
+inconvenient TTF move in a descriptive series, is the same process that gives
+the Hormuz result — reported unchanged from the flagship — its credibility here.
+
+Recall the argument from §4 for why Panama's null does not undercut confidence
+in Hormuz: the two events differ simultaneously in shock depth (roughly
+$4.5\sigma$ against roughly $2.3\sigma$ in measured transit loss), in
+anticipation (a confirmed-flat pre-event placebo at Hormuz against a
+drought-driven, progressively announced restriction at Panama), and in exposure-
+set composition (a tightly linked global energy complex against an agricultural
+and energy-adjacent set with looser cross-commodity linkage). A design that
+returns a floor-attaining result on the deep, sudden, unanticipated shock and a
+null on the shallow, anticipated one is behaving exactly as an honest
+exact-randomization test should: it is not manufacturing significance where the
+underlying effect is weak. What this comparison cannot do — and we do not claim
+it does — is separate which of the three differences is responsible, or predict
+whether the design would find significance on a second deep, sudden,
+unanticipated closure at a different chokepoint. Answering that requires a third
+event of Hormuz's type, which this paper does not have.
+
+In the meantime, the paper leaves two things behind that do not depend on
+answering that question. First, the outcome-instrument reproducibility gate
+itself — the requirement that an exposed-side instrument match its claimed
+economic mechanism and clear a roll-clean or genuine-spot bar before entering
+any test — is, we think, a reusable discipline for any researcher applying a
+similar cross-sectional exposure design to a new event: our source-by-source
+sweep across EEX, DBnomics, the EU Weekly Oil Bulletin, Nasdaq Data Link,
+OpenBB, and UN Comtrade (§2, §4, §5) is itself a map of where free reproducible
+commodity-price data currently does and does not reach, and it will not need to
+be re-walked by the next researcher who tries a fifth event. Second, the
+four-event dose atlas (§6) is a standalone measurement resource: a future study
+with paid or institutional access to the missing gasoil and 2021-gas instruments
+could extend the inferential panel to Bab-el-Mandeb or Suez without repeating
+any of this paper's dose-measurement work.
+
+## 9. Limitations
+
+**Single-event-per-tier bounds.** Even Panama's "replication" is a single event.
+Its null establishes only that the design did not find significance on this one
+shallower, anticipated shock — not that the design fails to generalize in
+general, and not that a deep, sudden closure at a different chokepoint would
+return the same null. The same single-event caveat that bounds the flagship's
+own Hormuz result applies here with equal force to Panama's.
+
+**The free-data ceiling is a data-availability limit, not evidence of an
+effect's absence.** We repeat, because it is easy to lose in summary: the
+inability to construct a European gasoil future or a 2021-covering natural-gas
+series from free sources tells us nothing about whether Bab-el-Mandeb's or
+Suez's gasoil markets actually repriced on exposure. Institutional or paid data
+access (ICE, Platts, Argus, Refinitiv) might resolve either gap; this project
+did not have such access and did not attempt to acquire it.
+
+**The exposure-share upgrade is partial.** We queried UN Comtrade's public API
+for bilateral trade-flow magnitudes that could anchor Suez's and Panama's
+exposure shares to a primary source rather than leave them
+defensible-by-construction, and the queries returned real, plausible-magnitude
+figures (e.g., Asia-Pacific destinations account for roughly 17–60% of relevant
+U.S. export categories by value, depending on the commodity). But converting a
+trade-flow magnitude into a specific chokepoint-routing share requires a
+routing assumption — what fraction of a given bilateral flow plausibly transits
+the canal in question — that we have not resolved or disclosed in this draft;
+Panama's exposure signs (§4) are therefore still defensible-by-construction,
+with the Comtrade magnitudes offered only as corroborating context, not as a
+primary-sourced share.
+
+**Corn and soybean carry an unresolved roll-quality flag.** No free source we
+probed — including DBnomics, which resolved the equivalent problem for TTF —
+republishes historical fixed-month CBOT agricultural futures contracts. The
+continuous front-month series used for both commodities in the Panama panel are
+flagged ROLL-UNVERIFIED, and the leave-one-out disclosure in §4 shows this is
+not a merely formal caveat: both legs move the estimate by more than the
+flagship's own twenty-percent fragility threshold.
+
 
