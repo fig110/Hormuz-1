@@ -331,5 +331,25 @@ Suez directly from this atlas.
 
 ---
 
-<!-- Next: S7 (Fisher, secondary), then S1/abstract/S8 last. -->
+## 7. Cross-event pooling: a secondary, under-powered addendum
+
+We pre-registered a combination of Hormuz's and Panama's individual exact
+$p$-values via Fisher's method before computing it, and report the number here
+for completeness, once, with the caveat stated before the result rather than
+after: with only two events, the sign-agreement test has a one-sided binomial
+floor of $0.25$ and the ordering test (which of the two events shows the larger
+contrast) has a floor of $0.5$ — neither is capable of much on its own, and the
+combination inherits that limitation. The Fisher statistic on Hormuz's
+$p = 0.0286$ and Panama's $p = 0.7714$ is $\chi^2(4) = 7.63$, combined
+$p = 0.106$
+(`results/exploratory/followon_scoping/fisher_hormuz_panama.txt`). This number
+pools one floor-attaining significant result with one null result at the
+smallest possible pool size, and we do not read it as evidence for or against
+anything beyond what §3 and §4 already established individually. No claim in
+this paper — about routing effects replicating, about pooled elasticities, or
+about the design generalizing — rests on this number.
+
+---
+
+<!-- Next: S1/abstract/S8, last, per REFINEMENT 3 (abstract claim ceiling). -->
 
