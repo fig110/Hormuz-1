@@ -333,6 +333,21 @@ files:
   license_note: U.S. government data, public domain (FRB H.10 via FRED).
   parent_repo_equivalent_id_if_any: null
   consumed_by: []
+- dataset_id: eu_weekly_oil_bulletin_historical
+  path: data/raw/followon/eu_weekly_oil_bulletin_historical.xlsx
+  source_url: https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en
+  fetch_date: '2026-07-15T09:53:48Z'
+  sha256: 63e94d4ab6972c0522a3d5bf047d80ba630a892956af70aa105d35957ee1b0f6
+  intended_use: Follow-on BAM/Suez Tier-2 descriptive diesel/heating-gasoil weekly
+    price moves (S5). Pre-tax ("Prices wo taxes") sheet used. Weekly, EU-aggregate,
+    official European Commission publication. Descriptive only -- excluded from
+    all hypothesis tests per the outcome-instrument reproducibility gate
+    (frequency/instrument-type mismatch with the flagship's daily-exchange
+    construction).
+  license_note: "European Commission, DG ENER Weekly Oil Bulletin. Reproduction
+    authorised provided the source is acknowledged. (c) European Communities."
+  parent_repo_equivalent_id_if_any: null
+  consumed_by: []
 - dataset_id: sca_annual_navigation_report_2021
   path: data/raw/followon/sca_annual_navigation_report_2021.pdf
   source_url: https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2021.pdf

@@ -241,5 +241,95 @@ would answer, and this paper does not have one.
 
 ## 5. Bab-el-Mandeb 2024 and Suez 2021 — descriptive tier
 
-<!-- Next: S5, S6. -->
+**We draw no inference about Suez's TTF response or BAM's gasoil response; we
+could not construct a reproducible instrument for either, and absence of
+measurement is not evidence of absence of effect.** Both events below are
+reported descriptively — a measured dose, and whatever outcome price movement
+can be honestly characterized — and neither contributes to any hypothesis test
+in this paper.
+
+**Bab-el-Mandeb 2024.** The dose is well measured: daily transit counts at the
+Cape of Good Hope — the diversion route around Africa that Red Sea rerouting
+traffic uses — rose to 242 consecutive days at least two standard deviations
+above their own 2023 pre-disruption baseline, peaking 89.6% above that baseline
+(a pre-registered numeric gate fixed before the series was inspected; commit
+`9bb2d73`). The rerouting dose is genuine and sustained.
+
+The outcome side is where the gate binds. A roll-clean instrument for the
+European end of this trade does exist: ICE's Dutch TTF gas futures, republished
+by DBnomics under individually-coded fixed-delivery-month contracts, let us
+select the April-2024 contract by the same "third month out" logic the flagship
+used for its own Hormuz-window TTF series, and verify — rather than assume —
+that it covers both the analysis window and its pre-anchor with no roll-boundary
+discontinuity (`code/scripts/bam_ttf_contract_check.py`). Its measured move over
+a five-session window from the diversion's onset crossing (21 February 2024) is
+small and slightly negative, $-0.79\%$, bracketed by neighboring maturities at
+$-0.61\%$ (March) and $-0.97\%$ (May) — a smooth, not anomalous, pattern.
+
+But TTF is only one candidate exposed leg, and the second — a European gasoil
+benchmark — has no free, exchange-traded, reproducible instrument at any source
+we probed (ICE Low-Sulphur Gasoil is not republished on DBnomics, is blocked by
+an active bot-wall on Nasdaq Data Link's free tier, and is absent from every
+free provider OpenBB exposes). What free data does offer is the European
+Commission's Weekly Oil Bulletin, an official weekly, EU-aggregate, pre-tax
+reference series — over the same window it shows automotive diesel down $0.8\%$
+and heating gasoil down $3.3\%$ (`eu_wob_descriptive_moves.csv`) — but this is a
+retail/wholesale reference price at weekly frequency, not a daily exchange
+settlement, and we do not treat it as comparable to the flagship's instrument
+family. With gasoil excluded on these grounds, TTF is left as the sole
+candidate exposed leg against four unexposed commodities, and an eight-unit,
+one-treated panel has an exact-randomization two-sided $p$-value floor of
+$2/5 = 0.40$ — a property of the panel's size, not of any observed data
+(`results/exploratory/followon_scoping/bam_panel_definition_report.txt`). No
+possible outcome in this panel could reach conventional significance, so we do
+not report a formal test for Bab-el-Mandeb at all.
+
+**Suez 2021.** The canal's blockage by the *Ever Given* was total for
+approximately a week inside a longer analysis window; transit counts over the
+full window show a modest mean decline ($-1.9\%$ in total transits) but the
+single worst day falls $7.2$ standard deviations below the pre-blockage
+baseline — the dose is real and severe at the daily level even though a
+window-mean statistic understates it. We were unable to source the exact
+blockage/refloat dates from a primary document: the Suez Canal Authority's own
+2021 Annual Navigation Report, which we did acquire and provenance-file
+(`docs/verification/sca_annual_navigation_report_2021.md`), contains monthly
+traffic and cargo-tonnage tables but no incident narrative.
+
+No TTF instrument of any kind — fixed-contract or continuous — is retrievable
+for 2021 from the sources we probed: DBnomics' republished ICE contract catalog
+begins in December 2022. The same Weekly Oil Bulletin series used for
+Bab-el-Mandeb shows, over the canal's 2021 blockage-and-aftermath window,
+automotive diesel down $0.7\%$ and heating gasoil down $3.1\%$
+(`eu_wob_descriptive_moves.csv`) — reported for the same descriptive purpose and
+under the same exclusion as Bab-el-Mandeb's gasoil leg. No commodity clears the
+gate for Suez, and no formal test is reported.
+
+---
+
+## 6. The four-event dose atlas
+
+Independent of which events clear the reproducibility gate, the underlying
+disruption to each chokepoint is measurable from the same public,
+IMF-PortWatch-sourced daily transit data throughout, and we report all four
+together as a standalone exhibit (`dose_atlas_final.csv`).
+
+| Event | Window | Shock type | Anticipated | Tier | Transit loss (total, % / SD) |
+|---|---|---|---|---|---|
+| Hormuz 2026 | 2026-02-28 → 03-31 | supply cut | no | 1 (primary) | $-90.8\%$ / $-4.47\,\sigma$ |
+| Panama 2023–24 | 2023-12-07 → 2024-03-05 | capacity rationing | yes | 1 (standalone, null) | $-29.7\%$ / $-2.33\,\sigma$ |
+| Bab-el-Mandeb 2024 | onset 2024-02-21 (Cape mirror) | rerouting | yes | 2 (descriptive) | Cape excess $+89.6\%$ peak |
+| Suez 2021 | 2021-03-23 → 04-30 | blockage | no | 2 (descriptive) | $-1.9\%$ mean / $-7.17\,\sigma$ worst day |
+
+The four measurements span roughly an order of magnitude in depth (Hormuz's
+$4.47\sigma$ against Panama's $2.33\sigma$), two distinct anticipation regimes,
+and four distinct shock mechanisms, using a single, publicly reproducible
+measurement pipeline throughout. We offer this table as a resource independent
+of this paper's own inferential conclusions: a future study with access to
+additional or paid outcome-price data could, without repeating any of the
+dose-measurement work here, extend the inferential panel to Bab-el-Mandeb or
+Suez directly from this atlas.
+
+---
+
+<!-- Next: S7 (Fisher, secondary), then S1/abstract/S8 last. -->
 
