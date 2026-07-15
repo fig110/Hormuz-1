@@ -10,6 +10,21 @@ from earlier sessions.
 deeply on one event, applied transparently and pre-registered to three others, and
 its external-validity boundary is mapped rather than assumed."
 
+**REFINEMENT 3 (PI, 2026-07-15) — abstract claim ceiling, locked BEFORE any prose is
+drafted, binding on §1/abstract when it is written last:**
+- No sentence in the abstract may imply pooled multi-event identification.
+- Panama appears in the abstract as a **null replication** (stated as a finding),
+  not omitted and not softened into an aside.
+- **The Fisher combination does NOT appear in the abstract at all** — it is
+  secondary and under-powered by the paper's own §7/§9 framing and does not belong
+  in the headline.
+- The abstract leads with what is solid: the Hormuz deep result, and the
+  measurement/reproducibility architecture (the outcome-instrument gate, the dose
+  atlas) as the paper's second pillar.
+- **Write the abstract to the body, never the reverse** — it is drafted last, after
+  §2–§6 are fixed, specifically so it cannot drift upward from what the finished
+  sections actually show.
+
 ---
 
 ## Section map
@@ -77,6 +92,22 @@ its external-validity boundary is mapped rather than assumed."
   automatically generalize to any chokepoint closure — it appears cleanly for a
   deep, sudden, energy-supply shock and does not appear, on this measurement, for a
   shallow, anticipated, capacity-rationing one."
+- **REFINEMENT 2 (PI, 2026-07-15) — pre-empt the "your method returns null, why
+  trust it on Hormuz" attack, explicitly, in this section (not deferred to §8):**
+  Hormuz and Panama differ on three axes simultaneously — shock depth (Hormuz's
+  transit-loss dose is measured at ~4.1–4.5 SD below baseline vs. Panama's
+  ~1.2–2.3 SD, `dose_atlas_final.csv`), anticipation (Hormuz's pre-closure placebo
+  is FLAT, flagship Gate A, commit `d0fc2a5`; Panama's restriction was
+  drought-driven and forecastable), and exposure-set composition (tightly-linked
+  energy complex vs. agricultural/energy-adjacent). A null on a shallower,
+  anticipated, structurally different shock is **consistent with a working method
+  meeting a weak shock**, not with an unreliable method — and is the outcome a
+  working exact-RI design SHOULD produce when the true effect is small: it should
+  not manufacture significance from noise. State explicitly that distinguishing
+  "weak shock" from "method failure" is exactly what a third, independent event
+  would resolve, and that this paper does not have the third event yet. This
+  argument belongs in §4 as the section's own defense, reinforced (not repeated) in
+  §8's summary.
 
 **5. Bab-el-Mandeb 2024 and Suez 2021 — descriptive tier**
 - BAM: Cape-of-Good-Hope excess-transit dose (PAP §5 gate, PASS, clean mathematical
@@ -91,6 +122,14 @@ its external-validity boundary is mapped rather than assumed."
   specific instrument gap (2021 TTF unavailable at any free reproducible source;
   gasoil has no free exchange-traded instrument anywhere probed) is named, not
   gestured at.
+- **REFINEMENT 1 (PI, 2026-07-15) — sharp, load-bearing sentence, not a footnote:**
+  somewhere prominent in this section (opening or closing paragraph, not buried),
+  state plainly: **"We draw no inference about Suez's TTF response or BAM's
+  gasoil response; we could not construct a reproducible instrument for either,
+  and absence of measurement is not evidence of absence of effect."** Keep the
+  data-availability framing (correct, per the sweep) but make it stark and
+  explicit rather than softly implied — a careless reader must not be able to
+  read Tier 2 as "no effect."
 
 **6. The four-event dose atlas**
 - One consolidated table/figure (`dose_atlas_final.csv`): window, shock type,
@@ -124,6 +163,10 @@ its external-validity boundary is mapped rather than assumed."
   pipeline are now templated (all code/scripts, all pre-registered rules) so the
   marginal cost of testing a fifth event is data assembly, not method-building —
   echoing the flagship's own closing framing.
+- Reinforce (briefly, not re-argue) REFINEMENT 2 from §4: the Panama null is
+  consistent with a working method meeting a weak, anticipated shock, not with an
+  unreliable method; a third event is what would resolve "weak shock" vs. "method
+  fails," and this paper does not have it.
 
 **9. Limitations**
 - Single-event-per-tier bounds: even Panama's "replication" is one event: its null
