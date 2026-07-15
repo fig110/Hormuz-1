@@ -74,3 +74,49 @@ Notes: no price panel assembled for BAM or Panama this session; no Fisher
 combination computed for any event; UN Comtrade share figures explicitly withheld
 from use pending verification, per the anti-hallucination rule (no unverified
 number stated as fact).
+
+## 2026-07-15 — Panama sequence: window-shape check, Comtrade v2, coverage, standalone estimate
+
+Per PI ruling 2026-07-15 ("Panama price-panel assembly — AUTHORIZED as the next
+concrete step"), full ordered sequence executed. All decision rules pre-registered
+in script docstrings before running.
+
+| analysis_id | what_it_computes | input | code_path | software | outputs (sha256) | date_run |
+|---|---|---|---|---|---|---|
+| followon_panama_window_shape_check | Onset-crossing vs detected-window-start gap for Panama (mirrors BAM's ramp-start rule) — determines whether the already-detected window is onset-adjacent or a delayed plateau | parent `imf_portwatch_chokepoints_daily` (READ-ONLY) | `code/scripts/panama_window_shape_check.py` | python 3.13.7/pandas 3.0.2 | stdout only (diagnostic, no committed artifact) | 2026-07-15 |
+| followon_comtrade_share_anchors_v2 | Paced (3s/query, 429-backoff) re-query of Panama's US-export share anchors with the CORRECT flow code (X=export; v1 incorrectly used M=import for these) | `comtradeapi.un.org/public/v1/preview` | `code/scripts/comtrade_share_anchors_v2.py` | same | `comtrade_share_anchors_v2.csv` = `94d332040c36f47…6302dc636b`; `comtrade_queries_log_v2.md` = `3f213ea56673f8f…16045ea0945c8c2` | 2026-07-15 |
+| followon_panama_coverage_check | Coverage of the A3.2 frozen 8-commodity panel over the window+pre-anchor, before writing estimation code | committed flagship parquets + FRED propane (no-key) + yfinance corn/soy | `code/scripts/inspect_panama_coverage.py` | same + yfinance | stdout only | 2026-07-15 |
+| followon_panama_standalone_estimate | Panama standalone binary exposed-vs-unexposed contrast: exact RI (C(8,4)=70 partitions), restricted-null WCR (Webb-6, J=8, B=10000, seed 20260501), LOO on corn/soybean (ROLL-UNVERIFIED legs) | 8-commodity panel (see A3.2), window 2023-12-07→2024-03-05, pre-anchor ≤2023-12-06 | `code/scripts/panama_standalone_estimate.py` (reuses `code/07_readiness/wild_cluster.py` unchanged) | same | `panama_standalone_panel.csv` = `38023da2bd78553…4d62869b`; `panama_standalone_binary_ri.csv` = `e79da95ba2c2e42…1fae8e0ae`; `panama_standalone_wcr.txt` = `ae2e8a04dcca711…40d22121c7`; `panama_standalone_loo.csv` = `c697420fd8433fa…f490a1755271485b57221` | 2026-07-15 |
+
+**Window-shape check result: gap = −10 days** (crossing 2023-12-17 vs. window start
+2023-12-07) — the detected window is onset-adjacent, categorically unlike BAM's
+161-day plateau lag. No two-object split needed; single window adopted per A3.0/A3.1.
+
+**Comtrade v2 result: bug found and fixed.** v1's zero returns for
+`*_to_japan`/`*_to_korea` US-export queries were a flow-code error (used `M`=import
+instead of `X`=export for a reporter=USA/export-direction query), not missing trade.
+v2, all 16 queries succeeded (no rate-limiting with 3s pacing). APAC-3 (China+Japan+
+Korea) trade-flow value shares of total US exports: LNG 16.9%, propane 48.6%, corn
+29.6%, soybean 60.1% — trade-flow magnitudes, NOT yet Panama-routing shares (a
+routing assumption connecting APAC-export magnitude to canal transit remains
+undisclosed/unresolved; not used as a final exposure share this session).
+
+**Coverage check: all 8 A3.2 legs (+ Brent, checked but not in the final unexposed
+set actually used) cover both the window and pre-anchor.** TTF uses the continuous
+`ttf.f`/`ttf_daily.parquet` series — acceptable since TTF is UNEXPOSED (not
+load-bearing) in this panel, per flagship's roll-treatment rule.
+
+**Panama standalone result: NOT SIGNIFICANT.** Binary contrast β=+0.0346 (correct
+predicted sign), exact RI p=**0.7714** (floor 0.0286 — far from it), restricted-null
+WCR p=**0.7443**. Panel: henry_hub −13.0%, propane +17.1%, corn −4.3%, soybean −5.4%
+(exposed); brent +8.6%, ttf −27.9%, gold +0.1%, iron_ore −0.2% (unexposed).
+**LOO sensitivity on the ROLL-UNVERIFIED corn/soybean legs BOTH exceed the
+flagship's 20% swing threshold** (corn Δ=+27.5%, soybean Δ=+38.5%, neither flips
+sign). TTF's large unexposed-side move (−27.9%, a genuine winter-2023/24 European
+gas price decline, not obviously a data artifact) is flagged as a candidate
+contributor to the null — not diagnosed further this session.
+
+Surface-and-stop: this result is materially different from the framing anticipated
+in the PI's ruling ("a completely different chokepoint... produces an interpretable
+exposure-ordered contrast"). It does not. HALTING with full disclosure rather than
+reframing or omitting the LOO fragility.

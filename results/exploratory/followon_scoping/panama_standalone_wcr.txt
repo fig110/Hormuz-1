@@ -1,0 +1,4 @@
+Panama standalone -- restricted-null wild-cluster bootstrap (corroborating)
+beta = +0.0346, SE_wild = 0.0892, t_wild = +0.338, p_wild = 0.7443
+95% CI = [-0.1379, +0.2071]
+J = 8, B = 10000, seed = 20260501
