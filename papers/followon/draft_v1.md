@@ -135,4 +135,111 @@ $p = 0.0286$) and are directly comparable on their own terms.
 
 ---
 
-<!-- END OF §2-§3 DRAFT. Next: §4 (Panama). -->
+## 4. Panama 2023–24 — a pre-registered replication attempt that returns null
+
+The 2023–24 restriction of Panama Canal transit capacity, driven by a historic
+drought that forced the Panama Canal Authority to progressively cut daily transit
+slots, offers a structurally different test of the design than Hormuz: the shock
+is a partial, sustained capacity rationing rather than a near-total supply cut;
+the exposed commodities are agricultural and energy exports moving from the U.S.
+Gulf to Asia-Pacific rather than Middle Eastern energy exports; and, as we show
+below, the shock was gradual and forecastable rather than sudden.
+
+**Dose and window.** The event window, 7 December 2023 to 5 March 2024, is
+detected rather than hand-picked: it is the 90-day span of minimum rolling mean
+total daily transits at the canal, a rule fixed before any price data were
+examined (`results/exploratory/followon_scoping/dose_commensurability_metrics.csv`,
+committed prior to this session). Before adopting this window for price analysis
+we checked whether it suffers the same defect we found in Bab-el-Mandeb's
+detected plateau — sitting many months after the shock's actual onset, so that an
+event-window return would conflate a discrete repricing with months of
+unrelated drift. It does not: the first date on which the canal's 90-day rolling
+transit count falls two standard deviations below its own trailing baseline is 17
+December 2023, ten days *inside* the detected window's start, not months before
+it (`code/scripts/panama_window_shape_check.py`). The detected window is
+onset-adjacent, and we use it as both the dose window and the price event window,
+with the pre-anchor set at the last close on or before 6 December 2023.
+
+**Exposure set, frozen before any price was examined.** Panama's exposure logic
+runs in the opposite geographic direction from Hormuz: the commodities at risk
+from a capacity-constrained canal are U.S.-Gulf-origin exports whose economic
+route to Asia-Pacific markets runs through it, not Middle Eastern energy exports.
+We fixed the following eight-commodity, four-versus-four panel by sign only,
+before observing any Panama-window price:
+**exposed** — Henry Hub natural gas (a U.S. domestic benchmark used here as a
+proxy for U.S. LNG export economics; flagged as a weaker, indirect
+defensible-by-construction mechanism, since Panama-routing congestion would need
+to feed back through export-terminal congestion to move a domestic price),
+Mont Belvieu propane (FRED series `DPROPANEMBTX`, fetched via the same no-key
+route the flagship's own acquisition code uses), corn and soybean front-month
+futures (`ZC=F`, `ZS=F`); **unexposed** — Brent, TTF, gold, and iron ore, none of
+which route through the canal. West Texas Intermediate, NY Harbor diesel, and
+wheat were excluded from the panel rather than assigned a sign: each has a
+genuinely ambiguous relationship to Panama routing (WTI's crude exports move
+predominantly by other routes given the canal's tanker-size constraints; U.S.
+wheat exports split between Pacific-Northwest-direct and Gulf-via-Panama
+routings with no clean single assignment), and pre-registered exclusion, rather
+than a post-hoc call after seeing prices, is the discipline this design requires
+throughout (`docs/followon/pap_amendments.md`, Amendment A3).
+
+No fixed-maturity futures contract for corn or soybean is retrievable from any
+free source we probed — Yahoo Finance lists only currently-active contracts, and
+no aggregator we found (DBnomics included) republishes historical CBOT
+fixed-month contracts the way DBnomics republishes ICE's TTF contracts. Corn and
+soybean therefore enter the panel as continuous front-month series, flagged
+ROLL-UNVERIFIED, the same disclosure the flagship applied to its own
+roll-uncertain LNG series.
+
+**Result.** The exposed-minus-unexposed contrast is $\hat\delta = +0.0346$ —
+correctly signed, in the direction the exposure logic predicts — but the exact
+two-sided randomization $p$-value is $0.7714$ (fifty-four of seventy partitions
+are at least as extreme as the observed split), and the restricted-null
+wild-cluster bootstrap agrees: $p_{\text{wild}} = 0.7443$, 95% CI
+$[-0.138, +0.207]$. **The contrast is not statistically distinguishable from
+zero.** We report this as the finding, not as a specification to be corrected: no
+alternative exposure set, window, or estimator was tried after this result was
+observed.
+
+Two further disclosures, made in full rather than smoothed over. First, a
+leave-one-out check on the two roll-unverified legs shows the estimate is
+fragile: dropping corn moves $\hat\delta$ by $+27.5\%$ and dropping soybean moves
+it by $+38.5\%$ — both above the twenty-percent threshold the flagship used to
+flag a swing-sensitive commodity, though neither drop changes the contrast's
+sign. Second, the largest single move in the panel belongs to an unexposed
+commodity: TTF fell $27.9\%$ over the window, a large but economically
+unremarkable move given the well-documented decline in European gas prices over
+the 2023–24 mild winter. We record this as an observed feature of the window and
+nothing more — it is not used to re-weight, exclude, or otherwise re-specify the
+panel, and the null result stands exactly as computed with it included.
+
+**Why a null here does not impeach the Hormuz result.** A natural challenge to
+this paper is that a design returning a null on one of its two tested events
+undercuts confidence in the significant result on the other. We think the
+opposite is closer to true, for a reason the design itself makes checkable rather
+than asserted. Hormuz and Panama differ on three axes simultaneously, and all
+three point the same direction. *Depth*: Hormuz's measured transit-loss dose is
+4.1–4.5 standard deviations below its pre-closure baseline; Panama's is
+1.2–2.3 standard deviations below its own (`dose_atlas_final.csv`, §6) — a
+shallower shock by every measure we have. *Anticipation*: Hormuz's closure was
+unanticipated by markets, confirmed by a flat pre-event placebo (§3); Panama's
+restriction was drought-driven and progressively announced, the textbook case of
+a forecastable shock that a market can price in before, rather than at, the
+formal event window. *Exposure-set composition*: Hormuz's exposed commodities sit
+inside a tightly linked global energy complex; Panama's span agricultural and
+energy markets with weaker cross-commodity linkage. A null on a shallower,
+anticipated shock, run through a design that returned a floor-attaining result on
+a deep, sudden one, is the pattern a working exact-randomization test should
+produce when the underlying effect is genuinely small — the test is not supposed
+to manufacture significance out of a weak signal, and here it did not. What this
+single comparison cannot do is tell us *which* of the three differences — depth,
+anticipation, or exposure composition — is doing the work, or whether the method
+would in fact find a significant result on a second deep, sudden, unanticipated
+closure at a different chokepoint. That is precisely the question a third event
+would answer, and this paper does not have one.
+
+---
+
+## 5. Bab-el-Mandeb 2024 and Suez 2021 — descriptive tier
+
+<!-- Next: S5, S6. -->
+
