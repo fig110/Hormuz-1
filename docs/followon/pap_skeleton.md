@@ -197,6 +197,22 @@ plainly:
   as a descriptive cross-event exhibit regardless of Fisher-eligibility, giving the
   paper's "atlas" framing independent of the inferential pair.
 
+**§9 addition — PRIMARY VS SECONDARY CLAIM (PI ruling, 2026-07-15, binding):** the
+paper's **primary inferential claims are the two events' INDIVIDUAL exact-RI
+contrasts** — Hormuz's frozen result and Panama's standalone result, each reported
+and defended on its own terms, each a complete self-contained replication of the
+method. The **Hormuz x Panama Fisher combination (H4) is explicitly a SECONDARY,
+under-powered addendum** — reported with its floors stated plainly (H2 floor 0.25,
+H3 floor 0.5) and never elevated to a headline result. The paper's spine is Hormuz,
+the deep fully-identified event; Panama's contribution is demonstrating that the
+identical public-AIS-plus-exposure-share architecture, applied to a **structurally
+different chokepoint, different commodities (agricultural/container vs. energy),
+different shock type (capacity rationing vs. supply cut)**, still produces an
+interpretable, independently-significant exposure-ordered contrast — an
+external-validity demonstration of the METHOD, not a second data point manufactured
+to prop up a pooled p-value. Any manuscript draft that presents H4 as the paper's
+headline finding is a framing error and must be corrected before submission.
+
 ## 10. What this PAP does NOT license
 
 No acquisition, no estimation, no price-data assembly until PI approves and tags this

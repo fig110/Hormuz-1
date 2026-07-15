@@ -190,5 +190,97 @@ new PAP-level amendment made before any further BAM analysis. BAM's descriptive
 content may still be assembled and reported (dose + measured moves), consistent with
 A1.2/A1.3, once PI confirms this amendment.
 
-**PI confirmation:** ______ (pending — HALTED; note this largely restates PI's own
-2026-07-15 ruling, so confirmation may be brief)
+**PI confirmation:** SIGNED (2026-07-15). "Your reading of 'collapse to triviality' is
+exactly my intent. The 2/5 = 0.40 floor is a mathematical certainty — no data could
+rescue it — so BAM's TTF-only inferential entry is undefined, full stop." A2 is now
+LIVE: BAM is Tier 2 descriptive (Cape dose + Apr24 TTF onset move + weekly-Bulletin
+gasoil move, all narrative); A1's window/contract mechanics retained as descriptive
+methodology; no BAM Fisher-eligible re-entry without a new pre-observation amendment.
+
+---
+
+## Amendment A3 — Panama exposure-set freeze + window/pre-anchor (PROPOSAL, 2026-07-15 — awaiting PI sign-off)
+
+**Trigger:** PI ruling 2026-07-15, "Panama price-panel assembly — AUTHORIZED as the
+next concrete step," with the standing rule to freeze the exposure set at sign level
+BEFORE examining any Panama price data.
+
+### A3.0 Window-shape check (run first, before any freeze — read-only, no price data)
+PI directed using the already-detected window (2023-12-07 → 2024-03-05) "consistent
+with" prior use, i.e. without necessarily re-deriving a BAM-style onset/drift split.
+Before adopting that instruction uncritically, I checked whether Panama's detected
+window suffers the same far-removed-plateau problem BAM's did. Pre-registered rule
+(`code/scripts/panama_window_shape_check.py`): find the first date Panama's 90-day
+rolling `n_total` falls 2 SD below its own trailing 120-day baseline (a Panama
+analogue of BAM's ramp-start rule); compare the gap to the detected window's start.
+**Result: crossing = 2023-12-17, detected window start = 2023-12-07 — gap = −10 days
+(the crossing occurs 10 days INTO the window, i.e. essentially concurrent).** This is
+categorically different from BAM's 161-day gap. **Conclusion: Panama's detected
+window IS an onset-adjacent object, not a delayed plateau; no two-object split is
+needed.** The single detected window is adopted as both the dose window and the
+price event window, per PI's original instruction — now verified rather than
+assumed.
+
+### A3.1 Event window and pre-anchor
+Event window: **2023-12-07 → 2024-03-05** (rule-derived: min-90-day-rolling
+`n_total`, committed pre-registered rule from the dose-commensurability memo,
+verified onset-adjacent per A3.0). Pre-anchor: last close on or before the day
+before the window start, **2023-12-06** (flagship convention, matching Hormuz's
+"last close ≤ pre-anchor cutoff" construction — no cumulative-drift baseline needed
+here since A3.0 confirms this is an onset object, unlike BAM's Object 2).
+
+### A3.2 Exposure-set freeze (sign level, BEFORE any Panama price is examined)
+Routing-geography logic: Panama's exposure runs opposite to Hormuz/BAM/Suez — the
+exposed commodities are **US-Gulf-origin exports to Asia-Pacific** that use the
+canal to avoid the Cape Horn/Suez-reverse detour; a capacity-rationed canal raises
+delivered cost/time for those specific flows and leaves non-US-Pacific-export
+commodities untouched.
+- **Exposed (predicted +, US-origin correct-instrument by construction):**
+  Henry Hub (US natural gas — proxy for US LNG export economics; FLAGGED
+  defensible-by-construction, since Henry Hub is a domestic benchmark and the
+  Panama-routing channel to it is indirect — export-terminal congestion feeding
+  back to domestic storage/pricing — weaker mechanism than a direct export price;
+  disclosed, not hidden), propane (FRED `DPROPANEMBTX`, Mont Belvieu TX spot — same
+  US-origin correct-instrument logic), corn (yfinance `ZC=F`, ROLL-UNVERIFIED per
+  Step 3 of the directed-sequence report), soybean (yfinance `ZS=F`,
+  ROLL-UNVERIFIED).
+- **Unexposed (predicted ≈ 0, non-Panama-dependent basins):** Brent (Middle
+  East/Europe-priced, not Panama-routed), TTF (European gas, not Panama-routed),
+  gold (non-shipped numeraire, same construction as every other event), iron ore
+  (Australia→China Pacific-direct route, does not transit Panama).
+- **Excluded from Panama leg (ambiguous, pre-excluded rather than assigned):** WTI
+  (some US crude does move via Panama to Asia, but predominantly via Suez/Cape on
+  larger tankers due to the canal's tanker-size constraints — genuinely ambiguous,
+  same treatment as Brent/wheat's exclusion from BAM), diesel (NY Harbor ULSD — US
+  benchmark but Atlantic-basin delivery point, ambiguous Panama relevance), wheat
+  (US wheat exports to Asia can route via either Pacific Northwest direct ports OR
+  Gulf-via-Panama; no clean single-direction assignment). Exclusions pre-registered
+  here to prevent post-hoc assignment, per standing discipline.
+
+**Panel composition: n=8 (4 exposed, 4 unexposed)** — the same balanced 4-vs-4
+structure as the flagship's JKM-free headline panel, giving an exact-RI floor of
+C(8,4)=70, two-sided floor = 2/70 = 0.0286 (informative, unlike BAM's collapsed
+n=5 panel).
+
+### A3.3 Comtrade share-upgrade status (as of this amendment)
+Per PI's paced-re-query ruling: any Comtrade-derived share that survives
+verification upgrades that commodity's row from defensible-by-construction to
+primary-anchored; any query that cannot be made to return a plausible figure
+stays defensible-by-construction, logged as "Comtrade-attempted, unresolved." This
+freeze binds at SIGN level regardless of Comtrade's ultimate resolution — Comtrade
+may sharpen a magnitude/share value later, but does not change which commodities
+are in the exposed/unexposed/excluded sets above.
+
+### A3.4 What A3 does not license
+No Panama price-panel assembly until PI signs. No revision of A3.2's exposed/
+unexposed/excluded assignment after any Panama-window price is observed. No
+re-derivation of the window (A3.1) after this sign-off.
+
+**PI sign-off:** Treated as OPERATIVE under the batch authorization in PI's ruling of
+2026-07-15 ("Panama price-panel assembly — AUTHORIZED as the next concrete step,"
+followed by an explicit ordered sequence ending "HALT before computing the Fisher
+combination"), which pre-approved this freeze as a step in that sequence rather than
+requiring a separate resubmit-for-signature pause (unlike A1/A2, which needed two
+correction rounds). Final confirmation requested alongside the standalone result in
+this session's report — flagged explicitly rather than self-ratified without saying
+so.
