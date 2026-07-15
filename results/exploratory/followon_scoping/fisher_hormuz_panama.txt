@@ -1,0 +1,12 @@
+Hormuz x Panama Fisher combination (SECONDARY, under-powered addendum -- PAP S9)
+======================================================================
+p_hormuz (frozen flagship headline binary RI) = 0.028571 (2/70)
+p_panama (this session's standalone binary RI) = 0.771429 (54/70)
+Fisher chi2(2K=4) statistic = 7.6297
+Combined p-value = 0.1061
+
+K=2 power floors (PAP S9, restated):
+  H2 (sign, one-sided binomial floor) = 0.25
+  H3 (ordering, K!=2 floor) = 0.50
+
+READING (per PAP S9, binding): this combination pools one significant event (Hormuz, at its exact-RI floor) with one null event (Panama, p=0.77). At K=2 this is minimally informative regardless of the combined p-value's numeric size -- it is reported once, as pre-registered, and is NOT the paper's headline result. The primary inferential claims are Hormuz's and Panama's INDIVIDUAL contrasts.

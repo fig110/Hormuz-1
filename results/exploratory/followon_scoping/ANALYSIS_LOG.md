@@ -120,3 +120,24 @@ Surface-and-stop: this result is materially different from the framing anticipat
 in the PI's ruling ("a completely different chokepoint... produces an interpretable
 exposure-ordered contrast"). It does not. HALTING with full disclosure rather than
 reframing or omitting the LOO fragility.
+
+## 2026-07-15 — Hormuz x Panama Fisher combination (PI-authorized, secondary/addendum)
+
+| analysis_id | what_it_computes | input | code_path | software | outputs (sha256) | date_run |
+|---|---|---|---|---|---|---|
+| followon_fisher_hormuz_panama | Fisher combination chi2(2K=4) on p_hormuz (frozen flagship headline, 2/70) and p_panama (this session's standalone null, 54/70) | `results/frozen/flagship_headline_8panel/binary_8panel.csv` (commit 216b001, READ-ONLY) + `panama_standalone_binary_ri.csv` (commit 630a800) | `code/scripts/fisher_hormuz_panama.py` | python 3.13.7 / scipy | `fisher_hormuz_panama.txt` = `04f84030c22c585…3642596f32f` | 2026-07-15 |
+
+**Result: chi2(4) = 7.6297, combined p = 0.1061.** Per PAP §9 (binding): reported
+once, as pre-registered; explicitly NOT a headline result. Pools one significant
+event (Hormuz) with one null event (Panama) at K=2 — minimally informative
+regardless of the numeric size of the combined p. No further analysis performed on
+this number; it stands as computed.
+
+## 2026-07-15 — four-event dose atlas (consolidation, no new measurement)
+
+| analysis_id | what_it_computes | input | code_path | outputs (sha256) | date_run |
+|---|---|---|---|---|---|
+| followon_dose_atlas_final | Consolidates the already-measured dose figures (commit 590890a) with each event's final tier + inferential result (this session) into one reference exhibit | `dose_commensurability_metrics.csv` (commit 590890a, READ-ONLY) | `code/scripts/build_dose_atlas.py` | `dose_atlas_final.csv` = `a9bc895de510104…6515c4d5f` | 2026-07-15 |
+
+No new measurement performed; a read-only consolidation of prior committed figures
+plus this session's tier/inference labels, for the manuscript's dose-atlas exhibit.
