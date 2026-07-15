@@ -100,10 +100,24 @@ before proceeding. The gate runs on committed data only (no external fetch).
 
 Acquire ACP draft-restriction / transit-restriction announcement dates (provenance-filed)
 and test: do the announcements bracket the detected window (2023-12-07 → 2024-03-05)?
-Corroborates → stated in data section. Fails to corroborate → SURFACE to PI (window is
-then re-derived only by PI ruling, logged as an amendment). Unacquirable → logged in
-`docs/acquisition_failures.md` (first probe already logged: pancanal.com ECONNREFUSED,
-2026-07-14) and the detected window stands with the caveat stated.
+
+**Reading pre-registered 2026-07-15 (PI), superseding the original "surface/re-derive"
+language above — the detected window is NOT outcome-contingent on this check either
+way:**
+- **Brackets the window** → stated as corroborating evidence for the detection rule
+  in the data section; the window is unchanged (it was never contingent on this check
+  — it stands on its own pre-registered rolling-mean rule, already used throughout
+  §4 of the draft manuscript and its window-shape verification).
+- **Does not bracket the window** → stated as a disclosed caveat on the window in the
+  data/limitations section, NOT a failure and NOT a trigger to re-derive, re-run, or
+  otherwise touch the already-completed Panama standalone estimate. The detected
+  window stands exactly as used.
+- **Unacquirable** → logged in `docs/acquisition_failures.md` (first probe already
+  logged: pancanal.com ECONNREFUSED, 2026-07-14) and the detected window stands with
+  the caveat stated, same as the "does not bracket" outcome.
+
+Fixing this rule now, before the ACP files are in hand, keeps the check from becoming
+outcome-contingent when it runs.
 
 ## 7. Estimating equations and mechanics
 

@@ -284,3 +284,32 @@ requiring a separate resubmit-for-signature pause (unlike A1/A2, which needed tw
 correction rounds). Final confirmation requested alongside the standalone result in
 this session's report — flagged explicitly rather than self-ratified without saying
 so.
+
+---
+
+## Amendment A4 — Panama ACP corroboration check: two-outcome reading pre-registered (SIGNED, 2026-07-15)
+
+**Trigger:** PI instruction, 2026-07-15, in advance of the ACP files being provided
+next session: "pre-register that reading now so the corroboration check can't become
+outcome-contingent when you run it."
+
+**Rule (supersedes PAP §6's original "surface to PI / re-derive" language — see
+`docs/followon/pap_skeleton.md` §6, updated in the same commit as this amendment):**
+the Panama detected window (2023-12-07 → 2024-03-05) is **not contingent on the ACP
+corroboration check's outcome, in either direction.**
+- ACP announcements bracket the window → corroborating evidence, stated in the data
+  section; window unchanged.
+- ACP announcements do not bracket the window → disclosed caveat, stated in the
+  limitations discussion; window unchanged; NOT a trigger to re-derive the window,
+  re-run the Panama standalone estimate, or touch any already-completed result
+  (`panama_standalone_*`, commit `630a800`; Henry-Hub LOO, commit `3a81d2a`).
+- ACP unacquirable → logged in `docs/acquisition_failures.md`; window stands with the
+  caveat, same disposition as "does not bracket."
+
+**Why fixed now, before the files exist:** the corroboration check's only job is to
+add or withhold one sentence of context around an already-locked, already-used
+window. Fixing the reading before the ACP dates are seen removes any possibility that
+next session's write-up favors one outcome's narrative over the other's.
+
+**PI sign-off:** SIGNED (2026-07-15), given in the same message as the trigger
+instruction.
