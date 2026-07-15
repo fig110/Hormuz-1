@@ -96,6 +96,18 @@ stated now so the Fisher combination's later interpretation cannot be accused of
 rationalizing a weak or null BAM result ex post — and per A1.2's decision rule, a null
 Object-1 result does not change what enters the combination.
 
+### A1 status update (2026-07-15, following the outcome-instrument sweep)
+Per the directed sequence: BAM's TTF leg is now LOCKED (Apr24 fixed contract,
+`code/scripts/bam_ttf_contract_check.py`, both coverage and roll-boundary checks
+PASS). BAM's gasoil leg is ruled descriptive-only (PI, 2026-07-15) — dropped from
+the inferential exposed set. The resulting 1-exposed-vs-4-unexposed panel has an
+exact-RI floor of 0.40 (mathematical fact, `bam_panel_definition_report.txt`),
+which the PI's own pre-registered collapse criterion routes to **Tier 2
+(descriptive)**. A1 is therefore SUPERSEDED by Amendment A2 below for BAM's final
+disposition; A1's exposure-set freeze (A1.4) and structural caution (A1.5) are
+retained as the descriptive-tier narrative content, not as an inferential
+specification.
+
 ### A1 interpretation note (PI ruling 2026-07-15, resolving an A1.6 ambiguity)
 A1.6's "no freight-rate acquisition" bar applies **only to freight/shipping-cost data**
 (the rerouting dose is measured from Cape transit counts precisely to avoid depending
@@ -117,3 +129,66 @@ recorded here per PAP amendment discipline. Lineage: proposal `e176bb0` → revi
 Fisher-eligible Object 1 + drift-only H5 Object 2) → this signature. A1 is now LIVE:
 licenses BAM Object-1 (onset-window) price assembly under the frozen A1.4 exposure
 set. Object 2 remains descriptive/H5-only; still no freight-rate acquisition.
+**Superseded 2026-07-15 by Amendment A2 below** for BAM's final tier disposition —
+A1's mechanics (window, pre-anchor, contract selection) stand as the descriptive-tier
+methodology; only the inferential (Fisher-eligible) status changes.
+
+---
+
+## Amendment A2 — BAM final tier: Tier 2 (descriptive), excluded from Fisher (PROPOSAL, 2026-07-15 — awaiting PI confirmation)
+
+**Trigger:** outcome-instrument reproducibility sweep (`docs/followon/
+outcome_instrument_sweep.md`) plus the directed-sequence checks
+(`results/exploratory/followon_scoping/directed_sequence_report.md`, steps 1-2).
+
+### A2.1 What changed
+1. BAM's TTF leg is now a locked, roll-clean, primary-sourced instrument: the ICE
+   Apr24 fixed-month contract via DBnomics (`ICE/DUTCH_TTF_GAS_FUTURES`,
+   CONTRACT=5756699), both the coverage rule and the roll-boundary/liquidity
+   diagnostic PASS (§ Step 1 of the directed-sequence report).
+2. BAM's gasoil leg is ruled descriptive-only by PI (2026-07-15): the EU Weekly Oil
+   Bulletin is a weekly retail/wholesale reference, not an exchange settlement — two
+   mismatches with the flagship object (frequency and instrument type) — and does not
+   enter the Fisher combination, to keep H2-H4 instrument-homogeneous.
+3. With gasoil excluded, BAM's Object-1 (onset-window) exposed set collapses to
+   **TTF only** (n_exposed=1) against 4 unexposed commodities (HH, gold, WTI,
+   iron ore), n=5 total. The exact-RI two-sided p-value floor for this panel is a
+   **combinatorial fact**: C(5,1)=5 assignments, floor = 2/5 = **0.40**. No possible
+   observed contrast can reach conventional significance in this panel.
+
+### A2.2 Disposition (applying the pre-registered collapse criterion)
+Per the standing rule (PAP §5/§8 spirit, and PI's own framing when authorizing step 2
+— "if it collapses to triviality, BAM stays Tier 2 descriptive"): **BAM is Tier 2
+(descriptive).** BAM does NOT enter H1's per-event exact-RI/WCR inference, H2 (sign
+pooling), H3 (ordering), or H4 (Fisher combination).
+
+**BAM's descriptive-tier content** (narrative only, reported with full transparency,
+no significance claimed):
+- The dose: Cape-of-Good-Hope excess transits, PAP §5 gate (PASS, commit `9bb2d73`).
+- The measured TTF onset-window move: Δlog = −0.79% (Apr24 contract), same-signed
+  and monotonic across adjacent maturities (Mar24/May24), small and not
+  distinguishable from noise at this panel size.
+- The EU Weekly Oil Bulletin's weekly gasoil/diesel move around the onset window and
+  the peak-plateau period (Object 2, cumulative drift) — reported descriptively, per
+  A1.2/A1.3, unchanged.
+- A1.5's structural caution (cost/delay shock, attenuated-or-null prediction) is
+  RETAINED and, per the measured TTF move, **borne out**: the response is close to
+  zero and slightly negative, consistent with "null," not "attenuated positive."
+
+### A2.3 What this means for the paper's inferential core (Fisher H2-H4)
+Per PI's tiering ruling: Hormuz (Tier 1) + Panama (Tier 1, modulo the corn/soy
+ROLL-UNVERIFIED flag, Step 3) are the Fisher-eligible pair. Suez remains Tier 2
+(TTF leg unresolvable for 2021; diesel/gasoil leg ruled descriptive per A2.1.2's
+logic applied symmetrically). **The Fisher combination is therefore a 2-event
+combination (Hormuz x Panama)**, not the originally-scoped 3-or-4-event design.
+See the revised power statement, `docs/followon/pap_skeleton.md` §9 (to be added).
+
+### A2.4 What A2 does not license
+No BAM price-panel assembly for inferential use (barred permanently under this
+design, not just pending). No re-opening of A2 to re-admit BAM to Fisher without a
+new PAP-level amendment made before any further BAM analysis. BAM's descriptive
+content may still be assembled and reported (dose + measured moves), consistent with
+A1.2/A1.3, once PI confirms this amendment.
+
+**PI confirmation:** ______ (pending — HALTED; note this largely restates PI's own
+2026-07-15 ruling, so confirmation may be brief)

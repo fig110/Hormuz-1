@@ -150,9 +150,59 @@ seed 20260501 for anything stochastic; estimation decoupled from plotting.
   tempt a spec change → SURFACE and HALT to PI.
 - Deviations only via `docs/followon/pap_amendments.md` (append-only, timestamped).
 
-## 9. What this PAP does NOT license
+## 9. Final event set and power statement (added 2026-07-15, per the outcome-instrument
+sweep and Amendments A1/A2 — supersedes §1's provisional candidate list)
+
+**Outcome-instrument reproducibility gate (generalizing the BAM finding, PI framing
+2026-07-15):** every candidate event must clear a reproducibility check on its
+outcome (price) instruments — correct basin/mechanism match, and roll-clean or
+genuine-spot construction for any Fisher-eligible leg — before entering H2-H4. An
+event with a clean dose but no reproducible correct-instrument outcome panel is
+Tier 2 (descriptive), not forced into inference. Full source-by-source findings:
+`docs/followon/outcome_instrument_sweep.md`.
+
+**Resulting tiers:**
+
+| Event | Tier | Fisher-eligible? | Basis |
+|---|---|---|---|
+| `hormuz_2026` | 1 | YES | Frozen flagship panel (Brent/WTI/HH/diesel/TTF/gold/iron-ore/wheat), all correct-instrument, TTF roll-clean (`TTFM26.NYM`). |
+| `panama_drought` | 1 (modulo flag) | YES | Henry Hub (committed, correct instrument since Panama's exposure is US-origin), FRED propane (no-key, confirmed), yfinance corn/soy (ROLL-UNVERIFIED — no fixed-contract source exists on any probed platform; flagged, not resolved, per Step 3 of the directed-sequence report). |
+| `bam` | 2 (descriptive) | NO | TTF leg is now locked and roll-clean (Apr24 fixed contract, PASS on coverage + roll-boundary diagnostic — Amendment A2 §A2.1.1) but gasoil is descriptive-only (weekly EU Weekly Oil Bulletin, wrong instrument type for Fisher), collapsing the exposed set to n=1; the resulting exact-RI floor (2/5=0.40, Amendment A2 §A2.1.3) is a mathematical fact, not a data outcome — the panel cannot be Fisher-eligible regardless of what BAM prices show. |
+| `suez_2021` | 2 (descriptive) | NO | Diesel/gasoil available only via the same weekly EU Weekly Oil Bulletin (descriptive-only, by the same rule applied to BAM); TTF/European-gas has no covering source for 2021 (DBnomics ICE catalog starts Dec-2022). No Fisher-eligible leg survives. |
+
+**H2-H4 Fisher combination is therefore a TWO-EVENT combination: Hormuz x Panama.**
+This revises §4's provisional 3-4 event framing downward. Power consequences, stated
+plainly:
+- **H2 (sign):** with K=2 events, the one-sided binomial floor under the null is
+  P = (1/2)^2 = **0.25** — both events same-signed is necessary but only weakly
+  informative on its own.
+- **H3 (ordering):** K=2! = 2 orderings; the ordering test is **minimally
+  informative** (attainable floor p = 0.5) and is reported as a directional
+  observation, not a claimed statistical result, unless a third event is later
+  added.
+- **H4 (Fisher combination):** χ²(2K)=χ²(4) on the two per-event exact-RI p-values.
+  With K=2 the combination's power derives almost entirely from how small the two
+  underlying per-event p's are (Hormuz's frozen floor is already very small; Panama's
+  exact-RI floor depends on its own panel size, computed at estimation time, not yet
+  run).
+- **Framing (per PI, 2026-07-15):** this is not attrition to be apologized for. The
+  reproducibility gate — with its explicit, source-documented map of where free
+  public outcome data runs out (BAM's gasoil, Suez's TTF) — is itself a
+  methodological contribution: a clean 2-event Fisher pair with two additional,
+  fully-measured descriptive events (dose + narrative price move, honestly
+  instrument-flagged) beats a forced 4-event pool built on mismatched instruments.
+- **Dose atlas:** all four events' doses (Hormuz X_t, Suez's blockage measure, BAM's
+  Cape-excess series, Panama's detected-window transit collapse — all already
+  measured in `docs/followon/dose_commensurability_memo.md`) are reported together
+  as a descriptive cross-event exhibit regardless of Fisher-eligibility, giving the
+  paper's "atlas" framing independent of the inferential pair.
+
+## 10. What this PAP does NOT license
 
 No acquisition, no estimation, no price-data assembly until PI approves and tags this
-document. No BAM freight acquisition before the §5 gate is run and ruled. No reuse of
-the Paper-1 BAM window (zero measured dose — memo §2). No pooled elasticity claim under
-any outcome.
+document. No BAM freight acquisition before the §5 gate is run and ruled (superseded —
+BAM is now Tier 2 regardless; freight acquisition remains barred). No reuse of the
+Paper-1 BAM window (zero measured dose — memo §2). No pooled elasticity claim under
+any outcome. No Fisher combination computed for any event pending its own PI-approved
+amendment and instrument lock (Hormuz's is frozen; Panama's price panel is not yet
+assembled).
